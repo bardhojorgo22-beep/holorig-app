@@ -18,3 +18,20 @@
 - No GPU slot-width, PSU form factor ↔ case, SATA ports, RAM speed, cooler TDP, fan mounts, no-display (iGPU) checks yet.
 - No wizard, compare, rename for saved builds, short share codes, part pages, guides, e2e tests, Lighthouse numbers.
 - Models are uncompressed (6.8 MB).
+
+## Overnight progress (stopped early: usage limit reached)
+Done since the start of the run:
+- Phase 1: Cloudflare Pages config (wrangler.toml, public/_headers, DEPLOY.md); dev and preview builds have no console errors or warnings.
+- Phase 2: research merge pipeline; the catalog grew from 148 to about 300 parts (CPUs incl. AM4, 40 coolers, 38 boards across AM5/AM4/LGA1700/LGA1851, 40 GPUs, 30 SSDs, 31 PSUs incl. SFX, 35 cases). Specs come from maker pages; uncertain values are flagged `unverified`. check-data has sanity ranges and a gap report.
+- Phase 3: new rules (RAM speed, SATA ports, lane sharing, GPU thickness in slots or mm, cooler TDP, radiator top/front/side/bottom, PSU form factor, 8-pin counts, fan mounts, no display); 160+ tests including fast-check properties.
+- Phase 4 (part): models meshopt + WebP (6.8 MB → 1.7 MB), HDRI 512 px, MP3 sounds; total 3D payload about 2.1 MB.
+- Phase 5 (part): short share codes (#s=…, old #b= links still open); "Build for me" logic in src/logic/wizard.ts.
+
+Left to do:
+- **Wizard:** returns null for gaming-1440 @ $1500. Two tests are skipped in tests/wizard.test.ts. Likely too few *priced* parts in some slots (most new parts have no retailer price). The wizard UI isn't built yet.
+- RAM and fans research: the agent may still be writing data/source/research/ram.json and fans.json. Run `npm run import-data` and then `npm run check-data`.
+- Phase 4: GPU slot/fan variants, radiator placement in 3D, swap lift-out animation, SMAA/SSAO, LOD.
+- Phase 5: compare view, rename saved builds, the price stub in Cloudflare Pages Functions.
+- Phase 6: part pages, six guides, OG image (`node scripts/screenshots.mjs --og`), favicon PNGs.
+- Phase 7: Playwright e2e, Lighthouse, final screenshots, REPORT.md.
+- Prices: most new parts have none because retailers blocked automated access (see the agent notes in data/source/research/CONFLICTS.txt and the per-part `unverified_fields`).

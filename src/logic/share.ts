@@ -63,12 +63,76 @@ export function decodeBuild(code: string, cat?: Catalog): Build | null {
   return b;
 }
 
-export function shareUrl(b: Build, origin: string, path = "/builder/"): string {
-  return `${origin}${path}#b=${encodeBuild(b)}`;
+/**
+ * Short codes (v2, the default): every part id gets a stable 5-character code (FNV-1a hash, base36), so a
+ * link is about 60 characters instead of 300. Segments: cpu.cooler.board.ram_qty.gpu.drive-drive.psu.case.fans_qty
+ * The code depends only on the id, so adding parts never changes an old link (tests guard against collisions).
+ */
+export function shortCode(id: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36).padStart(5, "0").slice(-5);
 }
 
-/** Reads #b=... from a location hash, or null. */
+export function encodeShort(b: Build): string {
+  const c = (id: string | null) => (id ? shortCode(id) : "");
+  const q = (x: { id: string; qty: number } | null) => (x ? shortCode(x.id) + (x.qty > 1 ? `_${x.qty}` : "") : "");
+  return ["2", c(b.cpu), c(b.cooler), c(b.motherboard), q(b.ram), c(b.gpu), b.storage.map(shortCode).join("-"), c(b.psu), c(b.case), q(b.fans)].join(".").replace(/\.+$/, "");
+}
+
+const codeMaps = new WeakMap<Catalog, Map<string, string>>();
+function codeMap(cat: Catalog): Map<string, string> {
+  let m = codeMaps.get(cat);
+  if (!m) {
+    m = new Map(cat.all().map((p) => [shortCode(p.id), p.id]));
+    codeMaps.set(cat, m);
+  }
+  return m;
+}
+
+export function decodeShort(code: string, cat: Catalog): Build | null {
+  const f = code.trim().split(".");
+  if (f[0] !== "2") return null;
+  const m = codeMap(cat);
+  const id = (s: string | undefined, c: Parameters<Catalog["get"]>[1]) => {
+    const v = s ? m.get(s) : undefined;
+    return v && cat.get(v, c) ? v : null;
+  };
+  const qty = (s: string | undefined, c: "ram" | "fans", max: number) => {
+    if (!s) return null;
+    const [k, n] = s.split("_");
+    const v = id(k, c);
+    return v ? { id: v, qty: clampQty(n ? +n : 1, max) } : null;
+  };
+  const b = emptyBuild();
+  b.cpu = id(f[1], "cpu");
+  b.cooler = id(f[2], "cooler");
+  b.motherboard = id(f[3], "motherboard");
+  b.ram = qty(f[4], "ram", MAX_RAM_KITS);
+  b.gpu = id(f[5], "gpu");
+  b.storage = (f[6] ? f[6].split("-") : []).map((k) => id(k, "storage")).filter((x): x is string => !!x).slice(0, MAX_STORAGE);
+  b.psu = id(f[7], "psu");
+  b.case = id(f[8], "case");
+  b.fans = qty(f[9], "fans", MAX_FAN_PACKS);
+  return b;
+}
+
+/** The hash fragment for a build: "#s=2.xxxxx…". */
+export function buildHash(b: Build): string {
+  return `#s=${encodeShort(b)}`;
+}
+
+export function shareUrl(b: Build, origin: string, path = "/builder/"): string {
+  return `${origin}${path}${buildHash(b)}`;
+}
+
+/** Reads #s=… (short, v2) or the older #b=… (v1) from a location hash, or null. */
 export function buildFromHash(hash: string, cat?: Catalog): Build | null {
+  const s = /[#&]s=([0-9a-z._-]+)/.exec(hash);
+  if (s && cat) return decodeShort(s[1], cat);
   const m = /[#&]b=([A-Za-z0-9_-]+)/.exec(hash);
   return m ? decodeBuild(m[1], cat) : null;
 }

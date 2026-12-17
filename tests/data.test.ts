@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { catalog, resolve } from "../src/logic/catalog";
 import { evaluate } from "../src/logic/compat";
 import { PRESETS } from "../src/logic/presets";
-import { decodeBuild, encodeBuild, buildFromHash, exportMarkdown, shareUrl } from "../src/logic/share";
+import { decodeBuild, encodeBuild, buildFromHash, exportMarkdown, shareUrl, shortCode, encodeShort, decodeShort } from "../src/logic/share";
 import { defaultPriceProvider, priceBuild, storeSearchLinks } from "../src/logic/prices";
 import { listSaved, saveBuild, deleteSaved, KV } from "../src/logic/saved";
 import { CATEGORIES } from "../src/logic/types";
@@ -99,5 +99,42 @@ describe("saved builds", () => {
     expect(listSaved(kv).map((s) => s.name)).toEqual(["Second", "First"]);
     deleteSaved(a.id, kv);
     expect(listSaved(kv).map((s) => s.name)).toEqual(["Second"]);
+  });
+});
+
+describe("short share codes", () => {
+  it("gives every part in the catalog a unique code", () => {
+    const codes = new Map<string, string>();
+    for (const p of cat.all()) {
+      const c = shortCode(p.id);
+      expect(codes.get(c), `${p.id} collides with ${codes.get(c)}`).toBeUndefined();
+      codes.set(c, p.id);
+    }
+  });
+  it("is stable: the code depends only on the id", () => {
+    expect(shortCode("cpu-r7-7800x3d")).toBe(shortCode("cpu-r7-7800x3d"));
+    expect(shortCode("a")).toHaveLength(5);
+  });
+  it("round-trips every preset", () => {
+    for (const p of PRESETS) expect(decodeShort(encodeShort(p.build), cat)).toEqual(p.build);
+  });
+  it("round-trips quantities and several drives", () => {
+    const b = { ...PRESETS[4].build, ram: { id: PRESETS[4].build.ram!.id, qty: 2 }, storage: PRESETS[4].build.storage.slice(0, 2) };
+    expect(decodeShort(encodeShort(b), cat)).toEqual(b);
+  });
+  it("makes links much shorter than v1", () => {
+    const b = PRESETS[4].build;
+    expect(shareUrl(b, "https://holorig.pages.dev").length).toBeLessThan(110);
+    expect(encodeShort(b).length * 3).toBeLessThan(encodeBuild(b).length);
+  });
+  it("still opens old #b= links", () => {
+    const b = PRESETS[1].build;
+    expect(buildFromHash("#b=" + encodeBuild(b), cat)).toEqual(b);
+    expect(buildFromHash("#s=" + encodeShort(b), cat)).toEqual(b);
+  });
+  it("drops unknown codes instead of failing", () => {
+    const out = decodeShort("2.zzzzz..", cat)!;
+    expect(out.cpu).toBeNull();
+    expect(decodeShort("9.abc", cat)).toBeNull();
   });
 });

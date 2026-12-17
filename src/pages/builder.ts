@@ -8,7 +8,7 @@ import { catalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, Issue } from "../logic/compat";
 import { CATEGORIES, Category, Build, Part, copyBuild, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
 import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
-import { buildFromHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
+import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
 import { defaultPriceProvider as prices, formatDate, formatMoney, priceBuild } from "../logic/prices";
 import { listSaved, saveBuild, deleteSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
@@ -49,7 +49,7 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   build = next;
   ev = evaluate(build, cat);
   lastChanged = changed[0] ?? lastChanged;
-  history.replaceState(null, "", `${location.pathname}${location.search}#b=${encodeBuild(build)}`);
+  history.replaceState(null, "", `${location.pathname}${location.search}${buildHash(build)}`);
   rememberLast(build);
   renderAll(changed);
   view?.sync(resolve(build, cat), changed);
