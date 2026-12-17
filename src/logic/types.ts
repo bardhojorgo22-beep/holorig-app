@@ -1,0 +1,156 @@
+/** Shared data shapes. Mirrors data/parts/*.json (schema in PLAN.md). Pure: no DOM, no three.js. */
+
+export type Category = "cpu" | "cooler" | "motherboard" | "ram" | "gpu" | "storage" | "psu" | "case" | "fans";
+
+/** Part-list order in the builder. */
+export const CATEGORIES: Category[] = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fans"];
+
+export type FormFactor = "ATX" | "mATX" | "ITX";
+export type MemoryType = "DDR4" | "DDR5";
+
+export interface CpuSpecs {
+  socket: string;
+  cores?: number;
+  threads?: number;
+  boost_ghz?: number;
+  tdp_w: number;
+  memory_types: MemoryType[];
+  supported_chipsets: string[];
+  bios_update_chipsets?: string[];
+  perf_tier: number | null;
+  igpu: boolean;
+  box_cooler: boolean | null;
+}
+export interface CoolerSpecs {
+  type: "air" | "aio";
+  style?: "tower" | "dual-tower" | "low-profile";
+  sockets: string[] | null;
+  fans?: number;
+  fan_size_mm?: number;
+  rgb?: boolean | null;
+  tdp_rating_w?: number;
+}
+export interface MotherboardSpecs {
+  socket: string;
+  chipset: string;
+  form_factor: FormFactor;
+  memory_type: MemoryType;
+  ram_slots: number;
+  ram_max_gb: number | null;
+  m2_slots: number;
+  pcie_gen?: string;
+}
+export interface RamSpecs {
+  memory_type: MemoryType;
+  capacity_gb: number;
+  modules: number;
+  module_gb: number;
+  speed_mts?: number;
+  cas?: number;
+}
+export interface GpuSpecs {
+  vram_gb: number;
+  board_power_w: number;
+  psu_min_w: number | null;
+  psu_min_vendor?: string | null;
+  board_psu_w?: number | null;
+  power_connectors: { pin16: number; pin8: number } | null;
+  pcie?: string | null;
+  perf_tier: number | null;
+  family_only?: boolean;
+}
+export interface StorageSpecs {
+  interface: "nvme" | "sata";
+  gen: number | null;
+  capacity_gb: number;
+  form_factor: "m2" | "2.5";
+  read_mbps?: number;
+  write_mbps?: number;
+}
+export interface PsuSpecs {
+  wattage_w: number;
+  efficiency?: string;
+  form_factor: "ATX" | "SFX";
+  atx_version?: string;
+  modular?: string;
+  pcie5_16pin: number | null;
+}
+export interface CaseSpecs {
+  form_factor: FormFactor;
+  supports_form_factors: FormFactor[];
+  max_gpu_length_mm: number | null;
+  gpu_length_restricted_mm?: number | null;
+  gpu_restricted_layout?: string | null;
+  max_cooler_mm: number | null;
+  max_radiator_mm: number | null;
+  radiator_note?: string | null;
+}
+export interface FanSpecs {
+  size_mm: number;
+  pack_count: number;
+  max_rpm?: number | null;
+  airflow_cfm?: number | null;
+  noise_dba?: number | null;
+  static_pressure_mmh2o?: number | null;
+  rgb: boolean | null;
+}
+
+export interface SpecsByCategory {
+  cpu: CpuSpecs;
+  cooler: CoolerSpecs;
+  motherboard: MotherboardSpecs;
+  ram: RamSpecs;
+  gpu: GpuSpecs;
+  storage: StorageSpecs;
+  psu: PsuSpecs;
+  case: CaseSpecs;
+  fans: FanSpecs;
+}
+
+export interface Part<C extends Category = Category> {
+  id: string;
+  category: C;
+  brand: string;
+  model: string;
+  specs: SpecsByCategory[C];
+  dimensions: { length_mm?: number | null; height_mm?: number | null; radiator_mm?: number | null; radiator_thickness_mm?: number | null };
+  price_usd: number | null;
+  price_checked: string | null;
+  price_source: string | null;
+  source_url: string;
+  data_source: "techfuelhq" | "holorig";
+  notes?: string;
+  connector_source?: string;
+  radiator_source?: string;
+}
+
+/** A whole build. Ids refer to catalog parts; null / empty = not picked yet. */
+export interface Build {
+  cpu: string | null;
+  cooler: string | null;
+  motherboard: string | null;
+  ram: { id: string; qty: number } | null;
+  gpu: string | null;
+  storage: string[];
+  psu: string | null;
+  case: string | null;
+  fans: { id: string; qty: number } | null;
+}
+
+export function emptyBuild(): Build {
+  return { cpu: null, cooler: null, motherboard: null, ram: null, gpu: null, storage: [], psu: null, case: null, fans: null };
+}
+
+export function copyBuild(b: Build): Build {
+  return {
+    ...b,
+    ram: b.ram ? { ...b.ram } : null,
+    fans: b.fans ? { ...b.fans } : null,
+    storage: b.storage.slice(),
+  };
+}
+
+/** Max items for the multi-pick categories. */
+export const MAX_STORAGE = 4;
+export const MAX_RAM_KITS = 2;
+export const MAX_FAN_PACKS = 4;

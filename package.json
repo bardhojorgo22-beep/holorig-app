@@ -1,0 +1,27 @@
+{
+  "name": "holorig-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HoloRig: plan a real PC build in 3D, with plain-English compatibility checks.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check-data && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check-data": "node scripts/check-data.mjs",
+    "import-data": "node scripts/import-techfuel.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^3.2.7"
+  }
+}

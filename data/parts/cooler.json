@@ -1,0 +1,311 @@
+[
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-thermalright-peerless-assassin-120-se",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Peerless Assassin 120 SE",
+    "specs": {
+      "type": "air",
+      "style": "dual-tower",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 120,
+      "rgb": false
+    },
+    "dimensions": {
+      "height_mm": 155
+    },
+    "source_url": "https://www.thermalright.com/product/peerless-assassin-120-se/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-thermalright-phantom-spirit-120-se",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Phantom Spirit 120 SE",
+    "specs": {
+      "type": "air",
+      "style": "dual-tower",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 120,
+      "rgb": false
+    },
+    "dimensions": {
+      "height_mm": 154
+    },
+    "source_url": "https://www.thermalright.com/product/phantom-spirit-120-se/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-deepcool-ak620-g2",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AK620 G2",
+    "specs": {
+      "type": "air",
+      "style": "dual-tower",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 120,
+      "rgb": false
+    },
+    "dimensions": {
+      "height_mm": 159
+    },
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-G2-Wood-Grain-Top-Cover-CPU-Cooler/2025/21864.shtml",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-bequiet-pure-rock-3",
+    "category": "cooler",
+    "brand": "be quiet!",
+    "model": "Pure Rock 3 (Black)",
+    "specs": {
+      "type": "air",
+      "style": "tower",
+      "sockets": null,
+      "fan_size_mm": 120,
+      "fans": 1,
+      "rgb": null,
+      "tdp_rating_w": 190
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "source_url": "https://www.bequiet.com/de-de/products/pure-rock-3-black",
+    "notes": "Height and socket list were not readable on the maker's page when we checked, so HoloRig can't confirm case clearance or socket fit for this cooler.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-thermalright-axp90-x47",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "AXP90-X47 (low profile)",
+    "specs": {
+      "type": "air",
+      "style": "low-profile",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 92,
+      "rgb": false
+    },
+    "dimensions": {
+      "height_mm": 47
+    },
+    "source_url": "https://www.thermalright.com/product/axp90-x47/",
+    "notes": "Heatsink is 32 mm tall plus a 92 x 92 x 15 mm fan: 47 mm in total, as the model name says.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-thermalright-axp90-x36",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "AXP90-X36 (low profile)",
+    "specs": {
+      "type": "air",
+      "style": "low-profile",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 92,
+      "rgb": false
+    },
+    "dimensions": {
+      "height_mm": 36
+    },
+    "source_url": "https://www.thermalright.com/product/axp90-x36/",
+    "notes": "Heatsink is 21 mm tall plus a 92 x 92 x 15 mm fan: 36 mm in total, as the model name says.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-nzxt-kraken-elite-240-rgb",
+    "category": "cooler",
+    "brand": "NZXT",
+    "model": "Kraken Elite 240 RGB",
+    "specs": {
+      "type": "aio",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fans": 2,
+      "fan_size_mm": 120,
+      "rgb": true
+    },
+    "dimensions": {
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27
+    },
+    "source_url": "https://nzxt.com/en-intl/products/kraken-240-elite-rgb",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-arctic-liquid-freezer-iii-pro-240",
+    "category": "cooler",
+    "brand": "ARCTIC",
+    "model": "Liquid Freezer III Pro 240",
+    "specs": {
+      "type": "aio",
+      "sockets": null,
+      "fan_size_mm": 120,
+      "rgb": false
+    },
+    "dimensions": {
+      "radiator_mm": 240
+    },
+    "source_url": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-240/ACFRE00178A",
+    "notes": "The socket list was not readable on the maker's page when we checked, so HoloRig can't confirm socket fit.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-deepcool-lt720",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "LT720 360mm",
+    "specs": {
+      "type": "aio",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fans": 3,
+      "fan_size_mm": 120,
+      "rgb": true
+    },
+    "dimensions": {
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27
+    },
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT720-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16286.shtml",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-deepcool-ls720",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "LS720 360mm",
+    "specs": {
+      "type": "aio",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fans": 3,
+      "fan_size_mm": 120,
+      "rgb": true
+    },
+    "dimensions": {
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27
+    },
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-High-Performance-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/15826.shtml",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-lian-li-galahad-ii-trinity-360",
+    "category": "cooler",
+    "brand": "Lian Li",
+    "model": "Galahad II Trinity 360",
+    "specs": {
+      "type": "aio",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 120,
+      "rgb": true
+    },
+    "dimensions": {
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27
+    },
+    "source_url": "https://lian-li.com/product/galahad-ii-trinity/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "cooler-thermalright-frozen-notte-360-argb-v2",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Frozen Notte 360 Black ARGB V2",
+    "specs": {
+      "type": "aio",
+      "sockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "fan_size_mm": 120,
+      "rgb": true
+    },
+    "dimensions": {
+      "radiator_mm": 360
+    },
+    "source_url": "https://www.thermalright.com/product/frozen-notte-360-black-argb-v2/",
+    "data_source": "holorig"
+  }
+]

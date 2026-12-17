@@ -1,0 +1,91 @@
+/**
+ * The parts catalog: all of data/parts/*.json, indexed by id and category.
+ * A Catalog is a plain object so tests can build small fake catalogs.
+ */
+import type { Build, Category, Part, SpecsByCategory } from "./types";
+import { CATEGORIES } from "./types";
+
+import cpu from "../../data/parts/cpu.json";
+import cooler from "../../data/parts/cooler.json";
+import motherboard from "../../data/parts/motherboard.json";
+import ram from "../../data/parts/ram.json";
+import gpu from "../../data/parts/gpu.json";
+import storage from "../../data/parts/storage.json";
+import psu from "../../data/parts/psu.json";
+import pcCase from "../../data/parts/case.json";
+import fans from "../../data/parts/fans.json";
+
+export class Catalog {
+  private byId = new Map<string, Part>();
+  private byCat = new Map<Category, Part[]>();
+
+  constructor(parts: Part[]) {
+    for (const c of CATEGORIES) this.byCat.set(c, []);
+    for (const p of parts) {
+      this.byId.set(p.id, p);
+      this.byCat.get(p.category)?.push(p);
+    }
+  }
+
+  get<C extends Category>(id: string | null | undefined, category?: C): Part<C> | null {
+    if (!id) return null;
+    const p = this.byId.get(id);
+    if (!p || (category && p.category !== category)) return null;
+    return p as Part<C>;
+  }
+
+  list<C extends Category>(category: C): Part<C>[] {
+    return (this.byCat.get(category) ?? []) as Part<C>[];
+  }
+
+  all(): Part[] {
+    return [...this.byId.values()];
+  }
+}
+
+let shared: Catalog | null = null;
+
+/** The site catalog (lazy singleton). */
+export function catalog(): Catalog {
+  if (!shared) {
+    const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fans].flat() as unknown as Part[];
+    shared = new Catalog(rows);
+  }
+  return shared;
+}
+
+/** Resolved parts of a build (null where not picked or unknown id). */
+export interface ResolvedBuild {
+  cpu: Part<"cpu"> | null;
+  cooler: Part<"cooler"> | null;
+  motherboard: Part<"motherboard"> | null;
+  ram: { part: Part<"ram">; qty: number } | null;
+  gpu: Part<"gpu"> | null;
+  storage: Part<"storage">[];
+  psu: Part<"psu"> | null;
+  case: Part<"case"> | null;
+  fans: { part: Part<"fans">; qty: number } | null;
+}
+
+export function resolve(b: Build, cat: Catalog): ResolvedBuild {
+  const ramPart = b.ram ? cat.get(b.ram.id, "ram") : null;
+  const fanPart = b.fans ? cat.get(b.fans.id, "fans") : null;
+  return {
+    cpu: cat.get(b.cpu, "cpu"),
+    cooler: cat.get(b.cooler, "cooler"),
+    motherboard: cat.get(b.motherboard, "motherboard"),
+    ram: ramPart && b.ram ? { part: ramPart, qty: Math.max(1, b.ram.qty | 0) } : null,
+    gpu: cat.get(b.gpu, "gpu"),
+    storage: b.storage.map((id) => cat.get(id, "storage")).filter((p): p is Part<"storage"> => !!p),
+    psu: cat.get(b.psu, "psu"),
+    case: cat.get(b.case, "case"),
+    fans: fanPart && b.fans ? { part: fanPart, qty: Math.max(1, b.fans.qty | 0) } : null,
+  };
+}
+
+/** Short display name: "AMD Ryzen 5 9600X". */
+export function partName(p: Part): string {
+  return p.model.toLowerCase().startsWith(p.brand.toLowerCase()) ? p.model : `${p.brand} ${p.model}`;
+}
+
+export type { SpecsByCategory };

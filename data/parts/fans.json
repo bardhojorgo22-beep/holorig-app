@@ -1,0 +1,175 @@
+[
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-lian-li-uni-fan-sl120-v2-3pack",
+    "category": "fans",
+    "brand": "Lian Li",
+    "model": "UNI FAN SL120 V2 (3-pack, black)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 3,
+      "max_rpm": 2000,
+      "airflow_cfm": 64.5,
+      "noise_dba": 29.2,
+      "static_pressure_mmh2o": 2.59,
+      "rgb": true,
+      "power_w": null
+    },
+    "dimensions": {},
+    "source_url": "https://lian-li.com/product/uni-fan-sl-v2/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": 67.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair US store (sale price; shown as out of stock)",
+    "id": "fans-corsair-icue-link-rx120-rgb-3pack",
+    "category": "fans",
+    "brand": "Corsair",
+    "model": "iCUE LINK RX120 RGB (triple starter kit)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 3,
+      "max_rpm": 2100,
+      "airflow_cfm": 73.5,
+      "noise_dba": 36,
+      "static_pressure_mmh2o": 4.33,
+      "rgb": true
+    },
+    "dimensions": {},
+    "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051018-ww/icue-link-rx120-rgb-120mm-pwm-fan-triple-starter-kit-co-9051018-ww",
+    "notes": "Needs the included iCUE LINK hub; not plain 4-pin fans.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-thermalright-tl-c12c-3pack",
+    "category": "fans",
+    "brand": "Thermalright",
+    "model": "TL-C12C X3 (3-pack)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 3,
+      "max_rpm": 1550,
+      "airflow_cfm": 66.17,
+      "noise_dba": 25.6,
+      "static_pressure_mmh2o": 1.53,
+      "rgb": false
+    },
+    "dimensions": {},
+    "source_url": "https://www.thermalright.com/product/tl-c12c-x3/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-thermalright-tl-c12c",
+    "category": "fans",
+    "brand": "Thermalright",
+    "model": "TL-C12C (single)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 1,
+      "max_rpm": 1550,
+      "airflow_cfm": 66.17,
+      "noise_dba": 25.6,
+      "static_pressure_mmh2o": 1.53,
+      "rgb": false
+    },
+    "dimensions": {},
+    "source_url": "https://www.thermalright.com/product/tl-c12c/",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-phanteks-t30-120",
+    "category": "fans",
+    "brand": "Phanteks",
+    "model": "T30-120 (single)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 1,
+      "max_rpm": 3000,
+      "airflow_cfm": 100.9,
+      "noise_dba": 39.7,
+      "static_pressure_mmh2o": 7.37,
+      "rgb": false
+    },
+    "dimensions": {},
+    "source_url": "https://phanteks.com/product/t30-120/",
+    "notes": "30 mm thick (most fans are 25 mm): check radiator and side-panel clearance.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-phanteks-t30-120-3pack",
+    "category": "fans",
+    "brand": "Phanteks",
+    "model": "T30-120 (3-pack)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 3,
+      "max_rpm": 3000,
+      "airflow_cfm": 100.9,
+      "noise_dba": 39.7,
+      "static_pressure_mmh2o": 7.37,
+      "rgb": false
+    },
+    "dimensions": {},
+    "source_url": "https://phanteks.com/product/t30-120/",
+    "notes": "30 mm thick (most fans are 25 mm): check radiator and side-panel clearance.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-nzxt-f120-rgb-core",
+    "category": "fans",
+    "brand": "NZXT",
+    "model": "F120 RGB Core (single)",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 1,
+      "max_rpm": 1800,
+      "airflow_cfm": 78.86,
+      "noise_dba": 33.88,
+      "static_pressure_mmh2o": 2.57,
+      "rgb": true
+    },
+    "dimensions": {},
+    "source_url": "https://nzxt.com/en-intl/products/f120-core-rgb-1",
+    "notes": "RGB uses NZXT's 4-pin RGB header (no 3-pin ARGB): needs an NZXT controller.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "fans-bequiet-silent-wings-4-120-pwm",
+    "category": "fans",
+    "brand": "be quiet!",
+    "model": "Silent Wings 4 120mm PWM",
+    "specs": {
+      "size_mm": 120,
+      "pack_count": 1,
+      "max_rpm": null,
+      "airflow_cfm": null,
+      "noise_dba": 18.9,
+      "rgb": false
+    },
+    "dimensions": {},
+    "source_url": "https://www.bequiet.com/de-de/products/silent-wings-4-120mm-pwm",
+    "notes": "Only the noise figure was readable on the maker's page when we checked.",
+    "data_source": "holorig"
+  }
+]

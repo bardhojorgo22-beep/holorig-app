@@ -1,0 +1,712 @@
+[
+  {
+    "id": "gpu-rtx-5060-ti-16gb",
+    "category": "gpu",
+    "brand": "NVIDIA AIB",
+    "model": "RTX 5060 Ti 16GB",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 180,
+      "psu_min_w": 600,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen5 x8",
+      "perf_tier": 2,
+      "family_only": true
+    },
+    "dimensions": {
+      "length_mm": null
+    },
+    "price_usd": 429,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+    "data_source": "techfuelhq",
+    "notes": "GPU family entry. Power is the chip vendor reference figure; the length and power limit of a particular board can differ. Select the exact manufacturer model before checking case fit."
+  },
+  {
+    "id": "gpu-rx-9060-xt-16gb",
+    "category": "gpu",
+    "brand": "AMD AIB",
+    "model": "RX 9060 XT 16GB",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 160,
+      "psu_min_w": 450,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen5 x16",
+      "perf_tier": 2,
+      "family_only": true
+    },
+    "dimensions": {
+      "length_mm": null
+    },
+    "price_usd": 349,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+    "data_source": "techfuelhq",
+    "notes": "GPU family entry. Power is the chip vendor reference figure; the length and power limit of a particular board can differ. Select the exact manufacturer model before checking case fit."
+  },
+  {
+    "id": "gpu-rtx-5070",
+    "category": "gpu",
+    "brand": "NVIDIA AIB",
+    "model": "RTX 5070",
+    "specs": {
+      "vram_gb": 12,
+      "board_power_w": 250,
+      "psu_min_w": 650,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen5 x16",
+      "perf_tier": 3,
+      "family_only": true
+    },
+    "dimensions": {
+      "length_mm": null
+    },
+    "price_usd": 549,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+    "data_source": "techfuelhq",
+    "notes": "GPU family entry. Power is the chip vendor reference figure; the length and power limit of a particular board can differ. Select the exact manufacturer model before checking case fit."
+  },
+  {
+    "id": "gpu-rtx-5070-ti-16gb",
+    "category": "gpu",
+    "brand": "NVIDIA AIB",
+    "model": "RTX 5070 Ti 16GB",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 300,
+      "psu_min_w": 750,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen5 x16",
+      "perf_tier": 3,
+      "family_only": true
+    },
+    "dimensions": {
+      "length_mm": null
+    },
+    "price_usd": 749,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+    "data_source": "techfuelhq",
+    "notes": "GPU family entry. Power is the chip vendor reference figure; the length and power limit of a particular board can differ. Select the exact manufacturer model before checking case fit."
+  },
+  {
+    "id": "gpu-rtx-5080-fe",
+    "category": "gpu",
+    "brand": "NVIDIA FE",
+    "model": "RTX 5080 Founders Edition",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 360,
+      "psu_min_w": 850,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 304
+    },
+    "price_usd": 999,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+    "data_source": "techfuelhq",
+    "notes": "TechFuelHQ first-party reference: see the ROG Astral 5080 OC bench dataset for the FE-vs-OC clock and thermal data. Native 16-pin; NVIDIA includes a 3x 8-pin adapter.",
+    "connector_source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"
+  },
+  {
+    "id": "gpu-rog-astral-5080-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "ROG Astral RTX 5080 OC",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 360,
+      "psu_min_w": 850,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 357.6
+    },
+    "price_usd": 1500,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5080-o16g-gaming/spec/",
+    "data_source": "techfuelhq",
+    "notes": "TechFuelHQ first-party: ~66C under stress, 400W board power, 2918 MHz manual OC. See dataset: /data/gpu/rog-astral-rtx-5080-oc-2026-06-09/. Long card — check case clearance.",
+    "connector_source": "https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5080-o16g-gaming/spec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-rog-astral-rtx5090-o32g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "ROG Astral GeForce RTX 5090 32GB GDDR7 OC Edition",
+    "specs": {
+      "vram_gb": 32,
+      "board_power_w": 575,
+      "psu_min_w": 1000,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": null,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 357.6
+    },
+    "price_usd": 2800,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/spec/",
+    "data_source": "techfuelhq",
+    "notes": "Card measured is the ROG Astral quad-fan at 357.6 mm long and 76 mm thick (3.8 slots) — it will not fit most mid-towers, so check clearance before buying. ASUS asks for a 1000 W PSU with a single 16-pin connector; street prices on this card run far above NVIDIA's launch MSRP.",
+    "connector_source": "https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/spec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-tuf-rtx5080-o16g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "TUF Gaming GeForce RTX 5080 16GB GDDR7 OC Edition",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 360,
+      "psu_min_w": 850,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": 850,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 348
+    },
+    "price_usd": 1375,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5080-o16g-gaming/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "Card measured is the TUF Gaming triple-fan at 348 mm — long enough to foul front radiators in many mid-towers. ASUS specifies a 850 W PSU; the 16 GB buffer is the practical ceiling on this tier for 4K texture packs.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5080-o16g-gaming/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-prime-rtx5070-o12g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Prime GeForce RTX 5070 12GB GDDR7 OC Edition (SFF-Ready)",
+    "specs": {
+      "vram_gb": 12,
+      "board_power_w": 250,
+      "psu_min_w": 650,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": 750,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 3,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 304
+    },
+    "price_usd": 549,
+    "price_checked": "2026-12-10",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "ASUS badges this Prime card SFF-Ready but it is still 304 mm long and 2.5 slots — the badge refers to the SFF clearance program, not to it being short. 12 GB on a 192-bit bus is the constraint to watch at 4K.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-tuf-rtx5060ti-o8g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "TUF Gaming GeForce RTX 5060 Ti 8GB GDDR7 OC Edition",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 180,
+      "psu_min_w": 600,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": 550,
+      "power_connectors": {
+        "pin16": 1,
+        "pin8": 0
+      },
+      "pcie": "Gen5 x8",
+      "perf_tier": 2,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 302
+    },
+    "price_usd": 679.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5060ti-o8g-gaming/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "Oversized cooler for the class: 302 mm long and 3.1 slots on a 180 W part, so it runs quiet but eats case space a 5070 would occupy. The 8 GB buffer is the real limiter — the 16 GB version of the same chip is the safer buy if the price gap is small.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5060ti-o8g-gaming/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-dual-rtx5060ti-o8g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 5060 Ti 8GB GDDR7 OC Edition",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 180,
+      "psu_min_w": 600,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": 550,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 1
+      },
+      "pcie": "Gen5 x8",
+      "perf_tier": 2,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 229
+    },
+    "price_usd": 379,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o8g/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "At 229 mm this is the short two-fan build of the 5060 Ti and fits cases the 302 mm TUF will not. ASUS rates this specific board for a 550 W PSU; NVIDIA's reference-system minimum for a generic RTX 5060 Ti is 600 W. Same 8 GB buffer caveat as the rest of this SKU.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o8g/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-dual-rtx5060-o8g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 5060 8GB GDDR7 OC Edition",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 145,
+      "psu_min_w": 550,
+      "psu_min_vendor": "NVIDIA",
+      "board_psu_w": 550,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 1
+      },
+      "pcie": "Gen5 x8",
+      "perf_tier": 1,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 228
+    },
+    "price_usd": 299,
+    "price_checked": "2026-12-10",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "228 mm and 2.5 slots on a 145 W part, so a 550 W PSU covers it and it drops into most mid-towers without measuring. Fastest-selling card in this bracket, but 8 GB on a 128-bit bus caps its useful life at 1080p.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5060-o8g/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-dual-rtx5050-8g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 5050 8GB GDDR6",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 130,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": 550,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 1
+      },
+      "pcie": "Gen5 x8",
+      "perf_tier": 1,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 203
+    },
+    "price_usd": 249,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5050-8g/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "Shortest RTX 50 card here at 203 mm and only 2 slots, which is what makes it a genuine small-case option. Note this tier drops to GDDR6 at 20 Gbps rather than the GDDR7 used everywhere else in the 50-series.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/dual/dual-rtx5050-8g/techspec/"
+  },
+  {
+    "id": "gpu-nvidia-asus-prime-rtx5050-o8g",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Prime GeForce RTX 5050 8GB GDDR6 OC Edition (SFF-Ready)",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 130,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": 550,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 1
+      },
+      "pcie": "Gen5 x8",
+      "perf_tier": 1,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 268.3
+    },
+    "price_usd": 249,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5050-o8g/techspec/",
+    "data_source": "techfuelhq",
+    "notes": "Despite the SFF-Ready badge this Prime model is 268.3 mm — 65 mm longer than ASUS's own Dual RTX 5050 for the same GPU, so the cheaper Dual is the better pick for a genuinely small case. Same GDDR6 memory as the rest of the 5050 tier.",
+    "connector_source": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5050-o8g/techspec/"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-9070-xt-16gb",
+    "category": "gpu",
+    "brand": "SAPPHIRE",
+    "model": "PULSE Radeon RX 9070 XT 16GB (11348-03-20G)",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 304,
+      "psu_min_w": 750,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": 750,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 2
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 320
+    },
+    "price_usd": 1049.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/sapphire-tech-sapphire-pulse-radeon-rx-9070-xt-16gb-graphics-card-triple-fans/p/27N-0005-00270",
+    "data_source": "techfuelhq",
+    "notes": "The 320 mm length is for the SAPPHIRE 11348-03-20G board only. Check the model printed on the card or its packaging before using the fit result.",
+    "connector_source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-xt-16g-gddr6"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-9070-16gb",
+    "category": "gpu",
+    "brand": "ASRock",
+    "model": "Challenger Radeon RX 9070 16GB (RX9070 CL 16G)",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 220,
+      "psu_min_w": 650,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen5 x16",
+      "perf_tier": 3,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 290
+    },
+    "price_usd": 549,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/asrock-challenger-rx9070-cl-16g-radeon-rx-9070-16gb-graphics-card-triple-fans/p/N82E16814930138",
+    "data_source": "techfuelhq",
+    "notes": "The 290 mm length is for the ASRock RX9070 CL 16G board only. Check the model printed on the card or its packaging before using the fit result."
+  },
+  {
+    "id": "gpu-amd-radeon-rx-9070-gre-12gb",
+    "category": "gpu",
+    "brand": "SAPPHIRE",
+    "model": "PULSE Radeon RX 9070 GRE OC 12GB (11354-01-20G)",
+    "specs": {
+      "vram_gb": 12,
+      "board_power_w": 240,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": 650,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 2
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 3,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 280
+    },
+    "price_usd": 779.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/sapphire-tech-pulse-radeon-rx-9070-gre-graphics-12gb-graphics-card-double-fans/p/N82E16814202478",
+    "data_source": "techfuelhq",
+    "notes": "The 280 mm length is for the SAPPHIRE 11354-01-20G board only. Check the model printed on the card or its packaging before using the fit result.",
+    "connector_source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9070-gre-12g-gddr6"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-9060-xt-8gb",
+    "category": "gpu",
+    "brand": "SAPPHIRE",
+    "model": "PULSE Radeon RX 9060 XT OC 8GB (11350-04-20G)",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 170,
+      "psu_min_w": 450,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": 450,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 1
+      },
+      "pcie": "Gen5 x16",
+      "perf_tier": 2,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 244
+    },
+    "price_usd": 299,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/sapphire-tech-9060xt-pulse-8g-radeon-rx-9060-xt-8gb-video-cards-double-fans/p/27N-0005-00298",
+    "data_source": "techfuelhq",
+    "notes": "The 244 mm length is for the SAPPHIRE 11350-04-20G board only. Check the model printed on the card or its packaging before using the fit result.",
+    "connector_source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-7900-xtx-24gb",
+    "category": "gpu",
+    "brand": "XFX",
+    "model": "Speedster MERC 310 Radeon RX 7900 XTX Black Edition 24GB (RX-79XMERCB9)",
+    "specs": {
+      "vram_gb": 24,
+      "board_power_w": 327,
+      "psu_min_w": 800,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": 850,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 3
+      },
+      "pcie": "Gen4 x16",
+      "perf_tier": 4,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 344
+    },
+    "price_usd": 1099,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/xfx-speedster-merc310-rx-79xmercb9-radeon-rx-7900-xtx-24gb-graphics-card-triple-fans/p/N82E16814150878",
+    "data_source": "techfuelhq",
+    "notes": "The 344 mm length is for the XFX RX-79XMERCB9 board only. Check the model printed on the card or its packaging before using the fit result. AMD's reference RX 7900 XTX is 287 mm; a different board with the same GPU must not use this 344 mm figure.",
+    "connector_source": "https://www.xfxforce.com/shop/xfx-speedster-merc-310-7900xtx-black-edition"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-7900-gre-16gb",
+    "category": "gpu",
+    "brand": "PowerColor",
+    "model": "Fighter Radeon RX 7900 GRE OC 16GB (RX 7900 GRE 16G-F/OC)",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 250,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen4",
+      "perf_tier": 3,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 303
+    },
+    "price_usd": 549,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/powercolor-fighter-rx7900gre-16g-f-oc-radeon-rx-7900-gre-16gb-graphics-card-triple-fans/p/N82E16814131864",
+    "data_source": "techfuelhq",
+    "notes": "The 303 mm length is for the PowerColor RX 7900 GRE 16G-F/OC board only. Check the model printed on the card or its packaging before using the fit result. PowerColor lists 303 mm with the bracket and 290 mm without it; this comparison uses the bracket-inclusive dimension."
+  },
+  {
+    "id": "gpu-amd-radeon-rx-7800-xt-16gb",
+    "category": "gpu",
+    "brand": "SAPPHIRE",
+    "model": "PULSE Radeon RX 7800 XT 16GB (11330-02-20G)",
+    "specs": {
+      "vram_gb": 16,
+      "board_power_w": 263,
+      "psu_min_w": 700,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": 700,
+      "power_connectors": {
+        "pin16": 0,
+        "pin8": 2
+      },
+      "pcie": "Gen4 x16",
+      "perf_tier": 3,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 280
+    },
+    "price_usd": 499,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/sapphire-tech-pulse-11330-02-20g-radeon-rx-7800-xt-16gb-graphics-card-double-fans/p/27N-0005-00244",
+    "data_source": "techfuelhq",
+    "notes": "The 280 mm length is for the SAPPHIRE 11330-02-20G board only. Check the model printed on the card or its packaging before using the fit result.",
+    "connector_source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7800-xt-16g-gddr6"
+  },
+  {
+    "id": "gpu-amd-radeon-rx-7700-xt-12gb",
+    "category": "gpu",
+    "brand": "ASRock",
+    "model": "Challenger Radeon RX 7700 XT OC 12GB (RX7700XT CL 12GO)",
+    "specs": {
+      "vram_gb": 12,
+      "board_power_w": 245,
+      "psu_min_w": 700,
+      "psu_min_vendor": "AMD",
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen4 x16",
+      "perf_tier": 2,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 267
+    },
+    "price_usd": 449,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/asrock-challenger-rx7700xt-cl-12go-radeon-rx-7700-xt-12gb-graphics-card-double-fans/p/N82E16814930109",
+    "data_source": "techfuelhq",
+    "notes": "The 267 mm length is for the ASRock RX7700XT CL 12GO board only. Check the model printed on the card or its packaging before using the fit result."
+  },
+  {
+    "id": "gpu-amd-radeon-rx-7600-8gb",
+    "category": "gpu",
+    "brand": "ASRock",
+    "model": "Challenger Radeon RX 7600 OC 8GB (RX7600 CL 8GO)",
+    "specs": {
+      "vram_gb": 8,
+      "board_power_w": 165,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen4 x8",
+      "perf_tier": 1,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 269.2
+    },
+    "price_usd": 269,
+    "price_checked": "2026-12-10",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/asrock-radeon-rx-7600-rx7600-cl-8go/p/N82E16814930093",
+    "data_source": "techfuelhq",
+    "notes": "The 269.2 mm length is for the ASRock RX7600 CL 8GO board only. Check the model printed on the card or its packaging before using the fit result."
+  },
+  {
+    "id": "gpu-intel-arc-b580-12gb",
+    "category": "gpu",
+    "brand": "ASRock",
+    "model": "Challenger Intel Arc B580 OC 12GB (B580 CL 12GO)",
+    "specs": {
+      "vram_gb": 12,
+      "board_power_w": 190,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen4 x8",
+      "perf_tier": 2,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 249
+    },
+    "price_usd": 259.99,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/asrock-challenger-b580-cl-12go-arc-b580-12gb-graphics-card-double-fans/p/N82E16814930131",
+    "data_source": "techfuelhq",
+    "notes": "The 249 mm length is for the ASRock B580 CL 12GO board only. Check the model printed on the card or its packaging before using the fit result."
+  },
+  {
+    "id": "gpu-intel-arc-b570-10gb",
+    "category": "gpu",
+    "brand": "ASRock",
+    "model": "Challenger Intel Arc B570 OC 10GB (B570 CL 10GO)",
+    "specs": {
+      "vram_gb": 10,
+      "board_power_w": 150,
+      "psu_min_w": null,
+      "psu_min_vendor": null,
+      "board_psu_w": null,
+      "power_connectors": null,
+      "pcie": "Gen4 x8",
+      "perf_tier": 1,
+      "family_only": false
+    },
+    "dimensions": {
+      "length_mm": 249
+    },
+    "price_usd": 219,
+    "price_checked": "2026-12-10",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.newegg.com/asrock-challenger-b570-cl-10go-arc-b570-10gb-graphics-card-double-fans/p/N82E16814930134",
+    "data_source": "techfuelhq",
+    "notes": "The 249 mm length is for the ASRock B570 CL 10GO board only. Check the model printed on the card or its packaging before using the fit result."
+  }
+]

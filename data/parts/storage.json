@@ -1,0 +1,317 @@
+[
+  {
+    "id": "ssd-sn850x-2tb",
+    "category": "storage",
+    "brand": "WD",
+    "model": "Black SN850X 2TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "m2",
+      "read_mbps": 7300,
+      "write_mbps": 6600
+    },
+    "dimensions": {},
+    "price_usd": 391.23,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/collateral/brochure/brochure-wd-color-brand.pdf",
+    "data_source": "techfuelhq",
+    "notes": "Reliable Gen4 default. 2TB is the sane minimum in 2026 with 100GB+ AAA game installs."
+  },
+  {
+    "id": "ssd-t705-2tb",
+    "category": "storage",
+    "brand": "Crucial",
+    "model": "T705 2TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "m2",
+      "read_mbps": 14500,
+      "write_mbps": 12700
+    },
+    "dimensions": {},
+    "price_usd": 319.62,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://eu.crucial.com/content/dam/crucial/ssd-products/t705/flyers/b2c/crucial-t705-b2c-product-flyer-en.pdf",
+    "data_source": "techfuelhq",
+    "notes": "Gen5 only matters for sequential workloads (video scrub, large file IO). For gaming, Gen4 is fine. Runs hot — needs heatsink."
+  },
+  {
+    "id": "ssd-sn850x-4tb",
+    "category": "storage",
+    "brand": "WD",
+    "model": "Black SN850X 4TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 4000,
+      "form_factor": "m2",
+      "read_mbps": 7300,
+      "write_mbps": 6600
+    },
+    "dimensions": {},
+    "price_usd": 690.12,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/collateral/brochure/brochure-wd-color-brand.pdf",
+    "data_source": "techfuelhq",
+    "notes": "Cheaper per-GB than the T705 and only marginally slower in real-world workloads. Best 4TB Gen4 pick."
+  },
+  {
+    "id": "samsung-9100-pro-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "9100 PRO 1TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 1000,
+      "form_factor": "m2",
+      "read_mbps": 14700,
+      "write_mbps": 13300
+    },
+    "dimensions": {},
+    "price_usd": 229.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-1tb-9100-pro-nvme-2-0/p/N82E16820147902",
+    "data_source": "techfuelhq",
+    "notes": "The 1TB unit is the slow one in the 9100 PRO line at 14,700/13,300 MB/s versus 14,800/13,400 on 4TB, and its 600TB endurance rating is a quarter of the 4TB model's. Gen5 drives run hot enough that a motherboard M.2 heatsink is effectively mandatory on this bare (non-heatsink) SKU."
+  },
+  {
+    "id": "samsung-9100-pro-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "9100 PRO 2TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "m2",
+      "read_mbps": 14700,
+      "write_mbps": 13400
+    },
+    "dimensions": {},
+    "price_usd": 379.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-2tb-9100-pro-nvme-2-0/p/N82E16820147903",
+    "data_source": "techfuelhq",
+    "notes": "Carries 2GB of LPDDR4X DRAM and a 1200TB endurance rating, so it holds up to sustained write workloads better than HMB-only Gen5 drives. Read speed is 14,700 MB/s here, 100 MB/s below the 4TB and 8TB versions of the same family."
+  },
+  {
+    "id": "samsung-9100-pro-4tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "9100 PRO 4TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 4000,
+      "form_factor": "m2",
+      "read_mbps": 14800,
+      "write_mbps": 13400
+    },
+    "dimensions": {},
+    "price_usd": 1149.95,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-4tb-9100-pro-nvme-2-0/p/N82E16820147904",
+    "data_source": "techfuelhq",
+    "notes": "The fastest capacity in the line at 14,800/13,400 MB/s, with 4GB LPDDR4X DRAM and a 2400TB endurance rating. At roughly $0.23/GB it carries only about a 16% per-gigabyte premium over the 2TB (about $0.20/GB), so the real cost is the $929 outlay - buy it for single-slot capacity, not for the marginal speed gain."
+  },
+  {
+    "id": "samsung-990-pro-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 PRO 1TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "m2",
+      "read_mbps": 7450,
+      "write_mbps": 6900
+    },
+    "dimensions": {},
+    "price_usd": 248,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860",
+    "data_source": "techfuelhq",
+    "notes": "Unusually for a product line, the 1TB 990 PRO is rated at the same 7,450/6,900 MB/s as the 2TB and 4TB models, so you are not paying a speed penalty for the small capacity. It has 1GB of dedicated DRAM, which is why it still beats HMB-only Gen4 drives on random I/O."
+  },
+  {
+    "id": "samsung-990-pro-4tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 PRO 4TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 4000,
+      "form_factor": "m2",
+      "read_mbps": 7450,
+      "write_mbps": 6900
+    },
+    "dimensions": {},
+    "price_usd": 694.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-4tb-990-pro-nvme-2-0/p/N82E16820147879",
+    "data_source": "techfuelhq",
+    "notes": "Same 7,450/6,900 MB/s rating as the 1TB but with 4GB of DRAM backing it. At $798 it currently costs more than the Gen5 9100 PRO 2TB, so only pick it if your board is Gen4-only and you need 4TB in one slot."
+  },
+  {
+    "id": "samsung-990-evo-plus-4tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 EVO Plus 4TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 4000,
+      "form_factor": "m2",
+      "read_mbps": 7250,
+      "write_mbps": 6300
+    },
+    "dimensions": {},
+    "price_usd": 678.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-4tb-990-evo-plus-nvme-2-0/p/N82E16820147901",
+    "data_source": "techfuelhq",
+    "notes": "Newegg's spec table lists it as PCIe 4.0 x4 or PCIe 5.0 x2, so it hits its rated 7,250/6,300 MB/s on either a Gen4 x4 slot or a Gen5 x2 slot. It is DRAM-less and relies on Host Memory Buffer, which costs it sustained-write performance once the SLC cache fills, but it undercuts the 990 PRO 4TB by over $200."
+  },
+  {
+    "id": "samsung-870-evo-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "870 EVO 2TB",
+    "specs": {
+      "interface": "sata",
+      "gen": null,
+      "capacity_gb": 2000,
+      "form_factor": "2.5",
+      "read_mbps": 560,
+      "write_mbps": 530
+    },
+    "dimensions": {},
+    "price_usd": 469.89,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/samsung-2tb-870-evo-series-sata/p/N82E16820147794",
+    "data_source": "techfuelhq",
+    "notes": "The 560/530 MB/s ceiling is the SATA III interface limit, not a drive limitation, so any 2.5-inch SSD tops out here. Worth it only when your case or board has no free M.2 slot; at $399.99 for 2TB it is currently priced above several Gen4 NVMe drives of the same capacity."
+  },
+  {
+    "id": "wd-blue-sa510-2tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD Blue SA510 2TB",
+    "specs": {
+      "interface": "sata",
+      "gen": null,
+      "capacity_gb": 2000,
+      "form_factor": "2.5",
+      "read_mbps": 560,
+      "write_mbps": 520
+    },
+    "dimensions": {},
+    "price_usd": 419,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/western-digital-2tb-sa510-sata/p/N82E16820250251",
+    "data_source": "techfuelhq",
+    "notes": "A 7mm 2.5-inch drive, so it drops into laptop bays that reject 9.5mm units. Its 200TB endurance rating is a sixth of the 870 EVO 2TB's 1200TB, which is the real reason for the $120 price gap."
+  },
+  {
+    "id": "wd-black-sn8100-2tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD_BLACK SN8100 2TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "m2",
+      "read_mbps": 14900,
+      "write_mbps": 14000
+    },
+    "dimensions": {},
+    "price_usd": 371.62,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/western-digital-2tb-nvme/p/N82E16820250279",
+    "data_source": "techfuelhq",
+    "notes": "The Amazon title's 11,000 MB/s write figure is the family floor set by the 1TB model; the 2TB SKU is rated 14,000 MB/s write per the retailer spec table. Endurance is 1200TB and it ships bare, so plan on the motherboard's M.2 heatsink."
+  },
+  {
+    "id": "wd-black-sn8100-4tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD_BLACK SN8100 4TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 5,
+      "capacity_gb": 4000,
+      "form_factor": "m2",
+      "read_mbps": 14900,
+      "write_mbps": 14000
+    },
+    "dimensions": {},
+    "price_usd": 712.33,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/western-digital-4tb-nvme/p/N82E16820250280",
+    "data_source": "techfuelhq",
+    "notes": "Rated identically to the 2TB at 14,900/14,000 MB/s but with double the endurance at 2400TB. It is currently $250 cheaper than the Samsung 9100 PRO 4TB while posting higher rated sequentials, making it the value pick at 4TB Gen5."
+  },
+  {
+    "id": "wd-black-sn850x-8tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD_BLACK SN850X 8TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 8000,
+      "form_factor": "m2",
+      "read_mbps": 7200,
+      "write_mbps": 6600
+    },
+    "dimensions": {},
+    "price_usd": 3856.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/western-digital-8tb-black/p/N82E16820250270",
+    "data_source": "techfuelhq",
+    "notes": "The 8TB variant is rated 7,200/6,600 MB/s, which is 100 MB/s slower on read and 300 MB/s faster on write than the 7,300/6,300 family headline in the Amazon title. It is double-sided, so check clearance under laptop and console heatsinks before buying."
+  },
+  {
+    "id": "wd-black-sn7100-1tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD_BLACK SN7100 1TB",
+    "specs": {
+      "interface": "nvme",
+      "gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "m2",
+      "read_mbps": 7250,
+      "write_mbps": 6900
+    },
+    "dimensions": {},
+    "price_usd": 151.43,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/western-digital-1tb-sn7100-nvme/p/N82E16820250276",
+    "data_source": "techfuelhq",
+    "notes": "DRAM-less and HMB-based, rated 7,250/6,900 MB/s - 200 MB/s below the 1TB 990 PRO's 7,450 read while tying its 6,900 write, for about $50 less. The single-sided, low-power design is aimed at laptops and handhelds where a double-sided drive will not fit."
+  }
+]

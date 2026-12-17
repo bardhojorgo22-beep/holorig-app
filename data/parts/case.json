@@ -1,0 +1,404 @@
+[
+  {
+    "id": "case-h7-flow",
+    "category": "case",
+    "brand": "NZXT",
+    "model": "H7 Flow (2024)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 410,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 185,
+      "max_radiator_mm": 420,
+      "radiator_note": "Top up to 360 mm, front up to 420 mm."
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs",
+    "data_source": "techfuelhq",
+    "notes": "NZXT lists up to 410 mm of GPU length for the 2024 H7 Flow. Check the actual front cooling stack and power-cable clearance.",
+    "radiator_source": "https://nzxt.com/product/h7-flow"
+  },
+  {
+    "id": "case-meshify-2",
+    "category": "case",
+    "brand": "Fractal",
+    "model": "Meshify 2 Compact",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "gpu_length_restricted_mm": 341,
+      "gpu_restricted_layout": "with the stock front fan in the card path",
+      "max_cooler_mm": 169,
+      "max_radiator_mm": 360,
+      "radiator_note": "Top up to 240 mm, front up to 360 mm."
+    },
+    "dimensions": {},
+    "price_usd": 109.99,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-2-compact/meshify-2-compact-black-dark-tg/",
+    "data_source": "techfuelhq",
+    "notes": "GPU clearance is 341 mm with the stock front fan; the maximum is 360 mm with the front GPU path clear. A front radiator and its fans reduce clearance.",
+    "radiator_source": "https://www.fractal-design.com/products/cases/meshify/meshify-2-compact/black/"
+  },
+  {
+    "id": "case-pop-air-mini",
+    "category": "case",
+    "brand": "Fractal",
+    "model": "Pop Air Mini",
+    "specs": {
+      "form_factor": "mATX",
+      "supports_form_factors": [
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 365,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 170,
+      "max_radiator_mm": 240,
+      "radiator_note": "Top and front up to 240 mm."
+    },
+    "dimensions": {},
+    "price_usd": 99.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-air/pop-mini-air-rgb-black-tg-clear-tint/",
+    "data_source": "techfuelhq",
+    "notes": "Fractal lists a 365 mm GPU length limit. A radiator or fan stack that projects into the GPU path reduces the available space.",
+    "radiator_source": "https://www.fractal-design.com/products/cases/pop/pop-mini-air/black/"
+  },
+  {
+    "id": "case-o11-d-evo",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO RGB",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 455.7,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 167,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": 159.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://lian-li.com/product/o11d-evo-rgb/",
+    "data_source": "techfuelhq",
+    "notes": "Showcase case with the best layout for watercooling and dual-radiator setups. Premium price."
+  },
+  {
+    "id": "case-corsair-frame-4000d-rs-argb",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "FRAME 4000D RS ARGB",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 430,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 170,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": 119.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/corsair-atx-mid-tower-frame-4000d-rs-argb-steel-tempered-glass-computer-case-black/p/N82E16811139228",
+    "data_source": "techfuelhq",
+    "notes": "430mm of card clearance and 170mm cooler height make this one of the few sub-$100 mid-towers that swallows a full 4-slot flagship GPU without measuring twice. Newegg lists it as CC-9011296-WW with reverse-connector (ASUS BTF / MSI Project Zero) motherboard cutouts, so plan cable routing before you buy a back-connect board."
+  },
+  {
+    "id": "case-nzxt-h5-flow-2024",
+    "category": "case",
+    "brand": "NZXT",
+    "model": "H5 Flow (2024 Edition, CC-H52FB-01)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 410,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 170,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": 84.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/nzxt-atx-mid-tower-h5-flow-sgcc-steel-dark-tinted-tempered-glass-case-black-cc-h52fb-01/p/N82E16811146365",
+    "data_source": "techfuelhq",
+    "notes": "410mm GPU and 170mm cooler clearance in a 465 x 225 x 430mm shell — unusually generous for the price. Top radiator is only 240mm; the 280mm option requires low-profile RAM, so check memory height before committing to a 280 AIO."
+  },
+  {
+    "id": "case-lian-li-vector-v100rx",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "Vector V100RX (Black)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 178,
+      "max_radiator_mm": 360,
+      "radiator_note": "Top up to 360 mm."
+    },
+    "dimensions": {},
+    "price_usd": 74.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://lian-li.com/product/vector-v100/",
+    "data_source": "techfuelhq",
+    "notes": "420mm GPU and 178mm cooler clearance with four ARGB fans included at $75 — the clearance numbers are near flagship-tier. It is a tall case at 484.65mm; measure desk-shelf height before ordering.",
+    "radiator_source": "https://lian-li.com/product/vector-v100/"
+  },
+  {
+    "id": "case-thermaltake-view-270-plus-tg-argb",
+    "category": "case",
+    "brand": "Thermaltake",
+    "model": "View 270 Plus TG ARGB (CA-1Y7-00M1WN-01)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 180,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "source_url": "https://www.newegg.com/thermaltake-e-atx-mid-tower-chassis-cases-black/p/2AM-000X-00321",
+    "data_source": "techfuelhq",
+    "notes": "420mm GPU and 180mm cooler clearance for under $70, with three ARGB fans included. Dual tempered glass on front and side means the intake path is restricted compared with a mesh case — treat it as a showcase chassis, not a thermal champion."
+  },
+  {
+    "id": "case-montech-xr-black",
+    "category": "case",
+    "brand": "Montech",
+    "model": "XR (Black)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX"
+      ],
+      "max_gpu_length_mm": 420,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 175,
+      "max_radiator_mm": 360,
+      "radiator_note": "Top up to 360 mm."
+    },
+    "dimensions": {},
+    "price_usd": 69.9,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/montech-atx-mid-tower-cases-black-xr-b/p/2AM-00CN-00061",
+    "data_source": "techfuelhq",
+    "notes": "420mm GPU and 175mm cooler clearance with three ARGB PWM fans included at $70. Newegg's spec table lists ATX motherboard support only, so confirm mounting standoffs yourself if you plan a mATX or ITX board in it.",
+    "radiator_source": "https://www.montechpc.com/xr"
+  },
+  {
+    "id": "case-bequiet-pure-base-501-black",
+    "category": "case",
+    "brand": "be quiet!",
+    "model": "Pure Base 501 Black (BG073)",
+    "specs": {
+      "form_factor": "ATX",
+      "supports_form_factors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 368,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 178,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "source_url": "https://www.bequiet.com/en/case/5321",
+    "data_source": "techfuelhq",
+    "notes": "368mm GPU clearance is the tightest of the ATX towers here — a 3.5-slot flagship card will fit but leaves little slack for a front radiator plus card. 178mm cooler height clears every mainstream tower air cooler, and the two Pure Wings 3 140mm PWM fans are the quiet-build draw."
+  },
+  {
+    "id": "case-cooler-master-q300l",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "MasterBox Q300L (MCB-Q300L-KANN-S00)",
+    "specs": {
+      "form_factor": "mATX",
+      "supports_form_factors": [
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 157,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "source_url": "https://www.newegg.com/cooler-master-micro-atx-tower-masterbox-q300l-steel-plastic-computer-case-black/p/N82E16811119331",
+    "data_source": "techfuelhq",
+    "notes": "At $40 it still clears a 360mm card and a 157mm tower cooler, and it takes a full-size ATX PSU up to 160mm. No fans are included beyond the single rear unit and the side panel is acrylic, not glass — budget for intake fans."
+  },
+  {
+    "id": "case-lian-li-a3-matx-black",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "A3-mATX (Black, A3X.US)",
+    "specs": {
+      "form_factor": "mATX",
+      "supports_form_factors": [
+        "mATX",
+        "ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 165,
+      "max_radiator_mm": 360,
+      "radiator_note": "Top or side up to 360 mm."
+    },
+    "dimensions": {},
+    "price_usd": 72.99,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://lian-li.com/product/a3-matx/",
+    "data_source": "techfuelhq",
+    "notes": "26.3L mATX chassis that still takes a 415mm GPU and a 165mm tower cooler, plus a full ATX PSU up to 220mm — rare combination at this size. No fans are included at all, so add the fan budget to the $73 sticker.",
+    "radiator_source": "https://lian-li.com/product/a3-matx/"
+  },
+  {
+    "id": "case-cooler-master-nr200",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "NR200 (MCB-NR200-KNNN-S00)",
+    "specs": {
+      "form_factor": "ITX",
+      "supports_form_factors": [
+        "ITX"
+      ],
+      "max_gpu_length_mm": 330,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 155,
+      "max_radiator_mm": null,
+      "radiator_note": null
+    },
+    "dimensions": {},
+    "price_usd": 89.98,
+    "price_checked": "2026-12-10",
+    "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
+    "source_url": "https://www.newegg.com/cooler-master-mini-itx-tower-masterbox-nr200-steel-plastic-mesh-computer-case-black-mcb-nr200-knnn-s00/p/N82E16811119407",
+    "data_source": "techfuelhq",
+    "notes": "The reference small-form-factor case: 330mm triple-slot GPU and 155mm cooler height, but that cooler figure collapses to 76mm if you mount the GPU vertically. Requires an SFX or SFX-L power supply, not ATX."
+  },
+  {
+    "id": "case-fractal-design-ridge-black",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Ridge (Black)",
+    "specs": {
+      "form_factor": "ITX",
+      "supports_form_factors": [
+        "ITX"
+      ],
+      "max_gpu_length_mm": 335,
+      "gpu_length_restricted_mm": 325,
+      "gpu_restricted_layout": "with a 2.5-inch SSD in the top-front mount (product-sheet configuration)",
+      "max_cooler_mm": 70,
+      "max_radiator_mm": 120,
+      "radiator_note": "Side mount only, 120 mm."
+    },
+    "dimensions": {},
+    "price_usd": 129.99,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.fractal-design.com/products/cases/ridge/ridge/black/",
+    "data_source": "techfuelhq",
+    "notes": "12.6L console-shaped ITX case. GPU length is 335mm bare but drops to 325mm once an SSD is installed, and card thickness is capped at 57mm if you fit the two 140mm side fans — the thickness limit, not the length, is what usually kills a build here. 70mm cooler height means a low-profile cooler or AIO only, and it needs an SFX/SFX-L PSU.",
+    "radiator_source": "https://www.fractal-design.com/products/cases/ridge/ridge/black/"
+  },
+  {
+    "id": "case-fractal-design-terra-jade",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Terra (Jade)",
+    "specs": {
+      "form_factor": "ITX",
+      "supports_form_factors": [
+        "ITX"
+      ],
+      "max_gpu_length_mm": 322,
+      "gpu_length_restricted_mm": null,
+      "gpu_restricted_layout": null,
+      "max_cooler_mm": 48,
+      "max_radiator_mm": 120,
+      "radiator_note": "Side mount only, 120 mm."
+    },
+    "dimensions": {},
+    "price_usd": 179.99,
+    "price_checked": "2026-11-27",
+    "price_source": "Manufacturer US launch MSRP, via TechFuelHQ",
+    "source_url": "https://www.fractal-design.com/products/cases/terra/terra/jade/",
+    "data_source": "techfuelhq",
+    "notes": "10.4L ITX case with a sliding central spine: the 48mm cooler-height figure is the max-GPU configuration, and moving the spine buys you up to 77mm of cooler height at the cost of GPU thickness. GPU length caps at 322mm; SFX or SFX-L PSU required.",
+    "radiator_source": "https://www.fractal-design.com/products/cases/terra/terra/black/"
+  }
+]
