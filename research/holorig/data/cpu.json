@@ -1,0 +1,1354 @@
+[
+  {
+    "id": "amd-ryzen-9-9950x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 9 9950X3D",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 16,
+      "threads": 32,
+      "base_clock_ghz": 4.3,
+      "boost_clock_ghz": 5.7,
+      "tdp_w": 170,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000719WOF"
+    },
+    "dimensions": {},
+    "price_usd": 699.0,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113884",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-9-9950x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 9 9950X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 16,
+      "threads": 32,
+      "base_clock_ghz": 4.3,
+      "boost_clock_ghz": 5.7,
+      "tdp_w": 170,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001277WOF"
+    },
+    "dimensions": {},
+    "price_usd": 499.0,
+    "price_checked": "2026-12-15",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113841",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-9-9900x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 9 9900X3D",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 12,
+      "threads": 24,
+      "base_clock_ghz": 4.4,
+      "boost_clock_ghz": 5.5,
+      "tdp_w": 120,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001368WOF"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-9-9900x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 9 9900X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 12,
+      "threads": 24,
+      "base_clock_ghz": 4.4,
+      "boost_clock_ghz": 5.6,
+      "tdp_w": 120,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000662WOF"
+    },
+    "dimensions": {},
+    "price_usd": 369.0,
+    "price_checked": "2026-12-14",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113842",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-9850x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 9850X3D",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.7,
+      "boost_clock_ghz": 5.6,
+      "tdp_w": 120,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001973WOF"
+    },
+    "dimensions": {},
+    "price_usd": 454.0,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-9850x3d-ryzen-7-9000-series-granite-ridge-socket-am5-desktop-processor/p/N82E16819113934",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-9800x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 9800X3D",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.7,
+      "boost_clock_ghz": 5.2,
+      "tdp_w": 120,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001084WOF"
+    },
+    "dimensions": {},
+    "price_usd": 444.0,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9800x3d-granite-ridge-zen-5-socket-am5-desktop-cpu-processor/p/N82E16819113877",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-9700x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 9700X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.8,
+      "boost_clock_ghz": 5.5,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001404WOF"
+    },
+    "dimensions": {},
+    "price_usd": 299.0,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9700x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113843",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-9600x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 9600X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.9,
+      "boost_clock_ghz": 5.4,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001405WOF"
+    },
+    "dimensions": {},
+    "price_usd": 209.0,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-5-9000-series-ryzen-5-9600x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113844",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-9600",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 9600",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 9000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.8,
+      "boost_clock_ghz": 5.2,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000718BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-7800x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 7800X3D",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 7000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.0,
+      "tdp_w": 120,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000910WOF"
+    },
+    "dimensions": {},
+    "price_usd": 389.0,
+    "price_checked": "2026-12-12",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-7800x3d-ryzen-7-7000-series-raphael-zen-4-socket-am5/p/N82E16819113793",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-7700x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 7700X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 7000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.5,
+      "boost_clock_ghz": 5.4,
+      "tdp_w": 105,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000591WOF"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-7700",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 7700",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 7000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.8,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": true,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000592SBX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w",
+      "specs.cooler_name"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-7600x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600X",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 7000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 4.7,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 105,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100000593WOF"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-7600",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 7600",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 7000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.8,
+      "boost_clock_ghz": 5.1,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "100-100001015BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-8700g",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 8700G",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 8000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.1,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon 780M",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100001236SBX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-7-8700g.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-8600g",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 8600G",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 8000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 4.3,
+      "boost_clock_ghz": 5.0,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon 760M",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100001237BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-5700x3d",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X3D",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.0,
+      "boost_clock_ghz": 4.1,
+      "tdp_w": 105,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100001503WOF"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x3d.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-5700x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700X",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.4,
+      "boost_clock_ghz": 4.6,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100000926WOF"
+    },
+    "dimensions": {},
+    "price_usd": 189.0,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-5000-series-ryzen-7-5700x-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113735",
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700x.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w",
+      "specs.cooler_included",
+      "specs.cooler_name"
+    ]
+  },
+  {
+    "id": "amd-ryzen-7-5700g",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 7 5700G",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 8,
+      "threads": 16,
+      "base_clock_ghz": 3.8,
+      "boost_clock_ghz": 4.6,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 3.0",
+      "part_number": "100-100000263BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-5600x",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600X",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.7,
+      "boost_clock_ghz": 4.6,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100000065BOX"
+    },
+    "dimensions": {},
+    "price_usd": 179.0,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-5-5000-series-ryzen-5-5600x-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113666",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-5600",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 4.4,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100000927BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-5600g",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5600G",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.9,
+      "boost_clock_ghz": 4.4,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": true,
+      "igpu_name": "AMD Radeon Graphics",
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 3.0",
+      "part_number": "100-100000252BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600g.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-5500",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5500",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3.6,
+      "boost_clock_ghz": 4.2,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 3.0",
+      "part_number": "100-100000457BOX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "intel-core-i9-14900k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i9-14900K",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i9 Processors (14th gen)",
+      "cores": 24,
+      "threads": 32,
+      "base_clock_ghz": 3.2,
+      "boost_clock_ghz": 6.0,
+      "tdp_w": 125,
+      "max_power_w": 253,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 770",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-i7-14700k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i7-14700K",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i7 Processors (14th gen)",
+      "cores": 20,
+      "threads": 28,
+      "base_clock_ghz": 3.4,
+      "boost_clock_ghz": 5.6,
+      "tdp_w": 125,
+      "max_power_w": 253,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 770",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-i7-14700f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i7-14700F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i7 Processors (14th gen)",
+      "cores": 20,
+      "threads": 28,
+      "base_clock_ghz": 2.1,
+      "boost_clock_ghz": 5.4,
+      "tdp_w": 65,
+      "max_power_w": 219,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": 304.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487?Item=N82E16819118487",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-i5-14600k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-14600K",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i5 Processors (14th gen)",
+      "cores": 14,
+      "threads": 20,
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 125,
+      "max_power_w": 181,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 770",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": 244.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470?Item=N82E16819118470",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-i5-14400f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-14400F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i5 Processors (14th gen)",
+      "cores": 10,
+      "threads": 16,
+      "base_clock_ghz": 2.5,
+      "boost_clock_ghz": 4.7,
+      "tdp_w": 65,
+      "max_power_w": 148,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514400F"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/ordering.html"
+    ],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name"
+    ]
+  },
+  {
+    "id": "intel-core-i3-14100f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i3-14100F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i3 Processors (14th gen)",
+      "cores": 4,
+      "threads": 8,
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 4.7,
+      "tdp_w": 58,
+      "max_power_w": 110,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": 104.97,
+    "price_checked": "2026-10-20",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-i3-14th-gen-core-i3-14100f-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118492",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-ultra-9-285k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 9 285K",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 24,
+      "threads": 24,
+      "base_clock_ghz": 3.7,
+      "boost_clock_ghz": 5.7,
+      "tdp_w": 125,
+      "max_power_w": 250,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-ultra-7-270k-plus",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 7 270K Plus",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 24,
+      "threads": 24,
+      "base_clock_ghz": 3.7,
+      "boost_clock_ghz": 5.5,
+      "tdp_w": 125,
+      "max_power_w": 250,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 7200,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": 309.99,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-ultra-7-270k-plus-core-ultra-7-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118628",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-ultra-7-265k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 7 265K",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 20,
+      "threads": 20,
+      "base_clock_ghz": 3.9,
+      "boost_clock_ghz": 5.5,
+      "tdp_w": 125,
+      "max_power_w": 250,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-ultra-5-250k-plus",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 250K Plus",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 18,
+      "threads": 18,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 125,
+      "max_power_w": 159,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 7200,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": 219.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-ultra-5-250k-plus-core-ultra-5-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118629",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-ultra-5-245k",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 245K",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 14,
+      "threads": 14,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.2,
+      "tdp_w": 125,
+      "max_power_w": 159,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "intel-core-i5-12400f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-12400F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "12th Generation Intel Core i5 Processors",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 2.5,
+      "boost_clock_ghz": 4.4,
+      "tdp_w": 65,
+      "max_power_w": 117,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": null,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cooler_included",
+      "specs.cooler_name",
+      "specs.part_number"
+    ]
+  }
+]

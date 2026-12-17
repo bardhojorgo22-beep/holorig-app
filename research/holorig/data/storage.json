@@ -1,0 +1,932 @@
+[
+  {
+    "id": "samsung-9100-pro-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "9100 PRO 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 5.0 x4, NVMe 2.0",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 14700,
+      "write_mbps": 13400,
+      "rpm": null,
+      "cache": "DRAM (2GB LPDDR4X)",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "MZ-VAP2T0B/AM"
+    },
+    "dimensions": {},
+    "price_usd": 399.99,
+    "price_checked": "2026-12-14",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1878199-REG/samsung_mz_vap2t0b_am_2tb_9100_pro_pcie.html",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "samsung-990-pro-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 PRO 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe 2.0",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7450,
+      "write_mbps": 6900,
+      "rpm": null,
+      "cache": "DRAM (2GB LPDDR4)",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "MZ-V9P2T0B/AM"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf",
+    "extra_sources": [
+      "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0b-am/"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "samsung-970-evo-plus-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "970 EVO Plus 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 3.0 x4, NVMe 1.3",
+      "pcie_gen": 3,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 3500,
+      "write_mbps": 3300,
+      "rpm": null,
+      "cache": "DRAM (2GB LPDDR4)",
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "MZ-V7S1T0"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_970_EVO_Plus_Data_Sheet_Rev.3.0.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.heatsink"
+    ]
+  },
+  {
+    "id": "samsung-870-evo-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "870 EVO 1TB",
+    "specs": {
+      "type": "SATA SSD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 1000,
+      "form_factor": "2.5\"",
+      "read_mbps": 560,
+      "write_mbps": 530,
+      "rpm": null,
+      "cache": null,
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "MZ-77E1T0B/AM"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/870-evo-sata-2-5-ssd-1tb-mz-77e1t0b-am/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.tbw"
+    ]
+  },
+  {
+    "id": "kingston-fury-renegade-g5-2tb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "FURY Renegade G5 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 5.0 x4, NVMe",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 14700,
+      "write_mbps": 14000,
+      "rpm": null,
+      "cache": "DRAM",
+      "tbw": 2000,
+      "heatsink": null,
+      "part_number": "SFYR2S/2T0"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/sfyr2s_en.pdf",
+    "extra_sources": [
+      "https://www.kingston.com/ssd/gaming/kingston-fury-renegade-g5-nvme-m2-ssd"
+    ],
+    "unverified": [
+      "specs.part_number",
+      "specs.heatsink"
+    ]
+  },
+  {
+    "id": "kingston-nv3-1tb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "NV3 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 6000,
+      "write_mbps": 4000,
+      "rpm": null,
+      "cache": null,
+      "tbw": 320,
+      "heatsink": null,
+      "part_number": "SNV3S/1000G"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.heatsink"
+    ]
+  },
+  {
+    "id": "kingston-nv2-1tb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "NV2 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 3500,
+      "write_mbps": 2100,
+      "rpm": null,
+      "cache": null,
+      "tbw": 320,
+      "heatsink": null,
+      "part_number": "SNV2S/1000G"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/snv2s_en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.heatsink"
+    ]
+  },
+  {
+    "id": "kingston-a400-960gb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "A400 960GB",
+    "specs": {
+      "type": "SATA SSD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 960,
+      "form_factor": "2.5\"",
+      "read_mbps": 500,
+      "write_mbps": 450,
+      "rpm": null,
+      "cache": null,
+      "tbw": 300,
+      "heatsink": false,
+      "part_number": "SA400S37/960G"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/sa400s37_en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache"
+    ]
+  },
+  {
+    "id": "sandisk-wd-black-sn850x-2tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD_BLACK SN850X 2TB (now Optimus GX PRO 850X)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7300,
+      "write_mbps": 6600,
+      "rpm": null,
+      "cache": null,
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "WDS200T2X0E-00BCA0"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache"
+    ]
+  },
+  {
+    "id": "samsung-990-evo-plus-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 EVO Plus 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4 / PCIe 5.0 x2, NVMe 2.0",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7150,
+      "write_mbps": 6300,
+      "rpm": null,
+      "cache": "HMB (DRAM-less)",
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "MZ-V9S1T0"
+    },
+    "dimensions": {},
+    "price_usd": 258.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S1T0B/AM, in stock."
+  },
+  {
+    "id": "samsung-990-evo-plus-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 EVO Plus 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4 / PCIe 5.0 x2, NVMe 2.0",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7250,
+      "write_mbps": 6300,
+      "rpm": null,
+      "cache": "HMB (DRAM-less)",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "MZ-V9S2T0"
+    },
+    "dimensions": {},
+    "price_usd": 379.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S2T0B/AM, in stock (limited supply at this price; was $549.00)."
+  },
+  {
+    "id": "samsung-990-pro-1tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 PRO 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe 2.0",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7450,
+      "write_mbps": 6900,
+      "rpm": null,
+      "cache": "DRAM (1GB LPDDR4)",
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "MZ-V9P1T0B/AM"
+    },
+    "dimensions": {},
+    "price_usd": 269.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
+    "extra_sources": [
+      "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf"
+    ],
+    "unverified": [],
+    "notes": "Price: B&H category listing, in stock."
+  },
+  {
+    "id": "samsung-990-pro-4tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "990 PRO 4TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe 2.0",
+      "pcie_gen": 4,
+      "capacity_gb": 4000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7450,
+      "write_mbps": 6900,
+      "rpm": null,
+      "cache": "DRAM (4GB LPDDR4)",
+      "tbw": 2400,
+      "heatsink": false,
+      "part_number": "MZ-V9P4T0B/AM"
+    },
+    "dimensions": {},
+    "price_usd": 699.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Price: B&H category listing, temporarily out of stock."
+  },
+  {
+    "id": "samsung-870-evo-500gb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "870 EVO 500GB",
+    "specs": {
+      "type": "SATA SSD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 500,
+      "form_factor": "2.5\"",
+      "read_mbps": 560,
+      "write_mbps": 530,
+      "rpm": null,
+      "cache": "DRAM (LPDDR4)",
+      "tbw": 300,
+      "heatsink": false,
+      "part_number": "MZ-77E500"
+    },
+    "dimensions": {},
+    "price_usd": 216.69,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Write is the Intelligent TurboWrite burst figure; 300 MB/s after the TurboWrite region. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E500B/AM, in stock."
+  },
+  {
+    "id": "samsung-870-evo-2tb",
+    "category": "storage",
+    "brand": "Samsung",
+    "model": "870 EVO 2TB",
+    "specs": {
+      "type": "SATA SSD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 2000,
+      "form_factor": "2.5\"",
+      "read_mbps": 560,
+      "write_mbps": 530,
+      "rpm": null,
+      "cache": "DRAM (LPDDR4)",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "MZ-77E2T0"
+    },
+    "dimensions": {},
+    "price_usd": 499.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Write is the Intelligent TurboWrite burst figure. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E2T0B/AM, in stock."
+  },
+  {
+    "id": "sandisk-wd-black-sn8100-2tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD_BLACK SN8100 2TB (now Optimus GX PRO 8100)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 5.0 x4, NVMe 2.0",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 14900,
+      "write_mbps": 14000,
+      "rpm": null,
+      "cache": "DRAM",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "WDS200T1X0M-00CMT0"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn8100-nvme-ssd.pdf",
+    "extra_sources": [
+      "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd?sku=wds200t1x0m-00cmt0"
+    ],
+    "unverified": [],
+    "notes": "SanDisk renamed WD_BLACK SSDs to SANDISK Optimus in Jan 2026; this drive is sold as Optimus GX PRO 8100 (new SKU numbering SDSP822...). Specs from the WD_BLACK SN8100 datasheet. heatsink=false: this SKU is the \"Without Heatsink\" version per sandisk.com."
+  },
+  {
+    "id": "sandisk-wd-black-sn7100-1tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD_BLACK SN7100 1TB (now Optimus GX 7100)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7250,
+      "write_mbps": 6900,
+      "rpm": null,
+      "cache": "DRAM-less",
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "WDS100T4X0E-00CJA0"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf",
+    "extra_sources": [
+      "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd?sku=WDS100T4X0E-00CJA0"
+    ],
+    "unverified": [],
+    "notes": "Renamed SANDISK Optimus GX 7100 in 2026. Datasheet says DRAM-less but does not name HMB; NVMe version not listed. Bare drive, 2.38 mm thick."
+  },
+  {
+    "id": "sandisk-wd-blue-sn5000-1tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD Blue SN5000 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 5150,
+      "write_mbps": 4900,
+      "rpm": null,
+      "cache": null,
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "WDS100T4B0E"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-nvme-ssd/data-sheet-wd-blue-sn5000-nvme-ssd.pdf",
+    "extra_sources": [
+      "https://www.sandisk.com/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd?sku=WDS100T4B0E"
+    ],
+    "unverified": [
+      "specs.cache"
+    ],
+    "notes": "Datasheet does not state DRAM or HMB, or the NVMe version. Still listed on sandisk.com under the WD Blue name (successor WD Blue SN5100 became Optimus 5100)."
+  },
+  {
+    "id": "corsair-mp700-pro-2tb",
+    "category": "storage",
+    "brand": "Corsair",
+    "model": "MP700 PRO 2TB (no heatsink)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 5.0 x4, NVMe 2.0",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 12400,
+      "write_mbps": 11800,
+      "rpm": null,
+      "cache": null,
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "CSSD-F2000GBMP700PNH"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/data-storage/cssd-f2000gbmp700pnh/mp700-pro-2tb-pcie-gen5-x4-nvme-2-0-m-2-ssd-cssd-f2000gbmp700pnh",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/storage/everything-you-need-to-know-about-the-corsair-mp700-pro/"
+    ],
+    "unverified": [
+      "specs.cache",
+      "specs.tbw"
+    ],
+    "notes": "Bare version (\"no included heatsink, separate cooling required\"); the air-cooler version is CSSD-F2000GBMP700PRO. Corsair pages read do not list TBW or DRAM. Corsair.com showed $339.99 (was $474.99), in stock, 2026-12-17 (maker store, not recorded as price)."
+  },
+  {
+    "id": "corsair-mp700-elite-2tb",
+    "category": "storage",
+    "brand": "Corsair",
+    "model": "MP700 ELITE 2TB (no heatsink)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 5.0 x4, NVMe 2.0",
+      "pcie_gen": 5,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 10000,
+      "write_mbps": 8500,
+      "rpm": null,
+      "cache": null,
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "CSSD-F2000GBMP700ENH"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/data-storage/cssd-f2000gbmp700enh/mp700-elite-2tb-pcie-5-0-gen-5-x4-nvme-m-2-ssd-cssd-f2000gbmp700enh",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/storage/mp700-elite-vs-mp700-pro-vs-mp700-pro-se/"
+    ],
+    "unverified": [
+      "specs.cache",
+      "specs.tbw"
+    ],
+    "notes": "Product page lists no TBW or DRAM. Corsair comparison article gives 1,200 TBW for the ELITE line without naming a capacity, so tbw left null."
+  },
+  {
+    "id": "sandisk-wd-blue-sa510-1tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD Blue SA510 1TB 2.5\"",
+    "specs": {
+      "type": "SATA SSD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 1000,
+      "form_factor": "2.5\"",
+      "read_mbps": 560,
+      "write_mbps": 520,
+      "rpm": null,
+      "cache": null,
+      "tbw": 400,
+      "heatsink": false,
+      "part_number": "WDS100T5B0A"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-blue-ssd/data-sheet-wd-blue-sa510-sata-ssd.pdf",
+    "extra_sources": [
+      "https://www.sandisk.com/products/ssd/internal-ssd/wd-blue-sa510-sata-2-5-ssd?sku=WDS100T5B0A-00LMP0"
+    ],
+    "unverified": [
+      "specs.cache"
+    ],
+    "notes": "Current datasheet lists the refreshed SKU WDS100T5B0A (older WDS100T3B0A also appears on sandisk.com). Still sold under the WD Blue name on sandisk.com. Datasheet gives no cache info. 7 mm thick."
+  },
+  {
+    "id": "kingston-kc3000-2tb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "KC3000 2048GB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2048,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7000,
+      "write_mbps": 7000,
+      "rpm": null,
+      "cache": "DRAM",
+      "tbw": 1600,
+      "heatsink": false,
+      "part_number": "SKC3000D/2048G"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KC3000_es.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Datasheet (Spanish edition; the English URL errored for the earlier worker) lists endurance as 1.6 PBW = 1600 TBW. Has a low-profile graphene/aluminium heat spreader (3.5 mm thick drive), not a full heatsink, so heatsink=false."
+  },
+  {
+    "id": "teamgroup-mp44-2tb",
+    "category": "storage",
+    "brand": "TEAMGROUP",
+    "model": "MP44 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7000,
+      "write_mbps": 6000,
+      "rpm": null,
+      "cache": "DRAM-less",
+      "tbw": 1000,
+      "heatsink": false,
+      "part_number": "TM8FPW002T0C101"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/ssd/m2/mp44/spec-sheet/mp44-en.pdf",
+    "extra_sources": [
+      "https://www.teamgroupinc.com/en/product-detail/ssd/TEAMGROUP/mp44/mp44-TM8FPW002T0C101/"
+    ],
+    "unverified": [],
+    "notes": "Spec sheet: DRAM cache \"NO\" (HMB not named). Graphene heat-dissipating label only, 3.7 mm thick."
+  },
+  {
+    "id": "sk-hynix-platinum-p41-2tb",
+    "category": "storage",
+    "brand": "SK hynix",
+    "model": "Platinum P41 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7000,
+      "write_mbps": 6500,
+      "rpm": null,
+      "cache": null,
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://ssd.skhynix.com/platinum_p41/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.part_number"
+    ],
+    "notes": "Page lists \"M.2 2280 Single Side\", no heatsink, no part number and no DRAM info. TBW is shown as \"up to 1,200 TBW\" for 2TB."
+  },
+  {
+    "id": "lexar-nm790-2tb",
+    "category": "storage",
+    "brand": "Lexar",
+    "model": "NM790 2TB (no heatsink)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7400,
+      "write_mbps": 6500,
+      "rpm": null,
+      "cache": "HMB 3.0 (DRAM-less)",
+      "tbw": 1500,
+      "heatsink": false,
+      "part_number": "LNM790X002T-RNNNU"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://resources.lexar.com/download/1048/documents/13165/lexar-productsheet-ssd-nm790-en-202410.pdf",
+    "extra_sources": [
+      "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
+    ],
+    "unverified": [],
+    "notes": "LNM790X002T-RNNNU is the North America SKU; global/Amazon SKU is LNM790X002T-RNNNG. A heatsink version exists separately."
+  },
+  {
+    "id": "seagate-barracuda-2tb",
+    "category": "storage",
+    "brand": "Seagate",
+    "model": "BarraCuda 2TB 7200 RPM",
+    "specs": {
+      "type": "HDD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 2000,
+      "form_factor": "3.5\"",
+      "read_mbps": 220,
+      "write_mbps": null,
+      "rpm": 7200,
+      "cache": "256MB",
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "ST2000DM008"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-1-2302-AMER-en_US.pdf",
+    "extra_sources": [
+      "https://www.seagate.com/support/internal-hard-drives/desktop-hard-drives/barracuda-3-5/"
+    ],
+    "unverified": [
+      "specs.write_mbps"
+    ],
+    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure, so write_mbps is null. A 5400 RPM 2TB (ST2000DM005, 190 MB/s) also exists."
+  },
+  {
+    "id": "seagate-barracuda-4tb",
+    "category": "storage",
+    "brand": "Seagate",
+    "model": "BarraCuda 4TB",
+    "specs": {
+      "type": "HDD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 4000,
+      "form_factor": "3.5\"",
+      "read_mbps": 190,
+      "write_mbps": null,
+      "rpm": 5400,
+      "cache": "256MB",
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "ST4000DM004"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-1-2302-AMER-en_US.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.write_mbps"
+    ],
+    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure."
+  },
+  {
+    "id": "seagate-ironwolf-4tb",
+    "category": "storage",
+    "brand": "Seagate",
+    "model": "IronWolf 4TB NAS",
+    "specs": {
+      "type": "HDD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 4000,
+      "form_factor": "3.5\"",
+      "read_mbps": 202,
+      "write_mbps": null,
+      "rpm": 5400,
+      "cache": "256MB",
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "ST4000VN006"
+    },
+    "dimensions": {},
+    "price_usd": 189.99,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/seagate-ironwolf-st4000vn006-4tb-hard-drive-for-nas-systems-5400-rpm/p/N82E16822185030",
+    "source_url": "https://www.seagate.com/files/www-content/datasheets/pdfs/ironwolf-18tb-DS1904-21-2207US-en_US.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.write_mbps"
+    ],
+    "notes": "NAS drive, 180 TB/year workload rating. Older ST4000VN008 (5900 RPM, 64MB, 180 MB/s) is also on the datasheet. read_mbps is max sustained transfer rate (OD). Price: Newegg main offer, sold and shipped by Newegg (was $206.99); page copy retrieved 2026-12-16."
+  },
+  {
+    "id": "wd-blue-2tb-hdd",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD Blue PC Desktop 2TB",
+    "specs": {
+      "type": "HDD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 2000,
+      "form_factor": "3.5\"",
+      "read_mbps": 215,
+      "write_mbps": null,
+      "rpm": 7200,
+      "cache": "256MB",
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "WD20EZBX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf",
+    "extra_sources": [
+      "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd?sku=WD20EZBX"
+    ],
+    "unverified": [
+      "specs.write_mbps"
+    ],
+    "notes": "read_mbps is WD internal transfer rate (max). HDDs stayed with Western Digital (only SSDs moved to SanDisk)."
+  },
+  {
+    "id": "wd-red-plus-4tb",
+    "category": "storage",
+    "brand": "Western Digital",
+    "model": "WD Red Plus 4TB NAS",
+    "specs": {
+      "type": "HDD",
+      "interface": "SATA III 6Gb/s",
+      "pcie_gen": null,
+      "capacity_gb": 4000,
+      "form_factor": "3.5\"",
+      "read_mbps": 180,
+      "write_mbps": null,
+      "rpm": 5400,
+      "cache": "256MB",
+      "tbw": null,
+      "heatsink": false,
+      "part_number": "WD40EFPX"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf",
+    "extra_sources": [
+      "https://www.westerndigital.com/products/internal-drives/wd-red-plus-sata-3-5-hdd?sku=WD40EFPX"
+    ],
+    "unverified": [
+      "specs.write_mbps"
+    ],
+    "notes": "CMR NAS drive, 180 TB/year workload. read_mbps is WD internal transfer rate (\"up to\")."
+  }
+]

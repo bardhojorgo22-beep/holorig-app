@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "noctua-nh-d15-g2",
+    "category": "cooler",
+    "brand": "Noctua",
+    "model": "NH-D15 G2",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 168,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 140,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 168,
+      "width_mm": 150,
+      "depth_mm": 152
+    },
+    "price_usd": 169.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/704395/noctua-nh-d15-g2-dual-tower-cpu-cooler",
+    "source_url": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+    "extra_sources": [
+      "https://noctua.at/pub/media/blfa_files/infosheet/noctua_nh_d15_g2_datasheet_en.pdf"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "noctua-nh-u12a",
+    "category": "cooler",
+    "brand": "Noctua",
+    "model": "NH-U12A",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 158,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 158,
+      "width_mm": 125,
+      "depth_mm": 112
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.noctua.at/en/products/nh-u12a/specifications",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "noctua-nh-u12s-redux",
+    "category": "cooler",
+    "brand": "Noctua",
+    "model": "NH-U12S redux",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 158,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 158,
+      "width_mm": 125,
+      "depth_mm": 71
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://noctua.at/en/nh-u12s-redux/specification",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "thermalright-peerless-assassin-120-se",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Peerless Assassin 120 SE",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 155,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 155,
+      "width_mm": 110,
+      "depth_mm": 125
+    },
+    "price_usd": 49.99,
+    "price_checked": "2026-12-15",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/704460/thermalright-peerless-assassin-120-se-cpu-air-cooler",
+    "source_url": "https://www.thermalright.com/product/peerless-assassin-120-se/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ]
+  },
+  {
+    "id": "thermalright-phantom-spirit-120-se",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Phantom Spirit 120 SE",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 154,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 154,
+      "width_mm": 125,
+      "depth_mm": 110
+    },
+    "price_usd": 54.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/704464/thermalright-phantom-spirit-120-se-cpu-air-cooler?bvstate=pg%3A2%2Fct%3Ar&storeID=081&showfullsite=true",
+    "source_url": "https://www.thermalright.com/product/phantom-spirit-120-se/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ]
+  },
+  {
+    "id": "thermalright-assassin-x-120-refined-se",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "Assassin X 120 Refined SE",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 148,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": null,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 148,
+      "width_mm": 120,
+      "depth_mm": 46
+    },
+    "price_usd": 24.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/quickView/683930/thermalright-assassin-x120-refined-se-cpu-air-cooler",
+    "source_url": "https://www.thermalright.com/product/assassin-x-120-refined-se/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count",
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "deepcool-ak400",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AK400",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 155,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AK400-BKNNMN-G-1"
+    },
+    "dimensions": {
+      "height_mm": 155,
+      "width_mm": 97,
+      "depth_mm": 127
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "deepcool-ak620",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AK620",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700"
+      ],
+      "height_mm": 160,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 260,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": 43,
+      "part_number": "R-AK620-BKNNMT-G"
+    },
+    "dimensions": {
+      "height_mm": 160,
+      "width_mm": 138,
+      "depth_mm": 129
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "be-quiet-pure-rock-3",
+    "category": "cooler",
+    "brand": "be quiet!",
+    "model": "Pure Rock 3",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 154,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 190,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "BK039"
+    },
+    "dimensions": {
+      "height_mm": 154,
+      "width_mm": 124,
+      "depth_mm": 71
+    },
+    "price_usd": 37.9,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/be-quiet-pure-rock-3-black-120mm/p/N82E16835269024",
+    "source_url": "https://www.bequiet.com/en/cpucooler/5591",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "be-quiet-dark-rock-pro-5",
+    "category": "cooler",
+    "brand": "be quiet!",
+    "model": "Dark Rock Pro 5",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 168,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 270,
+      "fan_count": 2,
+      "fan_size_mm": 135,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "BK036"
+    },
+    "dimensions": {
+      "height_mm": 168,
+      "width_mm": 136,
+      "depth_mm": 145
+    },
+    "price_usd": 69.9,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/be-quiet-dark-rock-pro-5/p/13C-001F-00070",
+    "source_url": "https://www.bequiet.com/en/cpucooler/4466",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "arctic-freezer-36",
+    "category": "cooler",
+    "brand": "Arctic",
+    "model": "Freezer 36",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 159,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "ACFRE00123A"
+    },
+    "dimensions": {
+      "height_mm": 159,
+      "width_mm": 126,
+      "depth_mm": 104
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/Freezer-36-Black",
+    "extra_sources": [
+      "https://www.arctic.de/media/6b/50/57/1709195123/Spec_Sheet_Freezer_36_EN.pdf"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "cooler-master-hyper-212-black",
+    "category": "cooler",
+    "brand": "Cooler Master",
+    "model": "Hyper 212 Black",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 152,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "RR-S4KK-25SN-R1"
+    },
+    "dimensions": {
+      "height_mm": 152,
+      "width_mm": 125,
+      "depth_mm": 74
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/hyper-212-black.html",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "id-cooling-se-224-xts",
+    "category": "cooler",
+    "brand": "ID-COOLING",
+    "model": "SE-224-XTS",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 151,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 151,
+      "width_mm": 120,
+      "depth_mm": 75
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.idcooling.com/product/detail?id=318&name=SE-224-XTS",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ]
+  },
+  {
+    "id": "noctua-nh-l9a-am5",
+    "category": "cooler",
+    "brand": "Noctua",
+    "model": "NH-L9a-AM5",
+    "specs": {
+      "type": "air",
+      "low_profile": true,
+      "supported_sockets": [
+        "AM5"
+      ],
+      "height_mm": 37,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 92,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 37,
+      "width_mm": 114,
+      "depth_mm": 92
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.noctua.at/en/products/nh-l9a-am5/specifications",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "noctua-nh-l12s",
+    "category": "cooler",
+    "brand": "Noctua",
+    "model": "NH-L12S",
+    "specs": {
+      "type": "air",
+      "low_profile": true,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 86,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 86,
+      "width_mm": 128,
+      "depth_mm": 146
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.noctua.at/en/products/nh-l12s/specifications",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "thermalright-axp90-x47",
+    "category": "cooler",
+    "brand": "Thermalright",
+    "model": "AXP90-X47",
+    "specs": {
+      "type": "air",
+      "low_profile": true,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": null,
+      "fan_size_mm": 92,
+      "rgb": false,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "width_mm": 95,
+      "depth_mm": 94.5
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.thermalright.com/product/axp90-x47/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.height_mm",
+      "specs.fan_count"
+    ]
+  },
+  {
+    "id": "id-cooling-is-55-argb",
+    "category": "cooler",
+    "brand": "ID-COOLING",
+    "model": "IS-55 ARGB",
+    "specs": {
+      "type": "air",
+      "low_profile": true,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 55,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 150,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null
+    },
+    "dimensions": {
+      "height_mm": 55,
+      "width_mm": 120,
+      "depth_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.idcooling.com/product/detail?id=307&name=IS-55+ARGB",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ]
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-240",
+    "category": "cooler",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 240",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 38,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "ACFRE00134A"
+    },
+    "dimensions": {
+      "radiator_length_mm": 277,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-240/ACFRE00134A",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "deepcool-lt520",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "LT520",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "R-LT520-BKAMNF-G-1"
+    },
+    "dimensions": {
+      "radiator_length_mm": 282,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT520-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16271.shtml",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "cooler-master-masterliquid-240l-core-argb",
+    "category": "cooler",
+    "brand": "Cooler Master",
+    "model": "MasterLiquid 240L Core ARGB",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27.2,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "MLW-D24M-A18PZ-R1"
+    },
+    "dimensions": {
+      "radiator_length_mm": 277,
+      "radiator_width_mm": 119.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/masterliquid-240l-core-argb.html",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "corsair-nautilus-240-rs-argb",
+    "category": "cooler",
+    "brand": "Corsair",
+    "model": "NAUTILUS 240 RS ARGB",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "CW-9060092-WW"
+    },
+    "dimensions": {
+      "radiator_length_mm": 276,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9060092-ww/nautilus-240-rs-argb-liquid-cpu-cooler-cw-9060092-ww",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "be-quiet-silent-loop-3-240",
+    "category": "cooler",
+    "brand": "be quiet!",
+    "model": "Silent Loop 3 240mm",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "BW024"
+    },
+    "dimensions": {
+      "radiator_length_mm": 277,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/de-de/products/silent-loop-3-240mm",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-280",
+    "category": "cooler",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 280",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 280,
+      "radiator_thickness_mm": 38,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 140,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "ACFRE00135A"
+    },
+    "dimensions": {
+      "radiator_length_mm": 317,
+      "radiator_width_mm": 138
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-280/ACFRE00135A",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "nzxt-kraken-elite-280-rgb-2024",
+    "category": "cooler",
+    "brand": "NZXT",
+    "model": "Kraken Elite 280 RGB (2024)",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 280,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 140,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "RL-KR28E-B2"
+    },
+    "dimensions": {
+      "radiator_length_mm": 321,
+      "radiator_width_mm": 137
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/47306825106459-Kraken-Elite-2024-Specs",
+    "extra_sources": [
+      "https://nzxt.com/en-intl/products/kraken-280-elite-rgb"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "arctic-liquid-freezer-iii-360",
+    "category": "cooler",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 360",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 38,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "ACFRE00136A"
+    },
+    "dimensions": {
+      "radiator_length_mm": 398,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "deepcool-ls720-se",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "LS720 SE",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "R-LS720-BKAMMM-G-1"
+    },
+    "dimensions": {
+      "radiator_length_mm": 402,
+      "radiator_width_mm": 120
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2022/16469.shtml",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "be-quiet-light-loop-360",
+    "category": "cooler",
+    "brand": "be quiet!",
+    "model": "Light Loop 360mm",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "BW022"
+    },
+    "dimensions": {
+      "radiator_length_mm": 397,
+      "radiator_width_mm": 120
+    },
+    "price_usd": 154.9,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/be-quiet-liquid-cooling-system-light-loop/p/N82E16835269020",
+    "source_url": "https://www.bequiet.com/en/watercooler/5184",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "corsair-icue-link-titan-360-rx-rgb",
+    "category": "cooler",
+    "brand": "Corsair",
+    "model": "iCUE LINK TITAN 360 RX RGB",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "CW-9061018-WW"
+    },
+    "dimensions": {},
+    "price_usd": 199.99,
+    "price_checked": "2026-10-07",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/683539/corsair-icue-link-titan-360-rx-rgb-360mm-water-cooling-kit-black",
+    "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061018-ww/icue-link-titan-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061018-ww",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "lian-li-galahad-ii-trinity-360",
+    "category": "cooler",
+    "brand": "Lian Li",
+    "model": "Galahad II Trinity 360 (RGB)",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "GA2T36B"
+    },
+    "dimensions": {
+      "radiator_length_mm": 397.5,
+      "radiator_width_mm": 119.2
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/galahad-ii-trinity/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "nzxt-kraken-elite-360-rgb-2024",
+    "category": "cooler",
+    "brand": "NZXT",
+    "model": "Kraken Elite 360 RGB (2024)",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 360,
+      "radiator_thickness_mm": 27,
+      "tdp_rating_w": null,
+      "fan_count": 3,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "RL-KR36E-B2"
+    },
+    "dimensions": {
+      "radiator_length_mm": 401,
+      "radiator_width_mm": 120
+    },
+    "price_usd": 279.99,
+    "price_checked": "2026-10-21",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1847734-REG/nzxt_rl_kr36e_b2_360mm_kraken_elite_rgb.html",
+    "source_url": "https://support.nzxt.com/hc/en-us/articles/47306825106459-Kraken-Elite-2024-Specs",
+    "extra_sources": [],
+    "unverified": []
+  }
+]

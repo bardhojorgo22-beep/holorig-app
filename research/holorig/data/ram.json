@@ -1,0 +1,972 @@
+[
+  {
+    "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-cmh32gx5m2b6000c30",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": null,
+      "voltage_v": 1.4,
+      "height_mm": null,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "CMH32GX5M2B6000C30"
+    },
+    "dimensions": {},
+    "price_usd": 639.99,
+    "price_checked": "2026-10-21",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820982008",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000c30/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmh32gx5m2b6000c30",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 AMD EXPO & Intel XMP Grey",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": null,
+      "voltage_v": 1.4,
+      "height_mm": null,
+      "rgb": true,
+      "profiles": [
+        "EXPO",
+        "XMP 3.0"
+      ],
+      "part_number": "CMH32GX5M2B6000Z30K"
+    },
+    "dimensions": {},
+    "price_usd": 569.99,
+    "price_checked": "2026-10-21",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-gray/p/N82E16820236909",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000z30k/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6000z30k",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5 32GB (2x16GB) DDR5-6000 CL30 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": null,
+      "voltage_v": 1.4,
+      "height_mm": null,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "CMK32GX5M2B6000C30"
+    },
+    "dimensions": {},
+    "price_usd": 644.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-32gb/p/N82E16820982007",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmk32gx5m2b6000c30/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmk32gx5m2b6000c30",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm",
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-rgb-ddr5-32gb-6400-cl32-cmh32gx5m2b6400c32",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB DDR5 32GB (2x16GB) DDR5-6400 CL32 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6400,
+      "cas_latency": 32,
+      "timings": null,
+      "voltage_v": 1.4,
+      "height_mm": null,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "CMH32GX5M2B6400C32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400c32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mhz-c32-memory-kit-black",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB DDR5 64GB (2x32GB) DDR5-6000 CL40 AMD EXPO & Intel XMP Grey",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2,
+      "capacity_per_stick_gb": 32,
+      "speed_mts": 6000,
+      "cas_latency": 40,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": null,
+      "rgb": true,
+      "profiles": [
+        "EXPO",
+        "XMP 3.0"
+      ],
+      "part_number": "CMH64GX5M2D6000Z40"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmh64gx5m2d6000z40/vengeance-rgb-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmh64gx5m2d6000z40",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR5 16GB (2x8GB) DDR5-5600 CL40 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 5600,
+      "cas_latency": 40,
+      "timings": "40-40-40",
+      "voltage_v": 1.25,
+      "height_mm": 34.9,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "KF556C40BBK2-16"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-16.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR5 32GB (2x16GB) DDR5-6000 CL30 Black EXPO",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36",
+      "voltage_v": 1.4,
+      "height_mm": 34.9,
+      "rgb": null,
+      "profiles": [
+        "EXPO",
+        "XMP 3.0"
+      ],
+      "part_number": "KF560C30BBEK2-32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF560C30BBEK2-32.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-rgb-ddr5-32gb-6000-cl30-kf560c30bbeak2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 Black EXPO",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36",
+      "voltage_v": 1.4,
+      "height_mm": 42.23,
+      "rgb": true,
+      "profiles": [
+        "EXPO",
+        "XMP 3.0"
+      ],
+      "part_number": "KF560C30BBEAK2-32"
+    },
+    "dimensions": {},
+    "price_usd": 709.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/kingston-technology-corp-fury-beast-32gb-ddr5-6000-cas-latency-cl30-memory-black/p/N82E16820242861",
+    "source_url": "https://www.kingston.com/datasheets/KF560C30BBEAK2-32.pdf",
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF560C30BBEAK2-32"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "kingston-fury-renegade-ddr5-32gb-6400-cl32-kf564c32rsk2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Renegade DDR5 32GB (2x16GB) DDR5-6400 CL32 Silver/Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6400,
+      "cas_latency": 32,
+      "timings": "32-39-39",
+      "voltage_v": 1.4,
+      "height_mm": 39.2,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "KF564C32RSK2-32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-64gb-6000-cl30-kf560c30bbek2-64",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR5 64GB (2x32GB) DDR5-6000 CL30 Black EXPO",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2,
+      "capacity_per_stick_gb": 32,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36",
+      "voltage_v": 1.4,
+      "height_mm": 34.9,
+      "rgb": null,
+      "profiles": [
+        "EXPO",
+        "XMP 3.0"
+      ],
+      "part_number": "KF560C30BBEK2-64"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF560C30BBEK2-64.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 16GB (2x8GB) DDR5-6000 CL38 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 6000,
+      "cas_latency": 38,
+      "timings": "38-38-38-78",
+      "voltage_v": 1.25,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D516G6000HC38ADC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-5600-cl36-ff3d532g5600hc36bdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-5600 CL36 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 5600,
+      "cas_latency": 36,
+      "timings": "36-36-36-76",
+      "voltage_v": 1.2,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D532G5600HC36BDC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36-76",
+      "voltage_v": 1.35,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D532G6000HC30DC01"
+    },
+    "dimensions": {},
+    "price_usd": 569.99,
+    "price_checked": "2026-12-15",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820331845",
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC30DC01/",
+    "extra_sources": [
+      "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-white-ff4d532g6000hc30dc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 White",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36-76",
+      "voltage_v": 1.35,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF4D532G6000HC30DC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-white/delta-rgb-ddr5-white-FF4D532G6000HC30DC01/",
+    "extra_sources": [
+      "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-6000 CL28 White",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 28,
+      "timings": "28-36-36-76",
+      "voltage_v": 1.4,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF4D532G6000HC28ADC01"
+    },
+    "dimensions": {},
+    "price_usd": 669.99,
+    "price_checked": "2026-12-15",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl28-desktop-memory-white/p/N82E16820985265",
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6400-cl32-ff3d532g6400hc32adc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-6400 CL32 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6400,
+      "cas_latency": 32,
+      "timings": "32-39-39-84",
+      "voltage_v": 1.35,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D532G6400HC32ADC01"
+    },
+    "dimensions": {},
+    "price_usd": 659.99,
+    "price_checked": "2026-12-15",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6400-cas-latency-cl32-desktop-memory-black/p/N82E16820985153",
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-7200 CL34 White",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 7200,
+      "cas_latency": 34,
+      "timings": "34-42-42-84",
+      "voltage_v": 1.4,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF4D532G7200HC34ADC01"
+    },
+    "dimensions": {},
+    "price_usd": 679.99,
+    "price_checked": "2026-12-15",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-7200-cas-latency-cl34-desktop-memory-white/p/N82E16820331924",
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-64gb-6000-cl30-ff3d564g6000hc30cdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 64GB (2x32GB) DDR5-6000 CL30 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2,
+      "capacity_per_stick_gb": 32,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-39-39-76",
+      "voltage_v": 1.4,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D564G6000HC30CDC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 96GB (2x48GB) DDR5-6000 CL30 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 96,
+      "sticks": 2,
+      "capacity_per_stick_gb": 48,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": "30-36-36-84",
+      "voltage_v": 1.35,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D596G6000HC30DDC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6400-cl32-ff3d596g6400hc32adc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR5 96GB (2x48GB) DDR5-6400 CL32 Black",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 96,
+      "sticks": 2,
+      "capacity_per_stick_gb": 48,
+      "speed_mts": 6400,
+      "cas_latency": 32,
+      "timings": "32-39-39-84",
+      "voltage_v": 1.4,
+      "height_mm": 46.1,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "FF3D596G6400HC32ADC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance LPX DDR4 16GB (2x8GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": null,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "CMK16GX4M2E3200C16"
+    },
+    "dimensions": {},
+    "price_usd": 149.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-vengeance-lpx-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236540",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm",
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-lpx-ddr4-32gb-3200-cl16-cmk32gx4m2e3200c16",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance LPX DDR4 32GB (2x16GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": null,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "CMK32GX4M2E3200C16"
+    },
+    "dimensions": {},
+    "price_usd": 269.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-vengeance-lpx-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236541",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm",
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-rgb-pro-ddr4-32gb-3200-cl16-cmw32gx4m2e3200c16",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB PRO DDR4 32GB (2x16GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": null,
+      "rgb": true,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "CMW32GX4M2E3200C16"
+    },
+    "dimensions": {},
+    "price_usd": 279.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-pro-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236570",
+    "source_url": "https://www.corsair.com/ww/en/p/memory/cmw32gx4m2e3200c16/vengeance-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmw32gx4m2e3200c16",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings",
+      "specs.height_mm"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-16gb-3200-cl16-kf432c16bbk2-16",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR4 16GB (2x8GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": "16-18-18",
+      "voltage_v": 1.35,
+      "height_mm": 34.0,
+      "rgb": null,
+      "profiles": [
+        "XMP"
+      ],
+      "part_number": "KF432C16BBK2/16"
+    },
+    "dimensions": {},
+    "price_usd": 239.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/kingston-technology-corp-fury-beast-16gb-ddr4-3200-cas-latency-cl16-memory-black/p/N82E16820242832",
+    "source_url": "https://www.kingston.com/datasheets/KF432C16BBK2_16.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR4 32GB (2x16GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": "16-20-20",
+      "voltage_v": 1.35,
+      "height_mm": 34.0,
+      "rgb": null,
+      "profiles": [
+        "XMP"
+      ],
+      "part_number": "KF432C16BBK2/32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF432C16BBK2_32.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-32gb-3600-cl18-kf436c18bbk2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast DDR4 32GB (2x16GB) DDR4-3600 CL18 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3600,
+      "cas_latency": 18,
+      "timings": "18-22-22",
+      "voltage_v": 1.35,
+      "height_mm": 34.0,
+      "rgb": false,
+      "profiles": [
+        "XMP"
+      ],
+      "part_number": "KF436C18BBK2/32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF436C18BBK2_32.pdf",
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF436C18BBK2/32"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "kingston-fury-renegade-ddr4-32gb-3600-cl16-kf436c16rb12k2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Renegade DDR4 32GB (2x16GB) DDR4-3600 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3600,
+      "cas_latency": 16,
+      "timings": "16-20-20",
+      "voltage_v": 1.35,
+      "height_mm": 41.98,
+      "rgb": null,
+      "profiles": [
+        "XMP"
+      ],
+      "part_number": "KF436C16RB12K2/32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF436C16RB12K2_32.pdf",
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF436C16RB1K2/32"
+    ],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "kingston-fury-beast-rgb-ddr4-32gb-3600-cl18-kf436c18bb2ak2-32",
+    "category": "ram",
+    "brand": "Kingston",
+    "model": "FURY Beast RGB DDR4 32GB (2x16GB) DDR4-3600 CL18 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3600,
+      "cas_latency": 18,
+      "timings": "18-22-22",
+      "voltage_v": 1.35,
+      "height_mm": 43.0,
+      "rgb": true,
+      "profiles": [
+        "XMP"
+      ],
+      "part_number": "KF436C18BB2AK2/32"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.kingston.com/datasheets/KF436C18BB2AK2_32.pdf",
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/search?partid=KF436C18BB2AK2/32"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "teamgroup-t-force-vulcan-z-ddr4-32gb-3200-cl16-tlzgd432g3200hc16fdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Vulcan Z DDR4 32GB (2x16GB) DDR4-3200 CL16 Gray",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": "16-20-20-40",
+      "voltage_v": 1.35,
+      "height_mm": 32.0,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TLZGD432G3200HC16FDC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/vulcan-z/spec-sheet/vulcan-z-en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr4-32gb-3600-cl18-tf3d432g3600hc18jdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR4 32GB (2x16GB) DDR4-3600 CL18 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3600,
+      "cas_latency": 18,
+      "timings": "18-22-22-42",
+      "voltage_v": 1.35,
+      "height_mm": 49.0,
+      "rgb": true,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TF3D432G3600HC18JDC01"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/delta-rgb/spec-sheet/delta-rgb-en.pdf",
+    "extra_sources": [],
+    "unverified": []
+  }
+]

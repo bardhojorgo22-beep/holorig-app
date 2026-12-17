@@ -1,0 +1,483 @@
+[
+  {
+    "id": "arctic-p12-pwm-pst",
+    "category": "fan",
+    "brand": "ARCTIC",
+    "model": "P12 PWM PST",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1800,
+      "rpm_min": 200,
+      "airflow_cfm": 56.3,
+      "static_pressure_mmh2o": 2.2,
+      "noise_dba": null,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM (with 4-pin PST socket for daisy-chain)",
+      "part_number": "ACFAN00170A"
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 120,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/P12-PWM-PST/ACFAN00170A",
+    "extra_sources": [
+      "https://www.arctic.de/media/42/84/78/1693306001/Spec_Sheet_P12_PWM_PST_EN.pdf"
+    ],
+    "unverified": [
+      "specs.noise_dba"
+    ],
+    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. Part number is the black single-fan version."
+  },
+  {
+    "id": "arctic-p12-pro",
+    "category": "fan",
+    "brand": "ARCTIC",
+    "model": "P12 Pro",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 3000,
+      "rpm_min": 600,
+      "airflow_cfm": 77,
+      "static_pressure_mmh2o": 6.9,
+      "noise_dba": null,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": "ACFAN00305A"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/P12-Pro/ACFAN00305A",
+    "extra_sources": [],
+    "unverified": [
+      "specs.noise_dba"
+    ],
+    "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM."
+  },
+  {
+    "id": "noctua-nf-a12x25-g2-pwm",
+    "category": "fan",
+    "brand": "Noctua",
+    "model": "NF-A12x25 G2 PWM",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1800,
+      "rpm_min": 360,
+      "airflow_cfm": 63.15,
+      "static_pressure_mmh2o": 3.14,
+      "noise_dba": 22.5,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 120,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://noctua.at/en/nf-a12x25-g2-pwm/specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.part_number"
+    ],
+    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number."
+  },
+  {
+    "id": "arctic-p14-pwm-pst",
+    "category": "fan",
+    "brand": "ARCTIC",
+    "model": "P14 PWM PST",
+    "specs": {
+      "size_mm": 140,
+      "rpm_max": 1700,
+      "rpm_min": 200,
+      "airflow_cfm": 72.8,
+      "static_pressure_mmh2o": 2.4,
+      "noise_dba": null,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM (with 4-pin PST socket for daisy-chain)",
+      "part_number": "ACFAN00125A"
+    },
+    "dimensions": {
+      "length_mm": 140,
+      "width_mm": 140,
+      "thickness_mm": 27
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.arctic.de/us/P14-PWM-PST/ACFAN00125A",
+    "extra_sources": [],
+    "unverified": [
+      "specs.noise_dba"
+    ],
+    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. ARCTIC US shop showed this black single SKU as currently not available (MSRP $12.99)."
+  },
+  {
+    "id": "noctua-nf-p12-redux-1700-pwm",
+    "category": "fan",
+    "brand": "Noctua",
+    "model": "NF-P12 redux-1700 PWM",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1700,
+      "rpm_min": 550,
+      "airflow_cfm": 70.75,
+      "static_pressure_mmh2o": 2.83,
+      "noise_dba": 25.1,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 120,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
+    "extra_sources": [],
+    "unverified": [
+      "specs.part_number"
+    ],
+    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed."
+  },
+  {
+    "id": "noctua-nf-a14-pwm",
+    "category": "fan",
+    "brand": "Noctua",
+    "model": "NF-A14 PWM",
+    "specs": {
+      "size_mm": 140,
+      "rpm_max": 1500,
+      "rpm_min": 300,
+      "airflow_cfm": 82.52,
+      "static_pressure_mmh2o": 2.08,
+      "noise_dba": 24.6,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 140,
+      "width_mm": 140,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
+    "extra_sources": [],
+    "unverified": [
+      "specs.part_number"
+    ],
+    "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed."
+  },
+  {
+    "id": "be-quiet-silent-wings-4-120mm-pwm",
+    "category": "fan",
+    "brand": "be quiet!",
+    "model": "Silent Wings 4 120mm PWM",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1600,
+      "rpm_min": null,
+      "airflow_cfm": 48.7,
+      "static_pressure_mmh2o": 1.79,
+      "noise_dba": 18.9,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": "BL093"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/en-row/products/silent-wings-4-120mm-pwm",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rpm_min"
+    ]
+  },
+  {
+    "id": "be-quiet-pure-wings-3-120mm-pwm",
+    "category": "fan",
+    "brand": "be quiet!",
+    "model": "Pure Wings 3 120mm PWM",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1600,
+      "rpm_min": null,
+      "airflow_cfm": 49.9,
+      "static_pressure_mmh2o": 1.45,
+      "noise_dba": 25.5,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": "BL105"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/en/casefans/4606",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rpm_min"
+    ]
+  },
+  {
+    "id": "lian-li-uni-fan-sl-inf-120",
+    "category": "fan",
+    "brand": "Lian Li",
+    "model": "UNI FAN SL-INF 120 (single, black)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 2100,
+      "rpm_min": 200,
+      "airflow_cfm": 61.3,
+      "static_pressure_mmh2o": 2.66,
+      "noise_dba": 29,
+      "rgb": true,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM + 3-pin 5V ARGB (single-pack cable module); 7-pin UNI link to controller in triple packs",
+      "part_number": "UF-SLIN120-1B"
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 122.1,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/uni-fan-sl-infinity/",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Single pack has no controller; triple pack UF-SLIN120-3B includes a controller. 0 rpm stop supported. Frame is 120 x 122.1 x 25 mm."
+  },
+  {
+    "id": "lian-li-uni-fan-tl-120-3-pack",
+    "category": "fan",
+    "brand": "Lian Li",
+    "model": "UNI FAN TL 120 (3-pack with controller, black)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 2600,
+      "rpm_min": 200,
+      "airflow_cfm": 90.1,
+      "static_pressure_mmh2o": 3.97,
+      "noise_dba": 33,
+      "rgb": true,
+      "pwm": null,
+      "pack_count": 3,
+      "connector": "proprietary UNI FAN controller (P-7P cable); controller syncs to motherboard via 4-pin PWM + 5V ARGB",
+      "part_number": "12TL3B"
+    },
+    "dimensions": {
+      "length_mm": 124,
+      "width_mm": 120,
+      "thickness_mm": 28
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/uni-fan-tl/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.pwm"
+    ],
+    "notes": "Fans connect to the included UNI FAN controller, not straight to a motherboard header; the page does not call the fan itself PWM. Single pack 12TL1B has no controller. Frame 124 x 120 x 28 mm."
+  },
+  {
+    "id": "corsair-icue-link-rx120",
+    "category": "fan",
+    "brand": "Corsair",
+    "model": "iCUE LINK RX120 (single fan expansion)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 2100,
+      "rpm_min": 400,
+      "airflow_cfm": 74.2,
+      "static_pressure_mmh2o": 4.38,
+      "noise_dba": 36,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "iCUE LINK (requires iCUE LINK System Hub)",
+      "part_number": "CO-9051009-WW"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051009-ww/icue-link-rx120-120mm-pwm-single-fan-expansion-co-9051009-ww",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Non-RGB RX120 (LED color: No). Needs an iCUE LINK System Hub (sold separately or in the triple starter kit CO-9051010-WW). Corsair page showed out of stock, $29.99 on Corsair.com, 2026-12-17."
+  },
+  {
+    "id": "corsair-af120-elite",
+    "category": "fan",
+    "brand": "Corsair",
+    "model": "AF120 ELITE (black)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1850,
+      "rpm_min": 400,
+      "airflow_cfm": 59.1,
+      "static_pressure_mmh2o": 1.93,
+      "noise_dba": 28.9,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": null,
+      "part_number": "CO-9050140-WW"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9050140-ww/af120-elite-high-performance-120mm-pwm-fluid-dynamic-bearing-fan-co-9050140-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.connector"
+    ],
+    "notes": "Corsair page (stored copy 2026-10-27) lists no connector or lighting field; no lighting is mentioned anywhere on the page. Marketing text says 31.5 dBA, spec table says 28.9 dBA max (table used). Both colors showed out of stock on Corsair.com."
+  },
+  {
+    "id": "thermalright-tl-c12c",
+    "category": "fan",
+    "brand": "Thermalright",
+    "model": "TL-C12C",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 1550,
+      "rpm_min": null,
+      "airflow_cfm": 66.17,
+      "static_pressure_mmh2o": 1.53,
+      "noise_dba": 25.6,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM",
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 120,
+      "thickness_mm": 25
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.thermalright.com/product/tl-c12c/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rpm_min",
+      "specs.part_number"
+    ],
+    "notes": "rgb=false is from Thermalright listing it under \"Non-LED 120mm\"; spec table lists no lighting connector. Thermalright gives no part number beyond the model name."
+  },
+  {
+    "id": "phanteks-t30-120",
+    "category": "fan",
+    "brand": "Phanteks",
+    "model": "T30-120 (single)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 3000,
+      "rpm_min": null,
+      "airflow_cfm": 100.9,
+      "static_pressure_mmh2o": 7.37,
+      "noise_dba": 39.7,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM (daisy-chain)",
+      "part_number": "PH-F120T30_BG"
+    },
+    "dimensions": {
+      "length_mm": 120,
+      "width_mm": 120,
+      "thickness_mm": 30
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://phanteks.com/product/t30-120/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.rpm_min"
+    ],
+    "notes": "30 mm thick. Speed range listed as 0-3000 rpm. Built-in profile switch: 3000 / 2000 / 1200 rpm. Triple pack is PH-F120T30_BG_3P. No D-RGB."
+  },
+  {
+    "id": "corsair-icue-link-rx120-rgb",
+    "category": "fan",
+    "brand": "Corsair",
+    "model": "iCUE LINK RX120 RGB (single fan expansion, black)",
+    "specs": {
+      "size_mm": 120,
+      "rpm_max": 2100,
+      "rpm_min": 400,
+      "airflow_cfm": 74.2,
+      "static_pressure_mmh2o": 4.38,
+      "noise_dba": 36,
+      "rgb": true,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "iCUE LINK (requires iCUE LINK System Hub)",
+      "part_number": "CO-9051017-WW"
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051017-ww/icue-link-rx120-rgb-120mm-pwm-single-fan-expansion-co-9051017-ww",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17."
+  }
+]

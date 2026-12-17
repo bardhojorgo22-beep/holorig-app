@@ -1,0 +1,3425 @@
+[
+  {
+    "id": "asus-rog-crosshair-x870e-hero",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "ROG Crosshair X870E Hero",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8600,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_5",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16_1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16_2",
+          "pcie_gen": 5,
+          "electrical_lanes": 8,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIEX16_1 and PCIEX16_2 run x8/x8 when both are used (x16, x8/x8 or x8/x4/x4 with Ryzen 9000/7000).",
+        "M.2_2 and M.2_3 take lanes from the CPU x16 group: with M.2_2 enabled (M.2_3 empty) PCIEX16_1 runs x8 and PCIEX16_2 is disabled.",
+        "With M.2_3 enabled (M.2_2 empty) PCIEX16_1 runs x8 and PCIEX16_2 runs x4.",
+        "With both M.2_2 and M.2_3 enabled, PCIEX16_1 runs x8 and PCIEX16_2 is disabled.",
+        "With Ryzen 8000 (8700/8600/8400) the x16 slots run PCIe 4.0 and PCIEX16_2 is disabled; M.2_2 and M.2_3 are not supported; with Ryzen 8500/8300 only PCIEX16_1 works at x4.",
+        "Extra SlimSAS connector: PCIe 4.0 x4 from the X870E chipset."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE + 2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 565.99,
+    "price_checked": "2026-12-11",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-rog-crosshair-x870e-hero-atx-motherboard-amd-x870e-am5/p/N82E16813119681",
+    "source_url": "https://rog.asus.com/in/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.lane_sharing_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mag-x870e-tomahawk-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MAG X870E TOMAHAWK WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8400,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E2",
+          "pcie_gen": 3,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The rear USB 40Gbps (USB4) Type-C ports and M.2_2 share PCIe 5.0 x4: with a drive in M.2_2 both run at PCIe 5.0 x2.",
+        "M.2_2 can be switched to PCIe 5.0 x4 in the BIOS, but that disables the rear USB 40Gbps Type-C ports.",
+        "M.2_2 is unavailable with Ryzen 8500/8300; with those CPUs the USB 40Gbps ports run PCIe 4.0 x2.",
+        "PCI_E1 runs PCIe 4.0 x8 with Ryzen 8700/8600/8400 and PCIe 4.0 x4 with Ryzen 8500/8300.",
+        "The manual lists no sharing between the x16 slots, the chipset M.2 slots and SATA."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 304.8,
+      "depth_mm": 243.84
+    },
+    "price_usd": 279.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-mag-x870e-tomahawk-wifi-atx-motherboards-amd-amd-x870e-am5/p/N82E16813144699",
+    "source_url": "https://www.msi.com/Motherboard/MAG-X870e-TOMAHAWK-WIFI/Specification",
+    "extra_sources": [
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_English.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-x870e-aorus-elite-wifi7",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "X870E AORUS ELITE WIFI7 (rev. 1.3)",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8200,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/2580/22110/25110"
+        },
+        {
+          "name": "M2B_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2C_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2D_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX4_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX4_2",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIEX16 shares bandwidth with M2B_CPU and M2C_CPU: when either M.2 slot is populated, PCIEX16 runs at up to x8.",
+        "M2B_CPU and M2C_CPU are unavailable with Ryzen 8000 (Phoenix 1/Phoenix 2) CPUs; PCIEX16 then runs PCIe 4.0 x8 (Phoenix 1) or x4 (Phoenix 2).",
+        "M.2 slots take NVMe (PCIe) SSDs only; SATA M.2 drives are not supported.",
+        "The manual states no sharing between the SATA ports, the chipset M.2 slot and the chipset x4 slots."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": "X870E A ELITE WIFI7"
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 272.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-x870e-aorus-elite-wifi7-atx-motherboard-amd-x870e-am5/p/N82E16813145517",
+    "source_url": "https://www.gigabyte.com/us/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-13/sp",
+    "extra_sources": [
+      "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-elite-wifi7-ice_1302_e.pdf?v=242bba384a262f58314aa32b988f9dcb"
+    ],
+    "unverified": [
+      "specs.bios_update_notes"
+    ]
+  },
+  {
+    "id": "asus-tuf-gaming-x870-plus-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "TUF GAMING X870-PLUS WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110"
+        }
+      ],
+      "sata_ports": 2,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16(G5)",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16(G4)",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIEX16(G5) shares bandwidth with M.2_2: the x16 slot drops to x8 when M.2_2 is used.",
+        "PCIEX16(G4) shares bandwidth with M.2_4: the chipset x16 (x4) slot is disabled when M.2_4 is used.",
+        "With Ryzen 8000 the CPU x16 slot runs PCIe 4.0 x8/x4, M.2_1 runs PCIe 4.0 x4 and M.2_2 is not supported.",
+        "The spec page lists no sharing for the USB4 or SATA ports."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.lane_sharing_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-x870-steel-legend-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "X870 Steel Legend WiFi",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2230/2260/2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIE2 is disabled when M2_3 is occupied.",
+        "PCIE1 runs Gen5 x16 with Ryzen 9000/7000, Gen4 x8 with Ryzen 8000 (Phoenix 1) and Gen4 x4 with Ryzen 8000 (Phoenix 2).",
+        "M2_1 runs Gen5 x4 with Ryzen 9000/7000 and Gen4 x4 with Ryzen 8000.",
+        "The manual states no sharing between the USB4 ports or the SATA ports and the M.2/PCIe slots; the 4 SATA ports are listed via an ASMedia ASM1061 controller."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 242.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-x870-steel-legend-wifi-atx-motherboard-amd-x870-am5/p/N82E16813162165",
+    "source_url": "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp",
+    "extra_sources": [
+      "https://download.asrock.com/Manual/X870%20Steel%20Legend%20WiFi.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-x870-aorus-elite-wifi7",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "X870 AORUS ELITE WIFI7 (rev. 1.0/1.1)",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8200,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/2580/22110/25110"
+        },
+        {
+          "name": "M2B_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2C_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2D_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX4",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX2",
+          "pcie_gen": 3,
+          "electrical_lanes": 2,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M2B_CPU and M2C_CPU share bandwidth with PCIEX16: when either is populated, PCIEX16 runs at up to x8.",
+        "PCIEX4 shares bandwidth with M2D_SB: PCIEX4 becomes unavailable when a device is installed in M2D_SB.",
+        "M2B_CPU and M2C_CPU are unavailable with Ryzen 8000 (Phoenix 1/Phoenix 2); PCIEX16 then runs PCIe 4.0 x8 (Phoenix 1) or x4 (Phoenix 2).",
+        "PCIEX16 supports only a graphics card or an NVMe SSD."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.lane_sharing_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-b850-i-gaming-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "ROG STRIX B850-I GAMING WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 9600,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 2,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no bandwidth sharing between the M.2 slots, the x16 slot and SATA.",
+        "With Ryzen 8000 the x16 slot runs PCIe 4.0 and both M.2 slots run PCIe 4.0 x4 (M.2_2 specifications vary by CPU)."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 170,
+      "depth_mm": 170
+    },
+    "price_usd": 347.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-rog-strix-b850-i-gaming-wifi-mini-itx-motherboard-amd-b850-am5/p/N82E16813119704",
+    "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.lane_sharing_notes",
+      "specs.m2_slots.source",
+      "specs.pcie_x16_slots.source",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mag-b850-tomahawk-max-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MAG B850 TOMAHAWK MAX WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8400,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 2,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E2",
+          "pcie_gen": 3,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCI_E3 runs at x2 when a device is installed in M.2_3; PCI_E3 can be switched to x4 in the BIOS, which disables M.2_3.",
+        "PCI_E1 runs PCIe 4.0 x8 with Ryzen 8700/8600/8400 and PCIe 4.0 x4 with Ryzen 8500/8300.",
+        "M.2_1 runs PCIe 4.0 x4 with Ryzen 8000; M.2_2 runs PCIe 4.0 x4 with Ryzen 8700/8600/8400 and PCIe 4.0 x2 with Ryzen 8500/8300.",
+        "The 4 SATA ports come from an ASMedia ASM1064 controller; the manual lists no sharing for them."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 304.8,
+      "depth_mm": 243.84
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
+    "extra_sources": [
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGB850TOMAHAWKMAXWIFI_English.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-b850m-pro-rs-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B850M Pro RS WiFi",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIE2 and M2_3 share the same CPU PCIe 4.0 x4 lanes: if M2_3 is occupied, PCIE2 is disabled.",
+        "PCIE1 runs Gen5 x16 with Ryzen 9000/7000, Gen4 x8 with Ryzen 8000 (Phoenix 1) and Gen4 x4 with Ryzen 8000 (Phoenix 2).",
+        "M2_1 runs Gen5 x4 with Ryzen 9000/7000, Gen4 x4 with Phoenix 1 and Gen4 x2 with Phoenix 2.",
+        "The manual states no sharing between the SATA ports and the M.2 slots."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.2",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro%20RS%20WiFi/index.asp",
+    "extra_sources": [
+      "https://download.asrock.com/Manual/B850M%20Pro%20RS%20WiFi.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-b650e-f-gaming-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "ROG STRIX B650E-F GAMING WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650E",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16_1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16_2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The chipset PCIe 4.0 x16 slot (x4 mode) shares bandwidth with M.2_3: when M.2_3 runs in PCIe mode, that slot is disabled.",
+        "With Ryzen 8000 the CPU x16 slot runs PCIe 4.0 x8/x4, M.2_1 runs PCIe 4.0 x4 and M.2_2 runs PCIe 4.0 x4/x2.",
+        "Two extra PCIe 4.0/3.0 x1 slots come from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.2",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi-model/spec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-b650m-a-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO B650M-A WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no sharing between the M.2 slots, x16 slots and SATA.",
+        "M.2_2 is unavailable with Ryzen 8500/8300 processors.",
+        "There is also a PCIe 3.0 x1 slot (PCI_E2) from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D77v12 (7800X3D 7D77v16), Ryzen 8000G needs 7D77v1F, Ryzen 9000 needs 7D77v1I, Ryzen 7 9800X3D needs 7D77v1N, Ryzen 9 9900X3D/9950X3D need 7D77v1O. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 243.84,
+      "depth_mm": 243.84
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/PRO-B650M-A-WIFI/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-B650M-A-WIFI&type=cpu"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mpg-b650i-edge-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MPG B650I EDGE WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The manual states no sharing between the M.2 slots, PCI_E1 and SATA.",
+        "PCI_E1 runs x8 with Ryzen 8700/8600/8400 and x4 with Ryzen 8500/8300."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D73v10 (7800X3D 7D73v11), Ryzen 8000G needs 7D73v1B, Ryzen 9000 needs 7D73v1C, Ryzen 7 9800X3D needs 7D73v1G, Ryzen 9 9900X3D/9950X3D need 7D73v1H. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 170,
+      "depth_mm": 170
+    },
+    "price_usd": 195.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-mpg-b650i-edge-wifi-mini-itx-motherboard-amd-b650-am5/p/N82E16813144556",
+    "source_url": "https://www.msi.com/Motherboard/MPG-B650I-EDGE-WIFI/Specification",
+    "extra_sources": [
+      "https://download-2.msi.com/archive/mnu_exe/mb/MPGB650IEDGEWIFI.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=MPG-B650I-EDGE-WIFI&type=cpu"
+    ],
+    "unverified": [
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-a620m-gaming-x-ax",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "A620M GAMING X AX",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/2580"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing footnotes (single M.2 slot from the CPU, one PCIe 3.0 x1 slot from the chipset).",
+        "PCIEX16 runs PCIe 4.0 x16 with Ryzen 7000, x8 with Ryzen 8000 Phoenix 1 and x4 with Ryzen 8000 Phoenix 2; it supports only a graphics card or an NVMe SSD."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.2",
+      "lan": "1GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 109.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-a620m-gaming-x-ax-micro-atx-motherboard-amd-a620-am5/p/N82E16813145504",
+    "source_url": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-AX-rev-10/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mag-b550-tomahawk-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MAG B550 TOMAHAWK WIFI",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5100,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Installing a device in PCI_E2 (x1) limits M.2_2 and PCI_E3 to PCIe x2.",
+        "Installing devices in both PCI_E2 and M.2_2 disables PCI_E3.",
+        "M.2_1 (CPU) supports PCIe 4.0 x4 or SATA SSDs; PCI_E1 and M.2_1 run PCIe 4.0 or 3.0 depending on the installed processor.",
+        "The manual states no sharing between the M.2 slots and the SATA ports."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000"
+      ],
+      "bios_update_notes": "MSI's CPU support list gives the first BIOS (7C91vM0) for all listed Ryzen 3000, 4000G, 5000, 5000G and 5000X3D CPUs; the Ryzen 5 5500F is listed as needing the latest beta BIOS.",
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 304.8,
+      "depth_mm": 243.84
+    },
+    "price_usd": 163.49,
+    "price_checked": "2026-12-14",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-mag-b550-tomahawk-wifi-atx-motherboard-amd-b550-am4/p/N82E16813144773",
+    "source_url": "https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK-WIFI/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=MAG-B550-TOMAHAWK-WIFI&type=cpu",
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWKWIFI_English.pdf"
+    ],
+    "unverified": [
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-b550-a-pro",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "B550-A PRO",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 4800,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCI_E3 becomes unavailable when a PCIe SSD is installed in M.2_2.",
+        "M.2_1 (CPU) supports PCIe 4.0 x4 or SATA SSDs; M.2_2 (chipset) is PCIe only.",
+        "PCI_E1 and M.2_1 run PCIe 4.0 or 3.0 depending on the installed processor.",
+        "The manual states no sharing between M.2_1 and the SATA ports."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000"
+      ],
+      "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C56vA4 (B2-stepping chips 7C56vA7); Ryzen 5000G needs 7C56vA7; Ryzen 7 5800X3D needs 7C56vA9; Ryzen 7 5700X3D and Ryzen 5 5600X3D need 7C56vAD. Not compatible with Ryzen 5 3400G / Ryzen 3 3200G.",
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/B550-A-PRO/Specification",
+    "extra_sources": [
+      "https://download-2.msi.com/archive/mnu_exe/mb/B550-APRO_EN.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=B550-A-PRO&type=cpu"
+    ],
+    "unverified": [
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-b550-aorus-elite-ax-v2",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B550 AORUS ELITE AX V2 (rev. 1.0)",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 4733,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M2B_SB",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX2",
+          "pcie_gen": 3,
+          "electrical_lanes": 2,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing footnotes.",
+        "PCIEX16 and M2A_CPU run PCIe 4.0 with Ryzen 5000/3000 and PCIe 3.0 with G-series APUs.",
+        "Both M.2 slots support PCIe and SATA SSDs; the second x16-length slot (PCIEX2) is electrically PCIe 3.0 x2 from the chipset, plus two PCIe 3.0 x1 slots."
+      ],
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "Bluetooth 5",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 166.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-b550-aorus-elite-ax-v2-atx-amd-motherboard-amd-b550-am4/p/N82E16813145248",
+    "source_url": "https://www.gigabyte.com/Motherboard/B550-AORUS-ELITE-AX-V2-rev-10/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-tuf-gaming-b550-plus-wifi-ii",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "TUF GAMING B550-PLUS WIFI II",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 4866,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16_2",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M.2_2 shares bandwidth with SATA6G_56: when M.2_2 is populated, SATA ports 5-6 are disabled.",
+        "PCIEX16_2 (chipset, x4) drops to x1 mode when any PCIe 3.0 x1 slot is occupied.",
+        "Both M.2 slots support PCIe and SATA SSDs; the CPU x16 slot and M.2_1 run PCIe 3.0 with Ryzen 5000G/4000G APUs.",
+        "Three extra PCIe 3.0 x1 slots come from the chipset."
+      ],
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "Bluetooth 5.2",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 119.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-tuf-gaming-b550-plus-wifi-ii-atx-amd-motherboard-amd-b550-am4/p/N82E16813119518",
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.socket",
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-b550m-pro4",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B550M Pro4",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 4733,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 3,
+          "lanes": 2,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE3",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M2_2 and SATA3_5_6 share lanes: if either is in use, the other is disabled.",
+        "M2_2 supports SATA or PCIe Gen3 x2 SSDs.",
+        "PCIE1 runs Gen4 x16 with Ryzen 5000/3000 (Vermeer/Matisse), Gen3 x16 with Ryzen 5000G/4000G and Gen3 x8 with Ryzen 3000G (Picasso); M2_1 runs Gen4 x4 with Ryzen 5000/3000 and Gen3 x4 with APUs.",
+        "There is also one PCIe 3.0 x1 slot (PCIE2)."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 114.99,
+    "price_checked": "2026-12-14",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-b550m-pro4-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813157939",
+    "source_url": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp",
+    "extra_sources": [
+      "https://download.asrock.com/Manual/B550M%20Pro4.pdf"
+    ],
+    "unverified": [
+      "specs.m2_slots.source",
+      "specs.pcie_x16_slots.source",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-a520m-a-pro",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "A520M-A PRO",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "A520",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 4600,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 3,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "No lane sharing is listed on the spec page.",
+        "PCI_E1 runs x16 with Ryzen 5000/5000G/4000G/3000, x8 with Ryzen 3000G and x4 with Athlon APUs.",
+        "M.2_1 supports PCIe 3.0 x4 or SATA SSDs; with Athlon (Radeon Vega) APUs it is SATA only."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C96v12 (B2-stepping chips 7C96v17); Ryzen 5000G needs 7C96v17 (5500GT/5600GT 7C96v1G); Ryzen 7 5800X3D needs 7C96v19, Ryzen 5 5600X3D 7C96v1D, Ryzen 7 5700X3D 7C96v1G. Ryzen 3000G APUs are listed as needing the latest beta BIOS. No Flash BIOS button is listed, so a supported CPU is needed to update.",
+      "usb_c_front_header": false,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 236,
+      "depth_mm": 200
+    },
+    "price_usd": 72.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-a520m-a-pro-micro-atx-amd-motherboard-amd-a520-am4/p/N82E16813144364",
+    "source_url": "https://www.msi.com/Motherboard/A520M-A-PRO/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=A520M-A-PRO&type=cpu"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-x570s-aorus-elite-ax",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "X570S AORUS ELITE AX (rev. 1.x)",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "X570",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5400,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280/22110"
+        },
+        {
+          "name": "M2B_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280/22110"
+        },
+        {
+          "name": "M2C_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280/22110"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX4",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX2",
+          "pcie_gen": 4,
+          "electrical_lanes": 2,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIEX4 shares bandwidth with PCIEX2: when PCIEX2 is populated, PCIEX4 runs at up to x2.",
+        "PCIe 4.0 on PCIEX4, PCIEX2, M2B_SB and M2C_SB needs a Ryzen 5000/3000 CPU; other CPUs run them at PCIe 3.0.",
+        "PCIEX16 runs PCIe 4.0 x16 with Ryzen 5000/3000, PCIe 3.0 x16 with Ryzen 5000G/4000G/2000 and PCIe 3.0 x8 with Ryzen 3000G/2000G.",
+        "All three M.2 slots support SATA and PCIe SSDs; the spec page lists no M.2-to-SATA port sharing."
+      ],
+      "wifi": "Wi-Fi 6 (PCB rev. 1.0) / Wi-Fi 6E (PCB rev. 1.1)",
+      "bluetooth": "Bluetooth 5.2",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G",
+        "Ryzen 2000",
+        "Ryzen 2000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/Motherboard/X570S-AORUS-ELITE-AX-rev-1x/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-z890-e-gaming-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "ROG Strix Z890-E Gaming WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_5",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_6",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_7",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16(G5)",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16(G4)",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M.2_3 and M.2_4 share bandwidth with PCIEX16(G5); when M.2_3 and M.2_4 are occupied with SSDs, PCIEX16(G5) runs at x8 only.",
+        "PCIEX16(G5) supports x16 or x8/x4/x4 bifurcation modes.",
+        "M.2_7 supports PCIe 4.0 x4 and SATA modes."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": 329.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-rog-strix-z890-e-gaming-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813119692",
+    "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/spec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mag-z890-tomahawk-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MAG Z890 Tomahawk WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280/22110"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The user manual lists no lanes shared between M.2, PCIe and SATA: PCI_E1 keeps x16 with all M.2 slots filled.",
+        "M.2_4 supports PCIe 4.0 x4 or SATA mode.",
+        "M.2_1 is limited to SSD heatsinks up to 24 mm wide (manual)."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE (Intel Killer E5000)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
+    "extra_sources": [
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-z890-aorus-elite-wifi7",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "Z890 AORUS Elite WIFI7",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9200,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110/2580/25110"
+        },
+        {
+          "name": "M2B_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2Q_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110/2580/25110"
+        },
+        {
+          "name": "M2M_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX4_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX4_2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page lists PCIEX16 running at x16 and gives no M.2/PCIe/SATA lane-sharing footnotes.",
+        "M2M_SB supports SATA and PCIe 4.0 x4 SSDs.",
+        "Number of usable Thunderbolt devices depends on the number of PCIe devices installed (spec page note)."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-z890-steel-legend-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "Z890 Steel Legend WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9466,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2230/2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Neither the spec page nor the user manual lists any slot that is disabled or reduced when another is populated.",
+        "M2_3 supports SATA3 6Gb/s and PCIe Gen4 x4 modes.",
+        "PCIE1 supports riser cards that split it to x8/x8 or x8/x4/x4.",
+        "Manual also lists a PCIe 4.0 x4 slot (PCIE3) from the chipset."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE (Realtek RTL8125BG)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": 274.99,
+    "price_checked": "2026-10-04",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-z890-steel-legend-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813162174",
+    "source_url": "https://asrock.com/mb/Intel/Z890 Steel Legend WiFi",
+    "extra_sources": [
+      "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi_German.pdf"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-z890-pro-rs-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "Z890 Pro RS WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9066,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2230/2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "M2_4 supports SATA3 6Gb/s and PCIe Gen4 x4 modes.",
+        "PCIE1 supports riser cards that split it to x8/x8 or x8/x4/x4.",
+        "Other slots: 2x PCIe 4.0 x4 (PCIE3, PCIE4) and 1x PCIe 4.0 x1 (PCIE2), all from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek RTL8125BG)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://asrock.com/MB/Intel/Z890 Pro RS WiFi/index.anz.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-b860m-a-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO B860M-A WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8800,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 2,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E2",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCI_E4",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "M.2_3 runs at PCIe 4.0 x2 only."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "5GbE (Realtek 8126)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/PRO-B860M-A-WIFI/Specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-rog-strix-b860-i-gaming-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "ROG Strix B860-I Gaming WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 9066,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE (Intel)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 170,
+      "depth_mm": 170
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-tuf-gaming-b860-plus-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "TUF Gaming B860-Plus WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8666,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16(G5)",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16(G4)",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "PCIEX16(G4) shares bandwidth with PCIEX1(G4): when PCIEX1(G4) runs at x1, PCIEX16(G4) runs at x2 only."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": 219.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1870456-REG/asus_tuf_gaming_b860_plus_wifi.html",
+    "source_url": "https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-b860m-ds3h-wifi6e",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B860M DS3H WIFI6E (rev. 1.x)",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9066,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2N_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX1_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX1_2",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX1_3",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes; PCIEX16 runs at x16."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/us/Motherboard/B860M-DS3H-WIFI6E-rev-1x/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-b860m-pro-rs-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B860M Pro RS WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8666,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2230/2242/2260/2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "Second slot is a PCIe 4.0 x4 slot (PCIE2) from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek RTL8125BG)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://asrock.com/MB/Intel/B860M Pro RS WiFi/index.nl.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-h810m-b",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO H810M-B",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "H810",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "Only M.2 slot is from the chipset (no CPU-attached M.2).",
+        "Other slots: 2x PCIe 4.0 x1 from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek 8125)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 220,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://in.msi.com/Motherboard/PRO-H810M-B/Specification",
+    "extra_sources": [
+      "https://storage-asset.msi.com/datasheet/mb/uk/PRO-H810M-B.pdf"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-b760m-a-ddr4-ii",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO B760M-A DDR4 II",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "SATA8 is unavailable when an M.2 SATA SSD is installed in M.2_2.",
+        "M.2_2 supports PCIe 4.0 x4 or SATA mode.",
+        "PCI_E2 is a PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek RTL8125BG)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-z790-p-wifi-ddr4",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO Z790-P WiFi DDR4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "M.2_3 and M.2_4 support PCIe 4.0 x4 or SATA mode.",
+        "Other slots: PCI_E2 and PCI_E4 are PCIe 3.0 x1 from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Intel)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/PRO-Z790-P-WIFI-DDR4/Specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-prime-b760m-a-d4",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME B760M-A D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16_2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX16_3",
+          "pcie_gen": 4,
+          "electrical_lanes": 1,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-d4/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-mag-b760-tomahawk-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "MAG B760 Tomahawk WiFi",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7000,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E2",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "M.2_3 supports PCIe 4.0 x4 or SATA mode.",
+        "PCI_E3 is a PCIe 4.0 x1 slot from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asus-tuf-gaming-z790-plus-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "TUF Gaming Z790-Plus WiFi",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 192,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M.2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110"
+        },
+        {
+          "name": "M.2_4",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16(G5)",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX16(G4)",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes; it points to the ASUS PCIe bifurcation table (asus.com/support/FAQ/1037507).",
+        "M.2_4 supports PCIe 4.0 x4 and SATA modes.",
+        "Other slots: 1x PCIe 4.0 x4 and 2x PCIe 3.0 x1 from the chipset.",
+        "Spec page states PCIe 4.0 x4 mode for M.2_1 with 13th/12th Gen CPUs."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Intel)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-z790-aorus-elite-ax",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "Z790 AORUS Elite AX (rev. 1.x)",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7600,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2P_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2Q_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        },
+        {
+          "name": "M2M_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110"
+        }
+      ],
+      "sata_ports": 6,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIEX4_1",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        },
+        {
+          "name": "PCIEX4_2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes and refers to manual section 2-8 for M.2/SATA installation notices.",
+        "M2M_SB supports SATA and PCIe 4.0 x4 SSDs."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 305
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/Motherboard/Z790-AORUS-ELITE-AX-rev-1x/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "gigabyte-b760m-ds3h-ddr4",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B760M DS3H DDR4 (rev. 1.x)",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2P_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes.",
+        "Other slots: 2x PCIe 3.0 x1 from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp",
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-10/sp"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "asrock-b760m-pro-rs-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B760M Pro RS WiFi",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280"
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page gives no lane-sharing footnotes."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE (Realtek RTL8125BG)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://asrock.com/MB/Intel/B760M Pro RS WiFi/index.us.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "msi-pro-h610m-b-ddr4",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "PRO H610M-B DDR4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 3200,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280"
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "SATA7 is unavailable when an M.2 SATA SSD is installed in M2_1.",
+        "M2_1 supports PCIe 3.0 x4 or SATA mode.",
+        "Other slots: 1x PCIe 3.0 x1."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Intel I219V)",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null
+    },
+    "dimensions": {
+      "width_mm": 211,
+      "depth_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.msi.com/Motherboard/PRO-H610M-B-DDR4/Specification",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ]
+  }
+]

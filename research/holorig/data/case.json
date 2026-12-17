@@ -1,0 +1,2113 @@
+[
+  {
+    "id": "fractal-design-terra",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Terra",
+    "specs": {
+      "type": "SFF",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 322,
+      "max_cooler_height_mm": 77,
+      "radiator_support": {
+        "front": [],
+        "top": [],
+        "rear": [],
+        "side": [
+          120
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": 130,
+      "expansion_slots": 3,
+      "included_fans": null,
+      "fan_mounts": 1,
+      "drive_bays": {
+        "3.5": 0,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "aluminum",
+      "part_number": "FD-C-TER1N-01 (Graphite) / FD-C-TER1N-02 (Silver) / FD-C-TER1N-03 (Jade)"
+    },
+    "dimensions": {
+      "length_mm": 343,
+      "width_mm": 153,
+      "height_mm": 218
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://fractal-design.com/terra/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans",
+      "specs.side_panel"
+    ]
+  },
+  {
+    "id": "fractal-design-ridge",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Ridge",
+    "specs": {
+      "type": "SFF",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 335,
+      "max_cooler_height_mm": 70,
+      "radiator_support": {
+        "front": [],
+        "top": [],
+        "rear": [],
+        "side": [
+          120
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": 130,
+      "expansion_slots": 3,
+      "included_fans": "2x 140mm Aspect 14 PWM side",
+      "fan_mounts": 5,
+      "drive_bays": {
+        "3.5": 0,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "mesh",
+      "part_number": "FD-C-RID1N-12 (White, PCIe 4.0 riser)"
+    },
+    "dimensions": {
+      "length_mm": 374,
+      "width_mm": 110,
+      "height_mm": 395
+    },
+    "price_usd": 144.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/fractal-design-small-form-factor-ridge-steel-computer-case-black-fd-c-rid1n-11/p/N82E16811352210",
+    "source_url": "https://www.fractal-design.com/products/cases/ridge/ridge/white/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "cooler-master-masterbox-nr200p-v2",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "MasterBox NR200P V2",
+    "specs": {
+      "type": "Mini-ITX",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 357,
+      "max_cooler_height_mm": 67,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": 130,
+      "expansion_slots": 3,
+      "included_fans": "1x 120mm SickleFlow PWM bottom",
+      "fan_mounts": 4,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "NR200PV2-KCNN-S00 (Black) / NR200PV2-WCNN-S00 (White)"
+    },
+    "dimensions": {
+      "length_mm": 372,
+      "width_mm": 185,
+      "height_mm": 292
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-us/products/masterbox-nr200p-v2/?tab=tech_spec",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "lian-li-a4-h2o",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "A4-H2O",
+    "specs": {
+      "type": "SFF",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 322,
+      "max_cooler_height_mm": 55,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": null,
+      "expansion_slots": 3,
+      "included_fans": null,
+      "fan_mounts": 2,
+      "drive_bays": {
+        "3.5": 0,
+        "2.5": 1
+      },
+      "front_usb_c": true,
+      "side_panel": "aluminum",
+      "part_number": "A4H2OX5 (Black) / A4H2OA5 (Silver)"
+    },
+    "dimensions": {
+      "length_mm": 326,
+      "width_mm": 140,
+      "height_mm": 244
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/a4h2o/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_psu_length_mm",
+      "specs.included_fans",
+      "specs.side_panel"
+    ]
+  },
+  {
+    "id": "lian-li-q58",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "Q58",
+    "specs": {
+      "type": "Mini-ITX",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 320,
+      "max_cooler_height_mm": 67,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": [
+          120
+        ]
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L",
+        "ATX"
+      ],
+      "max_psu_length_mm": 160,
+      "expansion_slots": 3,
+      "included_fans": null,
+      "fan_mounts": 3,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "Q58X3 / Q58W3 (PCIe 3.0 riser), Q58X4 / Q58W4 (PCIe 4.0 riser)"
+    },
+    "dimensions": {
+      "length_mm": 342,
+      "width_mm": 170,
+      "height_mm": 250
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/q58/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans"
+    ]
+  },
+  {
+    "id": "hyte-revolt-3",
+    "category": "case",
+    "brand": "HYTE",
+    "model": "Revolt 3",
+    "specs": {
+      "type": "SFF",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 335,
+      "max_cooler_height_mm": 140,
+      "radiator_support": {
+        "front": null,
+        "top": null,
+        "rear": null,
+        "side": null,
+        "bottom": null
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": null,
+      "expansion_slots": 3,
+      "included_fans": null,
+      "fan_mounts": null,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "CS-HYTE-REVOLT3-B (Black) / CS-HYTE-REVOLT3-W (White); -BP/-WP include a 700W PSU"
+    },
+    "dimensions": {
+      "length_mm": 253,
+      "width_mm": 178,
+      "height_mm": 409
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://hyte.com/store/revolt-3/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.radiator_support",
+      "specs.max_psu_length_mm",
+      "specs.included_fans",
+      "specs.fan_mounts",
+      "specs.side_panel"
+    ]
+  },
+  {
+    "id": "lian-li-a3-matx",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "A3-mATX",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          360
+        ],
+        "rear": [],
+        "side": [
+          240,
+          280,
+          360
+        ],
+        "bottom": [
+          240,
+          360
+        ]
+      },
+      "psu_form_factor": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": 220,
+      "expansion_slots": 4,
+      "included_fans": null,
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": "mesh",
+      "part_number": "A3-mATX BLACK / A3-mATX WHITE (wood: A3-mATX-WD, wood+glass: A3-mATX-WDG)"
+    },
+    "dimensions": {
+      "length_mm": 443,
+      "width_mm": 194,
+      "height_mm": 321.5
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/a3-matx/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans"
+    ]
+  },
+  {
+    "id": "jonsbo-d31-mesh",
+    "category": "case",
+    "brand": "Jonsbo",
+    "model": "D31 MESH",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-DTX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 168,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": [
+          240,
+          360
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": null,
+      "expansion_slots": 4,
+      "included_fans": null,
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "D31 MESH Black"
+    },
+    "dimensions": {
+      "length_mm": 440,
+      "width_mm": 205,
+      "height_mm": 347.5
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.jonsbo.com/en/products/D31meshblack.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.max_psu_length_mm",
+      "specs.included_fans",
+      "specs.side_panel"
+    ]
+  },
+  {
+    "id": "montech-air-100-argb",
+    "category": "case",
+    "brand": "Montech",
+    "model": "AIR 100 ARGB",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 330,
+      "max_cooler_height_mm": 161,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "top": [
+          120,
+          140,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 160,
+      "expansion_slots": 4,
+      "included_fans": "3x 120mm ARGB front, 1x 120mm ARGB rear (3-pin DC)",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "AIR 100 ARGB (EAN 4710562748086 / 4710562745252)"
+    },
+    "dimensions": {
+      "length_mm": 405,
+      "width_mm": 210,
+      "height_mm": 425
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.montechpc.com/air-100-ARGB",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "fractal-design-pop-mini-air",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Pop Mini Air",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 365,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [
+          120,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 150,
+      "expansion_slots": 4,
+      "included_fans": "3x 120mm Aspect 12 (2 front, 1 rear)",
+      "fan_mounts": 5,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-POR1M-06 (RGB Black TG Clear)"
+    },
+    "dimensions": {
+      "length_mm": 432,
+      "width_mm": 215,
+      "height_mm": 393
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/pop/pop-mini-air/rgb-black-tg-clear/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "corsair-2500x",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "2500X",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          240
+        ],
+        "bottom": [
+          240,
+          280,
+          360
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 225,
+      "expansion_slots": 4,
+      "included_fans": null,
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": null,
+        "2.5": null
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-9011265-WW (Black)"
+    },
+    "dimensions": {
+      "length_mm": 469,
+      "width_mm": 304,
+      "height_mm": 376
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011265-ww/2500x-mid-tower-dual-chamber-pc-case-black-cc-9011265-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans",
+      "specs.drive_bays"
+    ]
+  },
+  {
+    "id": "cooler-master-q300l-v2",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "Q300L V2",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 360,
+      "max_cooler_height_mm": 159,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 160,
+      "expansion_slots": 4,
+      "included_fans": "1x 120mm rear",
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "Q300LV2-KGNN-S00 (Black) / Q300LV2-WGNN-S00 (White)"
+    },
+    "dimensions": {
+      "length_mm": 387,
+      "width_mm": 230,
+      "height_mm": 383
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/ja-jp/products/q300l-v2/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "asus-prime-ap201",
+    "category": "case",
+    "brand": "ASUS",
+    "model": "Prime AP201 MicroATX Case",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 338,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 180,
+      "expansion_slots": 4,
+      "included_fans": "1x 120mm rear",
+      "fan_mounts": 4,
+      "drive_bays": {
+        "3.5": 3,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 460,
+      "width_mm": 205,
+      "height_mm": 350
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel",
+      "specs.part_number"
+    ]
+  },
+  {
+    "id": "lian-li-lancool-207",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "LANCOOL 207",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 375,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 160,
+      "expansion_slots": 7,
+      "included_fans": "2x 140mm ARGB front, 2x 120mm PWM above PSU shroud",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "LAN207RX (Black) / LAN207RW (White)"
+    },
+    "dimensions": {
+      "length_mm": 455.6,
+      "width_mm": 219,
+      "height_mm": 456
+    },
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/683129/lian-li-lancool-207-tempered-glass-atx-mid-tower-computer-case-black",
+    "source_url": "https://lian-li.com/product/lancool-207/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "lian-li-lancool-217",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "LANCOOL 217",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "SSI-EEB",
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 380,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 220,
+      "expansion_slots": 7,
+      "included_fans": "2x 170mm front, 2x 120mm above PSU shroud, 1x 140mm rear",
+      "fan_mounts": 12,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": null
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "LAN217X (Black) / LAN217W (White)"
+    },
+    "dimensions": {
+      "length_mm": 482,
+      "width_mm": 238,
+      "height_mm": 503
+    },
+    "price_usd": 149.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/691917/lian-li-lancool-217-tempered-glass-atx-mid-tower-computer-case-black",
+    "source_url": "https://lian-li.com/product/lancool-217/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.drive_bays.2.5"
+    ]
+  },
+  {
+    "id": "lian-li-o11-dynamic-evo",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 426,
+      "max_cooler_height_mm": 167,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [
+          280,
+          360
+        ],
+        "bottom": [
+          360
+        ]
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 220,
+      "expansion_slots": 8,
+      "included_fans": null,
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 6,
+        "2.5": 9
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "O11DEX (Black) / O11DEW (White) / O11DEG (Grey)"
+    },
+    "dimensions": {
+      "length_mm": 465,
+      "width_mm": 285,
+      "height_mm": 459
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/o11-dynamic-evo/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.psu_form_factor",
+      "specs.included_fans"
+    ]
+  },
+  {
+    "id": "lian-li-o11-dynamic-evo-xl",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "O11 Dynamic EVO XL",
+    "specs": {
+      "type": "Full Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 460,
+      "max_cooler_height_mm": 167,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360,
+          420
+        ],
+        "rear": [],
+        "side": [
+          240,
+          280,
+          360,
+          420
+        ],
+        "bottom": [
+          240,
+          280,
+          360,
+          420
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 220,
+      "expansion_slots": 8,
+      "included_fans": null,
+      "fan_mounts": 11,
+      "drive_bays": {
+        "3.5": 4,
+        "2.5": 7
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "O11DEXL-X (Black) / O11DEXL-W (White)"
+    },
+    "dimensions": {
+      "length_mm": 522,
+      "width_mm": 304,
+      "height_mm": 531.9
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/o11-dynamic-evo-xl/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans"
+    ]
+  },
+  {
+    "id": "fractal-design-north",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "North",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 355,
+      "max_cooler_height_mm": 145,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          240,
+          280
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 255,
+      "expansion_slots": 7,
+      "included_fans": "2x 140mm Aspect 14 PWM front",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "mesh",
+      "part_number": "FD-C-NOR1C-03 (Chalk White, mesh side)"
+    },
+    "dimensions": {
+      "length_mm": 447,
+      "width_mm": 215,
+      "height_mm": 469
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/north-series/north/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "fractal-design-meshify-3",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Meshify 3",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 349,
+      "max_cooler_height_mm": 173,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 180,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm Momentum 14 front",
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 4,
+        "2.5": 6
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-MES3A-03 (Ambience Pro RGB Black TG Light Tint)"
+    },
+    "dimensions": {
+      "length_mm": 433,
+      "width_mm": 229,
+      "height_mm": 507
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3/meshify-3-ambience-pro-rgb-black-tg-light-tint/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "fractal-design-pop-air",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Pop Air",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 405,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          280
+        ],
+        "top": [
+          120,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm Aspect 12 (2 front, 1 rear)",
+      "fan_mounts": 5,
+      "drive_bays": {
+        "3.5": 3,
+        "2.5": 5
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-POR1A-05 (RGB Orange Core TG Clear Tint)"
+    },
+    "dimensions": {
+      "length_mm": 473.5,
+      "width_mm": 215,
+      "height_mm": 454
+    },
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/fractal-design-atx-mid-tower-pop-air-rgb-steel-tempered-glass-computer-case-black-orange-fd-c-por1a-05/p/N82E16811352174",
+    "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-orange-core-tg-clear-tint/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "fractal-design-torrent",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Torrent",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "SSI-EEB",
+        "SSI-CEB",
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 461,
+      "max_cooler_height_mm": 188,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360,
+          420
+        ],
+        "top": [],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": [
+          120,
+          140,
+          240,
+          280,
+          360,
+          420
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 230,
+      "expansion_slots": 7,
+      "included_fans": "2x 180mm Prisma AL-18 RGB, 3x 140mm Prisma AL-14 RGB",
+      "fan_mounts": 7,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-TOR1A-04 (RGB Black TG Light Tint)"
+    },
+    "dimensions": {
+      "length_mm": 544,
+      "width_mm": 242,
+      "height_mm": 530
+    },
+    "price_usd": 127.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/646359/fractal-design-torrent-rgb-tempered-glass-atx-mid-tower-computer-case---black_hatchfeed?bvstate=pg:2/ct:r&storeid=055",
+    "source_url": "https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-black-tg-light-tint/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "fractal-design-define-7-xl",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Define 7 XL",
+    "specs": {
+      "type": "Full Tower",
+      "motherboard_support": [
+        "EE-ATX",
+        "SSI-EEB",
+        "SSI-CEB",
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 530,
+      "max_cooler_height_mm": 185,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360,
+          420,
+          480
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360,
+          420,
+          480
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": [
+          120,
+          140,
+          240,
+          280
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 250,
+      "expansion_slots": 9,
+      "included_fans": "3x 140mm Dynamic X2 GP-14 (2 front, 1 rear)",
+      "fan_mounts": 11,
+      "drive_bays": {
+        "3.5": 6,
+        "2.5": 8
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-DEF7X-02 (Black Light TG)"
+    },
+    "dimensions": {
+      "length_mm": 604,
+      "width_mm": 240,
+      "height_mm": 566
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-light-tg/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "nzxt-h5",
+    "category": "case",
+    "brand": "NZXT",
+    "model": "H5",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "max_cooler_height_mm": 172,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          360
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "none",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-H53FB-01 (Black) / CC-H53FW-01 (White)"
+    },
+    "dimensions": {
+      "length_mm": 431.1,
+      "width_mm": 233,
+      "height_mm": 468.5
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://nzxt.com/products/h5",
+    "extra_sources": [
+      "https://nzxt.com/product/h5-flow-2024"
+    ],
+    "unverified": [
+      "specs.radiator_support"
+    ]
+  },
+  {
+    "id": "nzxt-h6-flow",
+    "category": "case",
+    "brand": "NZXT",
+    "model": "H6 Flow",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 365,
+      "max_cooler_height_mm": 163,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm F120Q",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-H61FB-01 (Black) / CC-H61FW-01 (White)"
+    },
+    "dimensions": {
+      "length_mm": 415,
+      "width_mm": 287,
+      "height_mm": 435
+    },
+    "price_usd": 89.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/nzxt-mid-tower-sgcc-steel-ultra-clear-tempered-glass-dark-tinted-tempered-glass-computer-case-black-cc-h61fb-01/p/N82E16811146357",
+    "source_url": "https://nzxt.com/products/h6-flow",
+    "extra_sources": [
+      "https://nzxt.com/product/h5-flow-2024"
+    ],
+    "unverified": [
+      "specs.radiator_support"
+    ]
+  },
+  {
+    "id": "nzxt-h7",
+    "category": "case",
+    "brand": "NZXT",
+    "model": "H7",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 495,
+      "max_cooler_height_mm": 188,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          420
+        ],
+        "rear": [
+          140
+        ],
+        "side": [
+          140,
+          280,
+          420
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "none",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 5
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CM-H73FB-01 (Black) / CM-H73FW-01 (White)"
+    },
+    "dimensions": {
+      "length_mm": 525,
+      "width_mm": 260,
+      "height_mm": 551
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://nzxt.com/products/h7",
+    "extra_sources": [
+      "https://nzxt.com/product/h5-flow-2024"
+    ],
+    "unverified": [
+      "specs.radiator_support.top"
+    ]
+  },
+  {
+    "id": "lian-li-o11-vision-compact",
+    "category": "case",
+    "brand": "Lian Li",
+    "model": "O11 Vision Compact",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 408,
+      "max_cooler_height_mm": 167,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [
+          240,
+          360
+        ],
+        "bottom": [
+          240,
+          360
+        ]
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 220,
+      "expansion_slots": 7,
+      "included_fans": null,
+      "fan_mounts": 11,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "O11VPX (Black) / O11VPW (White)"
+    },
+    "dimensions": {
+      "length_mm": 447.5,
+      "width_mm": 287.5,
+      "height_mm": 446.4
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/o11-vision-compact/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans"
+    ]
+  },
+  {
+    "id": "hyte-y70",
+    "category": "case",
+    "brand": "HYTE",
+    "model": "Y70",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 422,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 235,
+      "expansion_slots": 7,
+      "included_fans": null,
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "glass (3-piece panoramic)",
+      "part_number": null
+    },
+    "dimensions": {
+      "length_mm": 470,
+      "width_mm": 320,
+      "height_mm": 470
+    },
+    "price_usd": 219.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/678928/hyte-y70-dual-chamber-tempered-glass-atx-mid-tower-computer-case-black",
+    "source_url": "https://hyte.com/store/y70/cs-hyte-y70-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.psu_form_factor",
+      "specs.included_fans",
+      "specs.part_number",
+      "dimensions"
+    ]
+  },
+  {
+    "id": "hyte-y60",
+    "category": "case",
+    "brand": "HYTE",
+    "model": "Y60",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 375,
+      "max_cooler_height_mm": 160,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          240,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 235,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm Flow FE12 (1 rear, 2 bottom)",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CS-HYTE-Y60-BW / CS-HYTE-Y60-B / CS-HYTE-Y60-BR / CS-HYTE-Y60-WW"
+    },
+    "dimensions": {
+      "length_mm": 456,
+      "width_mm": 285,
+      "height_mm": 462
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://hyte.com/store/y60/cs-hyte-y60-bw",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "montech-king-95-pro",
+    "category": "case",
+    "brand": "Montech",
+    "model": "KING 95 PRO",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          120,
+          140,
+          240
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 185,
+      "expansion_slots": 7,
+      "included_fans": "2x 140mm RX140 PWM ARGB side, 3x 120mm RX120 PWM ARGB bottom, 1x 120mm AX120 PWM ARGB rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 5,
+        "2.5": 8
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "KING 95 PRO (EAN 4710562744941 / 4710562745948 / 4710562746945 / 4710562747942)"
+    },
+    "dimensions": {
+      "length_mm": 475,
+      "width_mm": 300,
+      "height_mm": 442
+    },
+    "price_usd": 124.9,
+    "price_checked": "2026-12-12",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/montech-atx-mid-tower-spcc-tempered-glass-computer-cases-black-king-95-pro/p/N82E16811970005",
+    "source_url": "https://www.montechpc.com/king-95-pro",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "montech-air-903-max",
+    "category": "case",
+    "brand": "Montech",
+    "model": "AIR 903 MAX",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 240,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm HP140 ARGB PWM front, 1x 140mm PWM rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 5
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "AIR 903 MAX (EAN 4710562743470 / 4710562748970)"
+    },
+    "dimensions": {
+      "length_mm": 478,
+      "width_mm": 230,
+      "height_mm": 493
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.montechpc.com/air-903-max",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel",
+      "specs.radiator_support.rear"
+    ]
+  },
+  {
+    "id": "fractal-design-pop-xl-air",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Pop XL Air",
+    "specs": {
+      "type": "Full Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 455,
+      "max_cooler_height_mm": 185,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 205,
+      "expansion_slots": 8,
+      "included_fans": "4x 120mm Aspect 12 (3 front, 1 rear)",
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 6,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-POR1X-06 (RGB Black TG Clear Tint)"
+    },
+    "dimensions": {
+      "length_mm": 522,
+      "width_mm": 230,
+      "height_mm": 520
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-xl-air/pop-xl-air-rgb-black-tg-clear-tint/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.type"
+    ]
+  },
+  {
+    "id": "fractal-design-meshify-3-xl",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "Meshify 3 XL",
+    "specs": {
+      "type": "Full Tower",
+      "motherboard_support": [
+        "SSI-EEB",
+        "SSI-CEB",
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 512,
+      "max_cooler_height_mm": 182,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360,
+          420
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [
+          120,
+          240,
+          360
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 230,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm Momentum 14 front",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 4,
+        "2.5": 5
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "FD-C-MES3X-03 (Ambience Pro RGB Black TG Light Tint)"
+    },
+    "dimensions": {
+      "length_mm": 575,
+      "width_mm": 245,
+      "height_mm": 515
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-ambience-pro-rgb-black-tg-light-tint/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.type"
+    ]
+  },
+  {
+    "id": "fractal-design-north-xl",
+    "category": "case",
+    "brand": "Fractal Design",
+    "model": "North XL",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 413,
+      "max_cooler_height_mm": 185,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          280,
+          360,
+          420
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 290,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm Aspect 14 PWM front",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "mesh",
+      "part_number": "FD-C-NOR1X-03 (Chalk White Mesh)"
+    },
+    "dimensions": {
+      "length_mm": 503,
+      "width_mm": 240,
+      "height_mm": 509
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-chalk-white-mesh/",
+    "extra_sources": [],
+    "unverified": []
+  },
+  {
+    "id": "montech-xr",
+    "category": "case",
+    "brand": "Montech",
+    "model": "XR",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          140,
+          240,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 230,
+      "expansion_slots": 7,
+      "included_fans": "2x 120mm reversed ARGB PWM side, 1x 120mm GF120 ARGB PWM rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "XR (EAN 4710562741421 / 4710562741476)"
+    },
+    "dimensions": {
+      "length_mm": 450,
+      "width_mm": 230,
+      "height_mm": 455
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.montechpc.com/xr",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel"
+    ]
+  },
+  {
+    "id": "montech-hs02-pro",
+    "category": "case",
+    "brand": "Montech",
+    "model": "HS02 PRO",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 420,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          240,
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": [
+          120,
+          240
+        ]
+      },
+      "psu_form_factor": [
+        "ATX",
+        "SFX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "5x 120mm GF120 V2 ARGB (3 bottom, 2 rear)",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 4
+      },
+      "front_usb_c": true,
+      "side_panel": "glass",
+      "part_number": "HS02 PRO (EAN 4710562741377 / 4710562745719)"
+    },
+    "dimensions": {
+      "length_mm": 480,
+      "width_mm": 240,
+      "height_mm": 480
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.montechpc.com/hs02-pro",
+    "extra_sources": [],
+    "unverified": []
+  }
+]

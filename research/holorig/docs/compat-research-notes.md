@@ -1,0 +1,24 @@
+# compat research notes (Vision worker, 2026-12-17) - raw findings so far
+- AMD AM5 chipset page (retrieved 2026-12-16): X870E/X870 GPU PCIe5 NVMe PCIe5 USB4 standard; B850 GPU4 NVMe5 USB4 optional; B840 4/4 no CPU OC; X670E 5/5; X670 4/5; A620 4/4 no CPU OC, EXPO "on select". 600-series may need BIOS for Ryzen 8000/9000. All AM5 DDR5.
+- AMD AM5 QRG PDF: B650E PCIe5 GPU, B650 PCIe4 GPU (PCIe5 NVMe optional); "Socket AM4 cooler compatibility"; up to 230W TDP.
+- AMD AM4 page (2026-12-16): matrix; X370/B350 Ryzen 3000/4000/5000 "Selective Beta BIOS update needed"; A320 no 3000, 4000/5000 selective beta; X470 all; B450 2000+; X570 2000+/3000G+; B550/A520 3000(non-G)/4000/5000. DDR4.
+- MSI news: 300 series Zen3 via AGESA ComboPI V2 1.2.0.7, Flash BIOS button.
+- Kitguru (press): Ryzen 5000 min AGESA ComboAM4v2 1.0.8.x on 500 series.
+- Wccftech (press): 400 series beta 1.1.0.0, official 1.1.9.0/1.2.0.0.
+- Intel 000092294: 600/700 boards need BIOS update to boot 13th/14th gen; update before installing.
+- Intel compatibleproducts BIOSUpdate: Z690 may not boot 13th gen.
+- Intel community 1633442: 0x12B includes 0x125+0x129, elevated idle voltage; must load via BIOS. Arrow Lake unaffected.
+- ASUS news Mar 24 2026: 200S Plus on W880/Z890/Q870/B860/H810 with updated BIOS.
+- Intel 000099656: 285K/265K DDR5-6400; 245K/270K Plus/250K Plus DDR5-7200; LGA1851 w/ 800 series.
+- Intel Core Ultra QRG 842314: DDR5-6400 1DPC CUDIMM; max speeds 1DPC; extra DIMM loading may impact.
+- Intel 14th QRG 787258: DDR5 5600 / DDR4 3200; 1DPC; 600&700 support; check vendor BIOS.
+- i9-14900K ARK: DDR5 5600/DDR4 3200, PBP 125, MTP 253, UHD 770.
+- 285K ARK: DDR5 6400, PBP125 MTP250, 24 lanes.
+- 9700X amd page: 2x1R/2x2R DDR5-5600; 4x1R/4x2R DDR5-3600; Radeon Graphics; no cooler; chipsets list incl. A620.. B850.
+- NVIDIA 5090: TGP 575, Req sys 1000 (9950X), 4x8-pin adapter (supports 3 or 4), or 1x 600W; CEM 5.1 PSU recommended.
+- NVIDIA 5080: 360 W, 850, 3x 8-pin or 450W cable. 5070 Ti 300/750 2x8-pin or 300W; 5070 250/650 2x8-pin or 300W.
+- Intel ATX v3 PSU design guide 336521 Rev 2.1a (Nov 2023; 2.1 Sep 2023 renamed 12VHPWR header to 12V-2x6, pin lengths changed, cable plug unchanged; CEM 5.1): excursion table; sense table; holdup 12ms@100%; 12V-2x6 replaces 12VHPWR; 16AWG 9.2A/pin; 2x3 75W 2x4 150W; slot 75W; 2x4 header accepts 2x3 plug.
+- ASUS ROG STRIX X870E-E spec (2026-12-16): M.2_2/M.2_3 share with PCIEX16(G5) -> x8 when either used; M.2_2/3 disabled with Ryzen 8000; sizes listed.
+- MSI MAG X870 TOMAHAWK WIFI spec (2026-12-17 read): USB40G Type-C + M2_2 share PCIe5 x4 -> both x2 when M2_2 used; BIOS switch M2_2 x4 disables USB4; PCI_E3 x2 when M2_3 used; PCI_E1 5.0x16 on 9000/7000, 4.0 x8 on 8700/8600/8400, 4.0 x4 on 8500/8300; M2_2 unavailable on 8500/8300.
+- ASUS ROG STRIX Z890-E spec (2026-12-16): M.2_3 & M.2_4 share with PCIEX16(G5) -> x8; CUDIMM support; M.2_7 PCIe+SATA.
+- WebSearch budget (200/turn shared) ran out; WebFetch budget (400/h shared) ran out mid-research.
