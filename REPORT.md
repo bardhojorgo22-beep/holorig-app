@@ -107,6 +107,17 @@ and `?low=1` forces the light renderer.
 - The home page said "17 checks" (it's 65).
 - Small-form-factor builds poked through the case lid in 3D.
 
+## Visual refinement (designer feedback)
+
+Less neon, more product shot: selective bloom only on real LEDs, an RGB toggle (Off / Subtle / Full; Subtle by
+default), and a thin steady red line around a part with an error instead of a glow. AgX tone mapping and studio
+lights with soft shadows. Powder-coat, brushed-metal, glass and matte finishes, plus a procedural HQ texture set for
+desktops with good GPUs. Animations are short ease-outs: swaps slide out and settle in, explode follows each part's
+install direction, and reduced motion is respected. On a phone, the one-click fix buttons now show specs and what
+sets look-alikes apart ("· Black" / "· White"). Iris Xe: 82–85 fps assembled (was 57–67), about 62 with errors
+(same as before), 55–57 exploded (was 52–54). Before/after shots are in `docs/screenshots/refine/`; details and the
+critique are in DEVLOG.
+
 ## Screenshots
 
 `docs/screenshots/` has 44 shots (the builder now also exploded on a phone, and the motherboard picker showing parts that won't fit):

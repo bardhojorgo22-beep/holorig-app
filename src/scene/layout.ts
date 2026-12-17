@@ -1,6 +1,7 @@
 /**
  * Explode layout, ported from the AR Lens' HoloRigLayout.ts: the same assembled / exploded positions
- * (cm, local to the PC root), stagger windows and ease-out-back overshoot. Pure math, no three.js.
+ * (cm, local to the PC root) and stagger windows. Each part leaves along the way it's installed (out of its
+ * socket or slot) and then glides to its exploded spot, with an ease-out curve and no overshoot. Pure math.
  * Added for the web: positions inside the case scale with the case size class, and the exploded
  * layout is re-spread for a browser camera (wider, a little lower) instead of the Specs view band.
  */
@@ -32,25 +33,40 @@ const EXPLODED: Record<PartKind, Vec3> = {
   Storage: [-15, 5, 7],
 };
 
+// Outer parts first (the way you'd take a PC apart), each over ~40 % of the explode time.
 const STAGGER: Record<PartKind, [number, number]> = {
-  CaseSidePanel: [0, 0.32],
-  PCCase: [0.06, 0.5],
-  Motherboard: [0.06, 0.5],
-  GPU: [0.14, 0.52],
-  CPUCooler: [0.2, 0.58],
-  RAM: [0.26, 0.64],
-  CPU: [0.32, 0.7],
-  PSU: [0.46, 0.86],
-  Storage: [0.6, 1],
+  CaseSidePanel: [0, 0.3],
+  PCCase: [0.04, 0.5],
+  Motherboard: [0.04, 0.5],
+  GPU: [0.08, 0.5],
+  CPUCooler: [0.18, 0.6],
+  RAM: [0.28, 0.7],
+  CPU: [0.38, 0.8],
+  PSU: [0.46, 0.88],
+  Storage: [0.56, 1],
 };
 
-const BACK_S = 1.1;
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : Number.isFinite(v) ? v : 0);
+/** Install direction (the way a part comes out of its socket / slot / bay) and how far it travels that way first. */
+const PULL: Record<PartKind, [Vec3, number]> = {
+  CaseSidePanel: [[0, 0, 1], 3],
+  PCCase: [[0, 0, -1], 0],
+  Motherboard: [[0, 0, 1], 0],
+  CPU: [[0, 0, 1], 2.5],
+  CPUCooler: [[0, 0, 1], 4],
+  RAM: [[0, 0, 1], 3],
+  GPU: [[0, 0, 1], 4],
+  PSU: [[-1, 0, 0], 4],
+  Storage: [[0, 0, 1], 2.5],
+};
 
-function easeOutBack(t: number): number {
-  const c3 = BACK_S + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + BACK_S * Math.pow(t - 1, 2);
+/** Unit vector a part is installed along (swaps slide in and out this way). */
+export function installDir(kind: PartKind): Vec3 {
+  return (PULL[kind] ?? [[0, 1, 0], 0])[0];
 }
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : Number.isFinite(v) ? v : 0);
+/** Ease-out (cubic): fast start, soft landing, never past the target. */
+export const easeOut = (t: number): number => 1 - Math.pow(1 - clamp01(t), 3);
 
 /** Raw 0..1 progress of a part through its stagger window. */
 export function staggerProgress(kind: PartKind, amount: number): number {
@@ -58,12 +74,9 @@ export function staggerProgress(kind: PartKind, amount: number): number {
   return clamp01((clamp01(amount) - lo) / Math.max(1e-3, hi - lo));
 }
 
-/** Eased progress (0 = in its slot, 1 = exploded): soft start, small overshoot, settle. */
+/** Eased progress (0 = in its slot, 1 = exploded), monotonic: no overshoot. */
 export function staggerT(kind: PartKind, amount: number): number {
-  const p = staggerProgress(kind, amount);
-  if (p <= 0) return 0;
-  if (p >= 1) return 1;
-  return easeOutBack(p * p);
+  return easeOut(staggerProgress(kind, amount));
 }
 
 /** Case size relative to the Lens' 20 x 20 x 9.5 case. */
@@ -79,8 +92,14 @@ export function assembledLocal(kind: PartKind, cs: CaseScale = [1, 1, 1]): Vec3 
 export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 1, 1]): Vec3 {
   const a = assembledLocal(kind, cs);
   const e = EXPLODED[kind];
-  const t = staggerT(kind, amount);
-  return [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t, a[2] + (e[2] - a[2]) * t];
+  const p = staggerProgress(kind, amount);
+  // two overlapping moves: out along the install direction first, then over to the exploded spot
+  const [dir, dist] = PULL[kind] ?? [[0, 0, 1], 0];
+  const out = easeOut(p / 0.45) * dist;
+  const glide = easeOut((p - 0.2) / 0.8);
+  // the pull-out is folded back in as the glide finishes, so the part ends exactly on its exploded spot
+  const k = out * (1 - glide);
+  return [0, 1, 2].map((i) => a[i] + (e[i] - a[i]) * glide + dir[i] * k) as Vec3;
 }
 
 /**

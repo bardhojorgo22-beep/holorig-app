@@ -1,9 +1,12 @@
 /**
- * Stage: renderer, camera, orbit controls, studio lighting (Poly Haven CC0 HDRI + key / rim lights),
- * the dark grid floor, the glowing stand (Lens HoloBase) and post-processing:
- *   - selective bloom: a half-resolution pass where every surface outputs only its emitted light (ARGB strips,
- *     fan rings, the stand, red/amber issue tints), so lit white panels never glow;
- *   - subtle GTAO ambient occlusion, SMAA anti-aliasing, a soft contact shadow under the PC.
+ * Stage: renderer, camera, orbit controls, product-shot studio lighting (key / fill / rim lights with soft shadows,
+ * plus the Poly Haven CC0 HDRI for reflections, AgX tone mapping), a graphite backdrop, a faint grid floor that
+ * fades out, one thin ring under the PC, and post-processing:
+ *   - selective bloom: a half-resolution pass where every surface outputs only its emitted light, thresholded so
+ *     only real LEDs glow (no halos on lit surfaces);
+ *   - error outlines: a clean thin red line around the problem part (outline.ts, only while there is one);
+ *   - GTAO ambient occlusion, SMAA anti-aliasing, a soft contact shadow under the PC.
+ * The shadow map is only re-rendered while something moves (requestShadow), not every frame.
  * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
  * ?low=1 (opts.low): no post-processing, no shadows, pixel ratio 1. Quality also steps down by itself
  * (AO off, then pixel ratio 1) if the frame rate stays low.
@@ -19,13 +22,15 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
+import { SilhouetteOutlinePass } from "./outline";
 import { globalUniforms } from "./materials";
 
 export const PC_HALF_HEIGHT_CM = 10;
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
-const BG = 0x07090e;
-const BASE_RGB = new THREE.Color(0.37, 0.92, 0.83);
-const BASE_RGB_SOFT = new THREE.Color(0.55, 0.75, 1.0);
+const BASE_RING = new THREE.Color(0.7, 0.8, 0.9);
+// sRGB values, converted: the post-processing buffers are linear (a linear 1.0/0.22/0.25 displays as pink)
+export const ISSUE_RED = new THREE.Color().setRGB(0.94, 0.2, 0.24, THREE.SRGBColorSpace);
+export const ISSUE_AMBER = new THREE.Color().setRGB(0.98, 0.64, 0.16, THREE.SRGBColorSpace);
 
 export interface StageOptions {
   low: boolean;
@@ -42,8 +47,11 @@ export class Stage {
   readonly pcRoot = new THREE.Group();
   readonly base = new THREE.Group();
   readonly low: boolean;
-  private baseSpin: THREE.Object3D;
   private baseMats: THREE.ShaderMaterial[] = [];
+  /** Objects left out of the bloom source, AO and outline passes (the glass side panel). */
+  readonly passHidden = new Set<THREE.Object3D>();
+  private outlineErr: SilhouetteOutlinePass | null = null;
+  private key!: THREE.DirectionalLight;
   private composer: EffectComposer | null = null;
   private bloom: UnrealBloomPass | null = null;
   private bloomComposer: EffectComposer | null = null;
@@ -63,18 +71,20 @@ export class Stage {
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
     // 1.5 is the sweet spot with SMAA: 2x costs ~1.8x the GPU time for edges SMAA already cleans up (measured, DEVLOG)
     r.setPixelRatio(opts.low ? 1 : Math.min(window.devicePixelRatio, 1.5));
-    r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.0;
+    r.toneMapping = THREE.AgXToneMapping;
+    r.toneMappingExposure = 1.45;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = !opts.low;
-    r.shadowMap.type = THREE.PCFShadowMap;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    // the shadow map only changes when parts move: re-rendered on request (requestShadow), not every frame
+    r.shadowMap.autoUpdate = false;
+    r.shadowMap.needsUpdate = true;
     r.domElement.setAttribute("aria-label", "3D view of the PC build");
     r.domElement.setAttribute("role", "img");
     host.appendChild(r.domElement);
     this.renderer = r;
 
-    this.scene.background = new THREE.Color(BG);
-    this.scene.fog = new THREE.Fog(BG, 220, 520);
+    this.scene.background = backdrop();
     // Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit),
     // so there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
     this.envReady = new Promise<void>((done) => {
@@ -94,7 +104,8 @@ export class Stage {
           this.scene.environment = pmrem.fromEquirectangular(tex).texture;
           pmrem.dispose();
           tex.dispose();
-          this.scene.environmentIntensity = 0.9;
+          // reflections and soft ambient only; the studio lights below do the shaping
+          this.scene.environmentIntensity = 0.42;
           this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
           done();
         },
@@ -123,46 +134,57 @@ export class Stage {
     }
     this.controls.update();
 
-    // soft studio key light (casts the contact shadows), a cool rim and a warm fill
-    const key = new THREE.DirectionalLight(0xffffff, 1.5);
-    key.position.set(18, 42, 30);
+    // product-shot studio lighting: a warm-white key from high front-left (the only shadow caster, soft; the shadow
+    // falls to the right on the floor), a weak cool fill from the right so that side falls off and shows the form,
+    // and two rim lights from behind that draw the edges against the dark backdrop
+    const key = new THREE.DirectionalLight(0xfff3e6, 2.5);
+    key.position.set(-30, 44, 30);
     key.castShadow = !opts.low;
     key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera;
-    sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 5; sc.far = 120;
+    sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = 120;
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.04;
-    key.shadow.radius = 4;
+    this.key = key;
     this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0x8fd8ff, 0.7);
-    rim.position.set(-30, 20, -30);
-    this.scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xffe6cc, 0.25);
-    fill.position.set(30, 5, -10);
+    const fill = new THREE.DirectionalLight(0xdbe6ff, 0.3);
+    fill.position.set(40, 8, 22);
     this.scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xe4eeff, 1.3);
+    rim.position.set(-14, 28, -44);
+    this.scene.add(rim);
+    const rim2 = new THREE.DirectionalLight(0xffffff, 1.0);
+    rim2.position.set(40, 22, -26);
+    this.scene.add(rim2);
 
     this.makeFloor();
     this.scene.add(this.pcRoot);
     this.base.position.y = FLOOR_Y + 0.06;
     this.scene.add(this.base);
-    this.baseSpin = this.makeBase();
+    this.makeBase();
 
     if (!opts.low) {
       // emitted light only, half resolution: the bloom source
       this.bloomComposer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
       this.bloomComposer.renderToScreen = false;
       this.bloomComposer.addPass(new RenderPass(this.scene, this.camera));
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.5, 0.0);
+      // half the old strength, a tighter radius and a threshold: only real LEDs glow, nothing haloes
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.28, 0.6);
       this.bloomComposer.addPass(this.bloom);
 
       this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
       this.composer.addPass(new RenderPass(this.scene, this.camera));
       if (!opts.hero) {
         this.gtao = new GTAOPass(this.scene, this.camera, 1, 1);
-        this.gtao.blendIntensity = 0.55;
-        this.gtao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 12 });
-        this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 8 });
+        this.gtao.blendIntensity = 0.75;
+        this.gtao.updateGtaoMaterial({ radius: 1.8, distanceExponent: 1.6, thickness: 1, scale: 1, samples: 12 });
+        this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
+        this.hideDuring(this.gtao);
         this.composer.addPass(this.gtao);
+        // error outlines: a thin steady red line around the problem part, only while there is one. Warnings get a
+        // thin amber rim from the material shader instead (rig.ts).
+        this.outlineErr = new SilhouetteOutlinePass(this.scene, this.camera, ISSUE_RED, 1.5);
+        this.composer.addPass(this.outlineErr);
       }
       const mix = new ShaderPass(
         new THREE.ShaderMaterial({
@@ -183,22 +205,25 @@ export class Stage {
   }
 
   private makeFloor(): void {
-    const geo = new THREE.PlaneGeometry(1200, 1200);
+    const geo = new THREE.PlaneGeometry(600, 600);
     geo.rotateX(-Math.PI / 2);
+    // a faint grid that fades into the backdrop well before the horizon (transparent, so the backdrop shows)
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uBase: { value: new THREE.Color(0x14171d) }, uLine: { value: new THREE.Color(0x2a2f38) }, uFog: { value: new THREE.Color(BG) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uBase: { value: new THREE.Color(0x0f1012) }, uLine: { value: new THREE.Color(0x18191c) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
       vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform vec3 uFog; uniform float uEmissiveOnly;
+      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform float uEmissiveOnly;
         float grid(vec2 p, float s, float w){ vec2 g = abs(fract(p/s - 0.5) - 0.5) * s; vec2 fw = fwidth(p) * 1.2; vec2 l = 1.0 - smoothstep(vec2(w), vec2(w) + fw, g); return max(l.x, l.y); }
         void main(){
           float d = length(vW.xz);
-          float major = grid(vW.xz, 25.0, 0.16);
-          float minor = grid(vW.xz, 5.0, 0.05) * 0.4;
-          vec3 c = mix(uBase, uLine, max(major, minor));
-          c *= mix(1.0, 0.5, smoothstep(50.0, 320.0, d));
-          c += vec3(0.02, 0.05, 0.05) * (1.0 - smoothstep(0.0, 34.0, d));
-          c = mix(c, uFog, smoothstep(180.0, 480.0, d));
-          gl_FragColor = vec4(c * (1.0 - uEmissiveOnly), 1.0);
+          float major = grid(vW.xz, 20.0, 0.06);
+          float minor = grid(vW.xz, 5.0, 0.03) * 0.3;
+          float lines = max(major, minor) * (1.0 - smoothstep(18.0, 70.0, d));
+          vec3 c = mix(uBase, uLine, lines);
+          float a = 1.0 - smoothstep(60.0, 190.0, d);
+          if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, a); return; }
+          gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
         }`,
     });
@@ -206,7 +231,8 @@ export class Stage {
     floor.position.y = FLOOR_Y;
     floor.userData.noPick = true;
     this.scene.add(floor);
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(140, 140).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.5 }));
+    floor.renderOrder = -1;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(140, 140).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.42 }));
     sh.position.y = FLOOR_Y + 0.01;
     sh.receiveShadow = true;
     sh.userData.noPick = true;
@@ -216,8 +242,8 @@ export class Stage {
     c.width = c.height = 128;
     const g = c.getContext("2d")!;
     const grad = g.createRadialGradient(64, 64, 8, 64, 64, 64);
-    grad.addColorStop(0, "rgba(0,0,0,0.75)");
-    grad.addColorStop(0.55, "rgba(0,0,0,0.35)");
+    grad.addColorStop(0, "rgba(0,0,0,0.6)");
+    grad.addColorStop(0.5, "rgba(0,0,0,0.28)");
     grad.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 128, 128);
@@ -239,58 +265,28 @@ export class Stage {
     this.contact.visible = visible;
   }
 
-  /** HoloBase: faint light pool, three thin rings, a slow dashed ring. */
-  private makeBase(): THREE.Object3D {
-    const ringMat = (col: THREE.Color, alpha: number, dashes = 0) => {
-      const m = new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: { uCol: { value: col }, uA: { value: alpha }, uLevel: { value: 1 }, uDash: { value: dashes } },
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-        fragmentShader: `varying vec2 vUv; uniform vec3 uCol; uniform float uA; uniform float uLevel; uniform float uDash;
-          void main(){ float edge = sin(vUv.y * 3.14159); float a = uA * uLevel * (0.35 + 0.65 * edge);
-            if (uDash > 0.0) { float f = fract(vUv.x * uDash); a *= step(0.45, f); }
-            gl_FragColor = vec4(uCol * a * 2.4, 1.0); }`,
-      });
-      this.baseMats.push(m);
-      return m;
-    };
-    const ring = (r: number, w: number, col: THREE.Color, a: number, dashes = 0) => {
-      const g = new THREE.RingGeometry(r - w / 2, r + w / 2, 128, 1);
-      const pos = g.attributes.position;
-      const uv = g.attributes.uv;
-      for (let i = 0; i < pos.count; i++) {
-        const x = pos.getX(i), y = pos.getY(i);
-        uv.setXY(i, Math.atan2(y, x) / (Math.PI * 2) + 0.5, (Math.sqrt(x * x + y * y) - (r - w / 2)) / w);
-      }
-      g.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, ringMat(col, a, dashes));
-      m.userData.noPick = true;
-      m.renderOrder = 1;
-      return m;
-    };
-    const pool = new THREE.Mesh(
-      new THREE.CircleGeometry(15, 64).rotateX(-Math.PI / 2),
-      new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: { uLevel: { value: 1 } },
-        vertexShader: `varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-        fragmentShader: `varying vec2 vP; uniform float uLevel; void main(){ float d = length(vP)/15.0; float a = (1.0 - smoothstep(0.5, 1.0, d)) * 0.09 * uLevel; gl_FragColor = vec4(vec3(0.45,0.95,0.9)*a, 1.0); }`,
-      })
-    );
-    this.baseMats.push(pool.material as THREE.ShaderMaterial);
-    pool.userData.noPick = true;
-    this.base.add(pool);
-    this.base.add(ring(14.2, 0.45, BASE_RGB, 0.8));
-    this.base.add(ring(15.6, 0.26, BASE_RGB_SOFT, 0.42));
-    this.base.add(ring(12.4, 0.2, BASE_RGB_SOFT, 0.32));
-    const spin = new THREE.Group();
-    spin.add(ring(17, 0.3, BASE_RGB_SOFT, 0.5, 48));
-    this.base.add(spin);
-    return spin;
+  /** The stand: one thin, dim ring under the PC (no pool, no spinning dashes, no pulse; never blooms). */
+  private makeBase(): void {
+    // a band of geometry with the line drawn in the shader, anti-aliased to ~1.2 px at any distance
+    const r = 14.6, w = 1.2;
+    const g = new THREE.RingGeometry(r - w / 2, r + w / 2, 192, 1);
+    g.rotateX(-Math.PI / 2);
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { uCol: { value: BASE_RING }, uLevel: { value: 1 }, uEmissiveOnly: globalUniforms.uEmissiveOnly, uR: { value: r } },
+      vertexShader: `varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `varying vec2 vP; uniform vec3 uCol; uniform float uLevel; uniform float uEmissiveOnly; uniform float uR;
+        void main(){ if (uEmissiveOnly > 0.5) discard;
+          float d = abs(length(vP) - uR); float px = fwidth(length(vP));
+          float a = 1.0 - smoothstep(px * 0.6, px * 1.8, d);
+          gl_FragColor = vec4(uCol, a * 0.16 * uLevel); }`,
+    });
+    this.baseMats.push(m);
+    const ring = new THREE.Mesh(g, m);
+    ring.userData.noPick = true;
+    ring.renderOrder = 1;
+    this.base.add(ring);
   }
 
   setBaseLevel(level: number): void {
@@ -302,8 +298,52 @@ export class Stage {
   }
 
   update(dt: number): void {
-    this.baseSpin.rotation.y += dt * ((Math.PI * 2) / 40);
     this.controls.update(dt);
+  }
+
+  /** Re-render the shadow map on the next frame (call while parts move). */
+  requestShadow(): void {
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  /** True when error outlines are drawn (post-processing on); otherwise the rig gives error parts a red rim instead. */
+  get hasOutlines(): boolean {
+    return !!this.outlineErr;
+  }
+
+  /** Parts currently outlined (tests). */
+  get outlinedCount(): number {
+    return this.outlineErr?.count ?? 0;
+  }
+
+  /** A thin red outline around the parts with an error. An empty list turns the pass off (no cost). */
+  setOutlined(errors: THREE.Object3D[]): void {
+    this.outlineErr?.setSelected(errors);
+  }
+
+  /** Rebuilt parts have new meshes: put them on the outline layer too. */
+  refreshOutline(): void {
+    this.outlineErr?.refresh();
+  }
+
+  /** Leave passHidden objects out of a pass that renders the scene itself (AO normals, outline masks). */
+  private hideDuring(pass: { render: (...a: never[]) => void }): void {
+    const orig = pass.render.bind(pass) as (...a: unknown[]) => void;
+    (pass as unknown as { render: (...a: unknown[]) => void }).render = (...a: unknown[]) => {
+      const shown = [...this.passHidden].filter((o) => o.visible);
+      for (const o of shown) o.visible = false;
+      orig(...a);
+      for (const o of shown) o.visible = true;
+    };
+  }
+
+  /** Desktop with a capable GPU: sharper shadows and texture filtering (the HQ texture set is applied by the rig). */
+  upgradeQuality(): void {
+    if (this.low) return;
+    this.key.shadow.mapSize.set(4096, 4096);
+    this.key.shadow.map?.dispose();
+    this.key.shadow.map = null;
+    this.requestShadow();
   }
 
   private black = new THREE.Color(0);
@@ -313,14 +353,15 @@ export class Stage {
       return;
     }
     if (this.bloomComposer) {
-      const bg = this.scene.background, fog = this.scene.fog;
+      const bg = this.scene.background;
+      const shown = [...this.passHidden].filter((o) => o.visible);
+      for (const o of shown) o.visible = false;
       this.scene.background = this.black;
-      this.scene.fog = null;
       globalUniforms.uEmissiveOnly.value = 1;
       this.bloomComposer.render();
       globalUniforms.uEmissiveOnly.value = 0;
       this.scene.background = bg;
-      this.scene.fog = fog;
+      for (const o of shown) o.visible = true;
     }
     this.composer.render();
   }
@@ -348,16 +389,9 @@ export class Stage {
       return;
     }
     // with post-processing the scene is drawn into half-float targets (a different program variant than the screen),
-    // once with fog (main pass) and once without (emissive-only bloom pass): warm both
     const sceneRt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     r.setRenderTarget(sceneRt);
     await r.compileAsync(this.scene, this.camera);
-    const fog = this.scene.fog;
-    this.scene.fog = null;
-    globalUniforms.uEmissiveOnly.value = 1;
-    await r.compileAsync(this.scene, this.camera);
-    globalUniforms.uEmissiveOnly.value = 0;
-    this.scene.fog = fog;
     r.setRenderTarget(null);
     sceneRt.dispose();
     const mats = new Set<THREE.Material>();
@@ -447,4 +481,21 @@ export class Stage {
     this.ro.disconnect();
     this.renderer.dispose();
   }
+}
+
+/** Graphite studio backdrop: a soft, slightly lighter centre falling off to near-black edges. */
+function backdrop(): THREE.Texture {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext("2d")!;
+  const grad = g.createRadialGradient(128, 112, 10, 128, 128, 190);
+  grad.addColorStop(0, "#1a1a1c");
+  grad.addColorStop(0.55, "#0f0f11");
+  grad.addColorStop(1, "#070708");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

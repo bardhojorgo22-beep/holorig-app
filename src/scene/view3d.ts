@@ -9,7 +9,7 @@ import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
-import { globalUniforms } from "./materials";
+import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 
 export interface View3DOptions {
   host: HTMLElement;
@@ -41,11 +41,15 @@ export class View3D {
   private down: { x: number; y: number; t: number } | null = null;
   private introT = -1;
   private v = new THREE.Vector3();
+  /** prefers-reduced-motion: no intro sweep, explode / swaps / camera moves cut to the end, no auto-rotate, fans still. */
+  readonly reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
     this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_512.hdr` });
     this.rig = new PcRig(this.stage);
+    this.rig.reducedMotion = this.reducedMotion;
+    if (this.reducedMotion) this.stage.controls.autoRotate = false;
     if (opts.showFps) {
       this.fpsEl = document.createElement("div");
       this.fpsEl.className = "fps";
@@ -60,7 +64,14 @@ export class View3D {
 
   async load(rb: ResolvedBuild): Promise<void> {
     // startup runs in short steps that yield to the browser in between, so the page stays responsive
-    await Promise.all([this.rig.load(this.opts.base, this.opts.onProgress), this.stage.envReady]);
+    // desktops with a capable GPU: the HQ texture set (its own chunk; built before the parts so nothing recompiles)
+    const hq = import("./hq").then(async (m) => {
+      if (!m.wantsHq(this.stage.renderer, this.opts.low)) return;
+      await nextTask();
+      setHq(m.makeHqSet(this.stage.renderer));
+      this.stage.upgradeQuality();
+    });
+    await Promise.all([this.rig.load(this.opts.base, this.opts.onProgress), this.stage.envReady, hq]);
     await nextTask();
     this.rig.init(rb);
     this.stage.frame(this.opts.hero ? 25 : 27);
@@ -69,8 +80,9 @@ export class View3D {
     globalUniforms.uClipY.value = -1e4;
     await this.stage.warmUp();
     await nextTask();
-    this.introT = 0;
-    this.stage.setBaseLevel(0);
+    this.introT = this.reducedMotion ? -1 : 0;
+    if (this.reducedMotion) globalUniforms.uClipY.value = 1e4;
+    this.stage.setBaseLevel(this.reducedMotion ? 1 : 0);
     this.bindPointer();
     // pause rendering when the canvas is off screen or the tab is hidden
     new IntersectionObserver((e) => (this.visible = e[0]?.isIntersecting ?? true)).observe(this.opts.host);
@@ -245,7 +257,7 @@ export class View3D {
       toT = View3D.HOME.clone().lerp(p, cat === "case" ? 0.2 : 0.72);
       toD = Math.max(c.minDistance + 4, Math.min(dist, cat === "case" ? 70 : 48));
     }
-    this.camTween = { t: 0, dur: 0.7, fromT: c.target.clone(), toT, fromD: dist, toD };
+    this.camTween = { t: 0, dur: this.reducedMotion ? 0.001 : 0.6, fromT: c.target.clone(), toT, fromD: dist, toD };
   }
 
   private stepCamera(dt: number): void {
@@ -260,6 +272,13 @@ export class View3D {
     this.stage.camera.position.copy(c.target).addScaledVector(dir, tw.fromD + (tw.toD - tw.fromD) * e);
     if (x >= 1) this.camTween = null;
   }
+
+  /** RGB lighting: off, subtle (one soft colour; the default) or full (the animated rainbow). */
+  setRgb(mode: RgbMode): void {
+    this.rgb = mode;
+    setRgbMode(mode);
+  }
+  rgb: RgbMode = "subtle";
 
   toggleExplode(): boolean {
     const to = this.rig.isExploded() ? 0 : 1;

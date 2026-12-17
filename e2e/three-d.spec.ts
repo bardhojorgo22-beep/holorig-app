@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 type Scenario = { code: string; build: import("../src/logic/types").Build };
 const scenarios: Scenario[] = JSON.parse(readFileSync(new URL("./scenarios.json", import.meta.url), "utf8"));
 
-type Hook = { holorig: { view: { settled(): boolean; stage: { quality: string; low: boolean }; rig: { explodeAmount(): number } } } };
+type Hook = { holorig: { view: { settled(): boolean; rgb: string; stage: { quality: string; low: boolean; outlinedCount: number }; rig: { explodeAmount(): number } } } };
 
 test("full-quality 3D starts, explodes with labels, and swaps parts", async ({ page }) => {
   test.slow();
@@ -30,6 +30,33 @@ test("full-quality 3D starts, explodes with labels, and swaps parts", async ({ p
   await setBuild(page, s.build);
   await page.waitForFunction(() => (window as unknown as Hook).holorig.view.settled(), null, { timeout: 60_000 });
   await expect(page.locator("#status-pill")).toContainText(/problem/i);
+  // the problem part gets a thin outline (not a glow over the build); fixing it clears the outline
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.stage.outlinedCount)).toBeGreaterThan(0);
+  for (let i = 0; i < 4 && (await page.locator("#issues .issue.error").count()); i++) await page.locator("#issues .issue.error .fix-btn").first().click();
+  await expect(page.locator("#issues .issue.error")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => (window as unknown as Hook).holorig.view.stage.outlinedCount)).toBe(0);
+});
+
+test("RGB lighting: Subtle by default; Off and Full switch the 3D and are remembered", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p", "q=high");
+  const seg = page.locator("#rgb-mode");
+  await expect(seg.locator('[aria-checked="true"]')).toHaveText("Subtle");
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.rgb)).toBe("subtle");
+  await seg.getByRole("radio", { name: "Full" }).click();
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.rgb)).toBe("full");
+  await seg.getByRole("radio", { name: "Off" }).click();
+  await openBuilder(page, "#preset=1440p", "q=high");
+  await expect(page.locator('#rgb-mode [aria-checked="true"]')).toHaveText("Off");
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.rgb)).toBe("off");
+});
+
+test("prefers-reduced-motion: explode and assemble cut straight to the end", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openBuilder(page, "#preset=1440p", "q=high");
+  await page.locator("#explode").click();
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.rig.explodeAmount())).toBe(1);
+  await page.locator("#explode").click();
+  expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.rig.explodeAmount())).toBe(0);
 });
 
 test("?low=1 runs the light renderer", async ({ page }) => {

@@ -118,10 +118,9 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
 .brand .mark {
   width: 32px; height: 32px; border-radius: 10px; flex: none; position: relative;
   background: conic-gradient(from 0deg, #5eead4, #60a5fa, #a78bfa, #f472b6, #fbbf24, #5eead4);
-  box-shadow: 0 0 18px rgba(94, 234, 212, 0.4); animation: spin 9s linear infinite;
+
 }
 .brand .mark::after { content: ""; position: absolute; inset: 7px; border-radius: 6px; background: #0d111a; }
-@keyframes spin { to { transform: rotate(360deg); } }
 .site-nav { display: flex; gap: 4px; margin-left: 8px; }
 .site-nav a { color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 550; font-size: 15.5px; }
 .site-nav a:hover { color: var(--text); background: var(--glass-hi); }
@@ -140,9 +139,9 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn.primary {
   border-color: transparent; color: #031a17; font-weight: 700;
-  background: linear-gradient(135deg, #5eead4, #60a5fa 60%, #a78bfa); box-shadow: 0 6px 24px rgba(94, 234, 212, 0.3);
+  background: linear-gradient(135deg, #5eead4, #60a5fa 60%, #a78bfa); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
-.btn.primary:hover { color: #031a17; box-shadow: 0 8px 32px rgba(94, 234, 212, 0.45); }
+.btn.primary:hover { color: #031a17; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
 .btn.big { padding: 15px 26px; font-size: 18px; border-radius: 14px; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
 .btn.ghost:hover { color: var(--text); background: var(--glass-hi); }

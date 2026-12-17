@@ -11,7 +11,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { Geo } from "./geo";
-import { PartUniforms, ThemeUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
+import { PartUniforms, ThemeUniforms, applyFinish, globalUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
 
 export type PartKind = "PCCase" | "CaseSidePanel" | "Motherboard" | "CPU" | "CPUCooler" | "RAM" | "GPU" | "PSU" | "Storage";
 export type ModelKey = PartKind | "Fan";
@@ -124,6 +124,9 @@ export interface CaseRig {
   floorGlow: THREE.Mesh;
   topBase: THREE.Vector3;
   frontBase: THREE.Vector3;
+  /** Tempered-glass side panel facing the viewer: slides off and fades as the PC explodes. */
+  glass: THREE.Mesh;
+  glassBase: THREE.Vector3;
 }
 
 export class PartFactory {
@@ -167,7 +170,8 @@ export class PartFactory {
       map.repeat.set(perf, perf);
       map.needsUpdate = true;
     }
-    const m = solidMaterial(u, 0xffffff, rough, key === "CaseMetal" ? 0.5 : 0, { map });
+    // satin powder coat (the case) or brushed steel (brackets)
+    const m = solidMaterial(u, 0xffffff, key === "CaseMetal" ? rough : Math.max(rough, 0.58), key === "CaseMetal" ? 0.55 : 0.04, { map });
     const c = PALETTE[key][level === "hi" ? 1 : 0];
     m.color.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
     return m;
@@ -263,12 +267,29 @@ export class PartFactory {
       const m = src.clone();
       const rainbow = !!src.emissiveMap && RAINBOW_MATERIALS.test(src.name);
       if (model === kind) m.color.multiplyScalar(spec.colMul || 1);
-      if (spec.matte) {
-        m.metalness = 0.35;
-        m.roughness = 1;
+      // finishes: satin powder-coat case and PSU, a brushed CPU lid and heatsink, matte PCBs and labels; parts
+      // whose model carries its own metal / roughness maps (GPU, board, fans, memory) keep them
+      if (kind === "PCCase" && model === "PCCase") {
+        m.metalness = 0.04;
+        m.roughness = 0.6;
+        applyFinish(m, "powder", 3);
+      } else if (spec.matte) {
+        m.metalness = 0.12;
+        m.roughness = 0.68;
+        applyFinish(m, "powder", 3);
+      } else if (kind === "CPU") {
+        const lid = src.name === "CPU.000";
+        m.metalness = lid ? 0.9 : 0;
+        m.roughness = lid ? 0.32 : 0.78;
+        if (lid) applyFinish(m, "brushed", 2);
+      } else if (kind === "CPUCooler" && model === "CPUCooler") {
+        applyFinish(m, "brushed", 3);
+      } else if (kind === "Storage") {
+        m.metalness = 0.05;
+        m.roughness = 0.72;
       } else if (!m.metalnessMap) {
-        m.metalness = 0.35;
-        m.roughness = 0.5;
+        m.metalness = 0.2;
+        m.roughness = 0.55;
       }
       // solid, never see-through: imported meshes include thin shells and cards
       m.transparent = false;
@@ -464,6 +485,18 @@ export class PartFactory {
     const floorGlow = makeFloorGlow(-w + 1, w + 1, -d + 1, d + 2.2, -h + 0.03, 4.5);
     root.add(floorGlow);
 
+    // tempered glass on the viewer's side: dark tint, glossy, reflections only (kept out of bloom, AO and outlines)
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0x0b0e12, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.14, envMapIntensity: 2.6, depthWrite: false });
+    glassMat.userData.glass = true;
+    patchMaterial(glassMat, { part: u });
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(W - 2.6 * sx, H - 1.6 * sy), glassMat);
+    const glassBase = new THREE.Vector3(-0.6 * sx, -0.1 * sy, d + 0.06);
+    glass.position.copy(glassBase);
+    glass.name = "Case_Glass";
+    glass.renderOrder = 3;
+    glass.userData.noPick = true;
+    root.add(glass);
+
     const top = new Geo();
     const tt = 0.95, ov = 0.6, bv = 0.14;
     const tx0 = -w - 0.1, tx1 = w + ov, tz0 = -d - 0.1, tz1 = d + 0.1, rim = 1.0;
@@ -520,7 +553,7 @@ export class PartFactory {
     const cables = cab.build("Theme_Cables");
     root.add(cables);
 
-    return { top: topSo, front: frontSo, cables, floorGlow, topBase, frontBase };
+    return { top: topSo, front: frontSo, cables, floorGlow, topBase, frontBase, glass, glassBase };
   }
 
   /** CaseExtras.updateCasePanels: lid lifts + tilts, front panel slides + swings, cables hide. */
@@ -537,6 +570,11 @@ export class PartFactory {
     c.front.position.copy(c.frontBase).add(new THREE.Vector3(4 * a, 0, 0));
     c.front.rotation.set(0, -30 * d2r * a, 0);
     c.cables.visible = amount < 0.03;
+    // the glass comes off first: slides toward the viewer and fades, gone before the parts pass through it
+    const g = Math.max(0, Math.min(1, amount / 0.3));
+    c.glass.position.copy(c.glassBase).add(new THREE.Vector3(0, 0, 6 * (1 - Math.pow(1 - g, 3))));
+    (c.glass.material as THREE.MeshStandardMaterial).opacity = 0.14 * (1 - g);
+    c.glass.visible = g < 0.999;
   }
 
   setFloorGlowTime(t: number): void {
@@ -590,13 +628,19 @@ function makeFloorGlow(x0: number, x1: number, z0: number, z1: number, y: number
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    uniforms: { uTime: { value: 0 }, uHalf: { value: new THREE.Vector2((x1 - x0) / 2, (z1 - z0) / 2) }, uSpread: { value: spread }, uLevel: { value: 1 } },
+    uniforms: {
+      uTime: { value: 0 }, uHalf: { value: new THREE.Vector2((x1 - x0) / 2, (z1 - z0) / 2) }, uSpread: { value: spread }, uLevel: { value: 1 },
+      uRgb: globalUniforms.uRgb, uRgbRainbow: globalUniforms.uRgbRainbow, uEmissiveOnly: globalUniforms.uEmissiveOnly,
+    },
     vertexShader: `varying vec2 vP; varying vec3 vW;
       void main(){ vP = position.xz - vec2(${cx}, ${cz}); vW = (modelMatrix*vec4(position,1.0)).xyz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);} `,
+    // only in the full RGB mode, faint, and never in the bloom pass
     fragmentShader: `varying vec2 vP; varying vec3 vW; uniform float uTime; uniform vec2 uHalf; uniform float uSpread; uniform float uLevel;
+      uniform float uRgb; uniform float uRgbRainbow; uniform float uEmissiveOnly;
       vec3 hue(float h){ vec3 k = clamp(abs(fract(h+vec3(0.0,2.0/3.0,1.0/3.0))*6.0-3.0)-1.0,0.0,1.0); return k*k*(3.0-2.0*k); }
-      void main(){ vec2 q = max(abs(vP) - uHalf, 0.0); float dd = length(q) / uSpread;
-        float a = (1.0 - smoothstep(0.0, 1.0, dd)) * 0.3 * uLevel;
+      void main(){ if (uEmissiveOnly > 0.5 || uRgbRainbow < 0.5) discard;
+        vec2 q = max(abs(vP) - uHalf, 0.0); float dd = length(q) / uSpread;
+        float a = (1.0 - smoothstep(0.0, 1.0, dd)) * 0.12 * uRgb * uLevel;
         gl_FragColor = vec4(hue(1.07 + uTime*0.08 + vW.x*0.022) * a, 1.0); }`,
   });
   const m = new THREE.Mesh(geo, mat);

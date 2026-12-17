@@ -146,3 +146,12 @@ Each entry: what I decided and why. Change any of these freely.
 49. **4K uses the RTX 5090 Founders Edition**: at $1,999.99 it costs less than every RTX 5080 in stock today.
 50. **The wizard trades RAM size before giving up**, and only to 16 GB when no 32 GB build fits (editing never below
     32 GB). A lower first working budget beats "nothing fits", and the note says what we gave up.
+51. **AgX tone mapping, exposure 1.45.** ACES crushed the white case's shading and shifted the GPU's reds; Neutral looked flat.
+52. **Swaps slide and scale; they never fade.** Turning `transparent` on mid-swap switches three.js to another
+    shader program, so the swap would stall on a compile the first time.
+53. **Errors get an outline; warnings get a rim.** Each extra outline pass cost frames on the Iris Xe. Errors get
+    the custom mask-and-edge line (`outline.ts`, a few draw calls). Warnings, which are less urgent, use the
+    material's thin amber rim, which costs nothing.
+54. **The HQ textures are procedural (generated at load), not downloaded.** That adds no bytes and no licensing
+    questions, and they only load on desktops with a real GPU.
+55. **RGB defaults to Subtle (one soft colour).** Full rainbow is one click away and is remembered.

@@ -44,7 +44,7 @@ async function open(path, { viewport, mobile = false, dpr = 1, theme = "dark", w
   page.on("console", (m) => m.type() === "error" && errors.push(`${path}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${path}: ${e.message}`));
   // full 3D quality on desktop (software GL would trip the watchdog); phones use the automatic setting
-  const url = mobile ? path : path.replace(/^([^?#]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + "&q=high" : "?q=high"));
+  const url = mobile ? path : path.replace(/^([^?#]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + "&q=high&hq=1" : "?q=high&hq=1"));
   await page.goto(BASE + url);
   await page.waitForLoadState("load");
   if (/^\/(builder\/)?(\?|#|$)/.test(path)) await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90_000 });

@@ -30,6 +30,10 @@ const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") === "1" };
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
 let sffMode = localStorage.getItem("holorig.sff") === "1";
+type Rgb = "off" | "subtle" | "full";
+let rgbMode: Rgb = (() => {
+  try { const v = localStorage.getItem("holorig.rgb"); return v === "off" || v === "full" ? v : "subtle"; } catch { return "subtle"; }
+})();
 export const SFF_MAX_LITRES = 20;
 let build: Build = initialBuild();
 let ev: Evaluation = evaluate(build, cat, evalOpts);
@@ -208,9 +212,29 @@ function removePart(c: Category, slot?: number): void {
 }
 
 // ------------------------------------------------------------------ issues
-function fixLabel(c: Category, p: Part): string {
+/**
+ * One-click fix button: the full name (wraps to two lines, never cut to look like its neighbour), the key specs
+ * that tell similar parts apart (memory: type, kit, speed, CL), and the price.
+ */
+function fixSpecs(c: Category, p: Part): string[] {
+  const chips = specChips(p).slice(0, 3).map((x) => x.text);
+  if (c === "ram") {
+    const cl = (p as Part<"ram">).specs.cas_latency;
+    if (cl) chips.push(`CL${cl}`);
+  }
+  return chips;
+}
+
+/** Words in each name that its look-alikes (same spec line) don't have, e.g. "White" vs "Black". */
+function nameDifferences(names: string[]): string[] {
+  const words = names.map((n) => n.replace(/[(),]/g, " ").split(/\s+/).filter(Boolean));
+  return words.map((w, i) => w.filter((t) => words.every((o, j) => j === i || !o.includes(t))).slice(0, 3).join(" "));
+}
+
+function fixLabel(c: Category, p: Part, extra = ""): string {
   const v = shownPrice(p);
-  return `<span class="n">${esc(partName(p))}</span>${v !== null ? `<span class="p">${formatMoney(v)}</span>` : ""}`;
+  const line = [...fixSpecs(c, p), ...(extra ? [extra] : [])].join(" · ");
+  return `<span class="fx"><span class="n">${esc(partName(p))}</span><span class="s">${esc(line)}</span></span>${v !== null ? `<span class="p">${formatMoney(v)}</span>` : ""}`;
 }
 
 function issueEl(i: Issue, withFixes = true): HTMLElement {
@@ -224,9 +248,17 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
     const fixes = suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly: !showUnpriced });
     if (fixes.length) {
       const f = el("div", "fixes", `<div class="lbl">Fix it: one click</div>`);
-      for (const s of fixes) {
-        const p = cat.get(s.partId)!;
-        const b = el("button", "fix-btn", `${icon(s.category)}${fixLabel(s.category, p)}`);
+      // fixes whose spec lines match also show what sets them apart (the names may be cut at two lines)
+      const parts = fixes.map((s) => cat.get(s.partId)!);
+      const lines = fixes.map((s, k) => fixSpecs(s.category, parts[k]).join("|"));
+      const extras = fixes.map((_, k) => {
+        const twins = lines.map((l, j) => (l === lines[k] ? j : -1)).filter((j) => j >= 0);
+        if (twins.length < 2) return "";
+        return nameDifferences(twins.map((j) => partName(parts[j])))[twins.indexOf(k)];
+      });
+      for (const [k, s] of fixes.entries()) {
+        const p = parts[k];
+        const b = el("button", "fix-btn", `${icon(s.category)}${fixLabel(s.category, p, extras[k])}`);
         b.title = `Swap in ${partName(p)}`;
         b.addEventListener("click", () => {
           const slot = s.category === "storage" ? Math.max(0, build.storage.length - 1) : 0;
@@ -842,6 +874,25 @@ function bindChrome(): void {
     sfx(on ? "ExplodeWhoosh" : "SnapClick");
   });
   $("#reset-view").addEventListener("click", () => view?.resetView());
+  // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
+  const rgbSeg = $("#rgb-mode");
+  const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
+  showRgb();
+  rgbSeg.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-rgb]");
+    if (!b) return;
+    rgbMode = b.dataset.rgb as Rgb;
+    try { localStorage.setItem("holorig.rgb", rgbMode); } catch { /* ignore */ }
+    showRgb();
+    view?.setRgb(rgbMode);
+  });
+  rgbSeg.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const modes: Rgb[] = ["off", "subtle", "full"];
+    const i = (modes.indexOf(rgbMode) + (e.key === "ArrowRight" ? 1 : 2)) % 3;
+    rgbSeg.querySelector<HTMLButtonElement>(`[data-rgb="${modes[i]}"]`)!.click();
+    rgbSeg.querySelector<HTMLButtonElement>(`[data-rgb="${modes[i]}"]`)!.focus();
+  });
   const low = $<HTMLAnchorElement>("#low-toggle");
   low.textContent = LOW ? "Full graphics" : "Low graphics";
   low.href = LOW ? location.pathname + location.hash : `${location.pathname}?low=1${location.hash}`;
@@ -884,6 +935,7 @@ async function boot3d(): Promise<void> {
       onLabels: updateLabels,
     });
     view.setRadiatorMount(ev.radiator?.mount ?? null);
+    view.setRgb(rgbMode);
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);
     sk.classList.add("done");

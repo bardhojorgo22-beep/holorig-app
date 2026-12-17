@@ -1,14 +1,15 @@
 /**
  * PcRig: the 3D build. Owns one visual per part kind, keeps it in step with the build (rebuilding only
- * what changed, with a snap-in pop), runs the explode animation (Lens stagger + overshoot), the issue
- * glow (red errors / amber warnings, pulsing), hover + selection tint, picking, and label anchors.
+ * what changed: the old part slides out along its install direction, the new one settles in, one soft
+ * highlight), runs the staggered explode, the issue outlines (red errors / amber warnings, steady, no pulse),
+ * hover + selection rims, picking, and label anchors. `reducedMotion` turns every animation into a cut.
  */
 import * as THREE from "three";
 import type { ResolvedBuild } from "../logic/catalog";
 import { PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
 import type { Category, RadPosition } from "../logic/types";
 import { computeLooks, PartLook, CASE_SIZE, BOARD_SIZE, caseClass, boardClass } from "./visualSpec";
-import { boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
+import { boardOffset, coolerHeadroom, easeOut, installDir, partLocalAt, staggerProgress } from "./layout";
 import { globalUniforms } from "./materials";
 import type { Stage } from "./stage";
 
@@ -23,19 +24,20 @@ export const CATEGORY_OF: Record<PartKind, Category> = {
   Storage: "storage", PSU: "psu", PCCase: "case", CaseSidePanel: "case",
 };
 
-const RED = new THREE.Color(1.0, 0.16, 0.22);
-const AMBER = new THREE.Color(1.0, 0.62, 0.12);
-const CYAN = new THREE.Color(0.3, 0.95, 0.85);
+import { ISSUE_AMBER as AMBER, ISSUE_RED as RED } from "./stage";
+const SELECT = new THREE.Color(0.75, 0.92, 1.0);
+const HIGHLIGHT = new THREE.Color(1, 1, 1);
 
-export const EXPLODE_SECONDS = 1.4;
+/** Whole explode, outer parts first; each part moves for ~40 % of it with an ease-out. */
+export const EXPLODE_SECONDS = 1.1;
 
 interface Pop { t: number; dur: number }
-/** Swap animation (seconds / cm): the old part lifts out and shrinks away, then the new one drops in and snaps. */
-const LIFT_OUT = 0.24;
-const DROP_DELAY = 0.16;
-const DROP_FALL = 0.26;
-const DROP_SETTLE = 0.28;
-const DROP_H = 7;
+/** Swap (seconds / cm): the old part slides out along its install direction and fades; the new one slides in and settles. */
+const SWAP_OUT = 0.26;
+const SWAP_IN_DELAY = 0.1;
+const SWAP_IN = 0.34;
+const SWAP_GLOW = 0.6;
+const SWAP_DIST = 3;
 
 export class PcRig {
   readonly factory = new PartFactory();
@@ -48,7 +50,9 @@ export class PcRig {
   private caseScale: [number, number, number] = [1, 1, 1];
   private board: [number, number, number] = [0, 0, 0];
   private pops = new Map<PartKind, Pop>();
-  private leaving: { g: THREE.Group; t: number; y0: number }[] = [];
+  private leaving: { g: THREE.Group; t: number; p0: THREE.Vector3; dir: THREE.Vector3 }[] = [];
+  /** prefers-reduced-motion: explode, swaps and fans cut straight to the end state. */
+  reducedMotion = false;
   private glow = new Map<PartKind, "error" | "warning">();
   private visible = new Set<PartKind>(KINDS);
   /** Where the compatibility engine mounted the AIO radiator (set by the page before sync). */
@@ -57,6 +61,7 @@ export class PcRig {
   selected: PartKind | null = null;
   private time = 0;
   private ray = new THREE.Raycaster();
+  private glass: THREE.Object3D | null = null;
 
   constructor(stage: Stage) {
     this.stage = stage;
@@ -92,6 +97,17 @@ export class PcRig {
     this.applyLayoutInputs(rb);
     this.applyVisibility(rb);
     this.layout();
+    this.trackGlass();
+    this.stage.requestShadow();
+  }
+
+  /** The case's glass panel stays out of the bloom, AO and outline passes (it's rebuilt with the case). */
+  private trackGlass(): void {
+    const g = this.factory.caseRig?.glass ?? null;
+    if (g === this.glass) return;
+    if (this.glass) this.stage.passHidden.delete(this.glass);
+    if (g) this.stage.passHidden.add(g);
+    this.glass = g;
   }
 
   /** Bring the 3D build in line with `rb`. Returns the part kinds that were rebuilt (they pop). */
@@ -107,7 +123,8 @@ export class PcRig {
         // the old part keeps its place in the slot and lifts out
         old.position.copy(pv.pop.position);
         pv.slot.add(old);
-        this.leaving.push({ g: old, t: 0, y0: old.position.y });
+        if (this.reducedMotion) disposeVisual(old);
+        else this.leaving.push({ g: old, t: 0, p0: old.position.clone(), dir: new THREE.Vector3(...installDir(k)) });
       }
       this.looks.set(k, l.key);
       changed.push(k);
@@ -116,6 +133,9 @@ export class PcRig {
     this.applyVisibility(rb);
     if (animate) for (const k of changed) this.pop(k);
     this.layout();
+    this.trackGlass();
+    this.stage.refreshOutline();
+    this.stage.requestShadow();
     return changed;
   }
 
@@ -126,7 +146,8 @@ export class PcRig {
   }
 
   pop(kind: PartKind): void {
-    this.pops.set(kind, { t: 0, dur: DROP_DELAY + DROP_FALL + DROP_SETTLE });
+    if (this.reducedMotion) return;
+    this.pops.set(kind, { t: 0, dur: SWAP_IN_DELAY + SWAP_IN + SWAP_GLOW });
   }
 
   private applyLayoutInputs(rb: ResolvedBuild): void {
@@ -149,6 +170,9 @@ export class PcRig {
 
   setIssues(glow: Map<PartKind, "error" | "warning">): void {
     this.glow = glow;
+    const pick = (sev: "error" | "warning") =>
+      [...glow].filter(([k, g]) => g === sev && this.visible.has(k)).flatMap(([k]) => (this.parts.has(k) ? [this.parts.get(k)!.pop] : []));
+    this.stage.setOutlined(pick("error"));
   }
 
   isExploded(): boolean {
@@ -157,6 +181,14 @@ export class PcRig {
 
   explodeTo(to: number): void {
     this.target = to;
+    if (this.reducedMotion) {
+      this.amount = to;
+      this.tween = null;
+      this.stage.setBaseLevel(1 - 0.6 * to);
+      this.layout();
+      this.stage.requestShadow();
+      return;
+    }
     const dist = Math.abs(to - this.amount);
     this.tween = { from: this.amount, to, t: 0, dur: EXPLODE_SECONDS * Math.max(dist, 0.35) };
   }
@@ -186,67 +218,69 @@ export class PcRig {
     this.time += dt;
     globalUniforms.uTime.value = this.time;
     this.factory.setFloorGlowTime(this.time);
+    let moving = this.leaving.length > 0 || this.pops.size > 0;
     if (this.tween) {
+      // linear overall progress: each part eases out inside its own stagger window (layout.ts)
       const tw = this.tween;
       tw.t = Math.min(tw.dur, tw.t + dt);
-      const x = tw.t / tw.dur;
-      const e = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      this.amount = tw.from + (tw.to - tw.from) * e;
+      this.amount = tw.from + (tw.to - tw.from) * (tw.t / tw.dur);
       if (tw.t >= tw.dur) this.tween = null;
       this.stage.setBaseLevel(1 - 0.6 * this.amount);
+      moving = true;
     }
     this.layout();
-    for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
+    if (!this.reducedMotion) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
 
-    const pulse = 0.5 + 0.5 * Math.sin(this.time * 4.2);
-    // old parts: rise and shrink away (solid the whole time, no fading)
+    // old parts: slide out along the way they're installed, shrinking away (no fade: a transparent variant of
+    // every shader would compile mid-swap)
     for (const l of this.leaving) {
       l.t += dt;
-      const x = Math.min(1, l.t / LIFT_OUT);
-      l.g.position.y = l.y0 + DROP_H * 0.8 * x * x;
-      l.g.scale.setScalar(Math.max(0.001, 1 - x));
+      const x = Math.min(1, l.t / SWAP_OUT);
+      l.g.position.copy(l.p0).addScaledVector(l.dir, SWAP_DIST * x * x);
+      l.g.scale.setScalar(Math.max(0.001, 1 - x * x));
       if (x >= 1) disposeVisual(l.g);
     }
-    this.leaving = this.leaving.filter((l) => l.t < LIFT_OUT);
+    this.leaving = this.leaving.filter((l) => l.t < SWAP_OUT);
 
     for (const [k, pv] of this.parts) {
-      // new part: wait for the old one to clear, drop in (gravity), squash on landing with a cyan flash
-      let s = 1, sy = 1, drop = 0, flash = 0;
+      // new part: waits for the old one to start leaving, slides in along its install direction (ease-out, no
+      // bounce), then one soft white highlight on its edges fades away
+      let off = 0, s = 1, glowA = 0;
       const pp = this.pops.get(k);
       if (pp) {
         pp.t += dt;
-        const t = pp.t - DROP_DELAY;
-        if (t < 0) s = 0.001;
-        else if (t < DROP_FALL) {
-          const x = t / DROP_FALL;
-          drop = DROP_H * (1 - x * x);
-          s = 0.94 + 0.06 * x;
-        } else {
-          const x = Math.min(1, (t - DROP_FALL) / DROP_SETTLE);
-          sy = 1 - 0.08 * Math.sin(x * Math.PI) * (1 - x);
-          s = 1 + 0.03 * Math.sin(x * Math.PI) * (1 - x);
-          flash = 1 - x;
-          if (x >= 1) this.pops.delete(k);
+        const t = pp.t - SWAP_IN_DELAY;
+        const e = easeOut(t / SWAP_IN);
+        off = SWAP_DIST * (1 - e);
+        s = t < 0 ? 0.001 : 0.6 + 0.4 * e;
+        if (t > SWAP_IN * 0.5) glowA = 0.5 * (1 - Math.min(1, (t - SWAP_IN * 0.5) / SWAP_GLOW));
+        if (pp.t >= pp.dur) {
+          this.pops.delete(k);
+          glowA = 0;
         }
       }
-      pv.pop.scale.set(s, s * sy, s);
+      pv.pop.scale.setScalar(s);
       const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
       const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
-      const next = cur + (lift - cur) * Math.min(1, dt * 12);
+      const next = this.reducedMotion ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
+      if (Math.abs(next - cur) > 1e-4) moving = true;
       pv.pop.userData.lift = next;
-      pv.pop.position.y = next + drop;
+      const d = installDir(k);
+      pv.pop.position.set(d[0] * off, next + d[1] * off, d[2] * off);
 
       const tint = pv.uniforms.uTint.value;
-      // big shells (case, board) only ever get an edge glow: the problem stays on the part, not over the whole PC
       pv.uniforms.uTintFill.value = k === "PCCase" || k === "Motherboard" ? 0 : 1;
-      const g = this.glow.get(k);
-      if (flash > 0) tint.set(CYAN.r, CYAN.g, CYAN.b, flash * 0.9);
-      else if (g === "error") tint.set(RED.r, RED.g, RED.b, 0.45 + 0.35 * pulse);
-      else if (g === "warning") tint.set(AMBER.r, AMBER.g, AMBER.b, 0.3 + 0.25 * pulse);
-      else if (k === this.selected) tint.set(CYAN.r, CYAN.g, CYAN.b, 0.32);
-      else if (k === this.hovered) tint.set(CYAN.r, CYAN.g, CYAN.b, 0.18);
+      // errors: a thin red outline (stage) with post-processing, a red rim without; warnings: a thin amber rim
+      const g0 = this.glow.get(k);
+      const g = g0 === "error" && this.stage.hasOutlines ? undefined : g0;
+      if (glowA > 0) tint.set(HIGHLIGHT.r, HIGHLIGHT.g, HIGHLIGHT.b, glowA);
+      else if (g === "error") tint.set(RED.r, RED.g, RED.b, 0.9);
+      else if (g === "warning") tint.set(AMBER.r, AMBER.g, AMBER.b, 0.6);
+      else if (k === this.selected) tint.set(SELECT.r, SELECT.g, SELECT.b, 0.45);
+      else if (k === this.hovered) tint.set(SELECT.r, SELECT.g, SELECT.b, 0.25);
       else tint.set(0, 0, 0, 0);
     }
+    if (moving) this.stage.requestShadow();
   }
 
   /** Part under a pointer at normalized device coords, or null. */
@@ -288,5 +322,3 @@ export class PcRig {
     return this.visible.has(kind);
   }
 }
-
-

@@ -220,3 +220,62 @@ e2e scenarios regenerate from the new presets plus the old Budget build (keeps C
 "unpriced" picker test now searches an unpriced fan instead of assuming no fan has a price.
 Screenshots: the first 1440p re-pick used the $110 A620 board, and the builder opened with "A620 boards: EXPO only on
 some models" plus fix buttons; 1080p and 1440p moved to the X870 Steel Legend.
+
+## 2026-12-17 (night): visual refinement pass
+
+Designer feedback: "more tasteful animations, a little less heavy on the neon, higher quality renders". The goal was
+a premium product-shot look, not gamer neon. Before/after shots are in `docs/screenshots/refine/` (`before-*` from
+the last commit, `after-*` from this one: valid / exploded / errors × desktop / mobile × dark / light).
+
+Less neon
+- Bloom is now selective and much weaker: half strength (0.38), threshold 0.6, radius 0.28. Only real LEDs glow,
+  and surfaces have no halos.
+- RGB has a viewer toggle: Off / Subtle / Full. Subtle is the default, a single soft cool white. Full is the old
+  rainbow, at a lower gain. The choice is remembered (localStorage `holorig.rgb`).
+- The base is one thin, dim, antialiased ring with no pulse. The pool and the spinning dashed ring are gone.
+- Errors get a thin, steady red line around the problem part (new `src/scene/outline.ts`). The blob glow is gone.
+  Warnings get a thin amber rim from the material shader. Parts stay solid.
+- UI: no blinking status dot, no glowing primary buttons (a neutral drop shadow instead), no skeleton shimmer, and
+  no spinning brand mark. The row flash is a 0.4 s background fade.
+
+Renders
+- AgX tone mapping at exposure 1.45 (ACES and Neutral compared on close-up crops). The backdrop is a neutral
+  charcoal radial gradient, with no navy and no fog.
+- Studio lights: a warm key from high front-left with a soft PCF shadow, a dim cool fill, and two rims, plus the
+  HDRI at 0.42 for reflections. The shadow map only re-renders while parts move (`requestShadow`).
+- Materials: satin powder-coat case and PSU, brushed-metal CPU lid and cooler, matte storage and PCBs, and a
+  tinted glass side panel with subtle reflections (it slides off when the panel opens).
+- GTAO is tuned (radius 1.8, blend 0.75), with a soft contact shadow. The grid floor fades out by distance.
+- HQ set (`src/scene/hq.ts`), loaded on desktops with a real GPU only: no coarse pointer, width ≥ 1024, texture size
+  ≥ 8192, and not a software renderer; `?hq=0|1` overrides. It loads lazily and builds 512² procedural normal and
+  roughness maps for the powder and brushed finishes, with a 4096 shadow map. Mobile and `?low=1` keep the current
+  assets.
+
+Animations
+- Every curve is a cubic ease-out with no overshoot (easeOutBack is gone).
+- Swap: the old part slides out along its install direction and shrinks (0.26 s). The new part settles in from
+  3 units out (0.34 s), then one soft white rim highlight fades over 0.6 s.
+- Explode: 1.1 s, staggered, and each part leaves along its install direction: the GPU, RAM and cooler come out of
+  the side, and the PSU out of the back. The camera eases over 0.6 s. Auto-rotate is off.
+- `prefers-reduced-motion`: explode and assemble cut straight to the end, swaps are instant, fans don't spin, and
+  there is no intro (e2e test).
+
+Mobile fix buttons
+- Each fix shows the name (two lines at most), then a specs line (e.g. "DDR5 · 2x16 GB · 6000 MT/s · CL30"), then
+  the price. When two fixes have the same specs line, the line also shows the words that set the names apart, e.g.
+  "· Black" vs "· White". Before, three RAM fixes all read "TeamGroup T-Force Delta RGB DD…".
+
+Performance (Iris Xe, real GPU, DPR 1.5, headless, auto-rotating, balanced power profile)
+- Assembled build: 82–85 fps after, vs 57–67 before.
+- Error build: ~62 fps after, vs ~62–64 before. The first version used three's OutlinePass for both red and
+  amber; each pass re-renders the scene twice, and the error build fell to 53–57. Replacing it with the
+  mask-and-edge pass recovered the loss.
+- Exploded: 55–57 fps after, vs 52–54 before, so this is still under 60 (it was before too). The watchdog never
+  had to step down quality during the runs.
+- `?low=1`: 830 fps.
+
+Critique, after vs before: it reads as a product shot now. The white case looks like painted steel on a dark
+studio sweep, the GPU shroud and fans have real depth from the key light and AO, and nothing glows that isn't an
+LED. The error view says where the problem is without turning the build into a red cloud. Still weaker than a real
+product page: the glass panel is barely visible at rest, the procedural textures read only up close, and the
+exploded view still misses 60 fps on the Iris Xe.

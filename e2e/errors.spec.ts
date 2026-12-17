@@ -29,6 +29,8 @@ for (const s of scenarios) {
     }
     await expect(page.locator("#part-list .row.error")).not.toHaveCount(0);
     if (s.fixable) {
+      // each fix says what it is beyond the name (specs line), so similar parts don't look identical
+      await expect(issue.locator(".fix-btn .s").first()).toContainText(/\S/);
       await issue.locator(".fix-btn").first().click();
       await expect(page.locator(`#issues .issue.error[data-rule="${s.code}"]`)).toHaveCount(0);
     } else {

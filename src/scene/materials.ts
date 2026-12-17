@@ -14,11 +14,21 @@ export const globalUniforms = {
   uTime: { value: 0 },
   /** Intro scan line (world y, cm). Large = nothing clipped. */
   uClipY: { value: 1e4 },
-  /** ARGB strength (0 = off). */
-  uRgb: { value: 1 },
+  /** ARGB strength (0 = off). Set by setRgbMode(). */
+  uRgb: { value: 0.16 },
+  /** 0 = every light one soft colour (uRgbColor), 1 = the animated rainbow. */
+  uRgbRainbow: { value: 0 },
+  uRgbColor: { value: new THREE.Color(0.62, 0.78, 1.0) },
   /** 1 while the selective-bloom pass renders: surfaces output only their emitted light (lights, ARGB, warning tint). */
   uEmissiveOnly: { value: 0 },
 };
+
+/** RGB lighting in the viewer: off, subtle (one soft colour, default) or full (the animated rainbow). */
+export type RgbMode = "off" | "subtle" | "full";
+export function setRgbMode(mode: RgbMode): void {
+  globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? 0.16 : 0.6;
+  globalUniforms.uRgbRainbow.value = mode === "full" ? 1 : 0;
+}
 
 export interface PartUniforms {
   uTint: { value: THREE.Vector4 };
@@ -62,6 +72,8 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     shader.uniforms.uTime = globalUniforms.uTime;
     shader.uniforms.uClipY = globalUniforms.uClipY;
     shader.uniforms.uRgb = globalUniforms.uRgb;
+    shader.uniforms.uRgbRainbow = globalUniforms.uRgbRainbow;
+    shader.uniforms.uRgbColor = globalUniforms.uRgbColor;
     shader.uniforms.uEmissiveOnly = globalUniforms.uEmissiveOnly;
     shader.uniforms.uRgbPart = o.part.uRgbPart;
     shader.uniforms.uPhase = { value: o.rainbow ?? 0 };
@@ -84,6 +96,8 @@ uniform float uTintFill;
 uniform float uTime;
 uniform float uClipY;
 uniform float uRgb;
+uniform float uRgbRainbow;
+uniform vec3 uRgbColor;
 uniform float uEmissiveOnly;
 uniform float uRgbPart;
 uniform float uPhase;
@@ -111,35 +125,80 @@ ${RAINBOW_GLSL}
     if (rainbow) {
       emit += `  {
     float lum = max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b);
-    float h = uPhase + uTime * 0.08 + (vHrWorld.x + vHrWorld.y) * 0.022;
-    vec3 rb = mix(totalEmissiveRadiance * 0.0, hrHue(h) * lum * uRbGain, uRgbPart);
-    totalEmissiveRadiance = mix(totalEmissiveRadiance, rb, step(0.001, lum) * uRgb);
+    float h = uPhase + uTime * 0.05 + (vHrWorld.x + vHrWorld.y) * 0.022;
+    vec3 col = mix(uRgbColor, hrHue(h), uRgbRainbow);
+    // every light strip follows the viewer's RGB setting (off / one soft colour / rainbow); non-RGB parts stay dark
+    totalEmissiveRadiance = mix(totalEmissiveRadiance, col * lum * uRbGain * uRgbPart * uRgb, step(0.001, lum));
   }\n`;
     }
-    // tint (issue red / amber, selection cyan): an edge glow that follows the part's silhouette (fresnel), plus a
-    // light colour shift on small parts. The surface stays opaque and keeps its own material; the case shell gets
-    // the edge glow only, so a problem never washes the whole build in red.
+    // tint (selection / hover / the soft highlight after a swap; issue colour only where outlines aren't drawn, low
+    // quality): a thin rim on the part's silhouette. The surface keeps its own colour and never blooms.
     emit += `  vec3 hrTintEmit;
   {
-    float fres = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 2.5);
-    float fres2 = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 1.4);
-    float body = mix(0.0, 0.12, uTintFill);
-    hrTintEmit = uTint.rgb * uTint.a * (body + mix(fres * 1.2, fres2 * 3.2, uTintFill));
+    float ndv = clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
+    // steep falloff: only true silhouette edges light up (busy parts like fan blades don't take on the colour)
+    float rim = pow(1.0 - ndv, 7.0);
+    hrTintEmit = uTint.rgb * uTint.a * rim * 1.3;
     totalEmissiveRadiance += hrTintEmit;
-    // darken toward the tint instead of lightening, so the part reads red, not pink
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uTint.rgb, clamp(uTint.a, 0.0, 1.0) * 0.55 * uTintFill);
   }
   {
-    float edge = 1.0 - smoothstep(0.0, 0.9, uClipY - vHrWorld.y);
-    totalEmissiveRadiance += vec3(0.35, 0.85, 1.0) * edge * 4.0;
+    float edge = 1.0 - smoothstep(0.0, 0.6, uClipY - vHrWorld.y);
+    totalEmissiveRadiance += vec3(0.75, 0.85, 1.0) * edge * 0.9;
   }
-  // selective bloom: only emitted light reaches the bloom buffer; lit surfaces (a white case) never glow.
-  // Only a third of the tint glow blooms: a thin halo on the problem part's edges, not a haze over the scene.
-  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit * 0.65, 0.0), 1.0); return; }\n`;
+  // selective bloom: only emitted light reaches the bloom buffer (lit surfaces never glow) and the tint never does
+  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit, 0.0), 1.0); return; }\n`;
     frag = frag.replace("#include <emissivemap_fragment>", emit);
     shader.fragmentShader = frag;
   };
   mat.customProgramCacheKey = () => "hr" + (rainbow ? "R" : "") + (theme ? "T" : "");
+}
+
+/** HQ texture set (hq.ts), set before parts are built on capable desktops; null elsewhere (phones keep the base look). */
+export interface HqSet {
+  powder: THREE.Texture;
+  brushed: THREE.Texture;
+  brushedRough: THREE.Texture;
+  anisotropy: number;
+}
+let HQ: HqSet | null = null;
+export function setHq(h: HqSet | null): void {
+  HQ = h;
+}
+export function hqActive(): boolean {
+  return !!HQ;
+}
+const repeated = new Map<string, THREE.Texture>();
+function rep(t: THREE.Texture, r: number): THREE.Texture {
+  const k = `${t.uuid}|${r}`;
+  let c = repeated.get(k);
+  if (!c) {
+    // clones share the image (one upload); only the UV transform differs
+    c = t.clone();
+    c.repeat.set(r, r);
+    c.needsUpdate = true;
+    repeated.set(k, c);
+  }
+  return c;
+}
+/** Surface finish detail from the HQ set: satin powder-coat grain, or brushed-metal streaks. No-op without HQ. */
+export function applyFinish(m: THREE.MeshStandardMaterial, finish: "powder" | "brushed", repeat = 4): void {
+  if (!HQ) return;
+  if (finish === "powder") {
+    if (!m.normalMap) {
+      m.normalMap = rep(HQ.powder, repeat);
+      m.normalScale.set(0.22, 0.22);
+    }
+  } else {
+    if (!m.normalMap) {
+      m.normalMap = rep(HQ.brushed, repeat);
+      m.normalScale.set(0.3, 0.3);
+    }
+    if (!m.roughnessMap) {
+      m.roughnessMap = rep(HQ.brushedRough, repeat);
+      m.roughness = Math.min(1, m.roughness / 0.75); // the map averages ~0.75
+    }
+  }
+  for (const t of [m.map, m.normalMap, m.roughnessMap, m.metalnessMap, m.emissiveMap]) if (t) t.anisotropy = HQ.anisotropy;
 }
 
 /** Emissive-only strip material (ARGB strips): rainbow through the same patch. */
@@ -164,6 +223,7 @@ export function solidMaterial(
   opts: { map?: THREE.Texture | null; theme?: ThemeUniforms } = {}
 ): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, map: opts.map ?? null });
+  applyFinish(m, metal >= 0.5 ? "brushed" : "powder");
   patchMaterial(m, { part, theme: opts.theme });
   return m;
 }
