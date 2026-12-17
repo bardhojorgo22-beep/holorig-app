@@ -36,6 +36,10 @@ The first run asks to create the project "holorig": answer yes, production branc
 - Optional: submit `https://<your-site>/sitemap.xml` in Google Search Console.
 
 ## Notes
-- `public/_headers` sets long caching for hashed assets and basic security headers (CSP included).
-- No analytics or cookies are added. Cloudflare Web Analytics is off unless you turn it on.
+- `public/_headers` sets long caching for hashed assets and basic security headers (CSP included). The CSP must
+  keep `'wasm-unsafe-eval'` in `script-src`: the 3D model decoder is WebAssembly. `e2e/headers.spec.ts` runs the
+  pages with these headers, so `npm run e2e` catches a CSP that would break the live site.
+- Before deploying, run `npm test` and `npm run e2e` (the e2e run needs `npx playwright install chromium` once).
+- No cookies. Cloudflare Web Analytics (cookie-free; the Privacy page describes it) is off until you turn it on:
+  Pages project → Metrics → Web Analytics → Enable.
 - Cloudflare Pages' free plan allows commercial use, so affiliate links are fine later.
