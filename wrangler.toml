@@ -1,0 +1,5 @@
+# Cloudflare Pages project config (plain static site; `npm run build` writes dist/).
+# Deploy: npx wrangler pages deploy   (see DEPLOY.md)
+name = "holorig"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
