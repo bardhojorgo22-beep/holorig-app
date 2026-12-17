@@ -279,3 +279,28 @@ studio sweep, the GPU shroud and fans have real depth from the key light and AO,
 LED. The error view says where the problem is without turning the build into a red cloud. Still weaker than a real
 product page: the glass panel is barely visible at rest, the procedural textures read only up close, and the
 exploded view still misses 60 fps on the Iris Xe.
+
+## 2026-12-17 (late night): Full RGB buffed; Subtle unchanged
+
+Joani: Subtle stays exactly as in fd14bc9; Full should be the old version's colour and energy without its shine.
+The interrupted attempt (new tone mapping, lighting, floor and Subtle changes) was reverted unpublished.
+
+Why the old look felt alive: saturated rainbow strips, RGB on the GPU, fans and PSU, and colour on the floor.
+Why it was too shiny: a wide bloom (threshold 0, radius 0.5) that hazed the white panels, plus three bright rings
+and a spinning dashed ring flooding the floor.
+
+What Full does now (every change is gated on Full, so Subtle and Off render as before):
+- Strips at 0.85 (was 0.6), with deeper hues (`pow(hue, 1.7)`), so they stay saturated through AgX instead of
+  going pastel or white.
+- Bloom switches to a tight profile in Full (`Stage.setRgbFull`): strength 0.7, threshold 0.35, and only the two
+  finest mip levels (factors 1 / 0.25 / 0 / 0 / 0, radius 0). It still only sees emitted light, so it glows on
+  the LEDs and doesn't spread onto the case or the floor. Subtle and Off get fd14bc9's exact bloom back.
+- A soft, dim rainbow pool on the floor under the PC (alpha 0.09, additive, never bloomed), turning with the
+  strips. The thin ring is unchanged; there is no neon ring.
+- The case's own floor halo is halved (0.12 → 0.06 × level), so it doesn't stack into a hotspot with the pool.
+- `scripts/screenshots.mjs` takes `--rgb=off|subtle|full` and `--out=dir`.
+
+Screenshots: `docs/screenshots/rgb-full/{old,subtle,full}-{valid,exploded}-{desktop,mobile}.jpg`. Full vs old:
+the same colour, with clean white panels, a floor that keeps its grid, and no green flood when exploded. It is a
+little less loud than the old one on purpose.
+Tests: 214 unit, 41 e2e passed (1 skipped).

@@ -277,6 +277,7 @@ export class View3D {
   setRgb(mode: RgbMode): void {
     this.rgb = mode;
     setRgbMode(mode);
+    this.stage.setRgbFull(mode === "full");
   }
   rgb: RgbMode = "subtle";
 

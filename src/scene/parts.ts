@@ -640,7 +640,7 @@ function makeFloorGlow(x0: number, x1: number, z0: number, z1: number, y: number
       vec3 hue(float h){ vec3 k = clamp(abs(fract(h+vec3(0.0,2.0/3.0,1.0/3.0))*6.0-3.0)-1.0,0.0,1.0); return k*k*(3.0-2.0*k); }
       void main(){ if (uEmissiveOnly > 0.5 || uRgbRainbow < 0.5) discard;
         vec2 q = max(abs(vP) - uHalf, 0.0); float dd = length(q) / uSpread;
-        float a = (1.0 - smoothstep(0.0, 1.0, dd)) * 0.12 * uRgb * uLevel;
+        float a = (1.0 - smoothstep(0.0, 1.0, dd)) * 0.06 * uRgb * uLevel;
         gl_FragColor = vec4(hue(1.07 + uTime*0.08 + vW.x*0.022) * a, 1.0); }`,
   });
   const m = new THREE.Mesh(geo, mat);

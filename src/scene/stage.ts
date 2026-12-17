@@ -28,6 +28,8 @@ import { globalUniforms } from "./materials";
 export const PC_HALF_HEIGHT_CM = 10;
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
 const BASE_RING = new THREE.Color(0.7, 0.8, 0.9);
+/** Bloom in Full RGB mode (setRgbFull). */
+const FULL_BLOOM = { strength: 0.7, threshold: 0.35, factors: [1.0, 0.25, 0.0, 0.0, 0.0] };
 // sRGB values, converted: the post-processing buffers are linear (a linear 1.0/0.22/0.25 displays as pink)
 export const ISSUE_RED = new THREE.Color().setRGB(0.94, 0.2, 0.24, THREE.SRGBColorSpace);
 export const ISSUE_AMBER = new THREE.Color().setRGB(0.98, 0.64, 0.16, THREE.SRGBColorSpace);
@@ -287,6 +289,30 @@ export class Stage {
     ring.userData.noPick = true;
     ring.renderOrder = 1;
     this.base.add(ring);
+    // Full RGB only: a soft, dim coloured pool on the floor under the PC, turning with the strips' rainbow. Faint
+    // and additive, never in the bloom pass; discarded in Subtle/Off (uRgbRainbow is 1 only in Full).
+    const pg = new THREE.CircleGeometry(20, 96);
+    pg.rotateX(-Math.PI / 2);
+    const pm = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { uLevel: { value: 1 }, uTime: globalUniforms.uTime, uRgbRainbow: globalUniforms.uRgbRainbow, uEmissiveOnly: globalUniforms.uEmissiveOnly },
+      vertexShader: `varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `varying vec2 vP; uniform float uLevel; uniform float uTime; uniform float uRgbRainbow; uniform float uEmissiveOnly;
+        vec3 hue(float h){ vec3 k = clamp(abs(fract(h+vec3(0.0,2.0/3.0,1.0/3.0))*6.0-3.0)-1.0,0.0,1.0); return k*k*(3.0-2.0*k); }
+        void main(){ if (uEmissiveOnly > 0.5 || uRgbRainbow < 0.5) discard;
+          float d = length(vP) / 20.0;
+          float a = pow(1.0 - smoothstep(0.2, 1.0, d), 1.5) * 0.09 * uLevel;
+          float h = atan(vP.y, vP.x) / 6.2832 + uTime * 0.05;
+          gl_FragColor = vec4(pow(hue(h), vec3(1.5)) * a, 1.0); }`,
+    });
+    this.baseMats.push(pm);
+    const pool = new THREE.Mesh(pg, pm);
+    pool.userData.noPick = true;
+    pool.renderOrder = 0;
+    pool.position.y = -0.02;
+    this.base.add(pool);
   }
 
   setBaseLevel(level: number): void {
@@ -295,6 +321,19 @@ export class Stage {
 
   setBloomStrength(s: number): void {
     if (this.bloom) this.bloom.strength = s;
+  }
+
+  /**
+   * Full RGB: the old look's energy without its shine. The bloom only ever sees emitted light (LED pixels); in
+   * Full it gets a lower threshold so the saturated strips glow, but only its two finest mip levels count, so the
+   * glow hugs the LEDs instead of spreading over the white case and the floor. Subtle and Off keep the defaults.
+   */
+  setRgbFull(full: boolean): void {
+    if (!this.bloom) return;
+    this.bloom.strength = full ? FULL_BLOOM.strength : 0.38;
+    this.bloom.radius = full ? 0 : 0.28;
+    this.bloom.threshold = full ? FULL_BLOOM.threshold : 0.6;
+    this.bloom.compositeMaterial.uniforms.bloomFactors.value = full ? FULL_BLOOM.factors : [1.0, 0.8, 0.6, 0.4, 0.2];
   }
 
   update(dt: number): void {

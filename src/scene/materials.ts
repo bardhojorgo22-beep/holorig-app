@@ -25,8 +25,10 @@ export const globalUniforms = {
 
 /** RGB lighting in the viewer: off, subtle (one soft colour, default) or full (the animated rainbow). */
 export type RgbMode = "off" | "subtle" | "full";
+/** Full mode's strip level: the old look's energy. Tone mapping turns brighter LEDs white, so colour comes from saturation. */
+const FULL_RGB = 0.85;
 export function setRgbMode(mode: RgbMode): void {
-  globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? 0.16 : 0.6;
+  globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? 0.16 : FULL_RGB;
   globalUniforms.uRgbRainbow.value = mode === "full" ? 1 : 0;
 }
 
@@ -126,7 +128,9 @@ ${RAINBOW_GLSL}
       emit += `  {
     float lum = max(max(totalEmissiveRadiance.r, totalEmissiveRadiance.g), totalEmissiveRadiance.b);
     float h = uPhase + uTime * 0.05 + (vHrWorld.x + vHrWorld.y) * 0.022;
-    vec3 col = mix(uRgbColor, hrHue(h), uRgbRainbow);
+    // full (rainbow) mode: deeper hues (pow pulls the secondary channels down), so the strips read saturated after
+    // tone mapping instead of pastel; subtle and off never take this branch's colour
+    vec3 col = mix(uRgbColor, pow(hrHue(h), vec3(1.7)), uRgbRainbow);
     // every light strip follows the viewer's RGB setting (off / one soft colour / rainbow); non-RGB parts stay dark
     totalEmissiveRadiance = mix(totalEmissiveRadiance, col * lum * uRbGain * uRgbPart * uRgb, step(0.001, lum));
   }\n`;

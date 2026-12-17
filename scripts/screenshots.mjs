@@ -5,6 +5,8 @@
  *                                              builder valid / errors / exploded / picker / wizard / compare)
  *   node scripts/screenshots.mjs --only=xyz -> just the shots whose name contains xyz
  *   node scripts/screenshots.mjs --og       -> also public/og.png (1200x630 share preview) and favicon PNGs
+ *   --rgb=off|subtle|full                   -> the 3D viewer's RGB setting (default: the site default, subtle)
+ *   --out=dir                               -> write the shots there instead of docs/screenshots
  * Fails if any page logs a console error.
  */
 import { chromium } from "playwright";
@@ -14,7 +16,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}`;
-const OUT = "docs/screenshots";
+const OUT = process.argv.find((a) => a.startsWith("--out="))?.slice(6) ?? "docs/screenshots";
+const RGB = process.argv.find((a) => a.startsWith("--rgb="))?.slice(6);
 const OG = process.argv.includes("--og");
 const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
 mkdirSync(OUT, { recursive: true });
@@ -39,7 +42,7 @@ const MOBILE = { viewport: { width: 390, height: 844 }, mobile: true, dpr: 2 };
 /** Open a page in a fresh context with the theme preset (as if chosen with the header toggle). */
 async function open(path, { viewport, mobile = false, dpr = 1, theme = "dark", wait = 600 } = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: mobile, colorScheme: theme });
-  await ctx.addInitScript((t) => localStorage.setItem("holorig.theme", t), theme);
+  await ctx.addInitScript(([t, rgb]) => { localStorage.setItem("holorig.theme", t); if (rgb) localStorage.setItem("holorig.rgb", rgb); }, [theme, RGB]);
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${path}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${path}: ${e.message}`));
