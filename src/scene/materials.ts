@@ -22,12 +22,14 @@ export const globalUniforms = {
 
 export interface PartUniforms {
   uTint: { value: THREE.Vector4 };
+  /** 1 = the tint also colours the part a little (small parts); 0 = edge glow only (the case shell, so it never washes over the build). */
+  uTintFill: { value: number };
   /** Per-part ARGB switch (0 = a non-RGB part: its light strips stay dark). */
   uRgbPart: { value: number };
 }
 
 export function makePartUniforms(): PartUniforms {
-  return { uTint: { value: new THREE.Vector4(0, 0, 0, 0) }, uRgbPart: { value: 1 } };
+  return { uTint: { value: new THREE.Vector4(0, 0, 0, 0) }, uTintFill: { value: 1 }, uRgbPart: { value: 1 } };
 }
 
 export interface ThemeUniforms {
@@ -56,6 +58,7 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
   const theme = !!o.theme;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTint = o.part.uTint;
+    shader.uniforms.uTintFill = o.part.uTintFill;
     shader.uniforms.uTime = globalUniforms.uTime;
     shader.uniforms.uClipY = globalUniforms.uClipY;
     shader.uniforms.uRgb = globalUniforms.uRgb;
@@ -77,6 +80,7 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     let head = `#include <common>
 varying vec3 vHrWorld;
 uniform vec4 uTint;
+uniform float uTintFill;
 uniform float uTime;
 uniform float uClipY;
 uniform float uRgb;
@@ -112,16 +116,26 @@ ${RAINBOW_GLSL}
     totalEmissiveRadiance = mix(totalEmissiveRadiance, rb, step(0.001, lum) * uRgb);
   }\n`;
     }
-    // tint: a lit overlay that also feeds the bloom (warning glow)
-    emit += `  totalEmissiveRadiance += uTint.rgb * uTint.a;
-  diffuseColor.rgb = mix(diffuseColor.rgb, uTint.rgb, clamp(uTint.a, 0.0, 1.0) * 0.35);
+    // tint (issue red / amber, selection cyan): an edge glow that follows the part's silhouette (fresnel), plus a
+    // light colour shift on small parts. The surface stays opaque and keeps its own material; the case shell gets
+    // the edge glow only, so a problem never washes the whole build in red.
+    emit += `  vec3 hrTintEmit;
+  {
+    float fres = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 2.5);
+    float fres2 = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 1.4);
+    float body = mix(0.0, 0.12, uTintFill);
+    hrTintEmit = uTint.rgb * uTint.a * (body + mix(fres * 1.2, fres2 * 3.2, uTintFill));
+    totalEmissiveRadiance += hrTintEmit;
+    // darken toward the tint instead of lightening, so the part reads red, not pink
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * uTint.rgb, clamp(uTint.a, 0.0, 1.0) * 0.55 * uTintFill);
+  }
   {
     float edge = 1.0 - smoothstep(0.0, 0.9, uClipY - vHrWorld.y);
     totalEmissiveRadiance += vec3(0.35, 0.85, 1.0) * edge * 4.0;
   }
-  // selective bloom: only emitted light reaches the bloom buffer; lit surfaces (a white case) never glow
-  // the issue/selection tint covers a whole part, so only ~12 % of it blooms (a halo, not a white-out)
-  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - uTint.rgb * uTint.a * 0.88, 0.0), 1.0); return; }\n`;
+  // selective bloom: only emitted light reaches the bloom buffer; lit surfaces (a white case) never glow.
+  // Only a third of the tint glow blooms: a thin halo on the problem part's edges, not a haze over the scene.
+  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit * 0.65, 0.0), 1.0); return; }\n`;
     frag = frag.replace("#include <emissivemap_fragment>", emit);
     shader.fragmentShader = frag;
   };

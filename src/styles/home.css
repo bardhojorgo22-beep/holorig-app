@@ -60,3 +60,6 @@
 @media (max-width: 520px) {
   .presets-grid { grid-template-columns: 1fr; }
 }
+
+/* light theme: teal on white is below 4.5:1, so accent-coloured text uses the dark accent text token */
+:root[data-theme="light"] .eyebrow, :root[data-theme="light"] .preset-card .go { color: var(--accent-text); }

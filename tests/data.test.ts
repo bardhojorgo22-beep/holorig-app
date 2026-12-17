@@ -31,25 +31,7 @@ describe("real catalog", () => {
   });
 });
 
-describe("presets", () => {
-  for (const p of PRESETS) {
-    it(`${p.label} is complete, fully compatible (no errors, no warnings) and dated`, () => {
-      expect(p.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      const ev = evaluate(p.build, cat);
-      const bad = ev.issues.filter((i) => i.severity !== "info").map((i) => `${i.code}: ${i.message}`);
-      expect(bad).toEqual([]);
-      expect(ev.status).toBe("ok");
-      const rb = resolve(p.build, cat);
-      expect(rb.cpu && rb.motherboard && rb.ram && rb.gpu && rb.psu && rb.case && rb.storage.length).toBeTruthy();
-      expect(rb.cooler !== null || rb.cpu!.specs.cooler_included === true).toBe(true);
-    });
-  }
-  it("the gaming presets step up in price and power", () => {
-    const ids = ["budget", "1080p", "1440p", "4k"];
-    const loads = ids.map((id) => evaluate(PRESETS.find((p) => p.id === id)!.build, cat).power.loadW);
-    expect([...loads].sort((a, b) => a - b)).toEqual(loads);
-  });
-});
+// presets: tests/presets.test.ts
 
 describe("share links", () => {
   it("round-trips a build through the URL code", () => {

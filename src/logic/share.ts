@@ -10,7 +10,7 @@ import type { Catalog } from "./catalog";
 import { resolve, partName } from "./catalog";
 import type { Evaluation } from "./compat";
 import type { PriceProvider } from "./prices";
-import { formatDate, formatMoney, priceBuild } from "./prices";
+import { formatDate, formatMoney, priceBuild, totalText } from "./prices";
 
 const VERSION = "1";
 
@@ -148,7 +148,7 @@ export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider:
   const sum = priceBuild(rb, provider);
   const rows = sum.lines.map((l) => {
     const name = `${partName(l.part)}${l.qty > 1 ? ` (x${l.qty})` : ""}`;
-    const price = l.total !== null ? `${formatMoney(l.total)} (checked ${formatDate(l.quote!.checked)})` : "check price";
+    const price = l.total !== null ? `${formatMoney(l.total)} (checked ${formatDate(l.quote!.checked)})` : "price coming soon";
     return `| ${LABEL[l.part.category]} | ${name.replace(/\|/g, "/")} | ${price} |`;
   });
   const issues = ev.issues.filter((i) => i.severity !== "info" || i.code === "PAIRING");
@@ -159,7 +159,7 @@ export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider:
     "| Type | Item | Price |",
     "|:--|:--|--:|",
     ...rows,
-    `| | **Total${sum.unpricedCount ? ` (${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} without a price)` : ""}** | **${formatMoney(sum.total)}** |`,
+    `| | **Total** | **${totalText(sum.total, sum.unpricedCount)}** |`,
     "",
     `Estimated load: ~${ev.power.loadW} W (recommended PSU: ${ev.power.recommendedW} W+)`,
     "",

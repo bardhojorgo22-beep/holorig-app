@@ -1,5 +1,11 @@
 # Status
 
+## Polish pass (2026-12-17 evening): **done, pushed to main (main auto-deploys)**
+- 3D error state (problem part glows, all solid), non-overlapping explode labels, prices hidden until priced,
+  priced-only starter builds and wizard, `price_url` / `in_stock`, `npm run price-report`, picker shows every part
+  with Won't fit reasons. 211 unit + 39 e2e pass, 44 screenshots, Lighthouse 100s (builder mobile 99). See REPORT.md.
+- Waiting on Vision: price data (`npm run price-report` lists the gaps; SFF starter needs its cooler priced).
+
 ## Master plan run (2026-12-17): **complete, not deployed**
 Read **REPORT.md** first.
 - Phases 0–3: done (data, 65-rule engine, tests).

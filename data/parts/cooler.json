@@ -35,7 +35,8 @@
     "extra_sources": [
       "https://noctua.at/pub/media/blfa_files/infosheet/noctua_nh_d15_g2_datasheet_en.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "noctua-nh-u12a",
@@ -71,7 +72,8 @@
     "price_url": null,
     "source_url": "https://www.noctua.at/en/products/nh-u12a/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "noctua-nh-u12s-redux",
@@ -107,7 +109,8 @@
     "price_url": null,
     "source_url": "https://noctua.at/en/nh-u12s-redux/specification",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "thermalright-peerless-assassin-120-se",
@@ -145,7 +148,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.fan_count"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "thermalright-phantom-spirit-120-se",
@@ -183,7 +187,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.fan_count"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "thermalright-assassin-x-120-refined-se",
@@ -222,7 +227,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "deepcool-ak400",
@@ -259,7 +265,8 @@
     "price_url": null,
     "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "deepcool-ak620",
@@ -295,7 +302,8 @@
     "price_url": null,
     "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-pure-rock-3",
@@ -332,7 +340,8 @@
     "price_url": "https://www.newegg.com/be-quiet-pure-rock-3-black-120mm/p/N82E16835269024",
     "source_url": "https://www.bequiet.com/en/cpucooler/5591",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-dark-rock-pro-5",
@@ -369,7 +378,8 @@
     "price_url": "https://www.newegg.com/be-quiet-dark-rock-pro-5/p/13C-001F-00070",
     "source_url": "https://www.bequiet.com/en/cpucooler/4466",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "arctic-freezer-36",
@@ -408,7 +418,8 @@
     "extra_sources": [
       "https://www.arctic.de/media/6b/50/57/1709195123/Spec_Sheet_Freezer_36_EN.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "cooler-master-hyper-212-black",
@@ -445,7 +456,8 @@
     "price_url": null,
     "source_url": "https://www.coolermaster.com/en-global/products/hyper-212-black.html",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "id-cooling-se-224-xts",
@@ -483,7 +495,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.fan_count"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "noctua-nh-l9a-am5",
@@ -516,7 +529,8 @@
     "price_url": null,
     "source_url": "https://www.noctua.at/en/products/nh-l9a-am5/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "noctua-nh-l12s",
@@ -552,7 +566,8 @@
     "price_url": null,
     "source_url": "https://www.noctua.at/en/products/nh-l12s/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "thermalright-axp90-x47",
@@ -590,7 +605,8 @@
     "unverified": [
       "specs.height_mm",
       "specs.fan_count"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "id-cooling-is-55-argb",
@@ -628,7 +644,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.fan_count"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "arctic-liquid-freezer-iii-240",
@@ -664,7 +681,8 @@
     "price_url": null,
     "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-240/ACFRE00134A",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "deepcool-lt520",
@@ -700,7 +718,8 @@
     "price_url": null,
     "source_url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LT520-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16271.shtml",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "cooler-master-masterliquid-240l-core-argb",
@@ -736,7 +755,8 @@
     "price_url": null,
     "source_url": "https://www.coolermaster.com/en-global/products/masterliquid-240l-core-argb.html",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-nautilus-240-rs-argb",
@@ -774,7 +794,8 @@
     "extra_sources": [
       "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-nautilus-rs-and-rs-argb-aios-everything-you-need-to-know/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-silent-loop-3-240",
@@ -810,7 +831,8 @@
     "price_url": null,
     "source_url": "https://www.bequiet.com/de-de/products/silent-loop-3-240mm",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "arctic-liquid-freezer-iii-280",
@@ -846,7 +868,8 @@
     "price_url": null,
     "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-280/ACFRE00135A",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "nzxt-kraken-elite-280-rgb-2024",
@@ -884,7 +907,8 @@
     "extra_sources": [
       "https://nzxt.com/en-intl/products/kraken-280-elite-rgb"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "arctic-liquid-freezer-iii-360",
@@ -920,7 +944,8 @@
     "price_url": null,
     "source_url": "https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "deepcool-ls720-se",
@@ -956,7 +981,8 @@
     "price_url": null,
     "source_url": "https://global.deepcool.com/products/Cooling/cpuliquidcoolers/LS720-SE-360mm-Liquid-CPU-Cooler-1851-1700-AM5/2022/16469.shtml",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-light-loop-360",
@@ -992,7 +1018,8 @@
     "price_url": "https://www.newegg.com/be-quiet-liquid-cooling-system-light-loop/p/N82E16835269020",
     "source_url": "https://www.bequiet.com/en/watercooler/5184",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-icue-link-titan-360-rx-rgb",
@@ -1027,7 +1054,8 @@
     "extra_sources": [
       "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "lian-li-galahad-ii-trinity-360",
@@ -1063,7 +1091,8 @@
     "price_url": null,
     "source_url": "https://lian-li.com/product/galahad-ii-trinity/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "nzxt-kraken-elite-360-rgb-2024",
@@ -1099,6 +1128,7 @@
     "price_url": "https://www.bhphotovideo.com/c/product/1847734-REG/nzxt_rl_kr36e_b2_360mm_kraken_elite_rgb.html",
     "source_url": "https://support.nzxt.com/hc/en-us/articles/47306825106459-Kraken-Elite-2024-Specs",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   }
 ]

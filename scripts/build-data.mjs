@@ -50,6 +50,9 @@ for (const c of CATS) {
     p.unverified ??= [];
     p.extra_sources ??= [];
     p.dimensions ??= {};
+    // price listing + stock (SCHEMA.md, 2026-12-17): nullable until Vision's price pass fills them
+    p.price_url ??= null;
+    p.in_stock ??= null;
     const s = p.specs;
     const o = ov[p.id] ?? {};
     if (c === "cpu") {

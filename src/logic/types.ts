@@ -270,7 +270,10 @@ export interface Part<C extends Category = Category> {
   price_usd: number | null;
   price_checked: string | null;
   price_source: string | null;
+  /** Exact retailer listing for this price (no affiliate tags); null = none on file, store searches are shown. */
   price_url: string | null;
+  /** Stock at price_source when the price was checked; null = not recorded. */
+  in_stock: boolean | null;
   /** Manufacturer spec page (or official manual PDF). */
   source_url: string;
   extra_sources: string[];

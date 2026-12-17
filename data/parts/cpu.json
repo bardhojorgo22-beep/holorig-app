@@ -37,7 +37,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-9-9950x",
@@ -77,7 +78,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-9-9900x3d",
@@ -117,7 +119,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-9-9900x",
@@ -157,7 +160,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9850x3d",
@@ -197,7 +201,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9800x3d",
@@ -237,7 +242,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9700x",
@@ -277,7 +283,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-9600x",
@@ -317,7 +324,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-9600",
@@ -359,7 +367,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-7800x3d",
@@ -399,7 +408,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-7700x",
@@ -439,7 +449,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-7700",
@@ -482,7 +493,8 @@
     "unverified": [
       "specs.max_power_w",
       "specs.cooler_name"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-7600x",
@@ -522,7 +534,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-7600",
@@ -564,7 +577,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-8700g",
@@ -606,7 +620,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-8600g",
@@ -648,7 +663,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-5700x3d",
@@ -688,7 +704,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-5700x",
@@ -732,7 +749,8 @@
       "specs.max_power_w",
       "specs.cooler_included",
       "specs.cooler_name"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-5700g",
@@ -774,7 +792,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-5600x",
@@ -816,7 +835,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-5600",
@@ -858,7 +878,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-5600g",
@@ -900,7 +921,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-5500",
@@ -942,7 +964,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i9-14900k",
@@ -985,7 +1008,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i7-14700k",
@@ -1028,7 +1052,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i7-14700f",
@@ -1071,7 +1096,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i5-14600k",
@@ -1114,7 +1140,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i5-14400f",
@@ -1158,7 +1185,8 @@
     "unverified": [
       "specs.cooler_included",
       "specs.cooler_name"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i3-14100f",
@@ -1201,7 +1229,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-9-285k",
@@ -1243,7 +1272,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-7-270k-plus",
@@ -1285,7 +1315,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-7-265k",
@@ -1327,7 +1358,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-5-250k-plus",
@@ -1369,7 +1401,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-5-245k",
@@ -1411,7 +1444,8 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "intel-core-i5-12400f",
@@ -1454,6 +1488,7 @@
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   }
 ]

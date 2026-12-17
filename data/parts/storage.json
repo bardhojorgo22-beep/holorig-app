@@ -27,7 +27,8 @@
     "price_url": "https://www.bhphotovideo.com/c/product/1878199-REG/samsung_mz_vap2t0b_am_2tb_9100_pro_pcie.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "samsung-990-pro-2tb",
@@ -59,7 +60,8 @@
     "extra_sources": [
       "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0b-am/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "samsung-970-evo-plus-1tb",
@@ -91,7 +93,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.heatsink"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "samsung-870-evo-1tb",
@@ -124,7 +127,8 @@
     "unverified": [
       "specs.cache",
       "specs.tbw"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-renegade-g5-2tb",
@@ -159,7 +163,8 @@
     "unverified": [
       "specs.part_number",
       "specs.heatsink"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-nv3-1tb",
@@ -192,7 +197,8 @@
     "unverified": [
       "specs.cache",
       "specs.heatsink"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-nv2-1tb",
@@ -225,7 +231,8 @@
     "unverified": [
       "specs.cache",
       "specs.heatsink"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-a400-960gb",
@@ -257,7 +264,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.cache"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "sandisk-wd-black-sn850x-2tb",
@@ -289,7 +297,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.cache"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "samsung-990-evo-plus-1tb",
@@ -320,7 +329,8 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S1T0B/AM, in stock."
+    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S1T0B/AM, in stock.",
+    "in_stock": null
   },
   {
     "id": "samsung-990-evo-plus-2tb",
@@ -351,7 +361,8 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S2T0B/AM, in stock (limited supply at this price; was $549.00)."
+    "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S2T0B/AM, in stock (limited supply at this price; was $549.00).",
+    "in_stock": null
   },
   {
     "id": "samsung-990-pro-1tb",
@@ -384,7 +395,8 @@
       "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf"
     ],
     "unverified": [],
-    "notes": "Price: B&H category listing, in stock."
+    "notes": "Price: B&H category listing, in stock.",
+    "in_stock": null
   },
   {
     "id": "samsung-990-pro-4tb",
@@ -415,7 +427,8 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Price: B&H category listing, temporarily out of stock."
+    "notes": "Price: B&H category listing, temporarily out of stock.",
+    "in_stock": null
   },
   {
     "id": "samsung-870-evo-500gb",
@@ -446,7 +459,8 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Write is the Intelligent TurboWrite burst figure; 300 MB/s after the TurboWrite region. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E500B/AM, in stock."
+    "notes": "Write is the Intelligent TurboWrite burst figure; 300 MB/s after the TurboWrite region. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E500B/AM, in stock.",
+    "in_stock": null
   },
   {
     "id": "samsung-870-evo-2tb",
@@ -477,7 +491,8 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Write is the Intelligent TurboWrite burst figure. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E2T0B/AM, in stock."
+    "notes": "Write is the Intelligent TurboWrite burst figure. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E2T0B/AM, in stock.",
+    "in_stock": null
   },
   {
     "id": "sandisk-wd-black-sn8100-2tb",
@@ -510,7 +525,8 @@
       "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd?sku=wds200t1x0m-00cmt0"
     ],
     "unverified": [],
-    "notes": "SanDisk renamed WD_BLACK SSDs to SANDISK Optimus in Jan 2026; this drive is sold as Optimus GX PRO 8100 (new SKU numbering SDSP822...). Specs from the WD_BLACK SN8100 datasheet. heatsink=false: this SKU is the \"Without Heatsink\" version per sandisk.com."
+    "notes": "SanDisk renamed WD_BLACK SSDs to SANDISK Optimus in Jan 2026; this drive is sold as Optimus GX PRO 8100 (new SKU numbering SDSP822...). Specs from the WD_BLACK SN8100 datasheet. heatsink=false: this SKU is the \"Without Heatsink\" version per sandisk.com.",
+    "in_stock": null
   },
   {
     "id": "sandisk-wd-black-sn7100-1tb",
@@ -543,7 +559,8 @@
       "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd?sku=WDS100T4X0E-00CJA0"
     ],
     "unverified": [],
-    "notes": "Renamed SANDISK Optimus GX 7100 in 2026. Datasheet says DRAM-less but does not name HMB; NVMe version not listed. Bare drive, 2.38 mm thick."
+    "notes": "Renamed SANDISK Optimus GX 7100 in 2026. Datasheet says DRAM-less but does not name HMB; NVMe version not listed. Bare drive, 2.38 mm thick.",
+    "in_stock": null
   },
   {
     "id": "sandisk-wd-blue-sn5000-1tb",
@@ -578,7 +595,8 @@
     "unverified": [
       "specs.cache"
     ],
-    "notes": "Datasheet does not state DRAM or HMB, or the NVMe version. Still listed on sandisk.com under the WD Blue name (successor WD Blue SN5100 became Optimus 5100)."
+    "notes": "Datasheet does not state DRAM or HMB, or the NVMe version. Still listed on sandisk.com under the WD Blue name (successor WD Blue SN5100 became Optimus 5100).",
+    "in_stock": null
   },
   {
     "id": "corsair-mp700-pro-2tb",
@@ -614,7 +632,8 @@
       "specs.cache",
       "specs.tbw"
     ],
-    "notes": "Bare version (\"no included heatsink, separate cooling required\"); the air-cooler version is CSSD-F2000GBMP700PRO. Corsair pages read do not list TBW or DRAM. Corsair.com showed $339.99 (was $474.99), in stock, 2026-12-17 (maker store, not recorded as price)."
+    "notes": "Bare version (\"no included heatsink, separate cooling required\"); the air-cooler version is CSSD-F2000GBMP700PRO. Corsair pages read do not list TBW or DRAM. Corsair.com showed $339.99 (was $474.99), in stock, 2026-12-17 (maker store, not recorded as price).",
+    "in_stock": null
   },
   {
     "id": "corsair-mp700-elite-2tb",
@@ -650,7 +669,8 @@
       "specs.cache",
       "specs.tbw"
     ],
-    "notes": "Product page lists no TBW or DRAM. Corsair comparison article gives 1,200 TBW for the ELITE line without naming a capacity, so tbw left null."
+    "notes": "Product page lists no TBW or DRAM. Corsair comparison article gives 1,200 TBW for the ELITE line without naming a capacity, so tbw left null.",
+    "in_stock": null
   },
   {
     "id": "sandisk-wd-blue-sa510-1tb",
@@ -685,7 +705,8 @@
     "unverified": [
       "specs.cache"
     ],
-    "notes": "Current datasheet lists the refreshed SKU WDS100T5B0A (older WDS100T3B0A also appears on sandisk.com). Still sold under the WD Blue name on sandisk.com. Datasheet gives no cache info. 7 mm thick."
+    "notes": "Current datasheet lists the refreshed SKU WDS100T5B0A (older WDS100T3B0A also appears on sandisk.com). Still sold under the WD Blue name on sandisk.com. Datasheet gives no cache info. 7 mm thick.",
+    "in_stock": null
   },
   {
     "id": "kingston-kc3000-2tb",
@@ -716,7 +737,8 @@
     "source_url": "https://www.kingston.com/datasheets/KC3000_es.pdf",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Datasheet (Spanish edition; the English URL errored for the earlier worker) lists endurance as 1.6 PBW = 1600 TBW. Has a low-profile graphene/aluminium heat spreader (3.5 mm thick drive), not a full heatsink, so heatsink=false."
+    "notes": "Datasheet (Spanish edition; the English URL errored for the earlier worker) lists endurance as 1.6 PBW = 1600 TBW. Has a low-profile graphene/aluminium heat spreader (3.5 mm thick drive), not a full heatsink, so heatsink=false.",
+    "in_stock": null
   },
   {
     "id": "teamgroup-mp44-2tb",
@@ -749,7 +771,8 @@
       "https://www.teamgroupinc.com/en/product-detail/ssd/TEAMGROUP/mp44/mp44-TM8FPW002T0C101/"
     ],
     "unverified": [],
-    "notes": "Spec sheet: DRAM cache \"NO\" (HMB not named). Graphene heat-dissipating label only, 3.7 mm thick."
+    "notes": "Spec sheet: DRAM cache \"NO\" (HMB not named). Graphene heat-dissipating label only, 3.7 mm thick.",
+    "in_stock": null
   },
   {
     "id": "sk-hynix-platinum-p41-2tb",
@@ -783,7 +806,8 @@
       "specs.cache",
       "specs.part_number"
     ],
-    "notes": "Page lists \"M.2 2280 Single Side\", no heatsink, no part number and no DRAM info. TBW is shown as \"up to 1,200 TBW\" for 2TB."
+    "notes": "Page lists \"M.2 2280 Single Side\", no heatsink, no part number and no DRAM info. TBW is shown as \"up to 1,200 TBW\" for 2TB.",
+    "in_stock": null
   },
   {
     "id": "lexar-nm790-2tb",
@@ -816,7 +840,8 @@
       "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
     ],
     "unverified": [],
-    "notes": "LNM790X002T-RNNNU is the North America SKU; global/Amazon SKU is LNM790X002T-RNNNG. A heatsink version exists separately."
+    "notes": "LNM790X002T-RNNNU is the North America SKU; global/Amazon SKU is LNM790X002T-RNNNG. A heatsink version exists separately.",
+    "in_stock": null
   },
   {
     "id": "seagate-barracuda-2tb",
@@ -851,7 +876,8 @@
     "unverified": [
       "specs.write_mbps"
     ],
-    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure, so write_mbps is null. A 5400 RPM 2TB (ST2000DM005, 190 MB/s) also exists."
+    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure, so write_mbps is null. A 5400 RPM 2TB (ST2000DM005, 190 MB/s) also exists.",
+    "in_stock": null
   },
   {
     "id": "seagate-barracuda-4tb",
@@ -884,7 +910,8 @@
     "unverified": [
       "specs.write_mbps"
     ],
-    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure."
+    "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure.",
+    "in_stock": null
   },
   {
     "id": "seagate-ironwolf-4tb",
@@ -917,7 +944,8 @@
     "unverified": [
       "specs.write_mbps"
     ],
-    "notes": "NAS drive, 180 TB/year workload rating. Older ST4000VN008 (5900 RPM, 64MB, 180 MB/s) is also on the datasheet. read_mbps is max sustained transfer rate (OD). Price: Newegg main offer, sold and shipped by Newegg (was $206.99); page copy retrieved 2026-12-16."
+    "notes": "NAS drive, 180 TB/year workload rating. Older ST4000VN008 (5900 RPM, 64MB, 180 MB/s) is also on the datasheet. read_mbps is max sustained transfer rate (OD). Price: Newegg main offer, sold and shipped by Newegg (was $206.99); page copy retrieved 2026-12-16.",
+    "in_stock": null
   },
   {
     "id": "wd-blue-2tb-hdd",
@@ -952,7 +980,8 @@
     "unverified": [
       "specs.write_mbps"
     ],
-    "notes": "read_mbps is WD internal transfer rate (max). HDDs stayed with Western Digital (only SSDs moved to SanDisk)."
+    "notes": "read_mbps is WD internal transfer rate (max). HDDs stayed with Western Digital (only SSDs moved to SanDisk).",
+    "in_stock": null
   },
   {
     "id": "wd-red-plus-4tb",
@@ -987,6 +1016,7 @@
     "unverified": [
       "specs.write_mbps"
     ],
-    "notes": "CMR NAS drive, 180 TB/year workload. read_mbps is WD internal transfer rate (\"up to\")."
+    "notes": "CMR NAS drive, 180 TB/year workload. read_mbps is WD internal transfer rate (\"up to\").",
+    "in_stock": null
   }
 ]

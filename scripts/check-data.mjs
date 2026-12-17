@@ -124,6 +124,12 @@ for (const c of CATEGORIES) {
       if (p.price_source && !PRICE_SOURCES.includes(p.price_source)) errors.push(`${at}: unknown price_source "${p.price_source}"`);
       if (API_ONLY.includes(p.price_source)) warnings.apiOnly.push(at);
     } else warnings.noPrice++;
+    // exact listing + stock (nullable): the listing is linked as "View at <store>", so no tracking or affiliate tags
+    if (p.price_url !== undefined && p.price_url !== null) {
+      if (!/^https:\/\//.test(p.price_url)) errors.push(`${at}: price_url must be an https link or null`);
+      else if (/[?&](tag|affid|aff_id|affiliate|ref|ascsubtag|campid|mkcid|mkevt|utm_[a-z]+|cjevent|irclickid|clickid)=/i.test(p.price_url)) errors.push(`${at}: price_url has a tracking/affiliate parameter: ${p.price_url}`);
+    }
+    if (p.in_stock !== undefined && p.in_stock !== null && typeof p.in_stock !== "boolean") errors.push(`${at}: in_stock must be true, false or null`);
 
     // specs
     for (const [field, test, required] of SPEC_RULES[c]) {
@@ -155,5 +161,5 @@ if (!errors.length) console.log(`${head}: OK`);
 w(`price(s) older than ${MAX_AGE_DAYS} days (hidden on the site after 14)`, warnings.stale);
 w("Amazon/Walmart price(s) (never shown without their official APIs)", warnings.apiOnly);
 w("null spec(s) not listed in \"unverified\" (run with --verbose)", warnings.unlisted);
-console.log(`  · ${warnings.noPrice} part(s) without a price ("Check price" on the site)`);
+console.log(`  · ${warnings.noPrice} part(s) without a price (hidden by default on the site; see npm run price-report)`);
 process.exit(errors.length ? 1 : 0);

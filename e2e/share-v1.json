@@ -1,4 +1,14 @@
 {
-  "preset": "1080p",
-  "code": "MX5hbWQtcnl6ZW4tNS05NjAweH50aGVybWFscmlnaHQtcGhhbnRvbS1zcGlyaXQtMTIwLXNlfmFzcm9jay1iODUwbS1wcm8tcnMtd2lmaX50ZWFtZ3JvdXAtdC1mb3JjZS1kZWx0YS1yZ2ItZGRyNS0zMmdiLTYwMDAtY2wzMC1mZjNkNTMyZzYwMDBoYzMwZGMwMSoxfnNhcHBoaXJlLXB1bHNlLXJhZGVvbi1yeC05MDYwLXh0LTE2Z2J-c2Ftc3VuZy05OTAtZXZvLXBsdXMtMXRifm1zaS1tYWctYTc1MGdsLXBjaWU1fmFzdXMtcHJpbWUtYXAyMDF-"
+  "note": "A v1 (#b=) link to the 1080p starter as it was on 2026-12-17 (before the priced-parts presets). Old links must keep opening exactly this build.",
+  "code": "MX5hbWQtcnl6ZW4tNS05NjAweH50aGVybWFscmlnaHQtcGhhbnRvbS1zcGlyaXQtMTIwLXNlfmFzcm9jay1iODUwbS1wcm8tcnMtd2lmaX50ZWFtZ3JvdXAtdC1mb3JjZS1kZWx0YS1yZ2ItZGRyNS0zMmdiLTYwMDAtY2wzMC1mZjNkNTMyZzYwMDBoYzMwZGMwMSoxfnNhcHBoaXJlLXB1bHNlLXJhZGVvbi1yeC05MDYwLXh0LTE2Z2J-c2Ftc3VuZy05OTAtZXZvLXBsdXMtMXRifm1zaS1tYWctYTc1MGdsLXBjaWU1fmFzdXMtcHJpbWUtYXAyMDF-",
+  "names": [
+    "AMD Ryzen 5 9600X",
+    "Thermalright Phantom Spirit 120 SE",
+    "ASRock B850M Pro RS WiFi",
+    "TeamGroup T-Force Delta RGB DDR5 32GB (2x16GB) DDR5-6000 CL30 Black",
+    "Sapphire PULSE Radeon RX 9060 XT 16GB",
+    "Samsung 990 EVO Plus 1TB",
+    "MSI MAG A750GL PCIE5",
+    "ASUS Prime AP201 MicroATX Case"
+  ]
 }

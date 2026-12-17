@@ -200,8 +200,10 @@ export class View3D {
     const glow = new Map<PartKind, "error" | "warning">();
     for (const i of issues) {
       if (i.severity === "info") continue;
-      // the case is a big shell: glow the specific part instead when another part shares the issue
-      const cats = i.parts.length > 1 ? i.parts.filter((c) => c !== "case") : i.parts;
+      // the case and the board are big shells: when a smaller part shares the issue, only that part glows
+      // (a DDR4 kit on a DDR5 board lights the memory, not the whole board behind it)
+      const small = i.parts.filter((c) => c !== "case" && c !== "motherboard" && c !== "fan");
+      const cats = small.length ? small : i.parts.length > 1 ? i.parts.filter((c) => c !== "case") : i.parts;
       for (const c of cats) {
         const k = KIND_OF[c];
         if (glow.get(k) === "error") continue;

@@ -1,6 +1,6 @@
 # Blocked — needs Joani
 
-1. **Cloudflare sign-in / first deploy.** Needs Joani's Cloudflare account. Steps in DEPLOY.md.
+1. ~~**Cloudflare sign-in / first deploy.**~~ Done: the Cloudflare Git integration is set up and every push to `main` deploys the live site.
 2. **Cloudflare Web Analytics.** The Privacy page says we use it (cookie-free). Turn it on in the Cloudflare
    dashboard: Pages project → Metrics → Web Analytics → Enable (Cloudflare injects the beacon itself). The CSP in
    `public/_headers` already allows `static.cloudflareinsights.com` and `cloudflareinsights.com`. Until it's on, the

@@ -3,7 +3,7 @@ import type { Catalog } from "./catalog";
 import { resolve, partName } from "./catalog";
 import { evaluate, Clearance } from "./compat";
 import { classOf } from "./classes";
-import { defaultPriceProvider, formatMoney, priceBuild } from "./prices";
+import { defaultPriceProvider, formatMoney, priceBuild, totalText } from "./prices";
 import type { Build } from "./types";
 
 export interface CompareRow {
@@ -26,7 +26,7 @@ export function compareBuilds(a: Build, b: Build, cat: Catalog): CompareRow[] {
   const num = (x: number, y: number, higher: boolean): "a" | "b" | null => (x === y ? null : (x > y) === higher ? "a" : "b");
   const rows: CompareRow[] = [];
   const row = (group: CompareRow["group"], label: string, av: string, bv: string, better: "a" | "b" | null = null) => rows.push({ group, label, a: av, b: bv, better });
-  const total = (p: typeof pa) => formatMoney(p.total) + (p.unpricedCount ? ` + ${p.unpricedCount} to check` : "");
+  const total = (p: typeof pa) => totalText(p.total, p.unpricedCount);
 
   row("summary", "Total", total(pa), total(pb), pa.unpricedCount || pb.unpricedCount ? null : num(pa.total, pb.total, false));
   row("summary", "Compatibility", STATUS[ea.status], STATUS[eb.status], ea.errorCount === eb.errorCount ? null : num(ea.errorCount, eb.errorCount, false));

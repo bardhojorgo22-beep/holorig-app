@@ -24,6 +24,8 @@ export interface PriceQuote {
 export interface StoreLink {
   store: string;
   url: string;
+  /** True for the exact listing the price came from (price_url): shown as "View at <store>". */
+  exact?: boolean;
 }
 
 export interface PriceProvider {
@@ -35,6 +37,24 @@ export interface PriceProvider {
 }
 
 const q = (s: string) => encodeURIComponent(s);
+
+/** Store name for a listing: price_source, else the link's site name. */
+export function storeName(part: Part): string {
+  if (part.price_source) return part.price_source;
+  try {
+    return new URL(part.price_url ?? "").hostname.replace(/^www\./, "");
+  } catch {
+    return "the store";
+  }
+}
+
+/** The exact listing (price_url) first when there is one, then plain store searches (never affiliate-tagged). */
+export function partLinks(part: Part): StoreLink[] {
+  const search = storeSearchLinks(part);
+  if (!part.price_url) return search;
+  const exact: StoreLink = { store: storeName(part), url: part.price_url, exact: true };
+  return [exact, ...search.filter((l) => l.store !== exact.store)];
+}
 
 export function storeSearchLinks(part: Part): StoreLink[] {
   const name = partName(part);
@@ -76,6 +96,26 @@ export function shownPrice(part: Part, today = priceToday()): number | null {
   return priceHiddenReason(part, today) ? null : part.price_usd;
 }
 
+/** True when the part has a price we can show (on file, from an allowed store, checked within 14 days). */
+export function isPriced(part: Part, today = priceToday()): boolean {
+  return shownPrice(part, today) !== null;
+}
+
+/** False only when the store said out of stock when the price was checked (null = not recorded = fine). */
+export function inStock(part: Part): boolean {
+  return part.in_stock !== false;
+}
+
+/** Usable in a starter build or "Build for me": priced and not marked out of stock. */
+export function buyable(part: Part, today = priceToday()): boolean {
+  return isPriced(part, today) && inStock(part);
+}
+
+/** "$1,234" or "$1,234 + 2 unpriced": the build total with unpriced parts counted next to the number. */
+export function totalText(total: number, unpriced: number, currency: Currency = "USD"): string {
+  return formatMoney(total, currency) + (unpriced ? ` + ${unpriced} unpriced` : "");
+}
+
 /** v1 provider: the dated reference prices in data/parts (USD only), hidden when older than 14 days. */
 export class StaticPriceProvider implements PriceProvider {
   readonly id = "static";
@@ -84,7 +124,7 @@ export class StaticPriceProvider implements PriceProvider {
     return { amount: part.price_usd!, currency: "USD", checked: part.price_checked!, source: part.price_source ?? "reference price", live: false };
   }
   links(part: Part): StoreLink[] {
-    return storeSearchLinks(part);
+    return partLinks(part);
   }
 }
 

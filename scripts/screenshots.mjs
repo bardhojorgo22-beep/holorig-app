@@ -87,10 +87,26 @@ for (const theme of ["dark", "light"]) {
   }
   // builder: valid build, a picker, exploded view
   for (const [dev, opts] of [["desktop", DESKTOP], ["mobile", MOBILE]]) {
-    if (!want(`builder-valid-${dev}-${theme}`) && !want(`builder-exploded-${dev}-${theme}`)) continue;
+    if (!want(`builder-valid-${dev}-${theme}`) && !want(`builder-exploded-${dev}-${theme}`) && !want(`builder-picker-${dev}-${theme}`)) continue;
     const { page, ctx } = await open("/builder/#preset=1440p", { ...opts, theme });
     await shot(page, `builder-valid-${dev}-${theme}`);
+    if (dev === "mobile") {
+      // exploded on a phone: short labels, laid out so none overlap
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.click("#explode");
+      await settle(page, 900);
+      await shot(page, `builder-exploded-${dev}-${theme}`);
+    }
     if (dev === "desktop") {
+      // the motherboard picker: every board listed, the ones that don't fit say why
+      await page.click("#part-list .row[data-cat=motherboard]");
+      await page.waitForTimeout(500);
+      await page.locator('.picker .prow[data-fit="error"]').first().scrollIntoViewIfNeeded();
+      await page.locator(".picker .list").evaluate((l) => (l.scrollTop -= 160));
+      await page.waitForTimeout(300);
+      await shot(page, `builder-picker-misfit-${dev}-${theme}`);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(300);
       await page.click("#part-list .row[data-cat=gpu]");
       await page.waitForTimeout(600);
       await shot(page, `builder-picker-${dev}-${theme}`);

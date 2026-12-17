@@ -3,11 +3,47 @@ import { describe, expect, it } from "vitest";
 import { resolve } from "../src/logic/catalog";
 import { cat } from "./helpers";
 import { classOf } from "../src/logic/classes";
-import { shownPrice } from "../src/logic/prices";
+import { buyable, shownPrice } from "../src/logic/prices";
 import { evaluate } from "../src/logic/compat";
 import { buildForMe, suggestBudget, USE_CASES, UseCase } from "../src/logic/wizard";
 
 const BUDGETS = [700, 1000, 1500, 2000, 3000, 4500];
+/** Every $100 from $600 to $6,000 (the wizard's slider range). */
+const SWEEP = Array.from({ length: 55 }, (_, i) => 600 + i * 100);
+
+describe("build for me: budget sweep", () => {
+  for (const u of USE_CASES) {
+    it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
+      let first: number | null = null;
+      for (const budget of SWEEP) {
+        const where = `${u.id} @ $${budget}`;
+        const r = buildForMe(budget, u.id, cat);
+        if (!r) {
+          expect(first, `${where}: nothing, though $${first} worked`).toBeNull();
+          continue;
+        }
+        first ??= budget;
+        const ev = evaluate(r.build, cat);
+        expect(ev.errorCount, `${where}: ${ev.issues.filter((i) => i.severity === "error").map((i) => i.code).join(", ")}`).toBe(0);
+        expect(ev.issues.some((i) => i.code === "MISSING"), `${where}: complete`).toBe(false);
+        expect(r.unpriced, where).toBe(0);
+        expect(r.totalUsd, where).toBeLessThanOrEqual(budget);
+        const rb = resolve(r.build, cat);
+        for (const p of [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case, rb.fan?.part]) if (p) expect(buyable(p), `${where}: ${p.id} priced`).toBe(true);
+        expect(rb.cooler !== null || rb.cpu!.specs.cooler_included === true, `${where}: cooled`).toBe(true);
+      }
+      expect(first, `${u.id}: some budget up to $6,000 works`).not.toBeNull();
+      // December 2026 prices of priced parts: DDR5 kits from $570, cheapest priced CPU with graphics is AM5
+      expect(first!, `${u.id}: works from $1,500 or less`).toBeLessThanOrEqual(1500);
+      // below the first working budget, the wizard points to one that works
+      if (first! > SWEEP[0]) {
+        const s = suggestBudget(first! - 100, u.id, cat);
+        expect(s).not.toBeNull();
+        expect(buildForMe(s!, u.id, cat)).not.toBeNull();
+      }
+    });
+  }
+});
 
 describe("build for me", () => {
   for (const u of USE_CASES) {
@@ -25,11 +61,11 @@ describe("build for me", () => {
   }
   // Budgets reflect the December 2026 reference prices (DDR5 kits cost $250+ during the DRAM shortage).
   it("finds a build for common budgets", () => {
-    const cases: [number, UseCase][] = [[2000, "gaming-1440"], [1500, "gaming-1080"], [800, "office"], [2000, "editing"], [3000, "gaming-4k"], [2500, "streaming"]];
+    const cases: [number, UseCase][] = [[2000, "gaming-1440"], [1500, "gaming-1080"], [1500, "office"], [2000, "editing"], [3000, "gaming-4k"], [2500, "streaming"]];
     for (const [b, u] of cases) expect(buildForMe(b, u, cat), `${u} @ ${b}`).not.toBeNull();
   });
   it("office builds skip the graphics card and use a CPU with graphics", () => {
-    const r = buildForMe(900, "office", cat)!;
+    const r = buildForMe(1500, "office", cat)!;
     expect(r.build.gpu).toBeNull();
     expect(resolve(r.build, cat).cpu!.specs.integrated_graphics).toBe(true);
   });
@@ -58,13 +94,14 @@ describe("build for me", () => {
       if ((rb.cpu!.specs.cores ?? 0) > 8 && !/X3D/.test(rb.cpu!.model)) expect(shownPrice(rb.cpu!)!).toBeLessThan(Math.min(...x3d));
     }
   });
-  it("counts parts without a fresh price as 'check price', never as free", () => {
+  it("only picks parts with a current price", () => {
     for (const u of USE_CASES) {
       const r = buildForMe(2500, u.id, cat);
       if (!r) continue;
       const rb = resolve(r.build, cat);
       const all = [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case].filter(Boolean);
-      expect(r.unpriced).toBe(all.filter((p) => shownPrice(p!) === null).length);
+      expect(all.filter((p) => shownPrice(p!) === null)).toEqual([]);
+      expect(r.unpriced).toBe(0);
     }
   });
   it("suggests a budget that works when the asked one is too low", () => {

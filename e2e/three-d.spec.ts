@@ -16,7 +16,7 @@ test("full-quality 3D starts, explodes with labels, and swaps parts", async ({ p
   await page.waitForFunction(() => (window as unknown as Hook).holorig.view.settled(), null, { timeout: 60_000 });
   await expect(page.locator("#labels .label3d")).toHaveCount(8);
   // labels must not overlap each other
-  const boxes = await page.locator("#labels .label3d").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height })));
+  const boxes = await page.locator("#labels .label3d[data-shown]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height })));
   for (let i = 0; i < boxes.length; i++)
     for (let j = i + 1; j < boxes.length; j++) {
       const a = boxes[i], b = boxes[j];

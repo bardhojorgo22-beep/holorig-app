@@ -237,10 +237,12 @@ export class PcRig {
       pv.pop.position.y = next + drop;
 
       const tint = pv.uniforms.uTint.value;
+      // big shells (case, board) only ever get an edge glow: the problem stays on the part, not over the whole PC
+      pv.uniforms.uTintFill.value = k === "PCCase" || k === "Motherboard" ? 0 : 1;
       const g = this.glow.get(k);
       if (flash > 0) tint.set(CYAN.r, CYAN.g, CYAN.b, flash * 0.9);
-      else if (g === "error") tint.set(RED.r, RED.g, RED.b, 0.3 + 0.35 * pulse);
-      else if (g === "warning") tint.set(AMBER.r, AMBER.g, AMBER.b, 0.18 + 0.22 * pulse);
+      else if (g === "error") tint.set(RED.r, RED.g, RED.b, 0.45 + 0.35 * pulse);
+      else if (g === "warning") tint.set(AMBER.r, AMBER.g, AMBER.b, 0.3 + 0.25 * pulse);
       else if (k === this.selected) tint.set(CYAN.r, CYAN.g, CYAN.b, 0.32);
       else if (k === this.hovered) tint.set(CYAN.r, CYAN.g, CYAN.b, 0.18);
       else tint.set(0, 0, 0, 0);

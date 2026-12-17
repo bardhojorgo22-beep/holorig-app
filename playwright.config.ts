@@ -14,6 +14,6 @@ export default defineConfig({
   webServer: { command: "npx vite preview --host 127.0.0.1 --port 4180 --strictPort --bypass-lock", url: "http://127.0.0.1:4180", reuseExistingServer: false, timeout: 60_000 },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } }, testIgnore: /mobile/ },
-    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { args: GL } }, testMatch: /mobile/ },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { args: GL } }, testMatch: /mobile|labels/ },
   ],
 });

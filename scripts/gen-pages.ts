@@ -8,7 +8,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
-import { formatDate, formatMoney, shownPrice, storeSearchLinks, STALE_DAYS } from "../src/logic/prices";
+import { formatDate, formatMoney, inStock, partLinks, shownPrice, STALE_DAYS } from "../src/logic/prices";
 import { reportSpecUrl } from "../src/ui/report";
 import { CATEGORY_INFO, specLines } from "../src/ui/describe";
 import { CATEGORIES, type Category, type Part } from "../src/logic/types";
@@ -87,18 +87,21 @@ const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 
-const CHECK_PRICE = `<b>Check price</b>: no recent reference price. Use the store searches below.`;
+const SOON = `<b>Price coming soon</b>. We're checking current prices for this part; the store links below work today.`;
 /**
  * Reference price, "checked on <date> at <store>". Pages are static, so the price also carries its date and a tiny
- * script (STALE_SCRIPT) swaps it for "Check price" once it is more than 14 days old, even if the page isn't rebuilt.
+ * script (STALE_SCRIPT) swaps it for "Price coming soon" once it is more than 14 days old, even if the page isn't
+ * rebuilt. Parts without a current price keep their page (search engines, links) and say "Price coming soon".
  */
 function priceBlock(p: Part): string {
   const v = shownPrice(p);
-  if (v == null) return `<p class="price-row">${CHECK_PRICE}</p>`;
+  if (v == null) return `<p class="price-row">${SOON}</p>`;
   const src = p.price_source ? ` at ${p.price_url ? `<a href="${esc(p.price_url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
-  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b> checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>`;
+  const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
+  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>`;
 }
-const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){e.innerHTML=e.tagName==="SPAN"?"check price":${JSON.stringify(CHECK_PRICE)};e.removeAttribute("data-checked")}})})()</script>`;
+/** Once a price is over 14 days old: the part page says "Price coming soon"; in the parts list the part becomes unpriced. */
+const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){if(e.tagName==="SPAN"){e.parentNode.classList.add("unpriced");e.remove()}else{e.innerHTML=${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
 
 /** Short "works with" notes from the catalog itself. */
 function worksWith(p: Part): string {
@@ -171,7 +174,8 @@ function partPage(p: Part): string {
     <ul>${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>
     <p>Spotted a wrong value? <a href="${esc(report)}" rel="noopener">Report wrong spec</a>.</p>
     <h2>Check current prices</h2>
-    <p>Plain store searches, no affiliate links: ${storeSearchLinks(p).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
+    ${p.price_url ? `<p><a class="btn" href="${esc(p.price_url)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}
+    <p>${p.price_url ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
   return page({
     path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
     jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],
@@ -181,15 +185,19 @@ function partPage(p: Part): string {
 function partsIndex(): string {
   const sections = CATEGORIES.map((c: Category) => {
     const list = cat.list(c).slice().sort((a, b) => partName(a).localeCompare(partName(b)));
-    return `<section id="${c}"><h2>${esc(CATEGORY_INFO[c].title)} <small>${list.length}</small></h2>
-      <ul class="part-index">${list.map((p) => `<li><a href="/parts/${p.id}/">${esc(partName(p))}</a>${shownPrice(p) != null ? ` <span data-checked="${esc(p.price_checked!)}">${formatMoney(shownPrice(p)!)}</span>` : ""}</li>`).join("")}</ul></section>`;
+    const priced = list.filter((p) => shownPrice(p) != null).length;
+    // unpriced parts stay in the page (search engines, part pages) but are hidden until "Show unpriced parts" is on
+    return `<section id="${c}"><h2>${esc(CATEGORY_INFO[c].title)} <small class="n-priced">${priced}</small><small class="n-all">${list.length}</small></h2>
+      ${priced ? "" : `<p class="none-priced">No ${esc(CATEGORY_INFO[c].label.toLowerCase())}s with a current price yet.</p>`}
+      <ul class="part-index">${list.map((p) => shownPrice(p) != null ? `<li><a href="/parts/${p.id}/">${esc(partName(p))}</a> <span data-checked="${esc(p.price_checked!)}">${formatMoney(shownPrice(p)!)}</span></li>` : `<li class="unpriced"><a href="/parts/${p.id}/">${esc(partName(p))}</a></li>`).join("")}</ul></section>`;
   }).join("\n");
   const n = cat.all().length;
   return page({
     path: "/parts/", title: "PC parts list: specs and compatibility | HoloRig", nav: "parts",
     description: `Specs, dimensions and compatibility notes for ${n} PC parts: CPUs, motherboards, memory, graphics cards, storage, power supplies, cases, coolers and fans.`,
     body: `<h1>Parts</h1><p class="lead">Every part in HoloRig (${n}), with specs from the makers' own pages. Prices are dated reference prices, not live.</p>
-      <p class="jump">${CATEGORIES.map((c) => `<a href="#${c}">${esc(CATEGORY_INFO[c].label)}</a>`).join(" · ")}</p>${sections}`,
+      <p class="jump">${CATEGORIES.map((c) => `<a href="#${c}">${esc(CATEGORY_INFO[c].label)}</a>`).join(" · ")}</p>
+      <label class="toggle small"><input type="checkbox" id="show-unpriced"> Show unpriced parts</label>${sections}`,
   });
 }
 

@@ -16,7 +16,7 @@ export interface Filters {
   vram: number[];
   /** PSU: minimum wattage. */
   minWatts: number | null;
-  /** Price ceiling (USD); null = any. Parts without a price are kept unless hideUnpriced. */
+  /** Price ceiling (USD); null = any. Parts without a current price are hidden unless hideUnpriced is off. */
   maxPrice: number | null;
   hideUnpriced: boolean;
   /** Cases: largest volume in litres (SFF mode); null = any. */
@@ -27,7 +27,7 @@ export interface Filters {
 }
 
 export function defaultFilters(): Filters {
-  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], minWatts: null, maxPrice: null, hideUnpriced: false, maxLitres: null, hideUnconfirmed: false, sort: "price-asc" };
+  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], minWatts: null, maxPrice: null, hideUnpriced: true, maxLitres: null, hideUnconfirmed: false, sort: "price-asc" };
 }
 
 const sockets = (p: Part): string[] => {

@@ -7,9 +7,9 @@ import "../styles/builder.css";
 import { catalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
-import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
+import { availablePresets, getPreset, presetBuild, PRESETS, starterBuild } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
-import { defaultPriceProvider as prices, formatDate, formatMoney, priceBuild, priceHiddenReason, shownPrice } from "../logic/prices";
+import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
 import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
@@ -37,6 +37,8 @@ let lastChanged: Category | null = null;
 let selected: Category | null = null;
 let view: View3D | null = null;
 let showAllNotes = false;
+/** "Show unpriced parts" (picker and fix-it suggestions): off by default, remembered for this visit only. */
+let showUnpriced = false;
 
 /** "#add=<part id>" (from a part page): put that part into the last build (or the starter build). */
 let addedOnLoad: Part | null = null;
@@ -62,11 +64,11 @@ function baseBuild(): Build {
   if (fromHash) return fromHash;
   const pm = /preset=([\w-]+)/.exec(location.hash);
   const preset = pm ? getPreset(pm[1]) : null;
-  if (preset) return copyBuild(preset.build);
+  if (preset) return presetBuild(preset, cat) ?? copyBuild(preset.build);
   if (/empty/.test(location.hash)) return emptyBuild();
   const last = lastBuild();
-  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? copyBuild(getPreset(STARTER_PRESET)!.build);
-  return copyBuild(getPreset(STARTER_PRESET)!.build);
+  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? starterBuild(cat);
+  return starterBuild(cat);
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
@@ -111,10 +113,14 @@ function severityFor(c: Category): "error" | "warning" | null {
   return s;
 }
 
+/** Only reached for an unpriced part that is in the build anyway (old share link, or "Show unpriced parts"). */
+const SOON = `<span class="price soon">Price coming soon</span>`;
+const OOS = `<span class="chip oos">Out of stock</span>`;
+
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
-  if (!q) return `<span class="price none">Check price</span>`;
-  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
+  if (!q) return SOON;
+  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
 }
 
 /** Small "unconfirmed" badge for parts with specs the maker's page didn't confirm. */
@@ -204,8 +210,7 @@ function removePart(c: Category, slot?: number): void {
 // ------------------------------------------------------------------ issues
 function fixLabel(c: Category, p: Part): string {
   const v = shownPrice(p);
-  const price = v !== null ? formatMoney(v) : "check price";
-  return `<span class="n">${esc(partName(p))}</span><span class="p">${price}</span>`;
+  return `<span class="n">${esc(partName(p))}</span>${v !== null ? `<span class="p">${formatMoney(v)}</span>` : ""}`;
 }
 
 function issueEl(i: Issue, withFixes = true): HTMLElement {
@@ -216,7 +221,7 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
     <div class="m">${esc(i.message)}</div>
     ${showWhy ? `<div class="why"><b>Why it matters:</b> ${esc(i.why)}</div><div class="how"><b>How to fix:</b> ${esc(i.howTo)}</div>` : ""}`;
   if (withFixes && i.fix.length && i.code !== "MISSING") {
-    const fixes = suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged });
+    const fixes = suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly: !showUnpriced });
     if (fixes.length) {
       const f = el("div", "fixes", `<div class="lbl">Fix it: one click</div>`);
       for (const s of fixes) {
@@ -285,6 +290,10 @@ function renderTotal(): void {
   const sum = priceBuild(rb, prices);
   const sumEl = $("#total-sum");
   sumEl.textContent = formatMoney(sum.total);
+  const un = $("#total-unpriced");
+  un.textContent = sum.unpricedCount ? `+ ${sum.unpricedCount} unpriced` : "";
+  un.hidden = !sum.unpricedCount;
+  un.title = sum.unpricedCount ? `${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} in this build ${sum.unpricedCount > 1 ? "have" : "has"} no current price yet, so ${sum.unpricedCount > 1 ? "they aren't" : "it isn't"} in the total.` : "";
   if (lastTotal >= 0 && lastTotal !== sum.total) {
     sumEl.classList.remove("bump");
     void sumEl.offsetWidth;
@@ -293,9 +302,8 @@ function renderTotal(): void {
   }
   lastTotal = sum.total;
   const parts: string[] = [];
-  if (sum.unpricedCount) parts.push(`${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} to check price`);
   if (sum.oldestChecked) parts.push(`prices checked ${formatDate(sum.oldestChecked)} or later`);
-  $("#total-sub").innerHTML = `${esc(parts.join(" · "))}. <a href="/about/#prices">Not live prices</a>.`;
+  $("#total-sub").innerHTML = `${parts.length ? `${esc(parts.join(" · "))}. ` : ""}<a href="/about/#prices">Not live prices</a>.`;
   const psuW = rb.psu?.specs.wattage_w ?? 0;
   const draw = ev.power.loadW;
   const bar = $("#power-bar");
@@ -330,6 +338,7 @@ function renderClearances(): void {
 function renderPresets(): void {
   const box = $("#presets");
   box.innerHTML = "";
+  const offered = availablePresets(cat);
   const newest = PRESETS.map((p) => p.checked).sort().at(-1);
   const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
   note!.id = "presets-checked";
@@ -337,11 +346,12 @@ function renderPresets(): void {
   const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
-  for (const p of PRESETS) {
+  for (const { preset: p, build: pb } of offered) {
     const b = el("button", "btn small", esc(p.label));
+    b.dataset.preset = p.id;
     b.title = `${p.blurb} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => {
-      setBuild(copyBuild(p.build), CATEGORIES.slice());
+      setBuild(copyBuild(pb), CATEGORIES.slice());
       toast(`${p.label} build loaded`);
     });
     box.appendChild(b);
@@ -377,7 +387,6 @@ function renderCard(c: Category): void {
   const { part: p, qty = 1 } = items[0];
   const q = prices.quote(p, "USD");
   const issues = ev.issues.filter((i) => i.parts.includes(c) && i.code !== "MISSING" && i.code !== "OS-TPM");
-  const hidden = priceHiddenReason(p);
   const sources = [p.source_url, ...p.extra_sources].filter((u, k, a) => u && a.indexOf(u) === k);
   const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   card.innerHTML = `
@@ -388,11 +397,10 @@ function renderCard(c: Category): void {
     <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
     <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf">unconfirmed</span>` : ""}</td></tr>`).join("")}</tbody></table>
     ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-    <div class="price-row">${q ? `<span class="price">${formatMoney(q.amount * qty)}</span>
-      <span class="checked">Checked on ${esc(formatDate(q.checked))} at ${p.price_url ? `<a href="${esc(p.price_url)}" target="_blank" rel="noopener nofollow">${esc(q.source)}</a>` : esc(q.source)}. Not a live price.</span>`
-      : `<span class="price none">Check price</span><span class="checked">${hidden === "stale" ? `Our reference price is more than 14 days old (checked ${esc(formatDate(p.price_checked!))}), so we don't show it.` : "No reference price on file."} Check a store:</span>`}</div>
-    <div class="src">${q ? "Check the current price:" : ""}</div>
-    <div class="stores">${prices.links(p).map((l) => `<a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.store)} ${icon("external")}</a>`).join("")}</div>
+    <div class="price-row">${q ? `<span class="price">${formatMoney(q.amount * qty)}</span>${inStock(p) ? "" : OOS}
+      <span class="checked">Checked on ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}. Not a live price.</span>`
+      : `${SOON}<span class="checked">We're checking current prices for this part.</span>`}</div>
+    <div class="stores">${prices.links(p).map((l) => `<a class="btn small${l.exact ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${l.exact ? `View at ${esc(l.store)}` : esc(l.store)} ${icon("external")}</a>`).join("")}</div>
     <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
     <div class="issues-in-card"></div>
     <div class="actions"><button class="btn primary change">${icon("swap")} Change</button><button class="btn danger remove">Remove</button></div>`;
@@ -420,6 +428,12 @@ function showCard(c: Category | null): void {
 }
 
 // ------------------------------------------------------------------ picker
+/**
+ * The picker never hides a part for not fitting: every part shows, compatible ones first, and a part that won't fit
+ * says why on its row. Picking it is allowed; the build then shows the problem and how to fix it. "Show compatible
+ * only" (off by default) is there for people who want a shorter list. Unpriced parts are a separate matter (missing
+ * data, not compatibility) and stay behind "Show unpriced parts".
+ */
 let pickerState: { c: Category; slot?: number; f: Filters; compatibleOnly: boolean } | null = null;
 
 function closePicker(): void {
@@ -428,15 +442,34 @@ function closePicker(): void {
   pickerState = null;
 }
 
-function candidateCheck(c: Category, p: Part, slot?: number): { sev: "error" | "warning" | null; why: string } {
+function candidateCheck(c: Category, p: Part, slot?: number): { sev: "error" | "warning" | null; why: string; full: string } {
   const nb = withPart(build, c, p.id, slot ?? 0);
   if (c === "storage" && slot !== undefined && slot >= build.storage.length) nb.storage = [...build.storage, p.id];
   const e = evaluate(nb, cat, evalOpts);
   const mine = e.issues.filter((i) => i.parts.includes(c) && i.severity !== "info");
+  // the reason on the row: the issue's first sentence (it names the parts, e.g. "...uses AM5, but the board is AM4")
+  const rb = resolve(build, cat);
+  const sp = p.specs as unknown as Record<string, unknown>;
+  // the commonest misfits get a reason that names the mismatch itself ("AM4 board, your CPU is AM5")
+  const crisp = (i: Issue): string | null => {
+    if (i.code === "CPU-SOCKET") {
+      if (c === "motherboard" && rb.cpu) return `${sp.socket} board, your CPU is ${rb.cpu.specs.socket}`;
+      if (c === "cpu" && rb.motherboard) return `${sp.socket} CPU, your board is ${rb.motherboard.specs.socket}`;
+    }
+    if (i.code === "RAM-TYPE") {
+      if (c === "ram" && rb.motherboard) return `${sp.type} memory, your board takes ${rb.motherboard.specs.memory_type}`;
+      if (c === "motherboard" && rb.ram) return `${sp.memory_type} board, your memory is ${rb.ram.part.specs.type}`;
+    }
+    return null;
+  };
+  const reason = (i: Issue) => {
+    const first = i.message.split(/(?<=\.)\s/)[0];
+    return { why: crisp(i) ?? (first.length <= 90 ? first : i.title), full: `${i.title}. ${i.message}` };
+  };
   const err = mine.find((i) => i.severity === "error");
-  if (err) return { sev: "error", why: err.title };
+  if (err) return { sev: "error", ...reason(err) };
   const warn = mine.find((i) => i.severity === "warning");
-  return warn ? { sev: "warning", why: warn.title } : { sev: null, why: "" };
+  return warn ? { sev: "warning", ...reason(warn) } : { sev: null, why: "", full: "" };
 }
 
 /** The limits the picked case (or board) puts on this category, shown above the list. */
@@ -465,7 +498,7 @@ function limitsBanner(c: Category): string {
 function openPicker(c: Category, slot?: number): void {
   closePicker();
   const info = CATEGORY_INFO[c];
-  pickerState = { c, slot, f: defaultFilters(), compatibleOnly: true };
+  pickerState = { c, slot, f: { ...defaultFilters(), hideUnpriced: !showUnpriced }, compatibleOnly: false };
   if (sffMode && c === "case") pickerState.f = { ...pickerState.f, maxLitres: SFF_MAX_LITRES, sort: "litres" };
   const all = cat.list(c) as Part[];
   const fc = facets(all, c);
@@ -490,7 +523,8 @@ function openPicker(c: Category, slot?: number): void {
         ${fc.watts.length ? `<div class="grp"><span>${term("Watts", "wattage")}</span><select class="minw" aria-label="Minimum wattage"><option value="">Any</option>${fc.watts.map((w) => `<option value="${w}">${w} W+</option>`).join("")}</select></div>` : ""}
         ${fc.maxPrice ? `<label class="range">Max price <input type="range" class="maxp" min="0" max="${fc.maxPrice}" step="10" value="${fc.maxPrice}"><b class="maxp-v">Any</b></label>` : ""}
         <select class="sort" aria-label="Sort">${sortOptions(c).map((o) => `<option value="${o.key}">${o.label}</option>`).join("")}</select>
-        <label class="toggle"><input type="checkbox" class="compat" checked> Only parts that fit</label>
+        <label class="toggle small"><input type="checkbox" class="compat"> Show compatible only</label>
+        <label class="toggle small"><input type="checkbox" class="unpriced"${showUnpriced ? " checked" : ""}> Show unpriced parts</label>
       </div>
       ${limitsBanner(c)}
       ${sffMode && c === "case" ? `<div class="sff-note">${icon("info")} SFF mode: cases of ${SFF_MAX_LITRES} litres or less, smallest first. <button class="linkish" type="button" data-sff-off>Show all</button></div>` : ""}
@@ -502,19 +536,24 @@ function openPicker(c: Category, slot?: number): void {
   const listEl = pk.querySelector<HTMLElement>(".list")!;
   const currentIds = new Set(partsIn(c).map((x) => x.part.id));
   const draw = () => {
-    const rows = applyFilters(all, st.f).map((p) => ({ p, chk: candidateCheck(c, p, slot) }));
+    // compatible first, then heads-ups, then parts that won't fit; the chosen sort applies within each group
+    const rank = { ok: 0, warning: 1, error: 2 } as const;
+    const rows = applyFilters(all, st.f).map((p) => ({ p, chk: candidateCheck(c, p, slot) })).sort((a, b) => rank[a.chk.sev ?? "ok"] - rank[b.chk.sev ?? "ok"]);
     const shown = st.compatibleOnly ? rows.filter((r) => r.chk.sev !== "error") : rows;
     const hidden = rows.length - shown.length;
-    pk.querySelector(".count")!.textContent = `${shown.length} part${shown.length === 1 ? "" : "s"}${hidden ? ` · ${hidden} hidden because they don't fit this build` : ""}`;
+    const misfits = rows.filter((r) => r.chk.sev === "error").length;
+    const unpricedHidden = st.f.hideUnpriced ? applyFilters(all, { ...st.f, hideUnpriced: false }).length - applyFilters(all, st.f).length : 0;
+    pk.querySelector(".count")!.textContent = `${shown.length} part${shown.length === 1 ? "" : "s"}${hidden ? ` · ${hidden} that don't fit hidden` : misfits ? ` · ${misfits} won't fit this build (you can still pick them)` : ""}`;
     listEl.innerHTML = "";
-    if (!shown.length) listEl.appendChild(el("div", "empty-state", hidden ? "Nothing here fits the parts you already picked. Turn off “Only parts that fit” to see everything." : "No parts match these filters."));
+    if (!shown.length) listEl.appendChild(el("div", "empty-state", hidden ? "Nothing here fits the parts you already picked. Turn off “Show compatible only” to see everything." : unpricedHidden ? "No parts with a current price yet. Turn on “Show unpriced parts” to see them all." : "No parts match these filters."));
     for (const { p, chk } of shown) {
       const row = el("button", `prow${currentIds.has(p.id) ? " current" : ""}${chk.sev === "error" ? " bad" : ""}`);
       row.setAttribute("role", "listitem");
-      const badge = chk.sev === "error" ? `<span class="chip err">Doesn't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
+      row.dataset.fit = chk.sev ?? "ok";
+      const badge = chk.sev === "error" ? `<span class="chip err">${icon("error").replace("<svg", '<svg width="13" height="13"')} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${icon("warning").replace("<svg", '<svg width="13" height="13"')} Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
-        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${unconfirmedBadge(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}">${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${shownPrice(p) !== null ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${esc(formatDate(p.price_checked!))}</div>` : `<div class="price none">Check price</div>`}
+        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${unconfirmedBadge(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
+        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : `<div class="price soon">Price coming soon</div>`}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);
@@ -547,6 +586,12 @@ function openPicker(c: Category, slot?: number): void {
   search.addEventListener("input", () => { st.f.q = search.value; draw(); });
   pk.querySelector<HTMLSelectElement>(".sort")!.addEventListener("change", (e) => { st.f.sort = (e.target as HTMLSelectElement).value as Filters["sort"]; draw(); });
   pk.querySelector<HTMLInputElement>(".compat")!.addEventListener("change", (e) => { st.compatibleOnly = (e.target as HTMLInputElement).checked; draw(); });
+  pk.querySelector<HTMLInputElement>(".unpriced")!.addEventListener("change", (e) => {
+    showUnpriced = (e.target as HTMLInputElement).checked;
+    st.f = { ...st.f, hideUnpriced: !showUnpriced };
+    draw();
+    renderIssues(); // fix-it suggestions follow the same switch
+  });
   pk.querySelector<HTMLSelectElement>(".minw")?.addEventListener("change", (e) => { const v = (e.target as HTMLSelectElement).value; st.f.minWatts = v ? +v : null; draw(); });
   const mp = pk.querySelector<HTMLInputElement>(".maxp");
   mp?.addEventListener("input", () => {
@@ -639,12 +684,49 @@ const toolCtx: ToolCtx = {
 
 // ------------------------------------------------------------------ explode labels
 const labelEls = new Map<Category, HTMLElement>();
+type Rect = { x: number; y: number; w: number; h: number };
+const hits = (a: Rect, b: Rect, pad = 4) => a.x < b.x + b.w + pad && b.x < a.x + a.w + pad && a.y < b.y + b.h + pad && b.y < a.y + a.h + pad;
+/** Last chosen offset per label: tried first next frame, so labels don't hop around while the PC turns. */
+const labelOffset = new Map<Category, [number, number]>();
+let leaderSvg: SVGSVGElement | null = null;
+let labelsHidden = false;
+addEventListener("resize", () => { for (const e of labelEls.values()) delete e.dataset.w; });
+
+/**
+ * Explode labels, laid out so they never overlap each other, the stage buttons or the edges, at any angle or size.
+ * Each label tries spots around its part (closest first, the last frame's spot before the others); a label that
+ * sits away from its part gets a leader line to a dot on the part. Narrow stages use short labels (category only).
+ * A label that finds no free spot is hidden rather than drawn on top of another.
+ */
 function updateLabels(items: { cat: Category; x: number; y: number; visible: boolean }[], amount: number): void {
   const host = $("#labels");
   const on = amount > 0.6;
+  // assembled: hide once, then do nothing per frame (no layout reads while the PC just spins)
+  if (!on && labelsHidden) return;
+  labelsHidden = !on;
+  const W = host.clientWidth, H = host.clientHeight;
+  const compact = W < 640;
+  host.classList.toggle("compact", compact);
+  if (!leaderSvg) {
+    leaderSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    leaderSvg.classList.add("leaders");
+    leaderSvg.setAttribute("aria-hidden", "true");
+    host.prepend(leaderSvg);
+  }
+  // keep clear of the controls drawn over the stage
+  const hr = host.getBoundingClientRect();
+  const blocked: Rect[] = [];
+  if (on) for (const sel of ["#status-pill", ".stage-tools", ".stage-foot", "#spec-card:not(.hidden)", "#stage-hint"]) {
+    const o = document.querySelector<HTMLElement>(sel);
+    if (!o || o.offsetParent === null || getComputedStyle(o).opacity === "0") continue;
+    const r = o.getBoundingClientRect();
+    if (r.width && r.height) blocked.push({ x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height });
+  }
   const seen = new Set<Category>();
-  const placed: { x: number; y: number; w: number; h: number }[] = [];
-  // the case label last, so the parts inside get the best spots; then top to bottom
+  const placed: Rect[] = [];
+  const lines: string[] = [];
+  const M = 6; // margin from the stage edges
+  // parts inside the case first (they're the ones people look for), the case last; then top to bottom
   const order = [...items].sort((a, b) => (a.cat === "case" ? 1 : 0) - (b.cat === "case" ? 1 : 0) || a.y - b.y);
   for (const it of order) {
     seen.add(it.cat);
@@ -657,24 +739,58 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
     }
     const p = partsIn(it.cat)[0]?.part;
     const sev = severityFor(it.cat);
-    const html = `<b>${esc(CATEGORY_INFO[it.cat].label)}</b><span>${p ? esc(partName(p)) : ""}</span>`;
-    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; }
+    const html = `<b>${esc(CATEGORY_INFO[it.cat].label)}</b>${compact ? "" : `<span>${p ? esc(partName(p)) : ""}</span>`}`;
+    if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; delete e.dataset.w; }
     const cls = `label3d${sev === "error" ? " err" : sev === "warning" ? " warn" : ""}`;
     if (e.className !== cls) e.className = cls;
-    // nudge up until it doesn't overlap a label already placed
-    const w = e.offsetWidth || 160, h = (e.offsetHeight || 40) + 4;
-    let y = it.y - 14;
-    for (let guard = 0; guard < 12; guard++) {
-      const hit = placed.find((q) => Math.abs(q.x - it.x) < (q.w + w) / 2 && Math.abs(q.y - y) < h);
-      if (!hit) break;
-      y = hit.y - h;
+    if (!e.dataset.w) { e.dataset.w = String(e.offsetWidth || 160); e.dataset.hh = String(e.offsetHeight || 40); }
+    const w = +e.dataset.w!, h = +e.dataset.hh!;
+    let best: Rect | null = null;
+    if (on && it.visible && it.x > -w && it.x < W + w && it.y > -h && it.y < H + h) {
+      // candidate offsets of the label's top-left from the anchor: above (default), below, the sides, then further out
+      const gap = 14, cands: [number, number][] = [];
+      const prev = labelOffset.get(it.cat);
+      if (prev) cands.push(prev);
+      for (let ring = 0; ring < 7; ring++) {
+        const d = ring * (h + 6);
+        cands.push([-w / 2, -h - gap - d], [-w / 2, gap + d]);
+        for (const side of [1, -1]) {
+          const x = side > 0 ? gap + 4 : -w - gap - 4;
+          cands.push([x, -h / 2 - d], [x, -h / 2 + d]);
+          cands.push([x + side * (w / 2), -h - gap - d], [x + side * (w / 2), gap + d]);
+        }
+      }
+      for (const [dx, dy] of cands) {
+        const r: Rect = { x: it.x + dx, y: it.y + dy, w, h };
+        if (r.x < M || r.y < M || r.x + w > W - M || r.y + h > H - M) continue;
+        if (placed.some((q) => hits(q, r)) || blocked.some((q) => hits(q, r, 2))) continue;
+        best = r;
+        labelOffset.set(it.cat, [dx, dy]);
+        break;
+      }
     }
-    placed.push({ x: it.x, y, w, h });
-    e.style.transform = `translate(${Math.round(it.x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
-    e.style.opacity = on && it.visible ? "1" : "0";
-    e.style.pointerEvents = on ? "auto" : "none";
+    if (best) {
+      placed.push(best);
+      e.style.transform = `translate(${Math.round(best.x)}px, ${Math.round(best.y)}px)`;
+      e.style.opacity = "1";
+      e.style.pointerEvents = "auto";
+      e.dataset.shown = "1";
+      // leader: from the nearest point of the label's box to the part
+      const lx = Math.max(best.x, Math.min(it.x, best.x + w)), ly = Math.max(best.y, Math.min(it.y, best.y + h));
+      const cls2 = sev === "error" ? "err" : sev === "warning" ? "warn" : "";
+      lines.push(`<line class="${cls2}" x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${it.x.toFixed(1)}" y2="${it.y.toFixed(1)}"/><circle class="${cls2}" cx="${it.x.toFixed(1)}" cy="${it.y.toFixed(1)}" r="3"/>`);
+    } else {
+      e.style.opacity = "0";
+      e.style.pointerEvents = "none";
+      delete e.dataset.shown;
+      if (!on) labelOffset.delete(it.cat);
+    }
   }
-  for (const [c, e] of labelEls) if (!seen.has(c)) e.style.opacity = "0";
+  for (const [c, e] of labelEls) if (!seen.has(c)) { e.style.opacity = "0"; e.style.pointerEvents = "none"; delete e.dataset.shown; }
+  leaderSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  leaderSvg.style.opacity = on ? "1" : "0";
+  const svgHtml = lines.join("");
+  if (leaderSvg.dataset.h !== svgHtml) { leaderSvg.innerHTML = svgHtml; leaderSvg.dataset.h = svgHtml; }
 }
 
 // ------------------------------------------------------------------ boot

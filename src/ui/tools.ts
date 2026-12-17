@@ -3,8 +3,8 @@ import type { Catalog } from "../logic/catalog";
 import { resolve, partName } from "../logic/catalog";
 import { buildForMe, suggestBudget, USE_CASES, UseCase } from "../logic/wizard";
 import { compareBuilds } from "../logic/compare";
-import { formatMoney, shownPrice } from "../logic/prices";
-import { PRESETS } from "../logic/presets";
+import { formatMoney, shownPrice, totalText } from "../logic/prices";
+import { availablePresets } from "../logic/presets";
 import { listSaved } from "../logic/saved";
 import type { Build, Category } from "../logic/types";
 import { CATEGORY_INFO } from "./describe";
@@ -50,7 +50,7 @@ export function openWizard(ctx: ToolCtx): void {
       go.disabled = false;
       if (!r) {
         const s = suggestBudget(lastBudget, lastUse, ctx.cat);
-        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}Nothing compatible fits ${formatMoney(lastBudget)} with the prices we have.</div>
+        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}Nothing compatible fits ${formatMoney(lastBudget)} with the parts we have prices for.</div>
           <div class="m">${s ? `The cheapest working build for this is about ${formatMoney(s)}. Memory prices are very high right now, which pushes totals up.` : "Try a higher budget or a different use."}</div>
           ${s ? `<button class="btn small try" style="margin-top:8px">Try ${formatMoney(s)}</button>` : ""}</div>`;
         out.querySelector(".try")?.addEventListener("click", () => { lastBudget = s!; range.value = String(s); amt.textContent = formatMoney(s!); run(); });
@@ -59,9 +59,9 @@ export function openWizard(ctx: ToolCtx): void {
       const rb = resolve(r.build, ctx.cat);
       const partOf = (c: Category, id: string) => (id ? ctx.cat.get(id, c) : null);
       out.innerHTML = `<div class="wiz-result">
-        <div class="wiz-total"><span>Total</span><b>${formatMoney(r.totalUsd)}</b>${r.unpriced ? `<small>+ ${r.unpriced} part${r.unpriced > 1 ? "s" : ""} without a price</small>` : ""}</div>
+        <div class="wiz-total"><span>Total</span><b>${esc(totalText(r.totalUsd, r.unpriced))}</b></div>
         ${r.note ? `<p class="wiz-note">${esc(r.note)}</p>` : ""}
-        <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part && shownPrice(part) !== null ? ` <span class="p">${formatMoney(shownPrice(part)!)}</span>` : part ? ` <span class="p">check price</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
+        <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part && shownPrice(part) !== null ? ` <span class="p">${formatMoney(shownPrice(part)!)}</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
         <p class="wiz-fine">Picked from our parts list using reference prices with check dates. A rough guide, not a benchmark.</p>
       </div>`;
       go.innerHTML = `${icon("swap")} Use this build`;
@@ -76,7 +76,7 @@ export function openCompare(ctx: ToolCtx): void {
   const saved = listSaved();
   const sources: { key: string; label: string; build: Build }[] = [
     { key: "current", label: "Current build", build: ctx.current() },
-    ...PRESETS.map((p) => ({ key: `p:${p.id}`, label: `Preset: ${p.label}`, build: p.build })),
+    ...availablePresets(ctx.cat).map(({ preset: p, build }) => ({ key: `p:${p.id}`, label: `Preset: ${p.label}`, build })),
     ...saved.map((s) => ({ key: `s:${s.id}`, label: `Saved: ${s.name}`, build: s.build })),
   ];
   const opts = (sel: string) => sources.map((s) => `<option value="${esc(s.key)}"${s.key === sel ? " selected" : ""}>${esc(s.label)}</option>`).join("");

@@ -68,3 +68,39 @@ no console errors without WebGL, and part rows named by their visible text.
 - An AM4 board was offered as "fits" for an LGA1851 CPU because of an unverified socket field (DECISIONS 31).
 
 **Tests:** 188 unit (Vitest) + 32 end-to-end (Playwright, desktop + Pixel 7), zero console errors.
+
+## 2026-12-17 (polish pass before deploy, Jarvis's list + the picker change)
+
+- **3D error state.** The issue tint washed whole parts in pastel red and a big case glowed. Now it's an edge glow
+  that follows each part's outline, plus a slight darkening toward red/amber; only a third blooms. The case and the
+  board only get the thin edge, and a shared issue lights the small part (DDR4 kit, long card), not the board or
+  case behind it. Checked on the errors screenshot (desktop + mobile): case solid white, card and PSU red.
+- **Explode labels**: real layout with leader lines and dots, kept clear of the stage controls, short labels under
+  640 px, hidden rather than overlapped. New `e2e/labels.spec.ts`: 9 camera angles + an error build on desktop and
+  the Pixel 7, and 4 more window sizes on desktop. The label code does no layout reads while the PC is assembled
+  (it was costing a style recalc per frame).
+- **Prices.** Unpriced parts hidden by default behind "Show unpriced parts" (picker, fixes, /parts/). "$X + N
+  unpriced" by the total. "Price coming soon" replaces "Check price" everywhere, including static part pages and the
+  14-day stale script. `price_url` → "View at <store>", `in_stock: false` → "Out of stock" (SCHEMA.md, types,
+  build-data defaults, check-data rejects tracking parameters).
+- **Presets** rewritten with priced parts; `presetBuild()` re-prices them as prices age; Small form factor hidden
+  (no priced cooler fits the Ridge). Wizard: priced, in-stock parts only in every slot. Lowest budgets that give a
+  build today (priced parts only): gaming and editing $1,400, office $1,500 (cheapest priced CPU with graphics is AM5,
+  and DDR5 kits start at $570).
+- **`npm run price-report`**: priced / stale / unpriced / listing URL / out of stock per category, and which parts
+  each starter build needs priced. Today: 90 of 285 priced (32 %), 7 stale, 188 unpriced; fans 0 of 15.
+- **Picker (Joani's change of approach):** nothing hidden for not fitting. All parts listed, compatible first, with
+  Fits / Fits, with a heads-up / Won't fit badges and a one-line reason ("AM4 board, your CPU is AM5"). Picking a
+  misfit works; the 3D glows and the panel explains it with one-click fixes. "Show compatible only" is off by default.
+- Tests: new `tests/presets.test.ts` (each preset today, a week and three weeks on, a part going out of stock, an
+  unpriced fan pack), a $600–$6,000 wizard sweep per use case, `tests/prices.test.ts`. Rule tests start from a fixed
+  build so preset changes can't move them. e2e: misfit pick + fix, unpriced switch, parts list, starter builds fully
+  priced, old share link showing "+ 2 unpriced", label layout. Scenario generator now covers 15 error types.
+- Fixed on the way: the mobile total bar squeezed its buttons once "+ N unpriced" appeared (now under the number);
+  light-theme contrast of accent text (DECISIONS 45); the share round-trip e2e now closes the first 3D page before
+  opening the second (it timed out under 4 parallel workers on software GL).
+
+**Results:** 211 unit tests pass; 39 e2e pass (1 skipped by design: the window-size label test is desktop-only);
+check-data OK; 44 screenshots, no console errors. Lighthouse (default run, scores perf / a11y / BP / SEO): home
+100/100/100/100 mobile and desktop; builder 99/100/100/100 mobile (LCP 1.6 s), 100/100/100/100 desktop; /parts/,
+a part page, /guides/, /about/ 100/100/100/100 desktop.

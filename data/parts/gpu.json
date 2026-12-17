@@ -45,7 +45,8 @@
       "specs.fan_count",
       "specs.slot_thickness",
       "price_usd"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5070-12g-ventus-2x-oc",
@@ -92,7 +93,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5080-16g-gaming-trio-oc",
@@ -139,7 +141,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5060-ti-16g-shadow-2x-oc-plus",
@@ -186,7 +189,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5050-8g-ventus-2x-oc",
@@ -232,7 +236,8 @@
     ],
     "unverified": [
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc",
@@ -277,7 +282,8 @@
       "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/",
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "asus-prime-geforce-rtx-5070-12gb-oc",
@@ -322,7 +328,8 @@
       "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/",
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "asus-prime-geforce-rtx-5060-ti-16gb-oc",
@@ -366,7 +373,8 @@
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5060-family/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
@@ -411,7 +419,8 @@
       "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/",
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5090/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus",
@@ -456,7 +465,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
@@ -501,7 +511,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "asus-prime-geforce-rtx-5080-16gb-oc",
@@ -545,7 +556,8 @@
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5080/"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g",
@@ -593,7 +605,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "gigabyte-geforce-rtx-5080-gaming-oc-16g",
@@ -640,7 +653,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "gigabyte-geforce-rtx-5060-ti-gaming-oc-16g",
@@ -687,7 +701,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "gigabyte-geforce-rtx-5060-windforce-oc-8g",
@@ -734,7 +749,8 @@
     "unverified": [
       "specs.fan_count",
       "specs.slot_thickness"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "pny-geforce-rtx-5070-ti-argb-epic-x-rgb-oc-triple-fan",
@@ -776,7 +792,8 @@
     "price_url": null,
     "source_url": "https://www.pny.com/geforce-rtx-5070-ti-models",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "pny-geforce-rtx-5080-argb-epic-x-oc-triple-fan",
@@ -818,7 +835,8 @@
     "price_url": "https://www.bhphotovideo.com/c/product/1874646-REG/pny_vcg508016tfxxpb1_o_nvidia_geforce_rtx_5080.html",
     "source_url": "https://www.pny.com/geforce-rtx-5080-models",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "nvidia-geforce-rtx-5090-founders-edition",
@@ -864,7 +882,8 @@
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nvidia-geforce-rtx-5080-founders-edition",
@@ -910,7 +929,8 @@
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nvidia-geforce-rtx-5070-founders-edition",
@@ -956,7 +976,8 @@
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "sapphire-nitro-plus-radeon-rx-9070-xt-16gb",
@@ -1003,7 +1024,8 @@
     "unverified": [
       "specs.connector_16pin_watts"
     ],
-    "notes": "Board power 330W Typical Board Power from Sapphire. PSU figure is Sapphire's 'Minimum 850 Watt Power Supply'. Boost up to 3060 MHz. 3x 8-pin adapter bundled. Fan count from page text 'a trio of large efficient fans'."
+    "notes": "Board power 330W Typical Board Power from Sapphire. PSU figure is Sapphire's 'Minimum 850 Watt Power Supply'. Boost up to 3060 MHz. 3x 8-pin adapter bundled. Fan count from page text 'a trio of large efficient fans'.",
+    "in_stock": null
   },
   {
     "id": "sapphire-pulse-radeon-rx-9070-xt-16gb",
@@ -1048,7 +1070,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
     ],
     "unverified": [],
-    "notes": "Board power 304W from Sapphire. PSU figure is Sapphire's minimum (750W). Boost 2970 MHz = AMD reference, so factory_oc false. Fan count 3 read from Sapphire's 'Tri-X Cooling' cooler type (no numeric fan count on page)."
+    "notes": "Board power 304W from Sapphire. PSU figure is Sapphire's minimum (750W). Boost 2970 MHz = AMD reference, so factory_oc false. Fan count 3 read from Sapphire's 'Tri-X Cooling' cooler type (no numeric fan count on page).",
+    "in_stock": null
   },
   {
     "id": "powercolor-reaper-radeon-rx-9070-xt-16gb",
@@ -1093,7 +1116,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
     ],
     "unverified": [],
-    "notes": "Dimensions are PowerColor's without-bracket figure (289x111x41mm); with bracket 304x127x42mm. PSU is PowerColor's 'Minimum System Power requirement' 750W. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more. Fans from 'robust triple-fan design'."
+    "notes": "Dimensions are PowerColor's without-bracket figure (289x111x41mm); with bracket 304x127x42mm. PSU is PowerColor's 'Minimum System Power requirement' 750W. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more. Fans from 'robust triple-fan design'.",
+    "in_stock": null
   },
   {
     "id": "powercolor-red-devil-radeon-rx-9070-xt-16gb",
@@ -1138,7 +1162,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
     ],
     "unverified": [],
-    "notes": "Dimensions without bracket; with bracket 352x149x69mm. OC BIOS boost up to 3060 MHz (STD/Silent 3010). PSU is PowerColor's 'Minimum System Power requirement' 900W. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more. Fans: 'enhanced triple fan cooling system (100mm each)'."
+    "notes": "Dimensions without bracket; with bracket 352x149x69mm. OC BIOS boost up to 3060 MHz (STD/Silent 3010). PSU is PowerColor's 'Minimum System Power requirement' 900W. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more. Fans: 'enhanced triple fan cooling system (100mm each)'.",
+    "in_stock": null
   },
   {
     "id": "xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition",
@@ -1183,7 +1208,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
     ],
     "unverified": [],
-    "notes": "XFX lists 'Card Dimension (cm) 32.5 x 15 x 6.5' without labelling axes; read as L x W x H. 'Card Profile: 3.5 slot'. PSU is XFX 'Minimum Power Supply Requirement: 850 watt'. XFX lists bus as 'PCI-E 5.0' (no lane count). board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more."
+    "notes": "XFX lists 'Card Dimension (cm) 32.5 x 15 x 6.5' without labelling axes; read as L x W x H. 'Card Profile: 3.5 slot'. PSU is XFX 'Minimum Power Supply Requirement: 850 watt'. XFX lists bus as 'PCI-E 5.0' (no lane count). board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
+    "in_stock": null
   },
   {
     "id": "asus-tuf-gaming-radeon-rx-9070-xt-oc-edition",
@@ -1230,7 +1256,8 @@
     "unverified": [
       "specs.fan_count"
     ],
-    "notes": "Default boost up to 3060 MHz (OC mode 3080). Recommended PSU 850W from ASUS. ASUS lists bus as 'PCI Express 5.0' (no lane count). Fan count not on the tech-spec page. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more."
+    "notes": "Default boost up to 3060 MHz (OC mode 3080). Recommended PSU 850W from ASUS. ASUS lists bus as 'PCI Express 5.0' (no lane count). Fan count not on the tech-spec page. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
+    "in_stock": null
   },
   {
     "id": "gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
@@ -1279,7 +1306,8 @@
       "specs.slot_thickness",
       "specs.fan_count"
     ],
-    "notes": "Boost up to 3060 MHz (reference 2970). Recommended PSU 850W from Gigabyte. Slot width and fan count not stated on Gigabyte pages. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more."
+    "notes": "Boost up to 3060 MHz (reference 2970). Recommended PSU 850W from Gigabyte. Slot width and fan count not stated on Gigabyte pages. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
+    "in_stock": null
   },
   {
     "id": "asrock-radeon-rx-9070-xt-taichi-16gb-oc",
@@ -1326,7 +1354,8 @@
     "unverified": [
       "specs.connector_16pin_watts"
     ],
-    "notes": "Boost up to 3100 MHz. Recommended PSU 850W from ASRock. Fans from '100/100/100mm Striped Ring Fans'. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more."
+    "notes": "Boost up to 3100 MHz. Recommended PSU 850W from ASRock. Fans from '100/100/100mm Striped Ring Fans'. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
+    "in_stock": null
   },
   {
     "id": "sapphire-pure-radeon-rx-9070-16gb",
@@ -1371,7 +1400,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
     ],
     "unverified": [],
-    "notes": "Board power 245W from Sapphire. PSU is Sapphire minimum 650W. Boost up to 2700 MHz (reference 2520). Fan count 3 read from spec 'Cooler Type: Tri-X Cooling' (no numeric count)."
+    "notes": "Board power 245W from Sapphire. PSU is Sapphire minimum 650W. Boost up to 2700 MHz (reference 2520). Fan count 3 read from spec 'Cooler Type: Tri-X Cooling' (no numeric count).",
+    "in_stock": null
   },
   {
     "id": "powercolor-hellhound-radeon-rx-9070-16gb",
@@ -1416,7 +1446,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
     ],
     "unverified": [],
-    "notes": "Dimensions without bracket; with bracket 340x142x42mm. OC BIOS boost up to 2590 MHz. PSU is PowerColor's minimum 700W. board_power_w is AMD's reference Typical Board Power for RX 9070 (220W, amd.com); not listed by PowerColor. Fans: 'triple-ring fan design'."
+    "notes": "Dimensions without bracket; with bracket 340x142x42mm. OC BIOS boost up to 2590 MHz. PSU is PowerColor's minimum 700W. board_power_w is AMD's reference Typical Board Power for RX 9070 (220W, amd.com); not listed by PowerColor. Fans: 'triple-ring fan design'.",
+    "in_stock": null
   },
   {
     "id": "sapphire-pulse-radeon-rx-9060-xt-16gb",
@@ -1461,7 +1492,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
     ],
     "unverified": [],
-    "notes": "Board power 170W from Sapphire. PSU is Sapphire minimum 450W. Boost up to 3290 MHz (reference 3130). Fan count 2 read from 'Dual-X Cooling' cooler type."
+    "notes": "Board power 170W from Sapphire. PSU is Sapphire minimum 450W. Boost up to 3290 MHz (reference 3130). Fan count 2 read from 'Dual-X Cooling' cooler type.",
+    "in_stock": null
   },
   {
     "id": "asrock-radeon-rx-9060-xt-challenger-16gb-oc",
@@ -1508,7 +1540,8 @@
     "unverified": [
       "specs.slot_thickness"
     ],
-    "notes": "Recommended PSU 550W from ASRock. Boost up to 3290 MHz. 'Dual Fan Design'. Slot width not stated (41mm thick). board_power_w is AMD's reference for RX 9060 XT 16GB (160W); not listed by ASRock."
+    "notes": "Recommended PSU 550W from ASRock. Boost up to 3290 MHz. 'Dual Fan Design'. Slot width not stated (41mm thick). board_power_w is AMD's reference for RX 9060 XT 16GB (160W); not listed by ASRock.",
+    "in_stock": null
   },
   {
     "id": "xfx-swift-radeon-rx-9060-xt-oc-gaming-edition-8gb",
@@ -1553,7 +1586,8 @@
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html"
     ],
     "unverified": [],
-    "notes": "XFX lists '27 x 12.4 x 4.8' cm unlabelled; read as L x W x H. 'Dual Slot', '2 Fan'. Boost 3320 MHz. PSU is XFX minimum 450W. board_power_w is AMD's reference for RX 9060 XT 8GB (150W); not listed by XFX."
+    "notes": "XFX lists '27 x 12.4 x 4.8' cm unlabelled; read as L x W x H. 'Dual Slot', '2 Fan'. Boost 3320 MHz. PSU is XFX minimum 450W. board_power_w is AMD's reference for RX 9060 XT 8GB (150W); not listed by XFX.",
+    "in_stock": null
   },
   {
     "id": "asrock-intel-arc-b580-challenger-12gb-oc",
@@ -1598,7 +1632,8 @@
       "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
     ],
     "unverified": [],
-    "notes": "Engine clock 2740 MHz (Intel reference graphics clock 2670). Recommended PSU 650W from ASRock. 'Dual Fan Design'. board_power_w is Intel's reference Total Board Power for Arc B580 (190W, intel.com); ASRock lists none."
+    "notes": "Engine clock 2740 MHz (Intel reference graphics clock 2670). Recommended PSU 650W from ASRock. 'Dual Fan Design'. board_power_w is Intel's reference Total Board Power for Arc B580 (190W, intel.com); ASRock lists none.",
+    "in_stock": null
   },
   {
     "id": "asrock-intel-arc-b580-steel-legend-12gb-oc",
@@ -1643,7 +1678,8 @@
       "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
     ],
     "unverified": [],
-    "notes": "GPU clock 2800 MHz. Recommended PSU 650W from ASRock. 'Triple Fan Design'. Uses 2x 8-pin. board_power_w is Intel's reference Total Board Power for Arc B580 (190W); ASRock lists none, this OC card may draw more."
+    "notes": "GPU clock 2800 MHz. Recommended PSU 650W from ASRock. 'Triple Fan Design'. Uses 2x 8-pin. board_power_w is Intel's reference Total Board Power for Arc B580 (190W); ASRock lists none, this OC card may draw more.",
+    "in_stock": null
   },
   {
     "id": "asrock-intel-arc-b570-challenger-10gb-oc",
@@ -1688,7 +1724,8 @@
       "https://www.intel.com/content/www/us/en/products/sku/241676/specifications.html"
     ],
     "unverified": [],
-    "notes": "GPU clock 2600 MHz (Intel reference 2500). Recommended PSU 600W from ASRock. 'Dual Fan Design'. Part number is ASRock's short label. board_power_w is Intel's reference Total Board Power for Arc B570 (150W); ASRock lists none."
+    "notes": "GPU clock 2600 MHz (Intel reference 2500). Recommended PSU 600W from ASRock. 'Dual Fan Design'. Part number is ASRock's short label. board_power_w is Intel's reference Total Board Power for Arc B570 (150W); ASRock lists none.",
+    "in_stock": null
   },
   {
     "id": "intel-arc-b580-limited-edition",
@@ -1740,7 +1777,8 @@
       "specs.outputs",
       "specs.part_number"
     ],
-    "notes": "Specs from Intel's Arc B580 spec page (TBP 190W, 1x 8-pin, 'Minimum power supply unit' 600W, graphics clock 2670 MHz). Intel publishes no Limited Edition card page with dimensions/fans/outputs that could be found; those are null. Current US availability of the LE not confirmed."
+    "notes": "Specs from Intel's Arc B580 spec page (TBP 190W, 1x 8-pin, 'Minimum power supply unit' 600W, graphics clock 2670 MHz). Intel publishes no Limited Edition card page with dimensions/fans/outputs that could be found; those are null. Current US availability of the LE not confirmed.",
+    "in_stock": null
   },
   {
     "id": "sparkle-intel-arc-b580-titan-oc",
@@ -1786,7 +1824,8 @@
       "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
     ],
     "unverified": [],
-    "notes": "From Sparkle's official spec sheet PDF: TBP 200W, boost 2740 MHz, '600W or greater PSU', 'triple customized AXL fans', 2.2-slot."
+    "notes": "From Sparkle's official spec sheet PDF: TBP 200W, boost 2740 MHz, '600W or greater PSU', 'triple customized AXL fans', 2.2-slot.",
+    "in_stock": null
   },
   {
     "id": "gigabyte-geforce-rtx-5090-gaming-oc-32g",
@@ -1835,6 +1874,7 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "notes": "board_power_w is NVIDIA reference TGP (575 W, nvidia.com RTX 5090 page, same value the gpu-nvidia worker read there); Gigabyte's spec page lists no board power. Boost 2550 MHz vs 2407 MHz reference. Gigabyte lists the power input only as '16 Pin*1' and the bus as 'PCI-E 5.0' (lane count not stated). Fan count and slot width not stated by Gigabyte (overview says 'Hawk fans' without a count)."
+    "notes": "board_power_w is NVIDIA reference TGP (575 W, nvidia.com RTX 5090 page, same value the gpu-nvidia worker read there); Gigabyte's spec page lists no board power. Boost 2550 MHz vs 2407 MHz reference. Gigabyte lists the power input only as '16 Pin*1' and the bus as 'PCI-E 5.0' (lane count not stated). Fan count and slot width not stated by Gigabyte (overview says 'Hawk fans' without a count).",
+    "in_stock": null
   }
 ]

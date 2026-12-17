@@ -1,23 +1,23 @@
 [
   {
     "code": "AIO-FIT",
-    "preset": "budget",
+    "preset": "1080p",
     "category": "cooler",
     "partId": "arctic-liquid-freezer-iii-360",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
+      "cpu": "amd-ryzen-5-9600x",
       "cooler": "arctic-liquid-freezer-iii-360",
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "motherboard": "asrock-x870-steel-legend-wifi",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "sapphire-pulse-radeon-rx-9060-xt-16gb",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "msi-mag-a750gl-pcie5",
+      "case": "fractal-design-pop-air",
       "fan": null
     },
     "fixable": true
@@ -47,23 +47,23 @@
   },
   {
     "code": "CASE-GPU-LEN",
-    "preset": "budget",
+    "preset": "sff",
     "category": "gpu",
     "partId": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
-      "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "amd-ryzen-7-9700x",
+      "cooler": "id-cooling-is-55-argb",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32",
         "qty": 1
       },
       "gpu": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-pro-2tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "corsair-sf750-2024",
+      "case": "fractal-design-ridge",
       "fan": null
     },
     "fixable": true
@@ -94,22 +94,22 @@
   {
     "code": "CASE-MB",
     "preset": "budget",
-    "category": "motherboard",
-    "partId": "asus-rog-crosshair-x870e-hero",
+    "category": "case",
+    "partId": "lian-li-q58",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
+      "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asus-rog-crosshair-x870e-hero",
+      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "lian-li-q58",
       "fan": null
     },
     "fixable": true
@@ -139,23 +139,23 @@
   },
   {
     "code": "CASE-PSU-LEN",
-    "preset": "budget",
+    "preset": "1080p",
     "category": "psu",
     "partId": "be-quiet-dark-power-14-1000w",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
-      "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "amd-ryzen-5-9600x",
+      "cooler": "thermalright-phantom-spirit-120-se",
+      "motherboard": "asrock-x870-steel-legend-wifi",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "sapphire-pulse-radeon-rx-9060-xt-16gb",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
       "psu": "be-quiet-dark-power-14-1000w",
-      "case": "montech-air-100-argb",
+      "case": "fractal-design-pop-air",
       "fan": null
     },
     "fixable": true
@@ -166,19 +166,42 @@
     "category": "cooler",
     "partId": "noctua-nh-d15-g2",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
+      "cpu": "amd-ryzen-5-5600x",
       "cooler": "noctua-nh-d15-g2",
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "nzxt-h6-flow",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
+    "code": "COOL-SOCKET",
+    "preset": "budget",
+    "category": "cooler",
+    "partId": "noctua-nh-l9a-am5",
+    "build": {
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": "noctua-nh-l9a-am5",
+      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
+      "ram": {
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
+        "qty": 1
+      },
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "storage": [
+        "samsung-990-evo-plus-1tb"
+      ],
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "nzxt-h6-flow",
       "fan": null
     },
     "fixable": true
@@ -187,21 +210,21 @@
     "code": "COOL-STOCK",
     "preset": "budget",
     "category": "cpu",
-    "partId": "amd-ryzen-9-9950x3d",
+    "partId": "amd-ryzen-7-5700x3d",
     "build": {
-      "cpu": "amd-ryzen-9-9950x3d",
+      "cpu": "amd-ryzen-7-5700x3d",
       "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "nzxt-h6-flow",
       "fan": null
     },
     "fixable": true
@@ -214,17 +237,17 @@
     "build": {
       "cpu": "intel-core-i9-14900k",
       "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "nzxt-h6-flow",
       "fan": null
     },
     "fixable": true
@@ -257,46 +280,46 @@
   },
   {
     "code": "PWR-GPU-16PIN",
-    "preset": "budget",
-    "category": "gpu",
-    "partId": "asus-prime-geforce-rtx-5080-16gb-oc",
+    "preset": "4k",
+    "category": "psu",
+    "partId": "corsair-cx650",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
-      "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "amd-ryzen-7-9850x3d",
+      "cooler": "be-quiet-light-loop-360",
+      "motherboard": "gigabyte-x870e-aorus-elite-wifi7",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01",
         "qty": 1
       },
       "gpu": "asus-prime-geforce-rtx-5080-16gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-9100-pro-2tb"
       ],
       "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "case": "hyte-y70",
       "fan": null
     },
     "fixable": true
   },
   {
     "code": "PWR-GPU-8PIN",
-    "preset": "budget",
+    "preset": "sff",
     "category": "gpu",
-    "partId": "asus-tuf-gaming-radeon-rx-9070-xt-oc-edition",
+    "partId": "gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
-      "cooler": null,
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "amd-ryzen-7-9700x",
+      "cooler": "id-cooling-is-55-argb",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32",
         "qty": 1
       },
-      "gpu": "asus-tuf-gaming-radeon-rx-9070-xt-oc-edition",
+      "gpu": "gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-pro-2tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "corsair-sf750-2024",
+      "case": "fractal-design-ridge",
       "fan": null
     },
     "fixable": true
@@ -305,21 +328,21 @@
     "code": "RAM-TYPE",
     "preset": "budget",
     "category": "motherboard",
-    "partId": "asrock-b550m-pro4",
+    "partId": "asus-rog-crosshair-x870e-hero",
     "build": {
-      "cpu": "amd-ryzen-5-7600",
+      "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asrock-b550m-pro4",
+      "motherboard": "asus-rog-crosshair-x870e-hero",
       "ram": {
-        "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
+        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
         "qty": 1
       },
-      "gpu": "msi-geforce-rtx-5060-8g-ventus-2x-oc",
+      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "samsung-990-evo-plus-1tb"
       ],
-      "psu": "corsair-cx650",
-      "case": "montech-air-100-argb",
+      "psu": "be-quiet-pure-power-13-m-750w",
+      "case": "nzxt-h6-flow",
       "fan": null
     },
     "fixable": true

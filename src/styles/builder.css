@@ -39,10 +39,18 @@ body.builder { overflow: hidden; height: 100vh; height: 100dvh; display: flex; f
 
 /* explode labels */
 .labels { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
-.label3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); pointer-events: auto; cursor: pointer; padding: 6px 11px 7px; border-radius: 12px; background: rgba(12, 16, 25, 0.82); border: 1px solid var(--line); white-space: nowrap; transition: opacity 0.3s, border-color 0.2s; font-size: 13px; line-height: 1.25; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.label3d { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; padding: 6px 11px 7px; border-radius: 12px; background: rgba(12, 16, 25, 0.86); border: 1px solid var(--line); white-space: nowrap; transition: opacity 0.3s, border-color 0.2s; font-size: 13px; line-height: 1.25; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); opacity: 0; }
 .label3d b { display: block; font-size: 11.5px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--accent); font-weight: 750; }
 .label3d span { color: var(--text-2); max-width: 220px; display: block; overflow: hidden; text-overflow: ellipsis; }
-.label3d::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 1px; height: 14px; background: linear-gradient(var(--line-strong), transparent); }
+.labels.compact .label3d { padding: 4px 9px 5px; border-radius: 10px; }
+.labels.compact .label3d b { font-size: 10.5px; letter-spacing: 0.9px; }
+.labels .leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: opacity 0.3s; }
+.labels .leaders line { stroke: rgba(160, 200, 230, 0.55); stroke-width: 1.2; }
+.labels .leaders circle { fill: var(--accent); stroke: rgba(12, 16, 25, 0.9); stroke-width: 1.5; }
+.labels .leaders .err { stroke: rgba(255, 90, 106, 0.8); }
+.labels .leaders circle.err { fill: var(--err); }
+.labels .leaders .warn { stroke: rgba(251, 191, 36, 0.75); }
+.labels .leaders circle.warn { fill: var(--warn); }
 .label3d.err { border-color: rgba(255, 90, 106, 0.7); }
 .label3d.err b { color: var(--err); }
 .label3d.warn { border-color: rgba(251, 191, 36, 0.6); }
@@ -174,10 +182,11 @@ body.builder { overflow: hidden; height: 100vh; height: 100dvh; display: flex; f
 .prow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--line); background: rgb(var(--ink) / 0.03); cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s var(--ease); text-align: left; width: 100%; }
 .prow:hover { background: rgb(var(--ink) / 0.07); transform: translateY(-1px); border-color: var(--line-strong); }
 .prow.current { border-color: var(--accent); }
-.prow.bad { opacity: 0.8; }
+.prow.bad { border-color: rgba(255, 90, 106, 0.28); }
+.prow .chip svg { display: inline; vertical-align: -2px; margin-right: 2px; }
 .prow .n { font-weight: 650; font-size: 16px; }
 .prow .specs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.prow .why { font-size: 13.5px; margin-top: 6px; }
+.prow .why { font-size: 13.5px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .prow .why.err { color: var(--err-text); }
 .prow .why.warn { color: var(--warn-text); }
 .prow .r { text-align: right; }
@@ -251,6 +260,9 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .total .sum { font-variant-numeric: tabular-nums; }
   .total .lbl { font-size: 11.5px; }
   .total .sum { font-size: 24px; }
+  /* "+ N unpriced" goes under the number, so the buttons keep their width */
+  .total .sum-wrap { flex-direction: column; align-items: flex-start; gap: 0; }
+  .total .unpriced-count { font-size: 12px; line-height: 1.1; }
   .total .sub, .power .txt { display: none; }
   .power { grid-column: 1 / -1; margin: 0; order: 3; }
   .power .bar { height: 5px; }
@@ -352,3 +364,12 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 /* entrance animations that keep the centring transform (plain "pop" ends at transform: none and shoved them off-centre) */
 @keyframes dialog-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+
+/* prices: unpriced parts only show up when the "Show unpriced parts" switch is on (or from an old share link) */
+.price.soon { color: var(--muted); font-weight: 550; font-size: 13px; white-space: nowrap; }
+.spec-card .price.soon { font-size: 16px; }
+.chip.oos { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11.5px; font-weight: 650; color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.08); }
+.total .sum-wrap { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.total .unpriced-count { font-size: 14px; font-weight: 650; color: var(--muted); white-space: nowrap; cursor: help; }
+.prow > div:first-child { min-width: 0; }
+:root[data-theme="light"] .row .add, :root[data-theme="light"] .tip b { color: var(--accent-text); }

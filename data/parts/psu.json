@@ -36,7 +36,8 @@
     ],
     "unverified": [
       "specs.efficiency"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-rm850e-2025",
@@ -75,7 +76,8 @@
     ],
     "unverified": [
       "specs.efficiency"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-rm1000e-2025",
@@ -114,7 +116,8 @@
     ],
     "unverified": [
       "specs.efficiency"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-rm850x-shift-2025",
@@ -151,7 +154,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.efficiency"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-sf750-2024",
@@ -188,7 +192,8 @@
     "extra_sources": [
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-sf1000-2024",
@@ -225,7 +230,8 @@
     "extra_sources": [
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-cx650",
@@ -263,7 +269,8 @@
     "unverified": [
       "dimensions.width_mm",
       "dimensions.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "be-quiet-pure-power-13-m-750w",
@@ -300,7 +307,8 @@
     "extra_sources": [
       "https://www.bequiet.com/en/powersupply"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-pure-power-13-m-850w",
@@ -337,7 +345,8 @@
     "extra_sources": [
       "https://www.bequiet.com/en/powersupply"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-pure-power-12-650w",
@@ -374,7 +383,8 @@
     "extra_sources": [
       "https://www.bequiet.com/en/powersupply"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-power-zone-2-1000w",
@@ -413,7 +423,8 @@
     ],
     "unverified": [
       "specs.modular"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "be-quiet-system-power-11-450w",
@@ -453,7 +464,8 @@
     "unverified": [
       "dimensions.depth_mm",
       "dimensions.width_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-mag-a750gl-pcie5",
@@ -494,7 +506,8 @@
       "specs.connector_16pin_type",
       "specs.warranty_years",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-mag-a850gl-pcie5",
@@ -535,7 +548,8 @@
       "specs.connector_16pin_type",
       "specs.warranty_years",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "msi-mpg-a1000g-pcie5",
@@ -575,7 +589,8 @@
     "unverified": [
       "specs.connector_16pin_type",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "asus-tuf-gaming-1000w-gold",
@@ -617,7 +632,8 @@
       "specs.fan_mm",
       "specs.warranty_years",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "asus-tuf-gaming-750w-gold",
@@ -659,7 +675,8 @@
       "specs.fan_mm",
       "specs.warranty_years",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "asus-rog-loki-sfx-l-850w-platinum",
@@ -699,7 +716,8 @@
       "specs.modular",
       "specs.fan_mm",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nzxt-c850-gold-atx-3-1",
@@ -738,7 +756,8 @@
     ],
     "unverified": [
       "specs.pcie_version"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nzxt-c1200-gold-atx-3-1",
@@ -777,7 +796,8 @@
     ],
     "unverified": [
       "specs.pcie_version"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-sp850",
@@ -814,7 +834,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.atx_version"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-sp750",
@@ -851,7 +872,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.atx_version"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "seasonic-focus-sgx-750-2021",
@@ -891,7 +913,8 @@
     "unverified": [
       "specs.atx_version",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "seasonic-vertex-gx-1000-atx-3-1",
@@ -928,7 +951,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "seasonic-vertex-gx-1200-atx-3-1",
@@ -965,7 +989,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "seasonic-focus-gx-750-atx-3",
@@ -1002,7 +1027,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "seasonic-focus-gx-850-atx-3",
@@ -1039,7 +1065,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nzxt-c750-bronze-atx-3-1",
@@ -1076,7 +1103,8 @@
     "extra_sources": [
       "https://nzxt.com/collection/power"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "be-quiet-dark-power-14-1000w",
@@ -1113,7 +1141,8 @@
     "extra_sources": [
       "https://www.bequiet.com/en/powersupply"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "nzxt-c1000-gold-atx-3-1",
@@ -1152,6 +1181,7 @@
     ],
     "unverified": [
       "specs.pcie_version"
-    ]
+    ],
+    "in_stock": null
   }
 ]

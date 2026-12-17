@@ -92,3 +92,45 @@ Each entry: what I decided and why. Change any of these freely.
 36. **Screenshots live in docs/screenshots/** (40 JPEGs, 4.9 MB): every page on desktop in dark and light, and
     home, part page, guide and builder on mobile in both themes. Builder shots cover valid, errors, exploded,
     picker, wizard and compare. `npm run screenshots` regenerates them and fails on any console error.
+37. **3D error state: only the problem part glows, everything stays solid.** The issue tint is now an edge glow that
+    follows the part's silhouette (fresnel) plus a slight darkening toward red/amber, never a lightening wash, and
+    only a third of it reaches the bloom. The case and the board are big shells: they only ever get the thin edge
+    glow, and when a smaller part shares an issue (DDR4 kit on a DDR5 board, card too long for the case) only the
+    smaller part glows. No material changes opacity; nothing turns see-through.
+38. **Explode labels are laid out, not nudged.** Each label tries spots around its part (above, below, the sides, then
+    further out; last frame's spot first so labels don't hop while the PC turns) and takes the first one that is
+    inside the stage, clear of every placed label and clear of the stage controls (status pill, buttons, part card).
+    Labels away from their part get a leader line to a dot on it. Stages under 640 px wide use short labels
+    (category only). A label with no free spot is hidden rather than drawn over another. `e2e/labels.spec.ts`
+    checks 9 camera angles and 4 window sizes on desktop, and the Pixel 7 on mobile.
+39. **Unpriced parts are hidden by default** (no price, a price older than 14 days, or an Amazon/Walmart price we may
+    not show): in the picker, the one-click fix suggestions and the /parts/ list, behind "Show unpriced parts" (off;
+    remembered for the visit only). Part pages for unpriced parts stay (search engines, links) and say "Price coming
+    soon"; the stale-price script on static pages does the same after 14 days. "Check price" is gone everywhere.
+40. **Starter builds and "Build for me" use priced, in-stock parts only.** Presets were rewritten with parts that are
+    priced on 2026-12-17 (Budget moved to a Ryzen 5 5600X + DDR4 + Arc B580 because DDR5 kits cost $570+; the Creator
+    build is 32 GB). When a preset part later loses its price, `presetBuild()` swaps in the most similar priced part
+    that keeps the build error-free (`src/logic/priced.ts`); optional fan packs with no priced alternative are dropped.
+    A preset that can't be made complete, error-free and fully priced isn't offered: today that's **Small form
+    factor** (no priced low-profile cooler fits the Fractal Ridge); `npm run price-report` lists the parts to price.
+    Budget keeps one heads-up (Ryzen 5000 on B550 may need a BIOS update), which no priced swap can remove.
+41. **"$X + N unpriced"** next to the total wherever a build can hold an unpriced part (old share links, the switch
+    on): the builder, compare, the Reddit export and the home cards. Unpriced rows say "Price coming soon".
+42. **price_url and in_stock** (nullable, in SCHEMA.md and the types): price_url becomes the "View at <store>" button
+    (first, highlighted), followed by plain searches at the other stores. check-data rejects tracking/affiliate
+    parameters in it. `in_stock: false` keeps the price but shows "Out of stock" and keeps the part out of starter
+    builds and the wizard. null means not recorded and is treated as in stock.
+43. **The picker never hides a part for not fitting** (Joani, via Jarvis): every part in the category is listed,
+    compatible first, then heads-ups, then parts that won't fit. Each row has a green "Fits", amber "Fits, with a
+    heads-up" or red "Won't fit" badge plus a one-line reason (the issue's first sentence, which names the parts).
+    Picking a part that won't fit is allowed: it goes into the build, glows in 3D, and the compatibility panel
+    explains it with one-click priced fixes. "Show compatible only" exists but is off. Search covers all parts.
+    Unpriced parts are the exception (missing data, not compatibility) and stay behind their own switch.
+44. **Rule tests and e2e scenarios no longer depend on the presets.** The rule tests start from a fixed build
+    (`RULES_BASE`, the old 1440p starter), and the e2e scenario generator also starts from the old 1440p and 4K
+    builds, so re-pricing a preset never changes what a rule test checks (15 error types covered, was 14).
+    `e2e/share-v1.json` is frozen: an old link must keep opening exactly the build it named.
+45. **Light theme: accent-coloured text uses the dark text tokens.** Teal #14b8a6 on white is 2.3:1. Prose links, the
+    home page's eyebrow and "Open in builder" links, and the builder's "+ Choose" now use `--link` / `--accent-text`
+    in the light theme (dark theme unchanged). Lighthouse runs in the light theme by default, which is how this
+    showed up (home and /parts/ accessibility 95 → 100).

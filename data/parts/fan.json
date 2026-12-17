@@ -33,7 +33,8 @@
     "unverified": [
       "specs.noise_dba"
     ],
-    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. Part number is the black single-fan version."
+    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. Part number is the black single-fan version.",
+    "in_stock": null
   },
   {
     "id": "arctic-p12-pro",
@@ -63,7 +64,8 @@
     "unverified": [
       "specs.noise_dba"
     ],
-    "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM."
+    "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM.",
+    "in_stock": null
   },
   {
     "id": "noctua-nf-a12x25-g2-pwm",
@@ -97,7 +99,8 @@
     "unverified": [
       "specs.part_number"
     ],
-    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number."
+    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number.",
+    "in_stock": null
   },
   {
     "id": "arctic-p14-pwm-pst",
@@ -131,7 +134,8 @@
     "unverified": [
       "specs.noise_dba"
     ],
-    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. ARCTIC US shop showed this black single SKU as currently not available (MSRP $12.99)."
+    "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. ARCTIC US shop showed this black single SKU as currently not available (MSRP $12.99).",
+    "in_stock": null
   },
   {
     "id": "noctua-nf-p12-redux-1700-pwm",
@@ -165,7 +169,8 @@
     "unverified": [
       "specs.part_number"
     ],
-    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed."
+    "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed.",
+    "in_stock": null
   },
   {
     "id": "noctua-nf-a14-pwm",
@@ -199,7 +204,8 @@
     "unverified": [
       "specs.part_number"
     ],
-    "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed."
+    "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed.",
+    "in_stock": null
   },
   {
     "id": "be-quiet-silent-wings-4-120mm-pwm",
@@ -228,7 +234,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rpm_min"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "be-quiet-pure-wings-3-120mm-pwm",
@@ -257,7 +264,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rpm_min"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-uni-fan-sl-inf-120",
@@ -289,7 +297,8 @@
     "source_url": "https://lian-li.com/product/uni-fan-sl-infinity/",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Single pack has no controller; triple pack UF-SLIN120-3B includes a controller. 0 rpm stop supported. Frame is 120 x 122.1 x 25 mm."
+    "notes": "Single pack has no controller; triple pack UF-SLIN120-3B includes a controller. 0 rpm stop supported. Frame is 120 x 122.1 x 25 mm.",
+    "in_stock": null
   },
   {
     "id": "lian-li-uni-fan-tl-120-3-pack",
@@ -323,7 +332,8 @@
     "unverified": [
       "specs.pwm"
     ],
-    "notes": "Fans connect to the included UNI FAN controller, not straight to a motherboard header; the page does not call the fan itself PWM. Single pack 12TL1B has no controller. Frame 124 x 120 x 28 mm."
+    "notes": "Fans connect to the included UNI FAN controller, not straight to a motherboard header; the page does not call the fan itself PWM. Single pack 12TL1B has no controller. Frame 124 x 120 x 28 mm.",
+    "in_stock": null
   },
   {
     "id": "corsair-icue-link-rx120",
@@ -351,7 +361,8 @@
     "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051009-ww/icue-link-rx120-120mm-pwm-single-fan-expansion-co-9051009-ww",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Non-RGB RX120 (LED color: No). Needs an iCUE LINK System Hub (sold separately or in the triple starter kit CO-9051010-WW). Corsair page showed out of stock, $29.99 on Corsair.com, 2026-12-17."
+    "notes": "Non-RGB RX120 (LED color: No). Needs an iCUE LINK System Hub (sold separately or in the triple starter kit CO-9051010-WW). Corsair page showed out of stock, $29.99 on Corsair.com, 2026-12-17.",
+    "in_stock": null
   },
   {
     "id": "corsair-af120-elite",
@@ -381,7 +392,8 @@
     "unverified": [
       "specs.connector"
     ],
-    "notes": "Corsair page (stored copy 2026-10-27) lists no connector or lighting field; no lighting is mentioned anywhere on the page. Marketing text says 31.5 dBA, spec table says 28.9 dBA max (table used). Both colors showed out of stock on Corsair.com."
+    "notes": "Corsair page (stored copy 2026-10-27) lists no connector or lighting field; no lighting is mentioned anywhere on the page. Marketing text says 31.5 dBA, spec table says 28.9 dBA max (table used). Both colors showed out of stock on Corsair.com.",
+    "in_stock": null
   },
   {
     "id": "thermalright-tl-c12c",
@@ -416,7 +428,8 @@
       "specs.rpm_min",
       "specs.part_number"
     ],
-    "notes": "rgb=false is from Thermalright listing it under \"Non-LED 120mm\"; spec table lists no lighting connector. Thermalright gives no part number beyond the model name."
+    "notes": "rgb=false is from Thermalright listing it under \"Non-LED 120mm\"; spec table lists no lighting connector. Thermalright gives no part number beyond the model name.",
+    "in_stock": null
   },
   {
     "id": "phanteks-t30-120",
@@ -450,7 +463,8 @@
     "unverified": [
       "specs.rpm_min"
     ],
-    "notes": "30 mm thick. Speed range listed as 0-3000 rpm. Built-in profile switch: 3000 / 2000 / 1200 rpm. Triple pack is PH-F120T30_BG_3P. No D-RGB."
+    "notes": "30 mm thick. Speed range listed as 0-3000 rpm. Built-in profile switch: 3000 / 2000 / 1200 rpm. Triple pack is PH-F120T30_BG_3P. No D-RGB.",
+    "in_stock": null
   },
   {
     "id": "corsair-icue-link-rx120-rgb",
@@ -478,6 +492,7 @@
     "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051017-ww/icue-link-rx120-rgb-120mm-pwm-single-fan-expansion-co-9051017-ww",
     "extra_sources": [],
     "unverified": [],
-    "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17."
+    "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17.",
+    "in_stock": null
   }
 ]

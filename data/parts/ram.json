@@ -31,7 +31,8 @@
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k",
@@ -66,7 +67,8 @@
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30",
@@ -101,7 +103,8 @@
       "specs.timings",
       "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-32gb-6400-cl32-cmh32gx5m2b6400c32",
@@ -135,7 +138,8 @@
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40",
@@ -170,7 +174,8 @@
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
@@ -203,7 +208,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32",
@@ -237,7 +243,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-32gb-6000-cl30-kf560c30bbeak2-32",
@@ -271,7 +278,8 @@
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF560C30BBEAK2-32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-renegade-ddr5-32gb-6400-cl32-kf564c32rsk2-32",
@@ -304,7 +312,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr5-64gb-6000-cl30-kf560c30bbek2-64",
@@ -338,7 +347,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
@@ -370,7 +380,8 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-5600-cl36-ff3d532g5600hc36bdc01",
@@ -402,7 +413,8 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
@@ -436,7 +448,8 @@
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-white-ff4d532g6000hc30dc01",
@@ -470,7 +483,8 @@
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01",
@@ -502,7 +516,8 @@
     "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl28-desktop-memory-white/p/N82E16820985265",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6400-cl32-ff3d532g6400hc32adc01",
@@ -534,7 +549,8 @@
     "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6400-cas-latency-cl32-desktop-memory-black/p/N82E16820985153",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01",
@@ -566,7 +582,8 @@
     "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-7200-cas-latency-cl34-desktop-memory-white/p/N82E16820331924",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-64gb-6000-cl30-ff3d564g6000hc30cdc01",
@@ -598,7 +615,8 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
@@ -630,7 +648,8 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6400-cl32-ff3d596g6400hc32adc01",
@@ -662,7 +681,8 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
@@ -697,7 +717,8 @@
       "specs.timings",
       "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-lpx-ddr4-32gb-3200-cl16-cmk32gx4m2e3200c16",
@@ -732,7 +753,8 @@
       "specs.timings",
       "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-rgb-pro-ddr4-32gb-3200-cl16-cmw32gx4m2e3200c16",
@@ -766,7 +788,8 @@
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr4-16gb-3200-cl16-kf432c16bbk2-16",
@@ -799,7 +822,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32",
@@ -832,7 +856,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr4-32gb-3600-cl18-kf436c18bbk2-32",
@@ -865,7 +890,8 @@
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF436C18BBK2/32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-renegade-ddr4-32gb-3600-cl16-kf436c16rb12k2-32",
@@ -900,7 +926,8 @@
     ],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-rgb-ddr4-32gb-3600-cl18-kf436c18bb2ak2-32",
@@ -933,7 +960,8 @@
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF436C18BB2AK2/32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-vulcan-z-ddr4-32gb-3200-cl16-tlzgd432g3200hc16fdc01",
@@ -966,7 +994,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr4-32gb-3600-cl18-tf3d432g3600hc18jdc01",
@@ -997,6 +1026,7 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   }
 ]

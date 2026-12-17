@@ -55,7 +55,8 @@
     "unverified": [
       "specs.included_fans",
       "specs.side_panel"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "fractal-design-ridge",
@@ -110,7 +111,8 @@
     "price_url": "https://www.newegg.com/fractal-design-small-form-factor-ridge-steel-computer-case-black-fd-c-rid1n-11/p/N82E16811352210",
     "source_url": "https://www.fractal-design.com/products/cases/ridge/ridge/white/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "cooler-master-masterbox-nr200p-v2",
@@ -168,7 +170,8 @@
     "price_url": null,
     "source_url": "https://www.coolermaster.com/en-us/products/masterbox-nr200p-v2/?tab=tech_spec",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "lian-li-a4-h2o",
@@ -227,7 +230,8 @@
       "specs.max_psu_length_mm",
       "specs.included_fans",
       "specs.side_panel"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-q58",
@@ -288,7 +292,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "hyte-revolt-3",
@@ -347,7 +352,8 @@
       "specs.included_fans",
       "specs.fan_mounts",
       "specs.side_panel"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-a3-matx",
@@ -414,7 +420,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "jonsbo-d31-mesh",
@@ -481,7 +488,8 @@
       "specs.max_psu_length_mm",
       "specs.included_fans",
       "specs.side_panel"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "montech-air-100-argb",
@@ -545,7 +553,8 @@
     "price_url": null,
     "source_url": "https://www.montechpc.com/air-100-ARGB",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "fractal-design-pop-mini-air",
@@ -606,7 +615,8 @@
     "price_url": null,
     "source_url": "https://www.fractal-design.com/products/cases/pop/pop-mini-air/rgb-black-tg-clear/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "corsair-2500x",
@@ -674,7 +684,8 @@
     "unverified": [
       "specs.included_fans",
       "specs.drive_bays"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "cooler-master-q300l-v2",
@@ -732,7 +743,8 @@
     "price_url": null,
     "source_url": "https://www.coolermaster.com/ja-jp/products/q300l-v2/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "asus-prime-ap201",
@@ -796,7 +808,8 @@
     "unverified": [
       "specs.side_panel",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-lancool-207",
@@ -854,7 +867,8 @@
     "price_url": "https://www.microcenter.com/product/683129/lian-li-lancool-207-tempered-glass-atx-mid-tower-computer-case-black",
     "source_url": "https://lian-li.com/product/lancool-207/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "lian-li-lancool-217",
@@ -916,7 +930,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.drive_bays.2.5"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-o11-dynamic-evo",
@@ -980,7 +995,8 @@
     "unverified": [
       "specs.psu_form_factor",
       "specs.included_fans"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-o11-dynamic-evo-xl",
@@ -1052,7 +1068,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "fractal-design-north",
@@ -1120,7 +1137,8 @@
     "price_url": null,
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "fractal-design-meshify-3",
@@ -1187,7 +1205,8 @@
     "price_url": null,
     "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3/meshify-3-ambience-pro-rgb-black-tg-light-tint/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "fractal-design-pop-air",
@@ -1250,7 +1269,8 @@
     "price_url": "https://www.newegg.com/fractal-design-atx-mid-tower-pop-air-rgb-steel-tempered-glass-computer-case-black-orange-fd-c-por1a-05/p/N82E16811352174",
     "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-orange-core-tg-clear-tint/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "fractal-design-torrent",
@@ -1324,7 +1344,8 @@
     "price_url": "https://www.microcenter.com/product/646359/fractal-design-torrent-rgb-tempered-glass-atx-mid-tower-computer-case---black_hatchfeed?bvstate=pg:2/ct:r&storeid=055",
     "source_url": "https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-black-tg-light-tint/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "fractal-design-define-7-xl",
@@ -1405,7 +1426,8 @@
     "price_url": null,
     "source_url": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-light-tg/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "nzxt-h5",
@@ -1469,7 +1491,8 @@
     ],
     "unverified": [
       "specs.radiator_support"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nzxt-h6-flow",
@@ -1531,7 +1554,8 @@
     ],
     "unverified": [
       "specs.radiator_support"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "nzxt-h7",
@@ -1597,7 +1621,8 @@
     ],
     "unverified": [
       "specs.radiator_support.top"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "lian-li-o11-vision-compact",
@@ -1664,7 +1689,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "hyte-y70",
@@ -1737,7 +1763,8 @@
       "specs.included_fans",
       "specs.part_number",
       "dimensions"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "hyte-y60",
@@ -1803,7 +1830,8 @@
     "price_url": null,
     "source_url": "https://hyte.com/store/y60/cs-hyte-y60-bw",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "montech-king-95-pro",
@@ -1869,7 +1897,8 @@
     "price_url": "https://www.newegg.com/montech-atx-mid-tower-spcc-tempered-glass-computer-cases-black-king-95-pro/p/N82E16811970005",
     "source_url": "https://www.montechpc.com/king-95-pro",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "montech-air-903-max",
@@ -1939,7 +1968,8 @@
     "unverified": [
       "specs.side_panel",
       "specs.radiator_support.rear"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "fractal-design-pop-xl-air",
@@ -2009,7 +2039,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.type"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "fractal-design-meshify-3-xl",
@@ -2087,7 +2118,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.type"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "fractal-design-north-xl",
@@ -2157,7 +2189,8 @@
     "price_url": null,
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-chalk-white-mesh/",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "montech-xr",
@@ -2221,7 +2254,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.side_panel"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "montech-hs02-pro",
@@ -2283,6 +2317,7 @@
     "price_url": null,
     "source_url": "https://www.montechpc.com/hs02-pro",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null
   }
 ]

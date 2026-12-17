@@ -2,8 +2,8 @@
 import "../styles/base.css";
 import "../styles/home.css";
 import { catalog, resolve } from "../logic/catalog";
-import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
-import { defaultPriceProvider, formatMoney, priceBuild } from "../logic/prices";
+import { availablePresets, starterBuild } from "../logic/presets";
+import { defaultPriceProvider, priceBuild, totalText } from "../logic/prices";
 import { installMenu, installRipple, esc, webglAvailable, startWhenIdle } from "../ui/dom";
 
 const cat = catalog();
@@ -14,15 +14,16 @@ installRipple();
 
 // preset cards with live totals from our data
 const grid = document.getElementById("presets-grid")!;
-for (const p of PRESETS) {
-  const sum = priceBuild(resolve(p.build, cat), defaultPriceProvider);
-  const rb = resolve(p.build, cat);
+// only presets that are complete and fully priced today (src/logic/presets.ts)
+for (const { preset: p, build } of availablePresets(cat)) {
+  const rb = resolve(build, cat);
+  const sum = priceBuild(rb, defaultPriceProvider);
   const a = document.createElement("a");
   a.className = "preset-card glass";
   a.href = `/builder/#preset=${p.id}`;
   a.innerHTML = `<span class="pn">${esc(p.label)}</span><span class="pb">${esc(p.blurb)}</span>
     <span class="pk">${esc([rb.cpu?.model, rb.gpu?.model].filter(Boolean).join(" · "))}</span>
-    <span class="pp">${formatMoney(sum.total)}${sum.unpricedCount ? "<small style='font-size:13px'>*</small>" : ""}</span>
+    <span class="pp">${esc(totalText(sum.total, sum.unpricedCount))}</span>
     <span class="go">Open in builder →</span>`;
   grid.appendChild(a);
 }
@@ -38,7 +39,7 @@ async function hero(): Promise<void> {
   try {
     const { View3D } = await import("../scene/view3d");
     const view = new View3D({ host, low: LOW, hero: true, base: import.meta.env.BASE_URL, pinQuality: new URLSearchParams(location.search).get("q") === "high" });
-    await view.load(resolve(getPreset(STARTER_PRESET)!.build, cat));
+    await view.load(resolve(starterBuild(cat), cat));
     sk.classList.add("done");
     (window as unknown as Record<string, unknown>).holorig = { view };
     document.body.dataset.ready = "1";

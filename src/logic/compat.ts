@@ -1186,7 +1186,7 @@ export interface FixSuggestion {
  * without adding new errors. Cheapest first (unpriced last). `avoid` moves a category to the back
  * (e.g. swap the board, not the CPU the user just picked).
  */
-export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { limit?: number; avoid?: Category | null } = {}): FixSuggestion[] {
+export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { limit?: number; avoid?: Category | null; pricedOnly?: boolean } = {}): FixSuggestion[] {
   const limit = opts.limit ?? 4;
   const before = evaluate(build, cat);
   const cats = issue.fix.slice().sort((a, b) => (a === opts.avoid ? 1 : 0) - (b === opts.avoid ? 1 : 0));
@@ -1194,6 +1194,8 @@ export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { l
   for (const c of cats) {
     const found: FixSuggestion[] = [];
     for (const p of cat.list(c)) {
+      // the builder only suggests parts with a current price unless "Show unpriced parts" is on
+      if (opts.pricedOnly && shownPrice(p) === null) continue;
       const slot = c === "storage" ? Math.max(0, build.storage.length - 1) : 0;
       const next = withPart(build, c, p.id, slot);
       const ev = evaluate(next, cat);
