@@ -9,8 +9,8 @@ dist/
 .gitattributes
 ThirdParty/
 test-results/
-screenshots/tmp/
-screenshots/
+/screenshots/tmp/
+/screenshots/
 /parts/
 /guides/
 /research/holorig/data/parts/
