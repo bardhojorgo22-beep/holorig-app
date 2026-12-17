@@ -14,6 +14,8 @@ const PAGES = [
   { path: "/credits/", file: "credits/index.html", priority: "0.4" },
   { path: "/privacy/", file: "privacy/index.html", priority: "0.3" },
 ];
+/** Built but not linked and not in the sitemap (affiliate links aren't live yet). */
+const UNLISTED = [{ path: "/affiliate/", file: "affiliate/index.html" }];
 // Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/
 for (const [dir, priority, sub] of [["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
   if (!existsSync(join(import.meta.dirname, dir, "index.html"))) continue;
@@ -45,7 +47,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: Object.fromEntries(PAGES.map((p) => [p.file.replace(/\/?index\.html$/, "").replace(/\//g, "_") || "home", resolve(import.meta.dirname, p.file)])),
+      input: Object.fromEntries([...PAGES, ...UNLISTED].map((p) => [p.file.replace(/\/?index\.html$/, "").replace(/\//g, "_") || "home", resolve(import.meta.dirname, p.file)])),
       output: {
         manualChunks: (id) => (id.includes("node_modules/three") ? "three" : id.includes("/data/parts/") || id.includes("/src/logic/") ? "catalog" : undefined),
       },

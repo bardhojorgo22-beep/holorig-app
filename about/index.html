@@ -41,34 +41,36 @@
   </header>
   <main id="main" class="prose">
     <h1>About HoloRig</h1>
-    <p class="lead">A free PC part picker you can see. Pick parts, watch them come together in 3D, and get compatibility checks written for people building their first PC.</p>
-
-    <h2>How the checks work</h2>
-    <p>Every time you change a part, HoloRig runs the same checks against the specs we have on file:</p>
-    <ul>
-      <li><strong>CPU and motherboard:</strong> same socket; a supported chipset; a note when a board may need a BIOS update first.</li>
-      <li><strong>Memory:</strong> DDR4 vs DDR5 for both the board and the CPU; stick count vs slots; total vs the board's maximum.</li>
-      <li><strong>Storage:</strong> M.2 drives vs the board's M.2 slots.</li>
-      <li><strong>Case:</strong> motherboard size, graphics card length (with a heads-up when it's within 10 mm), air cooler height and liquid-cooler radiator size.</li>
-      <li><strong>Cooler:</strong> supports the CPU socket; a reminder when the CPU has no cooler in the box.</li>
-      <li><strong>Power:</strong> estimated draw = CPU power + graphics card power + about 100 W for everything else. We suggest a PSU with about 35 % headroom, and never less than the graphics card maker's recommendation. We also check for the 16-pin (12VHPWR / 12V-2x6) plug where we know the card needs one.</li>
-      <li><strong>Balance:</strong> a rough guide when the CPU and graphics card are far apart in performance class. It's a hint, not a benchmark.</li>
-    </ul>
-    <p>Problems glow red on the 3D part and come with a sentence explaining why, plus one-click fixes. A fix is only offered if it doesn't create a new problem. When a spec isn't on file, HoloRig says it couldn't check, rather than guessing.</p>
-
-    <h2 id="prices">About the prices</h2>
-    <p>Prices are <strong>reference prices, not live offers</strong>. Each one shows the day it was checked and where it came from. Prices change daily, so every part has "check current price" links that open a plain search at big stores. Parts without a dated price say "No price on file" and aren't counted in the total.</p>
-    <p>In the future we may add live prices and affiliate links. If we do, it will be clearly labelled.</p>
-
-    <h2>Where the data comes from</h2>
-    <p>Specs come from manufacturer product pages, starting from the open <a href="/credits/#data">TechFuelHQ PC Builder Parts Dataset</a> (CC BY 4.0) and extended by hand. Every part links to its source. We don't use PCPartPicker data or anything scraped from it.</p>
-    <p>The catalogue is small and hand-checked: about 10–30 parts per category. Spotted a wrong spec? <a href="https://github.com/bardhojorgo22-beep/holorig-app/issues" rel="noopener">Open an issue on GitHub</a>.</p>
-
-    <h2>The 3D view</h2>
-    <p>The 3D PC is made from <a href="/credits/#models">Creative Commons models</a> (modified, logos removed) plus our own geometry. The models are stand-ins: they change size and shape to match your parts (card length, RAM sticks, air or liquid cooler, case size) but they aren't photos of the exact products. On a slower device, try <a href="/builder/?low=1">low graphics</a>.</p>
+    <p class="lead">A free PC part picker you can see. Pick parts, watch them come together in 3D, and get compatibility checks written for people building their first PC. Free. No account. Everything, including 3D.</p>
 
     <h2>Who makes it</h2>
-    <p>HoloRig grew out of the HoloRig AR Lens, a 3D PC you can place on your desk in augmented reality. This website brings the same models to any browser. The <a href="https://github.com/bardhojorgo22-beep/holorig-app" rel="noopener">source is on GitHub</a>.</p>
+    <p>HoloRig is built by an 18-year-old student. It grew out of the HoloRig AR Lens, a 3D PC you can place on your desk in augmented reality; this website brings the same idea to any browser. The <a href="https://github.com/bardhojorgo22-beep/holorig-app" rel="noopener">source is on GitHub</a>.</p>
+
+    <h2>Where the specs come from</h2>
+    <p><strong>Specs come from official maker pages only:</strong> product pages, spec sheets and manuals from AMD, Intel, NVIDIA, ASUS, MSI, Gigabyte, ASRock, Corsair, Noctua, Fractal Design, Lian Li, Samsung, Kingston and the other makers. Every part links to the page its specs came from. When a value isn't stated there, we leave it blank and mark it <span class="badge-unconf">unconfirmed</span>; we never guess.</p>
+    <p>The catalogue has <strong>285 parts and growing</strong>. We don't use PCPartPicker data or anything scraped from it. Spotted a wrong spec? Every part has a <strong>Report wrong spec</strong> link, or <a href="https://github.com/bardhojorgo22-beep/holorig-app/issues" rel="noopener">open an issue on GitHub</a>.</p>
+
+    <h2>How the checks work</h2>
+    <p>Every time you change a part, HoloRig runs 65 checks against the specs on file, based on AMD, Intel, NVIDIA and board-maker documentation:</p>
+    <ul>
+      <li><strong>CPU and motherboard:</strong> same socket; BIOS updates the board may need first (with BIOS Flashback advice when the board has it); AMD's AM4 chipset support table.</li>
+      <li><strong>Memory:</strong> DDR4 vs DDR5; sticks vs slots; capacity; four sticks running slower; EXPO vs XMP profiles.</li>
+      <li><strong>Storage:</strong> which M.2 slot each drive goes in, M.2 SATA support, SATA ports, and slots that share lanes with the graphics card or SATA ports.</li>
+      <li><strong>Case:</strong> board size, graphics card length, thickness and height, cooler height, radiator mounts, PSU size and length, fans and drive bays, each with the spare room in mm.</li>
+      <li><strong>Power:</strong> the PSU's 8-pin and 16-pin cables, and an estimate you can open up and check (see below).</li>
+      <li><strong>Pairing:</strong> a <em>rough guide</em> when the CPU and graphics card are far apart in class. It's a hint, not a benchmark. HoloRig never shows made-up FPS or "bottleneck %" numbers.</li>
+    </ul>
+    <p>Problems glow on the 3D part. Each one says why it matters and how to fix it, with one-click swaps that never create a new problem. When a check relies on an unconfirmed spec, an error becomes a warning marked "unconfirmed spec". When a spec isn't on file, HoloRig says it couldn't check.</p>
+
+    <h2 id="power">How we estimate power</h2>
+    <p>Estimated load = the CPU's maximum power (Intel's Maximum Turbo Power, AMD's PPT, or TDP × 1.35 when AMD doesn't list it) + the graphics card's board power + 50–100 W for everything else. We recommend that × 1.25 for an ATX 3.x power supply (built for graphics-card power spikes) or × 1.4 otherwise, rounded up to 50 W, and never less than the graphics card maker's own recommendation.</p>
+
+    <h2 id="prices">About the prices</h2>
+    <p>Prices are <strong>reference prices, not live offers</strong>. Each one says when it was checked and at which store ("checked on Dec 17, 2026 at Newegg"). After 14 days we hide the number and show <strong>Check price</strong>, because an old price is worse than none. Parts without a recent price aren't counted in the total. "Check price" links are plain store searches, with no affiliate tags.</p>
+    <p>We don't show Amazon or Walmart prices: those stores only allow prices that come from their official APIs, which we don't use yet.</p>
+
+    <h2>The 3D view</h2>
+    <p>The 3D PC is made from <a href="/credits/#models">Creative Commons models</a> (modified, logos removed) plus our own geometry. The models are stand-ins: they change size and shape to match your parts (card length and thickness, RAM sticks, air or liquid cooler, case size) but they aren't photos of the exact products. On a slower device, try <a href="/builder/?low=1">low graphics</a>.</p>
   </main>
   <footer class="site-footer">
     <div class="inner">

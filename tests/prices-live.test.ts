@@ -12,6 +12,15 @@ describe("live prices hook", () => {
     const body = await res.json();
     expect(body).toMatchObject({ source: "mock", live: false, quotes: { a: null, b: null } });
   });
+  it("tries eBay only with keys, and falls back to the mock (the stub never returns a price)", async () => {
+    const env = { EBAY_CLIENT_ID: "x", EBAY_CLIENT_SECRET: "y" };
+    const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=a"), env });
+    expect(await res.json()).toMatchObject({ source: "mock", live: false, quotes: { a: null } });
+  });
+  it("ignores ids that aren't part ids", async () => {
+    const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=a,<script>,b") });
+    expect(Object.keys((await res.json()).quotes)).toEqual(["a", "b"]);
+  });
   it("the client drops malformed quotes", async () => {
     const fake = (async () => new Response(JSON.stringify({ quotes: { a: { amount: -5, checked: "2026-12-17" }, b: { amount: 99, checked: "2026-12-17", live: true, source: "Test" } } }))) as unknown as typeof fetch;
     const out = await new PagesFunctionPriceSource("/api/prices", fake).fetchQuotes(["a", "b", "c"], "USD");

@@ -48,6 +48,7 @@ export const GLOSSARY: Record<string, string> = {
   ram_clearance: "How tall your RAM can be before it hits the cooler's fan or fins.",
   flashback: "A button that updates the BIOS from a USB stick, even without a CPU fitted. Handy when a new CPU needs a newer BIOS.",
   atx3: "ATX 3.x power supplies are built for the short power spikes of modern graphics cards and include the 16-pin cable.",
+  clearance: "Spare room in mm between a part and the case's limit. Under ~10 mm for a graphics card is tight; a negative number means it won't fit.",
   unconfirmed: "The maker's page didn't confirm this value. Treat it as likely, and check before you buy.",
 };
 

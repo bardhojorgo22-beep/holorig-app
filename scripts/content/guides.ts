@@ -36,16 +36,22 @@ export const GUIDES: Guide[] = [
     slug: "how-much-psu-do-i-need",
     title: "How much power supply (PSU) do I need?",
     short: "A simple rule for PSU wattage, plus the plugs your graphics card needs.",
-    description: "How to size a PC power supply: estimate the draw (CPU + graphics card + about 100 W), add about 35% headroom, and check the GPU's power plugs and the case's PSU size.",
+    description: "How to size a PC power supply: estimate the load (CPU max power + graphics card + 50-100 W), add 25-40% headroom depending on the PSU, never go below the card maker's figure, and check the power plugs.",
     html: `
 <p class="lead">Add up what the PC can draw, then add some headroom. That's the whole trick.</p>
 <h2>The rule HoloRig uses</h2>
 <ol>
-  <li><strong>Estimate the draw</strong>: CPU power + graphics card power + about <strong>100 W</strong> for everything else (motherboard, RAM, drives, fans).</li>
-  <li><strong>Add about 35 % headroom</strong>, then round up to the next 50 W.</li>
+  <li><strong>Estimate the load</strong>: the CPU's <em>maximum</em> power + the graphics card's board power + <strong>50–100 W</strong> for everything else (board, RAM, drives, fans, pump, RGB).
+    <ul>
+      <li>Intel lists the CPU's maximum as "Maximum Turbo Power" (a Core i9-14900K: 253 W).</li>
+      <li>AMD lists "PPT" for some chips; when it doesn't, we use the default TDP × 1.35 (a Ryzen 7 9700X: 65 W TDP → about 88 W).</li>
+    </ul>
+  </li>
+  <li><strong>Add headroom</strong>: × 1.25 for an <strong>ATX 3.x</strong> power supply (built to handle graphics-card power spikes), × 1.4 for older ones. Round up to the next 50 W.</li>
   <li><strong>Never go below</strong> the graphics card maker's recommended PSU.</li>
 </ol>
-<p>Example: a 120 W CPU and a 250 W graphics card draw about 120 + 250 + 100 = <strong>470 W</strong>. With headroom that's about 635 W, so a <strong>650 W</strong> unit is the minimum we'd suggest, and 750 W leaves room to upgrade.</p>
+<p>Example: an RTX 5070 (250 W) and a Ryzen 7 9700X (about 88 W) plus about 55 W for the rest is about <strong>393 W</strong>. With headroom that's 500–550 W, but NVIDIA recommends <strong>650 W</strong> for this card, so 650 W is what we suggest.</p>
+<p>The builder shows this sum for your exact parts: open <strong>"How we estimate power"</strong> under Fit &amp; power.</p>
 <h2>Why headroom?</h2>
 <p>Graphics cards have short power spikes above their rating. A power supply running near its limit is also louder and hotter. Headroom covers spikes, a future upgrade and ageing.</p>
 <h2>Check the plugs, not just the watts</h2>

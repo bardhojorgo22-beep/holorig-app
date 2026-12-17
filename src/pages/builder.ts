@@ -327,12 +327,16 @@ function renderClearances(): void {
 function renderPresets(): void {
   const box = $("#presets");
   box.innerHTML = "";
+  const newest = PRESETS.map((p) => p.checked).sort().at(-1);
+  const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
+  note!.id = "presets-checked";
+  note!.textContent = newest ? `Starter builds last checked ${formatDate(newest)}.` : "";
   const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
   for (const p of PRESETS) {
     const b = el("button", "btn small", esc(p.label));
-    b.title = p.blurb;
+    b.title = `${p.blurb} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => {
       setBuild(copyBuild(p.build), CATEGORIES.slice());
       toast(`${p.label} build loaded`);
