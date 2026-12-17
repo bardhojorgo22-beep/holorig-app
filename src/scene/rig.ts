@@ -5,10 +5,10 @@
  */
 import * as THREE from "three";
 import type { ResolvedBuild } from "../logic/catalog";
-import type { Category } from "../logic/types";
-import { PartFactory, PartKind, PartVisual } from "./parts";
-import { computeLooks, PartLook, CASE_SIZE, caseClass, boardClass } from "./visualSpec";
-import { boardOffset, partLocalAt, staggerProgress } from "./layout";
+import { PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
+import type { Category, RadPosition } from "../logic/types";
+import { computeLooks, PartLook, CASE_SIZE, BOARD_SIZE, caseClass, boardClass } from "./visualSpec";
+import { boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
 import { globalUniforms } from "./materials";
 import type { Stage } from "./stage";
 
@@ -30,6 +30,12 @@ const CYAN = new THREE.Color(0.3, 0.95, 0.85);
 export const EXPLODE_SECONDS = 1.4;
 
 interface Pop { t: number; dur: number }
+/** Swap animation (seconds / cm): the old part lifts out and shrinks away, then the new one drops in and snaps. */
+const LIFT_OUT = 0.24;
+const DROP_DELAY = 0.16;
+const DROP_FALL = 0.26;
+const DROP_SETTLE = 0.28;
+const DROP_H = 7;
 
 export class PcRig {
   readonly factory = new PartFactory();
@@ -42,8 +48,11 @@ export class PcRig {
   private caseScale: [number, number, number] = [1, 1, 1];
   private board: [number, number, number] = [0, 0, 0];
   private pops = new Map<PartKind, Pop>();
+  private leaving: { g: THREE.Group; t: number; y0: number }[] = [];
   private glow = new Map<PartKind, "error" | "warning">();
   private visible = new Set<PartKind>(KINDS);
+  /** Where the compatibility engine mounted the AIO radiator (set by the page before sync). */
+  radiatorMount: RadPosition | null = null;
   hovered: PartKind | null = null;
   selected: PartKind | null = null;
   private time = 0;
@@ -57,9 +66,22 @@ export class PcRig {
     await this.factory.load(base, onProgress);
   }
 
+  /** Looks from the data, plus where a top radiator fits under this case's lid. */
+  private looksFor(rb: ResolvedBuild): ReturnType<typeof computeLooks> {
+    const looks = computeLooks(rb, this.radiatorMount);
+    const c = looks.CPUCooler.opts.cooler;
+    if (c?.type === "aio") {
+      const caseH = CASE_SIZE[caseClass(rb)][1];
+      const room = Math.round(coolerHeadroom(caseH, boardOffset(boardClass(rb), caseH, BOARD_SIZE[boardClass(rb)][1])) * 10) / 10;
+      c.headroom = room;
+      looks.CPUCooler.key += `|${room}`;
+    }
+    return looks;
+  }
+
   /** First build after load: creates every part. */
   init(rb: ResolvedBuild): void {
-    const looks = computeLooks(rb);
+    const looks = this.looksFor(rb);
     for (const k of KINDS) {
       const l = looks[k];
       const pv = this.factory.createPart(k, new THREE.Vector3(...l.size), l.opts);
@@ -74,13 +96,19 @@ export class PcRig {
 
   /** Bring the 3D build in line with `rb`. Returns the part kinds that were rebuilt (they pop). */
   sync(rb: ResolvedBuild, animate = true): PartKind[] {
-    const looks = computeLooks(rb);
+    const looks = this.looksFor(rb);
     const changed: PartKind[] = [];
     for (const k of KINDS) {
       const l: PartLook = looks[k];
       const pv = this.parts.get(k);
       if (!pv || this.looks.get(k) === l.key) continue;
-      this.factory.rebuild(pv, new THREE.Vector3(...l.size), l.opts);
+      const old = this.factory.rebuild(pv, new THREE.Vector3(...l.size), l.opts, animate && pv.slot.visible);
+      if (old) {
+        // the old part keeps its place in the slot and lifts out
+        old.position.copy(pv.pop.position);
+        pv.slot.add(old);
+        this.leaving.push({ g: old, t: 0, y0: old.position.y });
+      }
       this.looks.set(k, l.key);
       changed.push(k);
     }
@@ -94,17 +122,17 @@ export class PcRig {
   /** Snap-in animation for a part (also used when a part is re-picked without a visual change). */
   /** True while any swap pop is still animating. */
   popping(): boolean {
-    return this.pops.size > 0;
+    return this.pops.size > 0 || this.leaving.length > 0;
   }
 
   pop(kind: PartKind): void {
-    this.pops.set(kind, { t: 0, dur: 0.55 });
+    this.pops.set(kind, { t: 0, dur: DROP_DELAY + DROP_FALL + DROP_SETTLE });
   }
 
   private applyLayoutInputs(rb: ResolvedBuild): void {
     const cs = CASE_SIZE[caseClass(rb)];
     this.caseScale = [cs[0] / 20, cs[1] / 20, cs[2] / 9.5];
-    this.board = boardOffset(boardClass(rb));
+    this.board = boardOffset(boardClass(rb), cs[1], BOARD_SIZE[boardClass(rb)][1]);
   }
 
   private applyVisibility(rb: ResolvedBuild): void {
@@ -171,25 +199,46 @@ export class PcRig {
     for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
 
     const pulse = 0.5 + 0.5 * Math.sin(this.time * 4.2);
+    // old parts: rise and shrink away (solid the whole time, no fading)
+    for (const l of this.leaving) {
+      l.t += dt;
+      const x = Math.min(1, l.t / LIFT_OUT);
+      l.g.position.y = l.y0 + DROP_H * 0.8 * x * x;
+      l.g.scale.setScalar(Math.max(0.001, 1 - x));
+      if (x >= 1) disposeVisual(l.g);
+    }
+    this.leaving = this.leaving.filter((l) => l.t < LIFT_OUT);
+
     for (const [k, pv] of this.parts) {
-      // pop: shrink -> overshoot -> settle, with a cyan flash
-      let s = 1;
-      let flash = 0;
+      // new part: wait for the old one to clear, drop in (gravity), squash on landing with a cyan flash
+      let s = 1, sy = 1, drop = 0, flash = 0;
       const pp = this.pops.get(k);
       if (pp) {
         pp.t += dt;
-        const x = Math.min(1, pp.t / pp.dur);
-        s = x < 0.25 ? 1 - 0.14 * (x / 0.25) : 0.86 + 0.14 * easeOutBack((x - 0.25) / 0.75);
-        flash = 1 - x;
-        if (x >= 1) this.pops.delete(k);
+        const t = pp.t - DROP_DELAY;
+        if (t < 0) s = 0.001;
+        else if (t < DROP_FALL) {
+          const x = t / DROP_FALL;
+          drop = DROP_H * (1 - x * x);
+          s = 0.94 + 0.06 * x;
+        } else {
+          const x = Math.min(1, (t - DROP_FALL) / DROP_SETTLE);
+          sy = 1 - 0.08 * Math.sin(x * Math.PI) * (1 - x);
+          s = 1 + 0.03 * Math.sin(x * Math.PI) * (1 - x);
+          flash = 1 - x;
+          if (x >= 1) this.pops.delete(k);
+        }
       }
-      pv.pop.scale.setScalar(s);
+      pv.pop.scale.set(s, s * sy, s);
       const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
-      pv.pop.position.y += (lift - pv.pop.position.y) * Math.min(1, dt * 12);
+      const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
+      const next = cur + (lift - cur) * Math.min(1, dt * 12);
+      pv.pop.userData.lift = next;
+      pv.pop.position.y = next + drop;
 
       const tint = pv.uniforms.uTint.value;
       const g = this.glow.get(k);
-      if (flash > 0) tint.set(CYAN.r, CYAN.g, CYAN.b, flash * 1.4);
+      if (flash > 0) tint.set(CYAN.r, CYAN.g, CYAN.b, flash * 0.9);
       else if (g === "error") tint.set(RED.r, RED.g, RED.b, 0.3 + 0.35 * pulse);
       else if (g === "warning") tint.set(AMBER.r, AMBER.g, AMBER.b, 0.18 + 0.22 * pulse);
       else if (k === this.selected) tint.set(CYAN.r, CYAN.g, CYAN.b, 0.32);
@@ -217,6 +266,13 @@ export class PcRig {
     return null;
   }
 
+  /** World position of a part's centre (camera focus). */
+  center(kind: PartKind, out = new THREE.Vector3()): THREE.Vector3 | null {
+    const pv = this.parts.get(kind);
+    if (!pv || !pv.slot.visible) return null;
+    return pv.slot.getWorldPosition(out);
+  }
+
   /** World position of a part's label anchor (top of its bounding box). */
   anchor(kind: PartKind, out = new THREE.Vector3()): THREE.Vector3 | null {
     const pv = this.parts.get(kind);
@@ -231,7 +287,4 @@ export class PcRig {
   }
 }
 
-function easeOutBack(t: number): number {
-  const c1 = 1.6, c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-}
+

@@ -32,7 +32,7 @@ async function hero(): Promise<void> {
   const sk = document.getElementById("hero-skeleton")!;
   try {
     const { View3D } = await import("../scene/view3d");
-    const view = new View3D({ host, low: LOW, hero: true, base: import.meta.env.BASE_URL });
+    const view = new View3D({ host, low: LOW, hero: true, base: import.meta.env.BASE_URL, pinQuality: new URLSearchParams(location.search).get("q") === "high" });
     await view.load(resolve(getPreset(STARTER_PRESET)!.build, cat));
     sk.classList.add("done");
     (window as unknown as Record<string, unknown>).holorig = { view };

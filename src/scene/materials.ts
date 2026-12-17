@@ -16,6 +16,8 @@ export const globalUniforms = {
   uClipY: { value: 1e4 },
   /** ARGB strength (0 = off). */
   uRgb: { value: 1 },
+  /** 1 while the selective-bloom pass renders: surfaces output only their emitted light (lights, ARGB, warning tint). */
+  uEmissiveOnly: { value: 0 },
 };
 
 export interface PartUniforms {
@@ -57,6 +59,7 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     shader.uniforms.uTime = globalUniforms.uTime;
     shader.uniforms.uClipY = globalUniforms.uClipY;
     shader.uniforms.uRgb = globalUniforms.uRgb;
+    shader.uniforms.uEmissiveOnly = globalUniforms.uEmissiveOnly;
     shader.uniforms.uRgbPart = o.part.uRgbPart;
     shader.uniforms.uPhase = { value: o.rainbow ?? 0 };
     shader.uniforms.uRbGain = { value: o.rainbowGain ?? 1 };
@@ -77,6 +80,7 @@ uniform vec4 uTint;
 uniform float uTime;
 uniform float uClipY;
 uniform float uRgb;
+uniform float uEmissiveOnly;
 uniform float uRgbPart;
 uniform float uPhase;
 uniform float uRbGain;
@@ -114,7 +118,10 @@ ${RAINBOW_GLSL}
   {
     float edge = 1.0 - smoothstep(0.0, 0.9, uClipY - vHrWorld.y);
     totalEmissiveRadiance += vec3(0.35, 0.85, 1.0) * edge * 4.0;
-  }\n`;
+  }
+  // selective bloom: only emitted light reaches the bloom buffer; lit surfaces (a white case) never glow
+  // the issue/selection tint covers a whole part, so only ~12 % of it blooms (a halo, not a white-out)
+  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - uTint.rgb * uTint.a * 0.88, 0.0), 1.0); return; }\n`;
     frag = frag.replace("#include <emissivemap_fragment>", emit);
     shader.fragmentShader = frag;
   };

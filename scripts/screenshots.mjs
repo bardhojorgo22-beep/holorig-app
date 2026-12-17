@@ -36,7 +36,7 @@ async function open(path, viewport = { width: 1440, height: 900 }, opts = {}) {
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${path}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${path}: ${e.message}`));
-  await page.goto(BASE + path);
+  await page.goto(BASE + path.replace(/^([^?#]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + "&q=high" : "?q=high")));
   console.log("    open", path); await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
   await settle(page, opts.settle);
   return { page, ctx };

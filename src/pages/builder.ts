@@ -77,6 +77,7 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   history.replaceState(null, "", `${location.pathname}${location.search}${buildHash(build)}`);
   rememberLast(build);
   renderAll(changed);
+  view?.setRadiatorMount(ev.radiator?.mount ?? null);
   view?.sync(resolve(build, cat), changed);
   view?.setIssues(ev.issues);
   if (opts.sound !== false) {
@@ -355,9 +356,11 @@ function renderAll(flash: Category[] = []): void {
 
 // ------------------------------------------------------------------ spec card
 function closeCard(): void {
+  const had = selected !== null;
   selected = null;
   $("#spec-card").classList.add("hidden");
   view?.select(null);
+  if (had) view?.focus(null);
   document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
 }
 
@@ -407,6 +410,7 @@ function showCard(c: Category | null): void {
   }
   selected = c;
   view?.select(c);
+  view?.focus(c);
   renderCard(c);
   document.querySelectorAll<HTMLElement>(".row").forEach((r) => r.classList.toggle("sel", r.dataset.cat === c));
   document.querySelector<HTMLElement>(`.row[data-cat="${c}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -750,10 +754,12 @@ async function boot3d(): Promise<void> {
       low: LOW,
       base: import.meta.env.BASE_URL,
       showFps: params.get("fps") === "1",
+      pinQuality: params.get("q") === "high",
       onProgress: (f) => (bar.style.width = `${Math.round(f * 100)}%`),
       onPick: (c) => (c ? showCard(c) : closeCard()),
       onLabels: updateLabels,
     });
+    view.setRadiatorMount(ev.radiator?.mount ?? null);
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);
     sk.classList.add("done");

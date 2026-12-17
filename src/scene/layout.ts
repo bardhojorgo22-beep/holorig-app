@@ -83,9 +83,19 @@ export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 
   return [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t, a[2] + (e[2] - a[2]) * t];
 }
 
-/** Smaller boards sit higher and further back, so the CPU socket stays near the same spot. */
-export function boardOffset(form: "ATX" | "mATX" | "ITX"): Vec3 {
-  if (form === "mATX") return [0, 1.15, 0];
-  if (form === "ITX") return [1.0, 2.4, 0];
-  return [0, 0, 0];
+/**
+ * Board offset from its default spot so its top edge sits 0.75 cm under the case lid, in any case size
+ * (smaller boards sit higher, so the CPU socket stays near the top like in a real case). Reproduces the
+ * old fixed offsets in an ATX case: ATX 0, mATX 1.15, ITX ~2.4.
+ */
+export function boardOffset(form: "ATX" | "mATX" | "ITX", caseH = 20, boardH = form === "ATX" ? 13.5 : form === "mATX" ? 11.2 : 8.5): Vec3 {
+  const csy = caseH / 20;
+  const y = caseH / 2 - 0.75 - boardH / 2 - ASSEMBLED.Motherboard[1] * csy;
+  return [form === "ITX" ? 1.0 : 0, Math.max(0, y), 0];
+}
+
+/** Height (cm) from the cooler's slot to just under the case lid: where a top radiator can go. */
+export function coolerHeadroom(caseH: number, board: Vec3): number {
+  const csy = caseH / 20;
+  return caseH / 2 - 0.45 - (ASSEMBLED.CPUCooler[1] * csy + board[1]);
 }

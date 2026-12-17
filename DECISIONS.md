@@ -56,3 +56,19 @@ Each entry: what I decided and why. Change any of these freely.
 25. **Wizard keeps returning the first build that fits the budget**, preferring the strongest graphics card. With
     only ~90 of 285 parts carrying a fresh price, it may pick an Intel DDR4 platform over AM5 because DDR5 kits are
     expensive. It counts parts without a price as "check price", never as free.
+26. **Bloom only on emitted light (selective bloom).** A half-resolution pass renders every surface as its emissive
+    light only (ARGB strips, fan rings, the stand, issue tints at 12 %), blurs it with threshold 0 and adds it on top.
+    The old threshold bloom made a white case glow because lit white panels exceed 1.0 in HDR. Nothing is see-through.
+27. **Post chain: GTAO (subtle, blend 0.55) → bloom mix → OutputPass → SMAA**, no MSAA. Plus a soft radial contact
+    shadow under the PC on top of the key-light shadow map. Home hero skips GTAO (small canvas, first impression speed).
+28. **No mesh LOD.** The scene is 81k triangles / 72 meshes; frame time is fill-bound (fps scales with pixel count),
+    so quality steps by resolution instead: render pixel ratio capped at 1.5 with SMAA, a watchdog that turns off AO
+    then drops to pixel ratio 1 below 55 fps, and `?low=1` (no post, no shadows). `?q=high` pins quality for tests.
+29. **Swaps:** the old part lifts out and shrinks away (0.24 s), the new one drops in under gravity and squashes on
+    landing with a short cyan flash. Opening a part card eases the camera toward that part; closing eases back;
+    dragging cancels the ease.
+30. **Data-driven 3D variants added:** GPU 1–3 fans (unused openings capped with solid shroud plates), card thickness
+    from slots, RAM height off the board from `height_mm`, RAM lighting only on RGB kits, AIO radiator drawn where the
+    compatibility engine mounted it (top, or front; side/bottom mounts are drawn at the front). The board now sits
+    the same 0.75 cm under the lid in every case size, and a top radiator is fitted under the actual lid, so small-
+    form-factor builds stay inside the case.

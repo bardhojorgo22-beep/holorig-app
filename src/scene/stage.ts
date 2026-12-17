@@ -1,8 +1,12 @@
 /**
  * Stage: renderer, camera, orbit controls, studio lighting (Poly Haven CC0 HDRI + key / rim lights),
- * the dark grid floor, the glowing stand (Lens HoloBase) and the bloom composer.
+ * the dark grid floor, the glowing stand (Lens HoloBase) and post-processing:
+ *   - selective bloom: a half-resolution pass where every surface outputs only its emitted light (ARGB strips,
+ *     fan rings, the stand, red/amber issue tints), so lit white panels never glow;
+ *   - subtle GTAO ambient occlusion, SMAA anti-aliasing, a soft contact shadow under the PC.
  * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
- * ?low=1 (opts.low): no bloom, no shadows, pixel ratio 1.
+ * ?low=1 (opts.low): no post-processing, no shadows, pixel ratio 1. Quality also steps down by itself
+ * (AO off, then pixel ratio 1) if the frame rate stays low.
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -12,6 +16,10 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
+import { globalUniforms } from "./materials";
 
 export const PC_HALF_HEIGHT_CM = 10;
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
@@ -38,6 +46,12 @@ export class Stage {
   private baseMats: THREE.ShaderMaterial[] = [];
   private composer: EffectComposer | null = null;
   private bloom: UnrealBloomPass | null = null;
+  private bloomComposer: EffectComposer | null = null;
+  private gtao: GTAOPass | null = null;
+  private floorMat!: THREE.ShaderMaterial;
+  private contact!: THREE.Mesh;
+  /** "high" = AO + bloom + SMAA at device pixel ratio; "medium" = no AO; "low" = also pixel ratio 1. */
+  quality: "high" | "medium" | "low" = "high";
   private host: HTMLElement;
   private ro: ResizeObserver;
 
@@ -45,7 +59,8 @@ export class Stage {
     this.host = host;
     this.low = opts.low;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
-    r.setPixelRatio(opts.low ? 1 : Math.min(window.devicePixelRatio, 2));
+    // 1.5 is the sweet spot with SMAA: 2x costs ~1.8x the GPU time for edges SMAA already cleans up (measured, DEVLOG)
+    r.setPixelRatio(opts.low ? 1 : Math.min(window.devicePixelRatio, 1.5));
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.0;
     r.outputColorSpace = THREE.SRGBColorSpace;
@@ -118,13 +133,34 @@ export class Stage {
     this.baseSpin = this.makeBase();
 
     if (!opts.low) {
-      const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
-      this.composer = new EffectComposer(r, rt);
+      // emitted light only, half resolution: the bloom source
+      this.bloomComposer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
+      this.bloomComposer.renderToScreen = false;
+      this.bloomComposer.addPass(new RenderPass(this.scene, this.camera));
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.5, 0.0);
+      this.bloomComposer.addPass(this.bloom);
+
+      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
       this.composer.addPass(new RenderPass(this.scene, this.camera));
-      // high threshold: only the ARGB strips, fan rings and warning glow bloom, never the white case
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.45, 0.92);
-      this.composer.addPass(this.bloom);
+      if (!opts.hero) {
+        this.gtao = new GTAOPass(this.scene, this.camera, 1, 1);
+        this.gtao.blendIntensity = 0.55;
+        this.gtao.updateGtaoMaterial({ radius: 1.4, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 12 });
+        this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 8 });
+        this.composer.addPass(this.gtao);
+      }
+      const mix = new ShaderPass(
+        new THREE.ShaderMaterial({
+          uniforms: { baseTexture: { value: null }, bloomTexture: { value: this.bloomComposer.renderTarget2.texture } },
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+          fragmentShader: `uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv;
+            void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(bloomTexture, vUv).rgb, 0.0); }`,
+        }),
+        "baseTexture"
+      );
+      this.composer.addPass(mix);
       this.composer.addPass(new OutputPass());
+      this.composer.addPass(new SMAAPass());
     }
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
@@ -135,9 +171,9 @@ export class Stage {
     const geo = new THREE.PlaneGeometry(1200, 1200);
     geo.rotateX(-Math.PI / 2);
     const mat = new THREE.ShaderMaterial({
-      uniforms: { uBase: { value: new THREE.Color(0x14171d) }, uLine: { value: new THREE.Color(0x2a2f38) }, uFog: { value: new THREE.Color(BG) } },
+      uniforms: { uBase: { value: new THREE.Color(0x14171d) }, uLine: { value: new THREE.Color(0x2a2f38) }, uFog: { value: new THREE.Color(BG) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
       vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform vec3 uFog;
+      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform vec3 uFog; uniform float uEmissiveOnly;
         float grid(vec2 p, float s, float w){ vec2 g = abs(fract(p/s - 0.5) - 0.5) * s; vec2 fw = fwidth(p) * 1.2; vec2 l = 1.0 - smoothstep(vec2(w), vec2(w) + fw, g); return max(l.x, l.y); }
         void main(){
           float d = length(vW.xz);
@@ -147,7 +183,7 @@ export class Stage {
           c *= mix(1.0, 0.5, smoothstep(50.0, 320.0, d));
           c += vec3(0.02, 0.05, 0.05) * (1.0 - smoothstep(0.0, 34.0, d));
           c = mix(c, uFog, smoothstep(180.0, 480.0, d));
-          gl_FragColor = vec4(c, 1.0);
+          gl_FragColor = vec4(c * (1.0 - uEmissiveOnly), 1.0);
           #include <colorspace_fragment>
         }`,
     });
@@ -160,6 +196,32 @@ export class Stage {
     sh.receiveShadow = true;
     sh.userData.noPick = true;
     this.scene.add(sh);
+    // soft contact shadow: a blurred dark footprint right under the PC (sized by setContactShadow)
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const g = c.getContext("2d")!;
+    const grad = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+    grad.addColorStop(0, "rgba(0,0,0,0.75)");
+    grad.addColorStop(0.55, "rgba(0,0,0,0.35)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    this.contact = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, color: 0xffffff })
+    );
+    this.contact.position.y = FLOOR_Y + 0.03;
+    this.contact.scale.set(26, 1, 14);
+    this.contact.renderOrder = 1;
+    this.contact.userData.noPick = true;
+    this.scene.add(this.contact);
+  }
+
+  /** Size the contact shadow to the PC's footprint (cm). */
+  setContactShadow(width: number, depth: number, visible = true): void {
+    this.contact.scale.set(width * 1.35, 1, depth * 1.6);
+    this.contact.visible = visible;
   }
 
   /** HoloBase: faint light pool, three thin rings, a slow dashed ring. */
@@ -229,9 +291,39 @@ export class Stage {
     this.controls.update(dt);
   }
 
+  private black = new THREE.Color(0);
   render(): void {
-    if (this.composer) this.composer.render();
-    else this.renderer.render(this.scene, this.camera);
+    if (!this.composer) {
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
+    if (this.bloomComposer) {
+      const bg = this.scene.background, fog = this.scene.fog;
+      this.scene.background = this.black;
+      this.scene.fog = null;
+      globalUniforms.uEmissiveOnly.value = 1;
+      this.bloomComposer.render();
+      globalUniforms.uEmissiveOnly.value = 0;
+      this.scene.background = bg;
+      this.scene.fog = fog;
+    }
+    this.composer.render();
+  }
+
+  /** Step quality down (called by the frame-rate watchdog). Returns false when already at the lowest step. */
+  stepDown(): boolean {
+    if (this.quality === "high" && this.gtao) {
+      this.gtao.enabled = false;
+      this.quality = "medium";
+      return true;
+    }
+    if (this.quality !== "low" && this.renderer.getPixelRatio() > 1) {
+      this.renderer.setPixelRatio(1);
+      this.quality = "low";
+      this.resize();
+      return true;
+    }
+    return false;
   }
 
   /** Fit the camera distance so a sphere of `radius` cm fills the view (portrait screens zoom out). */
@@ -259,6 +351,11 @@ export class Stage {
       const pr = this.renderer.getPixelRatio();
       this.composer.setPixelRatio(pr);
       this.composer.setSize(w, h);
+    }
+    if (this.bloomComposer) {
+      // half resolution is plenty for a blur
+      this.bloomComposer.setPixelRatio(this.renderer.getPixelRatio() * 0.5);
+      this.bloomComposer.setSize(w, h);
     }
   }
 

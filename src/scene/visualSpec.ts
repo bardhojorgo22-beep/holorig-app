@@ -86,7 +86,8 @@ export function computeLooks(rb: ResolvedBuild, radiatorMount: RadPosition | nul
   const gpuHeight = Math.round(Math.min(6.4, Math.max(4.2, (rb.gpu?.dimensions.width_mm ?? 125) * 0.042)) * 100) / 100;
   const gpuFans = Math.max(1, Math.min(3, gs?.fan_count ?? (gl < 10 ? 2 : 3)));
   const rs = rb.ram?.part.specs;
-  const ramH = Math.round(Math.min(6.8, Math.max(4.6, (rs?.height_mm ?? 34) * 0.15)) * 100) / 100;
+  // RAM height off the board (34 mm plain, ~46 mm RGB) -> the stick's depth in the model (z, 1.4 cm at 34 mm)
+  const ramD = Math.round(Math.min(2.2, Math.max(1.2, (rs?.height_mm ?? 34) * 0.042)) * 100) / 100;
   const ramRgb = rs?.rgb === true;
   const fans = caseFanCount(rb);
   const sticks = ramSticks(rb);
@@ -112,7 +113,7 @@ export function computeLooks(rb: ResolvedBuild, radiatorMount: RadPosition | nul
           key: `air|${h}|${lowProfile}|${coolerRgb}`,
         }
       : { size: [5, 6, 3.5], opts: { cooler: { type: "aio", lowProfile: false, radiatorFans: radFans, rgb: coolerRgb, mount: radMount ?? "top" } }, key: `aio|${radFans}|${coolerRgb}|${radMount}` },
-    RAM: { size: [1, ramH, 1.4], opts: { sticks, rgb: ramRgb }, key: `ram|${sticks}|${ramH}|${ramRgb}` },
+    RAM: { size: [1, 6, ramD], opts: { sticks, rgb: ramRgb }, key: `ram|${sticks}|${ramD}|${ramRgb}` },
     GPU: { size: [gl, gpuHeight, gpuThick], opts: { gpuFans }, key: `gpu|${gl}|${gpuHeight}|${gpuThick}|${gpuFans}` },
     PSU: { size: psuSfx ? [5.2, 3.2, 5.0] : [6.6, 3.8, 6.2], opts: {}, key: psuSfx ? "sfx" : "atx" },
     Storage: { size: [4.4, 3, 0.4], opts: { drives }, key: drives.join(",") },

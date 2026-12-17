@@ -7,7 +7,7 @@ import { Stage } from "./stage";
 import { PcRig, KIND_OF, CATEGORY_OF, KINDS } from "./rig";
 import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
-import type { Category } from "../logic/types";
+import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
 import { globalUniforms } from "./materials";
 
@@ -17,6 +17,8 @@ export interface View3DOptions {
   hero?: boolean;
   base: string;
   showFps?: boolean;
+  /** Pin the quality (screenshots, measurements): no automatic step-down. */
+  pinQuality?: boolean;
   onProgress?: (f: number) => void;
   onPick?: (cat: Category | null) => void;
   onHover?: (cat: Category | null) => void;
@@ -46,6 +48,11 @@ export class View3D {
       this.fpsEl.className = "fps";
       opts.host.parentElement?.appendChild(this.fpsEl);
     }
+  }
+
+  /** Where the AIO radiator is mounted (from the compatibility engine); applied on the next sync/load. */
+  setRadiatorMount(m: RadPosition | null): void {
+    this.rig.radiatorMount = m;
   }
 
   async load(rb: ResolvedBuild): Promise<void> {
@@ -94,6 +101,7 @@ export class View3D {
         this.introT = -1;
       }
     }
+    this.stepCamera(dt);
     this.stage.update(dt);
     this.rig.update(dt);
     if (this.opts.onLabels) {
@@ -112,12 +120,28 @@ export class View3D {
     }
   }
 
+  /** Rolling 2-second frame-rate windows: drives the quality watchdog and the measurement hook (window.holorig.fps). */
+  private win = { t: 0, n: 0, cool: 0 };
+  lastFps = 0;
+  private watchdog(dt: number): void {
+    if (this.introT >= 0) return; // the intro compiles and reveals; don't judge it
+    this.win.t += dt;
+    this.win.n++;
+    this.win.cool = Math.max(0, this.win.cool - dt);
+    if (this.win.t < 2) return;
+    this.lastFps = this.win.n / this.win.t;
+    this.win.t = 0;
+    this.win.n = 0;
+    if (!this.opts.pinQuality && this.lastFps < 55 && this.win.cool === 0 && this.stage.stepDown()) this.win.cool = 3;
+  }
+
   private countFps(dt: number): void {
+    this.watchdog(dt);
     if (!this.fpsEl) return;
     this.fpsAcc += dt;
     this.fpsN++;
     if (this.fpsAcc > 0.5) {
-      this.fpsEl.textContent = `${Math.round(this.fpsN / this.fpsAcc)} fps${this.stage.low ? " · low" : ""}`;
+      this.fpsEl.textContent = `${Math.round(this.fpsN / this.fpsAcc)} fps · ${this.stage.low ? "low" : this.stage.quality}`;
       this.fpsAcc = 0;
       this.fpsN = 0;
     }
@@ -130,6 +154,7 @@ export class View3D {
 
   private bindPointer(): void {
     const el = this.stage.renderer.domElement;
+    this.stage.controls.addEventListener("start", () => (this.camTween = null));
     el.addEventListener("pointerdown", (e) => (this.down = { x: e.clientX, y: e.clientY, t: performance.now() }));
     el.addEventListener("pointerup", (e) => {
       const d = this.down;
@@ -195,6 +220,38 @@ export class View3D {
     this.rig.selected = cat ? KIND_OF[cat] : null;
   }
 
+  /** Camera eases toward a picked part (part card open), and back home when it closes. Dragging cancels it. */
+  private camTween: { t: number; dur: number; fromT: THREE.Vector3; toT: THREE.Vector3; fromD: number; toD: number } | null = null;
+  private static HOME = new THREE.Vector3(0, -0.5, 0);
+  focus(cat: Category | null): void {
+    if (this.opts.hero) return;
+    const c = this.stage.controls;
+    const dist = this.stage.camera.position.distanceTo(c.target);
+    let toT = View3D.HOME.clone();
+    let toD = Math.max(dist, 62);
+    if (cat) {
+      const p = this.rig.center(KIND_OF[cat], new THREE.Vector3());
+      if (!p) return;
+      // most of the way to the part, so the rest of the PC stays in view for context
+      toT = View3D.HOME.clone().lerp(p, cat === "case" ? 0.2 : 0.72);
+      toD = Math.max(c.minDistance + 4, Math.min(dist, cat === "case" ? 70 : 48));
+    }
+    this.camTween = { t: 0, dur: 0.7, fromT: c.target.clone(), toT, fromD: dist, toD };
+  }
+
+  private stepCamera(dt: number): void {
+    const tw = this.camTween;
+    if (!tw) return;
+    tw.t = Math.min(tw.dur, tw.t + dt);
+    const x = tw.t / tw.dur;
+    const e = 1 - Math.pow(1 - x, 3);
+    const c = this.stage.controls;
+    const dir = this.stage.camera.position.clone().sub(c.target).normalize();
+    c.target.lerpVectors(tw.fromT, tw.toT, e);
+    this.stage.camera.position.copy(c.target).addScaledVector(dir, tw.fromD + (tw.toD - tw.fromD) * e);
+    if (x >= 1) this.camTween = null;
+  }
+
   toggleExplode(): boolean {
     const to = this.rig.isExploded() ? 0 : 1;
     this.rig.explodeTo(to);
@@ -206,6 +263,7 @@ export class View3D {
   }
 
   resetView(): void {
+    this.camTween = null;
     this.stage.camera.position.set(34, 12, 70);
     this.stage.controls.target.set(0, -0.5, 0);
     this.stage.frame(27);

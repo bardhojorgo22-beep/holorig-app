@@ -13,7 +13,8 @@
     "check-data": "node scripts/check-data.mjs",
     "build-data": "node scripts/build-data.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "optimize-models": "node scripts/optimize-models.mjs"
+    "optimize-models": "node scripts/optimize-models.mjs",
+    "probe3d": "node scripts/probe3d.mjs - gpu"
   },
   "dependencies": {
     "three": "^0.187.0"
