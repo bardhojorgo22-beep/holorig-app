@@ -3,7 +3,7 @@ import type { Catalog } from "../logic/catalog";
 import { resolve, partName } from "../logic/catalog";
 import { buildForMe, suggestBudget, USE_CASES, UseCase } from "../logic/wizard";
 import { compareBuilds } from "../logic/compare";
-import { formatMoney } from "../logic/prices";
+import { formatMoney, shownPrice } from "../logic/prices";
 import { PRESETS } from "../logic/presets";
 import { listSaved } from "../logic/saved";
 import type { Build, Category } from "../logic/types";
@@ -61,7 +61,7 @@ export function openWizard(ctx: ToolCtx): void {
       out.innerHTML = `<div class="wiz-result">
         <div class="wiz-total"><span>Total</span><b>${formatMoney(r.totalUsd)}</b>${r.unpriced ? `<small>+ ${r.unpriced} part${r.unpriced > 1 ? "s" : ""} without a price</small>` : ""}</div>
         ${r.note ? `<p class="wiz-note">${esc(r.note)}</p>` : ""}
-        <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part?.price_usd != null ? ` <span class="p">${formatMoney(part.price_usd)}</span>` : part ? ` <span class="p">check price</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
+        <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part && shownPrice(part) !== null ? ` <span class="p">${formatMoney(shownPrice(part)!)}</span>` : part ? ` <span class="p">check price</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
         <p class="wiz-fine">Picked from our parts list using reference prices with check dates. A rough guide, not a benchmark.</p>
       </div>`;
       go.innerHTML = `${icon("swap")} Use this build`;

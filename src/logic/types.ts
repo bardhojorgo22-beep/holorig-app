@@ -335,6 +335,25 @@ export const COMPAT_FIELDS = new Set([
 ]);
 
 /** Unverified fields that matter for compatibility (drives the "Unconfirmed" badge). */
+/**
+ * Each desktop chipset exists for exactly one socket, so a board's socket is settled by its chipset even when the
+ * maker's page didn't state the socket in words (the data still lists it as unverified; DECISIONS 31).
+ */
+const CHIPSET_SOCKET: [RegExp, string][] = [
+  [/^(X870E?|B850|B650E?|X670E?|A620)$/, "AM5"],
+  [/^(X570|B550|A520|B450|X470|A320|X370|B350)$/, "AM4"],
+  [/^(Z890|B860|H810|W880)$/, "LGA1851"],
+  [/^(Z790|B760|H770|H610|Z690|B660|H670)$/, "LGA1700"],
+];
+export function chipsetSocket(chipset: string | null | undefined): string | null {
+  const c = (chipset ?? "").trim().toUpperCase();
+  return CHIPSET_SOCKET.find(([re]) => re.test(c))?.[1] ?? null;
+}
+export function settledByChipset(p: Part, path: string): boolean {
+  if (p.category !== "motherboard" || path !== "specs.socket") return false;
+  const s = (p as Part<"motherboard">).specs;
+  return !!s.socket && chipsetSocket(s.chipset) === s.socket && !p.unverified.includes("specs.chipset");
+}
 export function unconfirmedCompatFields(p: Part): string[] {
-  return p.unverified.filter((x) => COMPAT_FIELDS.has(x) || x.startsWith("dimensions."));
+  return p.unverified.filter((x) => (COMPAT_FIELDS.has(x) || x.startsWith("dimensions.")) && !settledByChipset(p, x));
 }

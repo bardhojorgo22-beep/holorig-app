@@ -4,8 +4,9 @@
  */
 import { afterAll, describe, expect, it } from "vitest";
 import { RULE_IDS, RuleId, am4Col } from "../src/logic/compat";
-import { base, codes, find, mk, pick, run } from "./helpers";
+import { base, cat, codes, find, mk, pick, run } from "./helpers";
 import type { M2Slot } from "../src/logic/types";
+import { chipsetSocket, unconfirmedCompatFields } from "../src/logic/types";
 
 const covered = new Set<RuleId>();
 /** Run a scenario and assert the rule fires with the given severity. */
@@ -517,4 +518,30 @@ afterAll(() => {
   // Every rule in the doc has at least one test above. (PSU-12VHPWR-OK is "no error", so it has no id here.)
   const missing = RULE_IDS.filter((id) => !covered.has(id));
   expect(missing, `rules without a test: ${missing.join(", ")}`).toEqual([]);
+});
+
+describe("socket settled by chipset", () => {
+  it("every board's chipset implies the socket it lists", () => {
+    for (const b of cat.list("motherboard")) {
+      const implied = chipsetSocket(b.specs.chipset);
+      expect(implied, `${b.id} chipset ${b.specs.chipset}`).not.toBeNull();
+      expect(implied, b.id).toBe(b.specs.socket);
+    }
+  });
+  it("a socket mismatch stays an error when the board's socket is only implied by its chipset", () => {
+    // the ASUS TUF B550-PLUS WIFI II page doesn't state the socket in words, but B550 is AM4-only
+    const board = mk("asus-tuf-gaming-b550-plus-wifi-ii");
+    expect(board.unverified).toContain("specs.socket");
+    const r = run({ cpu: mk("intel-core-ultra-5-250k-plus"), motherboard: board });
+    const i = find(r, "CPU-SOCKET")!;
+    expect(i.severity).toBe("error");
+    expect(i.unconfirmed).toBeFalsy();
+    expect(unconfirmedCompatFields(board)).not.toContain("specs.socket");
+  });
+  it("an unverified socket on a board with an unknown chipset still downgrades", () => {
+    const board = mk("asus-tuf-gaming-b550-plus-wifi-ii", { specs: { chipset: "X999" } as never });
+    const i = find(run({ cpu: mk("intel-core-ultra-5-250k-plus"), motherboard: board }), "CPU-SOCKET")!;
+    expect(i.severity).toBe("warning");
+    expect(i.unconfirmed).toBe(true);
+  });
 });

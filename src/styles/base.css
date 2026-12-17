@@ -92,7 +92,8 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
 .btn.danger { border-color: rgba(255, 90, 106, 0.5); color: #ffd3d8; }
 .btn[disabled] { opacity: 0.45; pointer-events: none; }
 /* click pulse */
-.pulse { position: relative; overflow: hidden; }
+/* overflow: clip, not hidden: "hidden" makes a flex item a scroll container, which drops its min-height and made picker rows collapse mid-click */
+.pulse { position: relative; overflow: clip; }
 .pulse .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255, 255, 255, 0.35); animation: ripple 0.55s var(--ease); pointer-events: none; }
 @keyframes ripple { to { transform: scale(2.6); opacity: 0; } }
 

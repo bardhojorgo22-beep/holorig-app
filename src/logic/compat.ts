@@ -13,9 +13,10 @@
 import type { Catalog, ResolvedBuild } from "./catalog";
 import { resolve, partName } from "./catalog";
 import type { Build, Category, LaneRule, M2Slot, Part, RadPosition } from "./types";
-import { copyBuild } from "./types";
+import { copyBuild, settledByChipset } from "./types";
 import { cpuPower, estimatePower, isAtx3, PowerEstimate } from "./power";
 import { classOf } from "./classes";
+import { shownPrice } from "./prices";
 
 export type Severity = "error" | "warning" | "info";
 
@@ -122,7 +123,7 @@ const fam = (cpu: Part<"cpu"> | null) => cpu?.specs.family ?? null;
 
 /** A dependency on one field of one part, for the unverified rule. */
 type Dep = [Part | null | undefined, string];
-const anyUnverified = (deps: Dep[]) => deps.some(([p, path]) => !!p && p.unverified.includes(path));
+const anyUnverified = (deps: Dep[]) => deps.some(([p, path]) => !!p && p.unverified.includes(path) && !settledByChipset(p, path));
 
 class Collector {
   issues: Issue[] = [];
@@ -1199,7 +1200,7 @@ export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { l
       const stillThere = ev.issues.some((i) => i.code === issue.code && i.severity === issue.severity);
       if (stillThere) continue;
       if (ev.errorCount > Math.max(0, before.errorCount - (issue.severity === "error" ? 1 : 0))) continue;
-      found.push({ category: c, partId: p.id, errorsAfter: ev.errorCount, priceUsd: p.price_usd });
+      found.push({ category: c, partId: p.id, errorsAfter: ev.errorCount, priceUsd: shownPrice(p) });
     }
     found.sort((a, b) => a.errorsAfter - b.errorsAfter || (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity));
     out.push(...found.slice(0, limit));

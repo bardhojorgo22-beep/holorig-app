@@ -72,3 +72,12 @@ Each entry: what I decided and why. Change any of these freely.
     compatibility engine mounted it (top, or front; side/bottom mounts are drawn at the front). The board now sits
     the same 0.75 cm under the lid in every case size, and a top radiator is fitted under the actual lid, so small-
     form-factor builds stay inside the case.
+31. **A board's socket counts as confirmed when its chipset settles it.** Every desktop chipset exists for one socket
+    (B550 = AM4 only), so an "unverified" socket on a board whose chipset implies the same socket no longer softens
+    CPU-SOCKET to a warning or shows the Unconfirmed badge. The data file is unchanged. Found by the e2e test: the
+    picker's "Only parts that fit" offered an AM4 board for an LGA1851 CPU. A unit test checks every board's chipset
+    against its socket.
+32. **e2e runs the builder with `?low=1`** (software GL in CI-like runs would starve the UI thread); one spec runs full
+    quality to cover the 3D path. Error-type coverage is generated: `npm run e2e-scenarios` finds, for every error
+    the real catalog can produce with one part swap, a build that triggers it (14 types). The other rule ids need
+    multi-part setups and are covered by the unit suite (≥1 test per rule id).
