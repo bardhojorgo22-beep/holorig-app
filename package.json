@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check-data": "node scripts/check-data.mjs",
-    "import-data": "node scripts/import-techfuel.mjs",
+    "build-data": "node scripts/build-data.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "optimize-models": "node scripts/optimize-models.mjs"
   },

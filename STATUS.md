@@ -1,3 +1,17 @@
+# Status
+
+## Master plan run (2026-12-17), in progress
+- Phase 0: done (previous work committed; Cloudflare Pages config + DEPLOY.md exist).
+- Phase 1: Vision's research imported to `research/` (raw worker notes git-ignored).
+- Phase 2: **done.** 285 parts from Vision's data, schema types, NEW FIELDS, overlays, `npm run build-data`, and a new
+  `npm run check-data` that validates SCHEMA.md (enums, duplicates, dimension sanity, PCPartPicker ban, stale prices).
+- Phase 3: **done.** All 65 rule ids in `src/logic/compat.ts` with why / how-to-fix, the unverified downgrade,
+  clearance margins in mm, the doc's PSU formula with breakdown, and M.2 slot assignment with lane-sharing notes.
+  183 tests (one or more per rule, plus a guard that fails if a rule has none), and fast-check wattage properties.
+- Phases 4–8: in progress (see below).
+
+---
+
 # Status — 2026-12-17 (start of the overnight run)
 
 ## Done

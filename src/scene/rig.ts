@@ -16,7 +16,7 @@ export const KINDS: PartKind[] = ["PCCase", "Motherboard", "CPU", "CPUCooler", "
 
 export const KIND_OF: Record<Category, PartKind> = {
   cpu: "CPU", cooler: "CPUCooler", motherboard: "Motherboard", ram: "RAM", gpu: "GPU",
-  storage: "Storage", psu: "PSU", case: "PCCase", fans: "PCCase",
+  storage: "Storage", psu: "PSU", case: "PCCase", fan: "PCCase",
 };
 export const CATEGORY_OF: Record<PartKind, Category> = {
   CPU: "cpu", CPUCooler: "cooler", Motherboard: "motherboard", RAM: "ram", GPU: "gpu",

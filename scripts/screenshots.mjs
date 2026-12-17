@@ -75,9 +75,9 @@ console.log("screenshots:");
   await page.evaluate(() => {
     const h = window.holorig;
     const b = structuredClone(h.build);
-    b.ram = { id: "ram-corsair-vengeance-lpx-ddr4-3200-c16-32gb", qty: 1 };
-    b.case = "case-fractal-design-terra-jade";
-    b.psu = "psu-lianli-sp750-v2-gold";
+    b.ram = { id: "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32", qty: 1 };
+    b.case = "fractal-design-terra";
+    b.psu = "corsair-cx650";
     h.setBuild(b);
   });
   await settle(page, 1500);
@@ -111,7 +111,7 @@ console.log("screenshots:");
   await shot(page, "5b-mobile-home");
   await ctx.close();
 }
-for (const p of ["/credits/", "/about/", "/privacy/", "/parts/", "/parts/cpu-r7-9800x3d/", "/guides/", "/guides/how-much-psu-do-i-need/"]) {
+for (const p of ["/credits/", "/about/", "/privacy/", "/parts/", "/parts/amd-ryzen-7-9800x3d/", "/guides/", "/guides/how-much-psu-do-i-need/"]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${p}: ${m.text()}`));

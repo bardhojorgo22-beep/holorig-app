@@ -1,0 +1,18 @@
+{
+  "_about": "HoloRig's own rough performance classes (1 entry, 2 mid, 3 high, 4 flagship). Editorial opinion used only for the 'rough guide' pairing hint and the Build-for-me ranking. Not a spec and not a benchmark: never shown as a number, FPS or percentage.",
+  "gpu_by_chip": {
+    "GeForce RTX 5090": 4, "GeForce RTX 5080": 4, "GeForce RTX 5070 Ti": 3, "GeForce RTX 5070": 3,
+    "Radeon RX 9070 XT": 3, "Radeon RX 9070": 3, "GeForce RTX 5060 Ti": 2, "Radeon RX 9060 XT 16GB": 2,
+    "Radeon RX 9060 XT 8GB": 2, "GeForce RTX 5060": 2, "Arc B580": 2, "Arc B570": 1, "GeForce RTX 5050": 1
+  },
+  "cpu_by_id": {
+    "amd-ryzen-9-9950x3d": 4, "amd-ryzen-9-9950x": 4, "amd-ryzen-9-9900x3d": 4, "amd-ryzen-9-9900x": 3,
+    "amd-ryzen-7-9850x3d": 4, "amd-ryzen-7-9800x3d": 4, "amd-ryzen-7-9700x": 3, "amd-ryzen-5-9600x": 2, "amd-ryzen-5-9600": 2,
+    "amd-ryzen-7-7800x3d": 4, "amd-ryzen-7-7700x": 3, "amd-ryzen-7-7700": 3, "amd-ryzen-5-7600x": 2, "amd-ryzen-5-7600": 2,
+    "amd-ryzen-7-8700g": 2, "amd-ryzen-5-8600g": 2, "amd-ryzen-7-5700x3d": 3, "amd-ryzen-7-5700x": 2, "amd-ryzen-7-5700g": 2,
+    "amd-ryzen-5-5600x": 2, "amd-ryzen-5-5600": 2, "amd-ryzen-5-5600g": 1, "amd-ryzen-5-5500": 1,
+    "intel-core-i9-14900k": 4, "intel-core-i7-14700k": 4, "intel-core-i7-14700f": 3, "intel-core-i5-14600k": 3,
+    "intel-core-i5-14400f": 2, "intel-core-i3-14100f": 1, "intel-core-ultra-9-285k": 4, "intel-core-ultra-7-270k-plus": 4,
+    "intel-core-ultra-7-265k": 3, "intel-core-ultra-5-250k-plus": 3, "intel-core-ultra-5-245k": 2, "intel-core-i5-12400f": 1
+  }
+}

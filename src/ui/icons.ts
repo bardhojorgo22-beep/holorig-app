@@ -11,7 +11,7 @@ export const ICONS = {
   storage: svg('<rect x="2" y="8" width="20" height="8" rx="1.5"/><rect x="5" y="10" width="4" height="4" rx=".5"/><rect x="11" y="10" width="4" height="4" rx=".5"/><path d="M19 11v2"/>'),
   psu: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="10" cy="12" r="4"/><path d="M10 8v8M6 12h8M17 9v6"/><path d="M13 3l-2 3h3l-2 3" stroke-width="1.4"/>'),
   case: svg('<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/><circle cx="12" cy="15" r="2.5"/><path d="M9 19.5h6"/>'),
-  fans: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 7 12 4.5 14.5 4M13.8 12.5c3 .6 5 2.3 5.2 4.8M10.8 13.4c-1.8 2.5-4.3 3.5-6.4 2.4"/>'),
+  fan: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 7 12 4.5 14.5 4M13.8 12.5c3 .6 5 2.3 5.2 4.8M10.8 13.4c-1.8 2.5-4.3 3.5-6.4 2.4"/>'),
   explode: svg('<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/>'),
   assemble: svg('<path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/>'),
   view: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),

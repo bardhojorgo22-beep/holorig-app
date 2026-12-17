@@ -5,11 +5,12 @@
 import "../styles/base.css";
 import "../styles/builder.css";
 import { catalog, resolve, partName } from "../logic/catalog";
-import { evaluate, suggestFixes, withPart, Evaluation, Issue } from "../logic/compat";
-import { CATEGORIES, Category, Build, Part, copyBuild, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
+import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
+import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
 import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
-import { defaultPriceProvider as prices, formatDate, formatMoney, priceBuild } from "../logic/prices";
+import { defaultPriceProvider as prices, formatDate, formatMoney, priceBuild, priceHiddenReason, shownPrice } from "../logic/prices";
+import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
 import { CATEGORY_INFO, specChips, specLines } from "../ui/describe";
@@ -26,8 +27,12 @@ if (LOW) document.body.classList.add("low");
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 
 // ------------------------------------------------------------------ state
+let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") === "1" };
+/** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
+let sffMode = localStorage.getItem("holorig.sff") === "1";
+export const SFF_MAX_LITRES = 20;
 let build: Build = initialBuild();
-let ev: Evaluation = evaluate(build, cat);
+let ev: Evaluation = evaluate(build, cat, evalOpts);
 let lastChanged: Category | null = null;
 let selected: Category | null = null;
 let view: View3D | null = null;
@@ -67,7 +72,7 @@ function baseBuild(): Build {
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
   const before = ev;
   build = next;
-  ev = evaluate(build, cat);
+  ev = evaluate(build, cat, evalOpts);
   lastChanged = changed[0] ?? lastChanged;
   history.replaceState(null, "", `${location.pathname}${location.search}${buildHash(build)}`);
   rememberLast(build);
@@ -85,7 +90,7 @@ function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
   const rb = resolve(build, cat);
   switch (c) {
     case "ram": return rb.ram ? [{ part: rb.ram.part, qty: rb.ram.qty }] : [];
-    case "fans": return rb.fans ? [{ part: rb.fans.part, qty: rb.fans.qty }] : [];
+    case "fan": return rb.fan ? [{ part: rb.fan.part, qty: rb.fan.qty }] : [];
     case "storage": return rb.storage.map((part, slot) => ({ part, slot }));
     default: {
       const p = (rb as unknown as Record<string, Part | null>)[c];
@@ -107,7 +112,13 @@ function severityFor(c: Category): "error" | "warning" | null {
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
   if (!q) return `<span class="price none">Check price</span>`;
-  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">checked ${formatDate(q.checked)}</span>`;
+  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
+}
+
+/** Small "unconfirmed" badge for parts with specs the maker's page didn't confirm. */
+function unconfirmedBadge(p: Part): string {
+  const n = unconfirmedCompatFields(p).length;
+  return n ? `<span class="chip unconf">${term("Unconfirmed", "unconfirmed")}</span>` : "";
 }
 
 function chipsHtml(p: Part): string {
@@ -130,12 +141,13 @@ function renderList(flash: Category[] = []): void {
       const catLabel = c === "storage" && items.length > 1 ? `${info.label} ${idx + 1}` : info.label;
       const sevIcon = sev ? icon(sev === "error" ? "error" : "warning") : "";
       if (it) {
-        const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fans" ? MAX_FAN_PACKS : 0;
+        const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fan" ? MAX_FAN_PACKS : 0;
+        const slotInfo = c === "storage" ? ev.drives.find((d) => d.driveId === it.part.id) : null;
         row.setAttribute("aria-label", `${info.label}: ${partName(it.part)}. Change`);
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
           <div class="mid"><div class="cat">${esc(catLabel)}${sev ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${sev === "error" ? "Problem" : "Heads-up"}</span>` : ""}</div>
-            <div class="name">${esc(partName(it.part))}</div><div class="specs">${chipsHtml(it.part)}</div></div>
+            <div class="name">${esc(partName(it.part))}</div><div class="specs">${unconfirmedBadge(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" aria-label="Quantity"><button data-q="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button data-q="1" aria-label="One more">+</button></span>` : ""}</div>
           <button class="x" aria-label="Remove ${esc(info.label)}">${icon("close")}</button>`;
@@ -150,7 +162,7 @@ function renderList(flash: Category[] = []): void {
             if (n === it.qty) return;
             const nb = copyBuild(build);
             if (c === "ram" && nb.ram) nb.ram.qty = n;
-            if (c === "fans" && nb.fans) nb.fans.qty = n;
+            if (c === "fan" && nb.fan) nb.fan.qty = n;
             setBuild(nb, [c]);
           })
         );
@@ -179,7 +191,7 @@ function removePart(c: Category, slot?: number): void {
   const nb = copyBuild(build);
   if (c === "storage") nb.storage.splice(slot ?? 0, 1);
   else if (c === "ram") nb.ram = null;
-  else if (c === "fans") nb.fans = null;
+  else if (c === "fan") nb.fan = null;
   else (nb as unknown as Record<string, string | null>)[c] = null;
   if (selected === c) closeCard();
   setBuild(nb, [c], { sound: false });
@@ -188,14 +200,19 @@ function removePart(c: Category, slot?: number): void {
 
 // ------------------------------------------------------------------ issues
 function fixLabel(c: Category, p: Part): string {
-  const price = p.price_usd !== null ? formatMoney(p.price_usd) : "no price";
+  const v = shownPrice(p);
+  const price = v !== null ? formatMoney(v) : "check price";
   return `<span class="n">${esc(partName(p))}</span><span class="p">${price}</span>`;
 }
 
 function issueEl(i: Issue, withFixes = true): HTMLElement {
   const d = el("div", `issue ${i.severity}`);
-  d.innerHTML = `<div class="t">${icon(i.severity === "error" ? "error" : i.severity === "warning" ? "warning" : "info")}${esc(i.title)}</div><div class="m">${esc(i.message)}</div>`;
-  if (withFixes && i.fix.length && i.code !== "missing") {
+  d.dataset.rule = i.code;
+  const showWhy = i.code !== "MISSING" && i.code !== "OS-TPM";
+  d.innerHTML = `<div class="t">${icon(i.severity === "error" ? "error" : i.severity === "warning" ? "warning" : "info")}<span>${esc(i.title)}</span>${i.unconfirmed ? `<span class="chip unconf">${term("Unconfirmed spec", "unconfirmed")}</span>` : ""}</div>
+    <div class="m">${esc(i.message)}</div>
+    ${showWhy ? `<div class="why"><b>Why it matters:</b> ${esc(i.why)}</div><div class="how"><b>How to fix:</b> ${esc(i.howTo)}</div>` : ""}`;
+  if (withFixes && i.fix.length && i.code !== "MISSING") {
     const fixes = suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged });
     if (fixes.length) {
       const f = el("div", "fixes", `<div class="lbl">Fix it: one click</div>`);
@@ -213,8 +230,9 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
       d.appendChild(f);
     }
   }
-  if (i.code === "missing" || (i.code === "no-cooler" && i.severity !== "info") || (i.code === "no-gpu" && i.severity === "error")) {
-    const c = i.fix[0];
+  const chooseCat: Category | undefined = i.code === "MISSING" ? i.parts[0] : (i.code === "COOL-STOCK" && i.severity !== "info") ? "cooler" : i.code === "IGPU-NEEDED" ? "gpu" : undefined;
+  if (chooseCat) {
+    const c = chooseCat;
     const b = el("button", "btn small", `${icon(c)} Choose ${esc(CATEGORY_INFO[c].label.toLowerCase())}`);
     b.style.marginTop = "8px";
     b.addEventListener("click", () => openPicker(c));
@@ -248,7 +266,7 @@ function renderIssues(): void {
 function renderStatus(): void {
   const pill = $("#status-pill");
   pill.className = `status-pill glass ${ev.status}`;
-  const missing = ev.issues.filter((i) => i.code === "missing").length;
+  const missing = ev.issues.find((i) => i.code === "MISSING")?.parts.length ?? 0;
   const text =
     ev.status === "error" ? `${ev.errorCount} problem${ev.errorCount > 1 ? "s" : ""} to fix`
     : ev.status === "incomplete" ? `${missing} part${missing > 1 ? "s" : ""} to go`
@@ -272,18 +290,38 @@ function renderTotal(): void {
   }
   lastTotal = sum.total;
   const parts: string[] = [];
-  if (sum.unpricedCount) parts.push(`${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} without a price`);
+  if (sum.unpricedCount) parts.push(`${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} to check price`);
   if (sum.oldestChecked) parts.push(`prices checked ${formatDate(sum.oldestChecked)} or later`);
   $("#total-sub").innerHTML = `${esc(parts.join(" · "))}. <a href="/about/#prices">Not live prices</a>.`;
   const psuW = rb.psu?.specs.wattage_w ?? 0;
-  const draw = ev.power.drawW;
+  const draw = ev.power.loadW;
   const bar = $("#power-bar");
   const frac = psuW ? Math.min(1, draw / psuW) : 0;
   bar.style.width = `${Math.round(frac * 100)}%`;
-  const hasErr = ev.issues.some((i) => i.code === "psu-wattage");
-  const hasWarn = ev.issues.some((i) => i.code === "psu-headroom");
+  const hasErr = ev.issues.some((i) => i.code === "PSU-WATT-ERROR");
+  const hasWarn = ev.issues.some((i) => i.code === "PSU-WATT-LOW" || i.code === "PSU-WATT-GPU-REC");
   bar.className = hasErr ? "err" : hasWarn ? "warn" : "";
-  $("#power-txt").innerHTML = `<span>${term("Estimated draw", "draw")} ~${draw} W</span><span>${psuW ? `PSU ${psuW} W · ` : ""}aim for ${ev.power.recommendedW} W+</span>`;
+  $("#power-txt").innerHTML = `<span>${term("Estimated load", "draw")} ~${draw} W</span><span>${psuW ? `PSU ${psuW} W · ` : ""}recommended ${ev.power.recommendedW} W+</span>`;
+  $("#power-breakdown").innerHTML = ev.power.breakdown.length
+    ? `<ul>${ev.power.breakdown.map((l) => `<li><span>${esc(l.label)}${l.note ? `<small>${esc(l.note)}</small>` : ""}</span><b>${l.watts} W</b></li>`).join("")}
+        <li class="sum"><span>Estimated load</span><b>${draw} W</b></li>
+        <li><span>× ${ev.power.factor} headroom<small>${ev.power.factor === 1.25 ? "ATX 3.x power supply" : "1.4 for older or no PSU picked"}</small></span><b>${Math.round(draw * ev.power.factor)} W</b></li>
+        ${ev.power.gpuRecW ? `<li><span>Card maker's recommended PSU</span><b>${ev.power.gpuRecW} W</b></li>` : ""}
+        <li class="sum"><span>Recommended (rounded up to 50 W)</span><b>${ev.power.recommendedW} W</b></li></ul>`
+    : "<p>Add a CPU and graphics card to see the estimate.</p>";
+  renderClearances();
+}
+
+function renderClearances(): void {
+  const box = $("#clearances");
+  if (!ev.clearances.length) { box.innerHTML = ""; box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<h3>${term("Fit", "clearance")} <small>(mm)</small></h3><ul>${ev.clearances.map((c) => {
+    const cls = c.spare < 0 ? "bad" : (c.unit === "mm" && c.spare < 10) ? "tight" : "ok";
+    const txt = c.spare < 0 ? `too big by ${Math.round(-c.spare * 10) / 10} ${c.unit}` : `${Math.round(c.spare * 10) / 10} ${c.unit} spare`;
+    const pct = Math.max(4, Math.min(100, (c.value / c.limit) * 100));
+    return `<li class="${cls}"><div class="l"><span>${esc(c.label)}</span><b>${txt}</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="d">${c.value} / ${c.limit} ${c.unit} max${c.note ? ` · ${esc(c.note)}` : ""}</div></li>`;
+  }).join("")}</ul>`;
 }
 
 function renderPresets(): void {
@@ -329,20 +367,24 @@ function renderCard(c: Category): void {
   }
   const { part: p, qty = 1 } = items[0];
   const q = prices.quote(p, "USD");
-  const issues = ev.issues.filter((i) => i.parts.includes(c) && i.code !== "missing");
+  const issues = ev.issues.filter((i) => i.parts.includes(c) && i.code !== "MISSING" && i.code !== "OS-TPM");
+  const hidden = priceHiddenReason(p);
+  const sources = [p.source_url, ...p.extra_sources].filter((u, k, a) => u && a.indexOf(u) === k);
+  const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   card.innerHTML = `
     <button class="btn small ghost close" aria-label="Close">${icon("close")}</button>
     <span class="kicker">${icon(c)}${esc(info.title)}</span>
     <h3>${esc(partName(p))}</h3>
-    ${p.unverified ? `<div class="note">${icon("info")} Some specs for this part couldn't be confirmed on the maker's page${p.unverified_fields?.length ? ` (${esc(p.unverified_fields.join(", "))})` : ""}. Double-check before buying.</div>` : ""}
+    ${p.unverified.some((x) => x.startsWith("specs.") || x.startsWith("dimensions.")) ? `<div class="note">${icon("info")} Values marked “unconfirmed” weren't confirmed on the maker's page${unconfirmedCompatFields(p).length ? ", including some the compatibility check uses" : ""}. Double-check them before buying.</div>` : ""}
     <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
-    <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr><th>${term(s.label, s.term)}</th><td>${esc(s.value)}</td></tr>`).join("")}</tbody></table>
+    <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf">unconfirmed</span>` : ""}</td></tr>`).join("")}</tbody></table>
     ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-    <div class="price-row"><span class="price">${q ? formatMoney(q.amount * qty) : "Check price"}</span>
-      <span class="checked">${q ? `Reference price, checked ${formatDate(q.checked)}<br>${p.price_url ? `<a href="${esc(p.price_url)}" target="_blank" rel="noopener nofollow">${esc(q.source)}</a>` : esc(q.source)}` : "No dated price on file. Use the store links below."}</span></div>
-    <div class="src">Check current price:</div>
+    <div class="price-row">${q ? `<span class="price">${formatMoney(q.amount * qty)}</span>
+      <span class="checked">Checked on ${esc(formatDate(q.checked))} at ${p.price_url ? `<a href="${esc(p.price_url)}" target="_blank" rel="noopener nofollow">${esc(q.source)}</a>` : esc(q.source)}. Not a live price.</span>`
+      : `<span class="price none">Check price</span><span class="checked">${hidden === "stale" ? `Our reference price is more than 14 days old (checked ${esc(formatDate(p.price_checked!))}), so we don't show it.` : "No reference price on file."} Check a store:</span>`}</div>
+    <div class="src">${q ? "Check the current price:" : ""}</div>
     <div class="stores">${prices.links(p).map((l) => `<a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.store)} ${icon("external")}</a>`).join("")}</div>
-    <div class="src">Specs from <a href="${esc(p.source_url)}" target="_blank" rel="noopener nofollow">the maker's page</a>${p.data_source === "techfuelhq" ? ' via the <a href="/credits/#data">TechFuelHQ dataset</a>' : ""}.</div>
+    <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
     <div class="issues-in-card"></div>
     <div class="actions"><button class="btn primary change">${icon("swap")} Change</button><button class="btn danger remove">Remove</button></div>`;
   const box = card.querySelector(".issues-in-card")!;
@@ -379,7 +421,7 @@ function closePicker(): void {
 function candidateCheck(c: Category, p: Part, slot?: number): { sev: "error" | "warning" | null; why: string } {
   const nb = withPart(build, c, p.id, slot ?? 0);
   if (c === "storage" && slot !== undefined && slot >= build.storage.length) nb.storage = [...build.storage, p.id];
-  const e = evaluate(nb, cat);
+  const e = evaluate(nb, cat, evalOpts);
   const mine = e.issues.filter((i) => i.parts.includes(c) && i.severity !== "info");
   const err = mine.find((i) => i.severity === "error");
   if (err) return { sev: "error", why: err.title };
@@ -387,10 +429,34 @@ function candidateCheck(c: Category, p: Part, slot?: number): { sev: "error" | "
   return warn ? { sev: "warning", why: warn.title } : { sev: null, why: "" };
 }
 
+/** The limits the picked case (or board) puts on this category, shown above the list. */
+function limitsBanner(c: Category): string {
+  const rb = resolve(build, cat);
+  const cs = rb.case?.specs;
+  const bits: string[] = [];
+  if (cs && c === "gpu") {
+    if (cs.max_gpu_length_mm) bits.push(`up to ${cs.max_gpu_length_mm} mm long`);
+    if (cs.expansion_slots) bits.push(`${cs.expansion_slots} slots thick at most`);
+  }
+  if (cs && c === "cooler") {
+    if (cs.max_cooler_height_mm) bits.push(`air coolers up to ${cs.max_cooler_height_mm} mm tall`);
+    const rads = (["top", "front", "side", "bottom", "rear"] as const).flatMap((k) => cs.radiator_support?.[k] ?? []);
+    bits.push(rads.length ? `radiators up to ${Math.max(...rads)} mm` : "no radiator mounts");
+  }
+  if (cs && c === "psu") {
+    if (cs.psu_form_factor?.length) bits.push(cs.psu_form_factor.join(" / "));
+    if (cs.max_psu_length_mm) bits.push(`up to ${cs.max_psu_length_mm} mm long`);
+  }
+  if (cs && c === "motherboard") bits.push(`${cs.motherboard_support.join(", ")} boards`);
+  if (!bits.length) return "";
+  return `<div class="limits">${icon("case")} Your case: ${esc(bits.join(" · "))}</div>`;
+}
+
 function openPicker(c: Category, slot?: number): void {
   closePicker();
   const info = CATEGORY_INFO[c];
   pickerState = { c, slot, f: defaultFilters(), compatibleOnly: true };
+  if (sffMode && c === "case") pickerState.f = { ...pickerState.f, maxLitres: SFF_MAX_LITRES, sort: "litres" };
   const all = cat.list(c) as Part[];
   const fc = facets(all, c);
   const scrim = el("div", "scrim");
@@ -416,6 +482,8 @@ function openPicker(c: Category, slot?: number): void {
         <select class="sort" aria-label="Sort">${sortOptions(c).map((o) => `<option value="${o.key}">${o.label}</option>`).join("")}</select>
         <label class="toggle"><input type="checkbox" class="compat" checked> Only parts that fit</label>
       </div>
+      ${limitsBanner(c)}
+      ${sffMode && c === "case" ? `<div class="sff-note">${icon("info")} SFF mode: cases of ${SFF_MAX_LITRES} litres or less, smallest first. <button class="linkish" type="button" data-sff-off>Show all</button></div>` : ""}
       <div class="count"></div>
     </header>
     <div class="list" role="list"></div>`;
@@ -435,8 +503,8 @@ function openPicker(c: Category, slot?: number): void {
       row.setAttribute("role", "listitem");
       const badge = chk.sev === "error" ? `<span class="chip err">Doesn't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
-        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}">${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${p.price_usd !== null ? `<div class="price">${formatMoney(p.price_usd)}</div><div class="date">checked ${formatDate(p.price_checked!)}</div>` : `<div class="price none">Check price</div>`}
+        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${unconfirmedBadge(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}">${esc(chk.why)}</div>` : ""}</div>
+        <div class="r">${shownPrice(p) !== null ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${esc(formatDate(p.price_checked!))}</div>` : `<div class="price none">Check price</div>`}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);
@@ -460,6 +528,11 @@ function openPicker(c: Category, slot?: number): void {
       draw();
     })
   );
+  pk.querySelector("[data-sff-off]")?.addEventListener("click", (e) => {
+    st.f = { ...st.f, maxLitres: null };
+    (e.target as HTMLElement).closest(".sff-note")?.remove();
+    draw();
+  });
   const search = pk.querySelector<HTMLInputElement>('input[type="search"]')!;
   search.addEventListener("input", () => { st.f.q = search.value; draw(); });
   pk.querySelector<HTMLSelectElement>(".sort")!.addEventListener("change", (e) => { st.f.sort = (e.target as HTMLSelectElement).value as Filters["sort"]; draw(); });
@@ -617,6 +690,21 @@ function bindChrome(): void {
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
   $("#compare").addEventListener("click", () => openCompare(toolCtx));
+  const wifi = $<HTMLInputElement>("#want-wifi");
+  wifi.checked = !!evalOpts.wantWifi;
+  wifi.addEventListener("change", () => {
+    evalOpts = { ...evalOpts, wantWifi: wifi.checked };
+    localStorage.setItem("holorig.wifi", wifi.checked ? "1" : "0");
+    setBuild(build, [], { sound: false });
+  });
+  const sff = $<HTMLInputElement>("#sff-mode");
+  sff.checked = sffMode;
+  sff.addEventListener("change", () => {
+    sffMode = sff.checked;
+    localStorage.setItem("holorig.sff", sffMode ? "1" : "0");
+    toast(sffMode ? `SFF mode on: the case list starts with cases of ${SFF_MAX_LITRES} L or less` : "SFF mode off");
+    if (sffMode) openPicker("case");
+  });
   if (/wizard/.test(location.hash)) setTimeout(() => openWizard(toolCtx), 50);
   $("#status-pill").addEventListener("click", () => $("#issues").scrollIntoView({ behavior: "smooth", block: "start" }));
   const ex = $<HTMLButtonElement>("#explode");

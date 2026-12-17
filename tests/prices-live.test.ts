@@ -1,7 +1,7 @@
 /** The live-price hook: off by default, mock-safe, never overrides a newer reference price with a stale one. */
 import { describe, expect, it } from "vitest";
 import { LayeredPriceProvider, LIVE_PRICES, PagesFunctionPriceSource, StaticPriceProvider } from "../src/logic/prices";
-import { P } from "./fixtures";
+import { mk } from "./helpers";
 // @ts-expect-error plain JS Pages Function
 import { onRequestGet } from "../functions/api/prices.js";
 
@@ -21,7 +21,7 @@ describe("live prices hook", () => {
   });
   it("a live quote only replaces the reference price when it is live and newer", () => {
     const lp = new LayeredPriceProvider(new StaticPriceProvider());
-    const part = P.cpuAm5; // reference: $100 checked 2026-12-10
+    const part = { ...mk("amd-ryzen-7-9800x3d"), price_usd: 100, price_checked: "2026-12-10", price_source: "Newegg" };
     lp.setLive({ [part.id]: { amount: 90, currency: "USD", checked: "2026-12-01", source: "old", live: true } });
     expect(lp.quote(part, "USD")!.amount).toBe(100);
     lp.setLive({ [part.id]: { amount: 90, currency: "USD", checked: "2026-12-17", source: "new", live: true } });

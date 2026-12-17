@@ -1,8 +1,11 @@
 /** Picker search, filters and sorting. Pure. */
 import type { Category, Part } from "./types";
+import { unconfirmedCompatFields } from "./types";
 import { partName } from "./catalog";
+import { classOf } from "./classes";
+import { shownPrice } from "./prices";
 
-export type SortKey = "price-asc" | "price-desc" | "name" | "perf" | "watts" | "capacity";
+export type SortKey = "price-asc" | "price-desc" | "name" | "perf" | "watts" | "capacity" | "litres";
 
 export interface Filters {
   q: string;
@@ -16,35 +19,40 @@ export interface Filters {
   /** Price ceiling (USD); null = any. Parts without a price are kept unless hideUnpriced. */
   maxPrice: number | null;
   hideUnpriced: boolean;
+  /** Cases: largest volume in litres (SFF mode); null = any. */
+  maxLitres: number | null;
+  /** Hide parts with fields the maker didn't confirm. */
+  hideUnconfirmed: boolean;
   sort: SortKey;
 }
 
 export function defaultFilters(): Filters {
-  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], minWatts: null, maxPrice: null, hideUnpriced: false, sort: "price-asc" };
+  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], minWatts: null, maxPrice: null, hideUnpriced: false, maxLitres: null, hideUnconfirmed: false, sort: "price-asc" };
 }
 
 const sockets = (p: Part): string[] => {
   const s = p.specs as unknown as Record<string, any>;
-  if (p.category === "cooler") return s.sockets ?? [];
+  if (p.category === "cooler") return s.supported_sockets ?? [];
   return s.socket ? [s.socket] : [];
 };
 const memory = (p: Part): string[] => {
   const s = p.specs as unknown as Record<string, any>;
+  if (p.category === "ram") return [s.type];
   return p.category === "cpu" ? s.memory_types : s.memory_type ? [s.memory_type] : [];
 };
 const form = (p: Part): string | null => {
   const s = p.specs as unknown as Record<string, any>;
-  if (p.category === "motherboard" || p.category === "case") return s.form_factor;
-  if (p.category === "psu") return s.form_factor;
-  if (p.category === "cooler") return s.type === "aio" ? "Liquid (AIO)" : "Air";
-  if (p.category === "storage") return s.interface === "nvme" ? "NVMe" : "SATA";
+  if (p.category === "motherboard" || p.category === "psu") return s.form_factor;
+  if (p.category === "case") return s.type;
+  if (p.category === "cooler") return s.type === "aio" ? "Liquid (AIO)" : s.low_profile ? "Low profile" : "Air tower";
+  if (p.category === "storage") return s.type;
   return null;
 };
 
 /** Which filter facets a category offers, with their values from the data. */
 export function facets(parts: Part[], category: Category) {
   const uniq = <T>(xs: T[]) => [...new Set(xs)].sort() as T[];
-  const prices = parts.map((p) => p.price_usd).filter((x): x is number => x !== null);
+  const prices = parts.map((p) => shownPrice(p)).filter((x): x is number => x !== null);
   return {
     brands: uniq(parts.map((p) => p.brand)),
     sockets: ["cpu", "motherboard", "cooler"].includes(category) ? uniq(parts.flatMap(sockets)) : [],
@@ -56,7 +64,7 @@ export function facets(parts: Part[], category: Category) {
   };
 }
 
-const perf = (p: Part) => ((p.specs as any).perf_tier as number | null) ?? 0;
+const perf = (p: Part) => classOf(p) ?? 0;
 const watts = (p: Part) => (p.specs as any).wattage_w ?? (p.specs as any).board_power_w ?? (p.specs as any).tdp_w ?? 0;
 const cap = (p: Part) => (p.specs as any).capacity_gb ?? (p.specs as any).vram_gb ?? (p.specs as any).cores ?? 0;
 
@@ -73,11 +81,14 @@ export function applyFilters(parts: Part[], f: Filters): Part[] {
     if (f.forms.length && !f.forms.includes(form(p) ?? "")) return false;
     if (f.vram.length && !f.vram.includes((p.specs as any).vram_gb)) return false;
     if (f.minWatts !== null && ((p.specs as any).wattage_w ?? 0) < f.minWatts) return false;
-    if (p.price_usd === null) return !f.hideUnpriced;
-    if (f.maxPrice !== null && p.price_usd > f.maxPrice) return false;
+    if (f.maxLitres !== null && p.category === "case" && ((p.specs as any).volume_l ?? Infinity) > f.maxLitres) return false;
+    if (f.hideUnconfirmed && unconfirmedCompatFields(p).length) return false;
+    const pr = shownPrice(p);
+    if (pr === null) return !f.hideUnpriced;
+    if (f.maxPrice !== null && pr > f.maxPrice) return false;
     return true;
   });
-  const price = (p: Part, dir: 1 | -1) => (p.price_usd === null ? Infinity : p.price_usd * dir);
+  const price = (p: Part, dir: 1 | -1) => { const v = shownPrice(p); return v === null ? Infinity : v * dir; };
   const by: Record<SortKey, (a: Part, b: Part) => number> = {
     "price-asc": (a, b) => price(a, 1) - price(b, 1),
     "price-desc": (a, b) => price(a, -1) - price(b, -1),
@@ -85,6 +96,7 @@ export function applyFilters(parts: Part[], f: Filters): Part[] {
     perf: (a, b) => perf(b) - perf(a) || price(a, 1) - price(b, 1),
     watts: (a, b) => watts(b) - watts(a),
     capacity: (a, b) => cap(b) - cap(a),
+    litres: (a, b) => ((a.specs as any).volume_l ?? Infinity) - ((b.specs as any).volume_l ?? Infinity),
   };
   return out.sort((a, b) => by[f.sort](a, b) || partName(a).localeCompare(partName(b)));
 }
@@ -97,6 +109,7 @@ export function sortOptions(category: Category): { key: SortKey; label: string }
   ];
   if (category === "cpu" || category === "gpu") base.push({ key: "perf", label: "Performance class" });
   if (category === "psu") base.push({ key: "watts", label: "Wattage" });
+  if (category === "case") base.push({ key: "litres", label: "Smallest first (litres)" });
   if (category === "ram" || category === "storage" || category === "gpu" || category === "cpu") base.push({ key: "capacity", label: category === "cpu" ? "Cores" : category === "gpu" ? "VRAM" : "Capacity" });
   return base;
 }

@@ -8,7 +8,8 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
-import { formatDate, formatMoney, storeSearchLinks } from "../src/logic/prices";
+import { formatDate, formatMoney, shownPrice, storeSearchLinks, STALE_DAYS } from "../src/logic/prices";
+import { reportSpecUrl } from "../src/ui/report";
 import { CATEGORY_INFO, specLines } from "../src/ui/describe";
 import { CATEGORIES, type Category, type Part } from "../src/logic/types";
 import { GUIDES } from "./content/guides";
@@ -73,6 +74,7 @@ ${o.body}
     </div>
   </footer>
   <script type="module" src="/src/pages/static.ts"></script>
+${STALE_SCRIPT}
 </body>
 </html>
 `;
@@ -84,18 +86,22 @@ const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 
+const CHECK_PRICE = `<b>Check price</b>: no recent reference price. Use the store searches below.`;
+/**
+ * Reference price, "checked on <date> at <store>". Pages are static, so the price also carries its date and a tiny
+ * script (STALE_SCRIPT) swaps it for "Check price" once it is more than 14 days old, even if the page isn't rebuilt.
+ */
 function priceBlock(p: Part): string {
-  if (p.price_usd == null) {
-    return `<p class="price-row"><b>Check price</b>: we don't have a verified reference price for this part.</p>`;
-  }
-  const src = p.price_source ? ` at ${esc(p.price_source)}` : "";
-  const link = p.price_url ? ` (<a href="${esc(p.price_url)}" rel="nofollow noopener">listing</a>)` : "";
-  return `<p class="price-row"><b>${formatMoney(p.price_usd)}</b> reference price${src}, checked ${formatDate(p.price_checked!)}${link}. Not a live price: it may have changed.</p>`;
+  const v = shownPrice(p);
+  if (v == null) return `<p class="price-row">${CHECK_PRICE}</p>`;
+  const src = p.price_source ? ` at ${p.price_url ? `<a href="${esc(p.price_url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
+  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b> checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>`;
 }
+const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){e.innerHTML=e.tagName==="SPAN"?"check price":${JSON.stringify(CHECK_PRICE)};e.removeAttribute("data-checked")}})})()</script>`;
 
 /** Short "works with" notes from the catalog itself. */
 function worksWith(p: Part): string {
-  const s = p.specs as any;
+  const s = p.specs as Record<string, any>;
   const link = (q: Part) => `<a href="/parts/${q.id}/">${esc(partName(q))}</a>`;
   const few = (list: Part[], n = 8) => list.slice(0, n).map((q) => `<li>${link(q)}</li>`).join("") + (list.length > n ? `<li>…and ${list.length - n} more in the builder</li>` : "");
   switch (p.category) {
@@ -105,21 +111,26 @@ function worksWith(p: Part): string {
     }
     case "motherboard": {
       const cpus = cat.list("cpu").filter((c) => c.specs.socket === s.socket);
-      const ram = cat.list("ram").filter((r) => r.specs.memory_type === s.memory_type);
+      const ram = cat.list("ram").filter((r) => r.specs.type === s.memory_type);
       return `<h2>What works with this board</h2><p>Socket <strong>${esc(s.socket)}</strong>, <strong>${esc(s.memory_type)}</strong> memory. ${cpus.length} CPUs and ${ram.length} memory kits in our list match.</p><ul>${few(cpus, 6)}</ul>`;
     }
     case "ram": {
-      const boards = cat.list("motherboard").filter((b) => b.specs.memory_type === s.memory_type);
-      return `<h2>Boards that take this memory</h2><p>This is <strong>${esc(s.memory_type)}</strong> memory: it only fits ${esc(s.memory_type)} boards (${boards.length} in our list).</p><ul>${few(boards, 6)}</ul>`;
+      const boards = cat.list("motherboard").filter((b) => b.specs.memory_type === s.type);
+      return `<h2>Boards that take this memory</h2><p>This is <strong>${esc(s.type)}</strong> memory: it only fits ${esc(s.type)} boards (${boards.length} in our list).</p><ul>${few(boards, 6)}</ul>`;
     }
     case "gpu": {
-      if (p.dimensions?.length_mm == null) return "";
+      if (s.length_mm == null) return "";
       const cases = cat.list("case").filter((c) => c.specs.max_gpu_length_mm != null);
-      const fit = cases.filter((c) => c.specs.max_gpu_length_mm! >= p.dimensions!.length_mm!);
-      return `<h2>Cases it fits</h2><p>At <strong>${p.dimensions.length_mm} mm</strong> long, it fits ${fit.length} of the ${cases.length} cases in our list by length (the builder also checks thickness and front radiators).</p>`;
+      const fit = cases.filter((c) => c.specs.max_gpu_length_mm! >= s.length_mm);
+      return `<h2>Cases it fits</h2><p>At <strong>${s.length_mm} mm</strong> long, it fits ${fit.length} of the ${cases.length} cases in our list by length (the builder also checks thickness, slots and front radiators).</p>`;
     }
     case "cooler": {
-      return s.sockets?.length ? `<h2>Sockets</h2><p>Mounting hardware for: ${s.sockets.map(esc).join(", ")}.</p>` : "";
+      return s.supported_sockets?.length ? `<h2>Sockets</h2><p>Mounting hardware for: ${s.supported_sockets.map(esc).join(", ")}.</p>` : "";
+    }
+    case "case": {
+      const gpus = cat.list("gpu").filter((g) => g.specs.length_mm != null);
+      const fit = s.max_gpu_length_mm ? gpus.filter((g) => g.specs.length_mm! <= s.max_gpu_length_mm) : [];
+      return s.max_gpu_length_mm ? `<h2>Graphics cards that fit</h2><p>Up to <strong>${s.max_gpu_length_mm} mm</strong> long: ${fit.length} of the ${gpus.length} cards in our list fit by length.</p>` : "";
     }
     default:
       return "";
@@ -138,9 +149,11 @@ function partPage(p: Part): string {
   const lines = specLines(p);
   const dims = p.dimensions ?? {};
   const dimRows = Object.entries(dims).filter(([, v]) => v != null).map(([k, v]) => `<tr><th>${esc(k.replace(/_mm$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</th><td>${v} mm</td></tr>`).join("");
-  const unv = p.unverified || p.unverified_fields?.length
-    ? `<p class="note warn">Some values couldn't be checked against the maker's page${p.unverified_fields?.length ? ` (${p.unverified_fields.map(esc).join(", ")})` : ""}. Check them before you buy.</p>` : "";
-  const sources = [p.source_url, ...(p.sources ?? [])].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
+  const unvSpecs = p.unverified.filter((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
+  const unv = unvSpecs.length
+    ? `<p class="note warn"><span class="badge-unconf">Unconfirmed</span> The maker's page didn't confirm ${unvSpecs.length === 1 ? "one value" : `${unvSpecs.length} values`} (marked below). Check them before you buy.</p>` : "";
+  const sources = [p.source_url, ...p.extra_sources].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
+  const report = reportSpecUrl(p);
   const desc = `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
   const body = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/parts/">Parts</a> › <a href="/parts/#${p.category}">${esc(info.label)}</a></nav>
@@ -150,10 +163,12 @@ function partPage(p: Part): string {
     <p><a class="btn primary" href="/builder/#add=${p.id}">Add to my build</a> <a class="btn" href="/builder/#add=${p.id}">See it in 3D</a></p>
     ${unv}
     <h2>Specs</h2>
-    <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}</td></tr>`).join("")}${dimRows}</tbody></table>
+    <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}${l.unverified ? ' <span class="badge-unconf">unconfirmed</span>' : ""}</td></tr>`).join("")}${dimRows}</tbody></table>
     ${worksWith(p)}
     <h2>Sources</h2>
+    <p>Specs come from the maker's own pages only:</p>
     <ul>${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>
+    <p>Spotted a wrong value? <a href="${esc(report)}" rel="noopener">Report wrong spec</a>.</p>
     <h2>Check current prices</h2>
     <p>Plain store searches, no affiliate links: ${storeSearchLinks(p).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
   return page({
@@ -166,7 +181,7 @@ function partsIndex(): string {
   const sections = CATEGORIES.map((c: Category) => {
     const list = cat.list(c).slice().sort((a, b) => partName(a).localeCompare(partName(b)));
     return `<section id="${c}"><h2>${esc(CATEGORY_INFO[c].title)} <small>${list.length}</small></h2>
-      <ul class="part-index">${list.map((p) => `<li><a href="/parts/${p.id}/">${esc(partName(p))}</a>${p.price_usd != null ? ` <span>${formatMoney(p.price_usd)}</span>` : ""}</li>`).join("")}</ul></section>`;
+      <ul class="part-index">${list.map((p) => `<li><a href="/parts/${p.id}/">${esc(partName(p))}</a>${shownPrice(p) != null ? ` <span data-checked="${esc(p.price_checked!)}">${formatMoney(shownPrice(p)!)}</span>` : ""}</li>`).join("")}</ul></section>`;
   }).join("\n");
   const n = cat.all().length;
   return page({

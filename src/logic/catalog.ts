@@ -13,7 +13,7 @@ import gpu from "../../data/parts/gpu.json";
 import storage from "../../data/parts/storage.json";
 import psu from "../../data/parts/psu.json";
 import pcCase from "../../data/parts/case.json";
-import fans from "../../data/parts/fans.json";
+import fan from "../../data/parts/fan.json";
 
 export class Catalog {
   private byId = new Map<string, Part>();
@@ -48,7 +48,7 @@ let shared: Catalog | null = null;
 /** The site catalog (lazy singleton). */
 export function catalog(): Catalog {
   if (!shared) {
-    const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fans].flat() as unknown as Part[];
+    const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
     shared = new Catalog(rows);
   }
   return shared;
@@ -64,12 +64,12 @@ export interface ResolvedBuild {
   storage: Part<"storage">[];
   psu: Part<"psu"> | null;
   case: Part<"case"> | null;
-  fans: { part: Part<"fans">; qty: number } | null;
+  fan: { part: Part<"fan">; qty: number } | null;
 }
 
 export function resolve(b: Build, cat: Catalog): ResolvedBuild {
   const ramPart = b.ram ? cat.get(b.ram.id, "ram") : null;
-  const fanPart = b.fans ? cat.get(b.fans.id, "fans") : null;
+  const fanPart = b.fan ? cat.get(b.fan.id, "fan") : null;
   return {
     cpu: cat.get(b.cpu, "cpu"),
     cooler: cat.get(b.cooler, "cooler"),
@@ -79,7 +79,7 @@ export function resolve(b: Build, cat: Catalog): ResolvedBuild {
     storage: b.storage.map((id) => cat.get(id, "storage")).filter((p): p is Part<"storage"> => !!p),
     psu: cat.get(b.psu, "psu"),
     case: cat.get(b.case, "case"),
-    fans: fanPart && b.fans ? { part: fanPart, qty: Math.max(1, b.fans.qty | 0) } : null,
+    fan: fanPart && b.fan ? { part: fanPart, qty: Math.max(1, b.fan.qty | 0) } : null,
   };
 }
 

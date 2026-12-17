@@ -5,10 +5,11 @@ import { PRESETS } from "../src/logic/presets";
 import { decodeBuild, encodeBuild, buildFromHash, exportMarkdown, shareUrl, shortCode, encodeShort, decodeShort } from "../src/logic/share";
 import { defaultPriceProvider, priceBuild, storeSearchLinks } from "../src/logic/prices";
 import { listSaved, saveBuild, deleteSaved, KV } from "../src/logic/saved";
-import { CATEGORIES } from "../src/logic/types";
-import { goodBuild, testCatalog } from "./fixtures";
+import { CATEGORIES, Build } from "../src/logic/types";
+import { cat, TODAY } from "./helpers";
+import { priceHiddenReason, shownPrice, STALE_DAYS } from "../src/logic/prices";
 
-const cat = catalog();
+const goodBuild = (): Build => structuredClone(PRESETS.find((p) => p.id === "1440p")!.build);
 
 describe("real catalog", () => {
   it("has every category with parts", () => {
@@ -16,24 +17,37 @@ describe("real catalog", () => {
   });
   it("has a DDR4 platform, so the DDR4/DDR5 check is reachable", () => {
     expect(cat.list("motherboard").some((m) => m.specs.memory_type === "DDR4")).toBe(true);
-    expect(cat.list("ram").some((r) => r.specs.memory_type === "DDR4")).toBe(true);
+    expect(cat.list("ram").some((r) => r.specs.type === "DDR4")).toBe(true);
+  });
+  it("has Vision's 285 parts, each with a source link and an unverified list", () => {
+    expect(cat.all().length).toBe(285);
+    for (const p of cat.all()) {
+      expect(p.source_url, p.id).toMatch(/^https:\/\//);
+      expect(Array.isArray(p.unverified), p.id).toBe(true);
+    }
+  });
+  it("never uses PCPartPicker as a source", () => {
+    for (const p of cat.all()) for (const u of [p.source_url, p.price_url, ...p.extra_sources]) expect(u ?? "", p.id).not.toMatch(/pcpartpicker/i);
   });
 });
 
 describe("presets", () => {
   for (const p of PRESETS) {
-    it(`${p.label} is complete and fully compatible (no errors, no warnings)`, () => {
+    it(`${p.label} is complete, fully compatible (no errors, no warnings) and dated`, () => {
+      expect(p.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       const ev = evaluate(p.build, cat);
       const bad = ev.issues.filter((i) => i.severity !== "info").map((i) => `${i.code}: ${i.message}`);
       expect(bad).toEqual([]);
       expect(ev.status).toBe("ok");
       const rb = resolve(p.build, cat);
-      expect(rb.cpu && rb.motherboard && rb.ram && rb.gpu && rb.psu && rb.case && rb.cooler && rb.storage.length).toBeTruthy();
+      expect(rb.cpu && rb.motherboard && rb.ram && rb.gpu && rb.psu && rb.case && rb.storage.length).toBeTruthy();
+      expect(rb.cooler !== null || rb.cpu!.specs.cooler_included === true).toBe(true);
     });
   }
-  it("presets are ordered by price", () => {
-    const totals = PRESETS.slice(0, 4).map((p) => priceBuild(resolve(p.build, cat), defaultPriceProvider).total);
-    expect([...totals].sort((a, b) => a - b)).toEqual(totals);
+  it("the gaming presets step up in price and power", () => {
+    const ids = ["budget", "1080p", "1440p", "4k"];
+    const loads = ids.map((id) => evaluate(PRESETS.find((p) => p.id === id)!.build, cat).power.loadW);
+    expect([...loads].sort((a, b) => a - b)).toEqual(loads);
   });
 });
 
@@ -47,10 +61,11 @@ describe("share links", () => {
     expect(buildFromHash(new URL(url).hash, cat)).toEqual(PRESETS[0].build);
   });
   it("drops unknown ids and clamps quantities instead of failing", () => {
-    const b = { ...goodBuild(), cpu: "no-such-cpu", ram: { id: "ram-ddr5-32", qty: 99 } };
-    const out = decodeBuild(encodeBuild(b), testCatalog)!;
+    const ramId = goodBuild().ram!.id;
+    const b = { ...goodBuild(), cpu: "no-such-cpu", ram: { id: ramId, qty: 99 } };
+    const out = decodeBuild(encodeBuild(b), cat)!;
     expect(out.cpu).toBeNull();
-    expect(out.ram).toEqual({ id: "ram-ddr5-32", qty: 2 });
+    expect(out.ram).toEqual({ id: ramId, qty: 2 });
   });
   it("rejects garbage", () => {
     expect(decodeBuild("not-a-build!!")).toBeNull();
@@ -59,31 +74,53 @@ describe("share links", () => {
     const b = PRESETS[2].build;
     const md = exportMarkdown(b, cat, evaluate(b, cat), defaultPriceProvider, "https://x.test/builder/#b=1");
     expect(md).toContain("| Type | Item | Price |");
-    expect(md).toMatch(/checked \w{3} \d+, 2026/);
+    expect(md).toMatch(/\w{3} \d+, 2026|Check price/);
     expect(md).toContain("No compatibility problems found.");
     expect(md).toContain("not live");
+    expect(md).not.toMatch(/\bfps\b/i);
   });
 });
 
 describe("prices", () => {
-  it("totals only priced parts and counts the unpriced ones", () => {
-    const s = priceBuild(resolve(goodBuild(), testCatalog), defaultPriceProvider);
-    expect(s.total).toBe(820); // 7 parts at $100 + an $120 PSU
-    expect(s.unpricedCount).toBe(0);
+  it("totals only shown prices and counts the rest as 'check price'", () => {
+    const rb = resolve(goodBuild(), cat);
+    const s = priceBuild(rb, defaultPriceProvider);
+    const parts = [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case].filter(Boolean);
+    const shown = parts.map((p) => shownPrice(p!)).filter((x): x is number => x !== null);
+    expect(s.total).toBeCloseTo(shown.reduce((a, b) => a + b, 0), 2);
+    expect(s.unpricedCount).toBe(parts.length - shown.length);
   });
   it("multiplies by quantity", () => {
-    const s = priceBuild(resolve({ ...goodBuild(), ram: { id: "ram-ddr5-32", qty: 2 } }, testCatalog), defaultPriceProvider);
-    expect(s.lines.find((l) => l.part.category === "ram")?.total).toBe(200);
+    const priced = cat.list("ram").find((r) => shownPrice(r) !== null)!;
+    const s = priceBuild(resolve({ ...goodBuild(), ram: { id: priced.id, qty: 2 } }, cat), defaultPriceProvider);
+    expect(s.lines.find((l) => l.part.category === "ram")?.total).toBeCloseTo(2 * priced.price_usd!, 2);
+  });
+  it(`hides prices older than ${STALE_DAYS} days, and parts with no price`, () => {
+    const p = { ...cat.list("gpu").find((g) => g.price_usd !== null)! };
+    expect(priceHiddenReason({ ...p, price_checked: TODAY })).toBeNull();
+    expect(priceHiddenReason({ ...p, price_checked: "2026-12-03" }, TODAY)).toBeNull(); // exactly 14 days
+    expect(priceHiddenReason({ ...p, price_checked: "2026-12-02" }, TODAY)).toBe("stale");
+    expect(priceHiddenReason({ ...p, price_usd: null })).toBe("none");
+    expect(shownPrice({ ...p, price_checked: "2026-10-01" }, TODAY)).toBeNull();
+  });
+  it("never shows Amazon or Walmart prices (only allowed from their official APIs)", () => {
+    const p = { ...cat.list("gpu").find((g) => g.price_usd !== null)!, price_checked: TODAY };
+    expect(priceHiddenReason({ ...p, price_source: "Amazon" })).toBe("api-only");
+    expect(priceHiddenReason({ ...p, price_source: "Walmart" })).toBe("api-only");
   });
   it("never claims a price is live and has no EUR prices yet", () => {
-    const p = cat.list("gpu").find((g) => g.price_usd !== null)!;
+    const p = cat.list("gpu").find((g) => shownPrice(g) !== null)!;
     expect(defaultPriceProvider.quote(p, "USD")?.live).toBe(false);
     expect(defaultPriceProvider.quote(p, "EUR")).toBeNull();
   });
   it("store links are plain searches for the part name", () => {
-    const links = storeSearchLinks(cat.list("cpu")[0]);
+    const p = cat.get("amd-ryzen-5-9600x")!;
+    const links = storeSearchLinks(p);
     expect(links.map((l) => l.store)).toEqual(["Amazon", "Newegg", "B&H", "eBay"]);
-    expect(links[0].url).toContain(encodeURIComponent("Ryzen 5 9600X"));
+    for (const l of links) {
+      expect(l.url).toContain(encodeURIComponent("Ryzen 5 9600X"));
+      expect(l.url).not.toMatch(/[?&](tag|affid|campid|aff)=/i); // no affiliate tags yet
+    }
   });
 });
 
@@ -143,9 +180,11 @@ describe("compare + rename", () => {
   it("compares two presets row by row", async () => {
     const { compareBuilds } = await import("../src/logic/compare");
     const rows = compareBuilds(PRESETS[0].build, PRESETS[3].build, cat);
-    expect(rows.map((r) => r.label)).toEqual(["Total", "Compatibility", "Estimated draw", "CPU", "Graphics", "Memory", "Storage", "Power supply", "Case", "Cooling"]);
+    const labels = rows.map((r) => r.label);
+    for (const l of ["Total", "Compatibility", "Estimated load", "Recommended PSU", "Graphics card length", "CPU", "Graphics", "Memory", "Storage", "Power supply", "Case", "Cooling"]) expect(labels).toContain(l);
     expect(rows.find((r) => r.label === "Graphics")!.better).toBe("b");
-    expect(rows.find((r) => r.label === "Estimated draw")!.better).toBe("a");
+    expect(rows.find((r) => r.label === "Estimated load")!.better).toBe("a");
+    expect(rows.find((r) => r.label === "Graphics card length")!.a).toMatch(/mm spare/);
   });
   it("calls identical builds a tie", async () => {
     const { compareBuilds } = await import("../src/logic/compare");

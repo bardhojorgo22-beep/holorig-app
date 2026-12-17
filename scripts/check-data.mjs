@@ -1,166 +1,159 @@
-// Validates data/parts/*.json against HoloRig's parts schema (PLAN.md) and flags stale prices.
-// Exit code 1 on schema errors. Stale or missing prices are warnings, not failures: the site always
-// shows the date a price was checked and never presents a price as live.
-// Usage: npm run check-data [-- --today=YYYY-MM-DD] [-- --max-age=30]
-import { readFileSync, readdirSync } from "node:fs";
+// Validates data/parts/*.json against research/holorig/data/SCHEMA.md (Vision's schema) plus HoloRig's NEW FIELDS.
+// Errors (exit 1): broken shape, wrong enum values, duplicate ids, insane dimensions, PCPartPicker sources.
+// Warnings (exit 0): prices older than --max-age days (30), null fields missing from "unverified", API-only stores.
+// The site never shows a price older than 14 days anyway (src/logic/prices.ts).
+// Usage: npm run check-data [-- --today=YYYY-MM-DD] [-- --max-age=30] [-- --verbose]
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "data/parts");
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1] ?? d;
-const today = new Date(arg("today", new Date().toISOString().slice(0, 10)) + "T00:00:00Z");
+const VERBOSE = process.argv.includes("--verbose");
+const today = Date.parse(arg("today", new Date().toISOString().slice(0, 10)) + "T00:00:00Z");
 const MAX_AGE_DAYS = +arg("max-age", 30);
 
-const CATEGORIES = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fans"];
+const CATEGORIES = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const FF = ["E-ATX", "ATX", "mATX", "ITX"];
+const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Walmart"];
+const API_ONLY = ["Amazon", "Walmart"];
 
 const num = (v) => typeof v === "number" && Number.isFinite(v);
 const numOrNull = (v) => v === null || num(v);
 const str = (v) => typeof v === "string" && v.length > 0;
+const strOrNull = (v) => v === null || typeof v === "string";
+const bool = (v) => typeof v === "boolean";
+const boolOrNull = (v) => v === null || bool(v);
+const arr = (v) => Array.isArray(v);
+const oneOf = (...xs) => (v) => xs.includes(v);
+const orNull = (f) => (v) => v === null || f(v);
+const inRange = (lo, hi) => (v) => v === null || (num(v) && v >= lo && v <= hi);
 
-/** Per-category spec checks: [field, test, required?] (required = must not be null). */
+const SOCKETS = ["AM5", "AM4", "LGA1700", "LGA1851"];
+const BOARD_FF = ["ATX", "Micro-ATX", "Mini-ITX", "E-ATX"];
+const m2Slot = (s) => s && str(s.name) && num(s.pcie_gen) && num(s.lanes) && strOrNull(s.sizes) && boolOrNull(s.sata ?? null) && (s.unavailable_with == null || arr(s.unavailable_with));
+const laneRule = (r) => r && str(r.when_used) && str(r.affects) && ["x8", "x4", "x2", "half_bandwidth", "disabled"].includes(r.effect);
+const radSupport = (v) => v && typeof v === "object" && Object.entries(v).every(([k, x]) => ["front", "top", "rear", "side", "bottom"].includes(k) && (x === null || (arr(x) && x.every(num))));
+
+/** Per category: [field, test, required]. Required = must be present and pass; optional = may be missing or null. */
 const SPEC_RULES = {
-  cpu: [["socket", str, true], ["tdp_w", num, true], ["memory_types", (v) => Array.isArray(v) && v.length > 0, true],
-    ["supported_chipsets", Array.isArray, true], ["perf_tier", numOrNull], ["igpu", (v) => typeof v === "boolean", true]],
-  cooler: [["type", (v) => v === "air" || v === "aio", true], ["sockets", (v) => v === null || Array.isArray(v)]],
-  motherboard: [["socket", str, true], ["chipset", str, true], ["form_factor", (v) => FF.includes(v), true],
-    ["memory_type", (v) => v === "DDR4" || v === "DDR5", true], ["ram_slots", num, true], ["ram_max_gb", numOrNull], ["m2_slots", num, true]],
-  ram: [["memory_type", (v) => v === "DDR4" || v === "DDR5", true], ["capacity_gb", num, true], ["modules", num, true], ["module_gb", num, true]],
-  gpu: [["vram_gb", num, true], ["board_power_w", num, true], ["psu_min_w", numOrNull], ["perf_tier", numOrNull],
-    ["power_connectors", (v) => v === null || (num(v.pin16) && num(v.pin8))]],
-  storage: [["interface", (v) => v === "nvme" || v === "sata", true], ["capacity_gb", num, true], ["form_factor", (v) => v === "m2" || v === "2.5", true]],
-  psu: [["wattage_w", num, true], ["form_factor", (v) => ["ATX", "SFX", "SFX-L"].includes(v), true], ["pcie5_16pin", numOrNull]],
-  case: [["form_factor", (v) => FF.includes(v), true], ["supports_form_factors", (v) => Array.isArray(v) && v.every((f) => FF.includes(f)), true],
-    ["max_gpu_length_mm", numOrNull], ["max_cooler_mm", numOrNull], ["max_radiator_mm", numOrNull]],
-  fans: [["size_mm", num, true], ["pack_count", num, true], ["rgb", (v) => v === null || typeof v === "boolean"]],
+  cpu: [["socket", oneOf(...SOCKETS), true], ["series", str, true], ["cores", num, true], ["threads", num, true], ["tdp_w", num, true],
+    ["max_power_w", numOrNull], ["integrated_graphics", bool, true], ["memory_types", (v) => arr(v) && v.length > 0, true],
+    ["max_memory_speed_ddr5", numOrNull], ["max_memory_speed_ddr4", numOrNull], ["cooler_included", boolOrNull],
+    // NEW FIELDS (compatibility-rules.md)
+    ["family", strOrNull, true], ["max_memory_gb", numOrNull], ["max_memory_speed_2dpc", numOrNull]],
+  cooler: [["type", oneOf("air", "aio"), true], ["low_profile", bool, true], ["supported_sockets", (v) => arr(v) && v.length > 0, true],
+    ["height_mm", inRange(20, 200)], ["radiator_mm", orNull(oneOf(120, 140, 240, 280, 360, 420))], ["radiator_thickness_mm", inRange(15, 80)],
+    ["tdp_rating_w", numOrNull], ["rgb", boolOrNull], ["ram_clearance_mm", inRange(0, 80)]],
+  motherboard: [["socket", oneOf(...SOCKETS), true], ["chipset", str, true], ["form_factor", oneOf(...BOARD_FF), true],
+    ["memory_type", oneOf("DDR4", "DDR5"), true], ["dimm_slots", num, true], ["max_memory_gb", numOrNull],
+    ["m2_slots", (v) => arr(v) && v.every(m2Slot), true], ["pcie_x16_slots", arr, true], ["sata_ports", numOrNull],
+    ["bios_flashback", boolOrNull], ["lane_sharing_notes", arr, true], ["usb_c_front_header", boolOrNull],
+    // NEW FIELDS
+    ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", (v) => v === null || arr(v)]],
+  ram: [["type", oneOf("DDR4", "DDR5"), true], ["capacity_gb", num, true], ["sticks", num, true], ["capacity_per_stick_gb", num, true],
+    ["speed_mts", num, true], ["cas_latency", numOrNull], ["height_mm", inRange(25, 70)], ["rgb", boolOrNull], ["profiles", arr, true],
+    ["cudimm", boolOrNull]],
+  gpu: [["chip_maker", oneOf("NVIDIA", "AMD", "Intel"), true], ["chip", str, true], ["vram_gb", num, true], ["length_mm", inRange(120, 400)],
+    ["slot_thickness", inRange(1, 5)], ["board_power_w", num, true], ["recommended_psu_w", numOrNull], ["power_connectors", arr, true],
+    // NEW FIELDS
+    ["pcie_8pin_needed", num, true], ["pcie_6pin_needed", num, true], ["connector_16pin_needed", (v) => num(v) && v >= 0 && v <= 2, true], ["connector_16pin_watts", numOrNull]],
+  storage: [["type", oneOf("NVMe SSD", "SATA SSD", "HDD"), true], ["capacity_gb", num, true], ["form_factor", oneOf("M.2 2280", "M.2 2230", "M.2 2242", "M.2 22110", '2.5"', '3.5"'), true],
+    ["pcie_gen", orNull(oneOf(3, 4, 5))], ["heatsink", boolOrNull]],
+  psu: [["wattage_w", inRange(200, 2000), true], ["form_factor", oneOf("ATX", "SFX", "SFX-L"), true], ["modular", orNull(oneOf("full", "semi", "none"))],
+    ["pcie_8pin_count", numOrNull], ["connector_12v2x6_count", numOrNull], ["atx_version", strOrNull],
+    // NEW FIELDS
+    ["connector_16pin_watts", numOrNull], ["pcie_8pin_cables", numOrNull]],
+  case: [["type", oneOf("Mini-ITX", "Micro-ATX", "Mid Tower", "Full Tower", "SFF"), true], ["motherboard_support", (v) => arr(v) && v.length > 0, true],
+    ["max_gpu_length_mm", inRange(150, 600)], ["max_cooler_height_mm", inRange(20, 220)], ["radiator_support", radSupport, true],
+    ["psu_form_factor", (v) => v === null || arr(v)], ["max_psu_length_mm", inRange(80, 400)], ["expansion_slots", inRange(1, 12)], ["fan_mounts", numOrNull],
+    // NEW FIELDS
+    ["volume_l", inRange(3, 150)], ["max_gpu_thickness_mm", inRange(20, 120)], ["max_gpu_width_mm", inRange(80, 220)],
+    ["max_gpu_length_with_front_rad_mm", inRange(100, 600)]],
+  fan: [["size_mm", oneOf(120, 140, 92, 80, 200), true], ["pack_count", num, true], ["rgb", boolOrNull], ["airflow_cfm", numOrNull], ["noise_dba", numOrNull]],
 };
 
-// Optional (newer) fields: checked when present.
-const OPT = {
-  cpu: [["mem_max_mts", (v) => typeof v === "object" && Object.values(v).every(num)], ["max_turbo_w", num]],
-  cooler: [["tdp_rating_w", num], ["fan_count", num], ["style", (v) => ["tower", "dual-tower", "low-profile", "aio"].includes(v)]],
-  motherboard: [["ram_max_mts", num], ["sata_ports", num], ["lane_sharing", str], ["wifi", (v) => typeof v === "boolean"]],
-  ram: [["speed_mts", num], ["cas", num], ["rgb", (v) => typeof v === "boolean"], ["profile", (v) => ["XMP", "EXPO", "XMP+EXPO"].includes(v)]],
-  gpu: [["slots", num], ["fans", (v) => [1, 2, 3, 4].includes(v)]],
-  storage: [["gen", num], ["read_mbps", num], ["write_mbps", num]],
-  psu: [["pcie8_count", num], ["efficiency", str], ["modular", str]],
-  case: [["radiator_top_mm", num], ["radiator_front_mm", num], ["psu_form_factors", (v) => Array.isArray(v) && v.every((f) => ["ATX", "SFX", "SFX-L"].includes(f))],
-    ["expansion_slots", num], ["max_gpu_slots", num], ["fan_mounts", num], ["fans_included", num], ["max_psu_length_mm", num],
-    ["size_class", (v) => ["ITX", "mATX", "Mid tower", "Full tower"].includes(v)], ["radiator_side_mm", num], ["radiator_bottom_mm", num], ["max_gpu_thickness_mm", num]],
-  fans: [["max_rpm", num], ["airflow_cfm", num], ["noise_dba", num]],
-};
+/** NEW FIELDS from compatibility-rules.md: null = not researched yet (the engine then says "couldn't check"), not "unverified". */
+const NEW_FIELDS = new Set(["family", "max_memory_gb", "max_memory_speed_2dpc", "lane_sharing_rules", "cudimm_support", "video_outputs", "cudimm",
+  "pcie_8pin_needed", "pcie_6pin_needed", "connector_16pin_needed", "connector_16pin_watts", "pcie_8pin_cables",
+  "volume_l", "max_gpu_thickness_mm", "max_gpu_width_mm", "max_gpu_length_with_front_rad_mm"]);
 
-// Sanity ranges: a value outside these is almost certainly a typo or a unit mix-up (cm vs mm, GB vs TB).
-const RANGE = {
-  cpu: { "specs.tdp_w": [35, 350], "specs.cores": [2, 64], "specs.boost_ghz": [3, 6.5], "specs.max_turbo_w": [35, 350] },
-  cooler: { "dimensions.height_mm": [25, 180], "dimensions.radiator_mm": [120, 420], "dimensions.radiator_thickness_mm": [20, 80], "specs.tdp_rating_w": [45, 400], "specs.fan_size_mm": [80, 140] },
-  motherboard: { "specs.ram_slots": [2, 8], "specs.m2_slots": [0, 8], "specs.sata_ports": [0, 8], "specs.ram_max_gb": [32, 512], "specs.ram_max_mts": [2133, 10000] },
-  ram: { "specs.capacity_gb": [8, 256], "specs.modules": [1, 4], "specs.speed_mts": [2133, 10000], "specs.cas": [10, 60], "dimensions.height_mm": [28, 70] },
-  gpu: { "dimensions.length_mm": [140, 380], "dimensions.height_mm": [60, 175], "dimensions.thickness_mm": [18, 95], "specs.vram_gb": [4, 48], "specs.board_power_w": [50, 650], "specs.psu_min_w": [300, 1600], "specs.slots": [1, 4.5] },
-  storage: { "specs.capacity_gb": [120, 16000], "specs.read_mbps": [100, 16000], "specs.write_mbps": [100, 16000] },
-  psu: { "specs.wattage_w": [300, 2000], "dimensions.depth_mm": [90, 230], "specs.pcie8_count": [0, 12], "specs.pcie5_16pin": [0, 4] },
-  case: { "specs.max_gpu_length_mm": [150, 520], "specs.max_cooler_mm": [30, 210], "specs.max_radiator_mm": [0, 480], "specs.radiator_top_mm": [0, 480], "specs.radiator_front_mm": [0, 480], "specs.expansion_slots": [1, 11], "specs.max_gpu_slots": [1, 5], "specs.fan_mounts": [1, 16] },
-  fans: { "specs.size_mm": [80, 200], "specs.pack_count": [1, 10], "specs.max_rpm": [400, 4000], "specs.airflow_cfm": [10, 200], "specs.noise_dba": [5, 50] },
-};
-// Fields we want filled for good checks: reported (not errors) so gaps are visible.
-const WANTED = {
-  cpu: ["specs.mem_max_mts"], cooler: ["specs.tdp_rating_w"], motherboard: ["specs.sata_ports", "specs.ram_max_mts"],
-  ram: ["specs.speed_mts"], gpu: ["dimensions.length_mm", "specs.slots", "specs.power_connectors"], storage: ["specs.read_mbps"],
-  psu: ["specs.pcie8_count"], case: ["specs.psu_form_factors", "specs.fan_mounts", "specs.radiator_top_mm"], fans: ["specs.airflow_cfm"],
-};
-const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
-const gaps = {};
-const unverified = [];
+const DIM_RANGE = { length_mm: [10, 700], width_mm: [10, 400], height_mm: [5, 700], depth_mm: [10, 700], thickness_mm: [10, 120] };
 
 const errors = [];
-const stale = [];
-const unpriced = [];
-const ids = new Set();
+const warnings = { stale: [], unlisted: [], apiOnly: [], noPrice: 0 };
+const ids = new Map();
 let total = 0;
+const isNullAt = (p, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), p) === null;
 
-const files = readdirSync(dir).filter((f) => f.endsWith(".json"));
-for (const c of CATEGORIES) if (!files.includes(`${c}.json`)) errors.push(`missing data/parts/${c}.json`);
-
-for (const f of files) {
-  const cat = f.replace(/\.json$/, "");
-  if (!CATEGORIES.includes(cat)) { errors.push(`${f}: unknown category file`); continue; }
+for (const c of CATEGORIES) {
   let rows;
-  try { rows = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch (e) { errors.push(`${f}: invalid JSON (${e.message})`); continue; }
-  if (!Array.isArray(rows)) { errors.push(`${f}: must be an array`); continue; }
-  for (const [i, p] of rows.entries()) {
+  try {
+    rows = JSON.parse(readFileSync(join(dir, `${c}.json`), "utf8"));
+  } catch (e) {
+    errors.push(`${c}.json: can't read (${e.message})`);
+    continue;
+  }
+  if (!Array.isArray(rows)) { errors.push(`${c}.json: not an array`); continue; }
+  for (const p of rows) {
     total++;
-    const at = `${f}[${i}] ${p?.id ?? "?"}`;
-    const err = (m) => errors.push(`${at}: ${m}`);
-    if (!p || typeof p !== "object") { err("not an object"); continue; }
-    if (!str(p.id) || !/^[a-z0-9][a-z0-9-]*$/.test(p.id)) err("id must be lowercase-kebab");
-    if (ids.has(p.id)) err("duplicate id"); else ids.add(p.id);
-    if (p.category !== cat) err(`category "${p.category}" does not match file`);
-    if (!str(p.brand)) err("brand required");
-    if (!str(p.model)) err("model required");
-    if (!p.specs || typeof p.specs !== "object") err("specs object required");
-    if (!p.dimensions || typeof p.dimensions !== "object") err("dimensions object required");
-    for (const [k, v] of Object.entries(p.dimensions || {})) if (!numOrNull(v)) err(`dimensions.${k} must be a number or null`);
-    if (!numOrNull(p.price_usd) || (num(p.price_usd) && p.price_usd < 0)) err("price_usd must be a positive number or null");
-    if (num(p.price_usd)) {
-      if (!str(p.price_checked) || !DATE.test(p.price_checked)) err("price_checked (YYYY-MM-DD) required with a price");
-      if (!str(p.price_source)) err("price_source required with a price");
-    } else {
-      if (p.price_checked !== null && p.price_checked !== undefined) err("price_checked must be null without a price");
-      unpriced.push(p.id);
+    const at = `${c}/${p.id ?? "?"}`;
+    if (!str(p.id) || !ID.test(p.id)) errors.push(`${at}: id must be kebab-case`);
+    if (ids.has(p.id)) errors.push(`${at}: duplicate id (also in ${ids.get(p.id)})`);
+    ids.set(p.id, c);
+    if (p.category !== c) errors.push(`${at}: category "${p.category}" in ${c}.json`);
+    if (!str(p.brand) || !str(p.model)) errors.push(`${at}: brand and model are required`);
+    if (!str(p.source_url) || !/^https:\/\//.test(p.source_url)) errors.push(`${at}: source_url must be an https link to the maker's page`);
+    if (!arr(p.extra_sources)) errors.push(`${at}: extra_sources must be an array`);
+    if (!arr(p.unverified) || !p.unverified.every(str)) errors.push(`${at}: unverified must be an array of dotted paths`);
+    for (const u of [p.source_url, p.price_url, ...(p.extra_sources ?? [])]) if (typeof u === "string" && /pcpartpicker/i.test(u)) errors.push(`${at}: PCPartPicker link (not allowed): ${u}`);
+    if (typeof p.specs !== "object" || !p.specs) { errors.push(`${at}: specs missing`); continue; }
+    if (typeof p.dimensions !== "object" || !p.dimensions) errors.push(`${at}: dimensions must be an object`);
+
+    // prices
+    if (p.price_usd !== null && !(num(p.price_usd) && p.price_usd > 0)) errors.push(`${at}: price_usd must be a positive number or null`);
+    if (p.price_usd !== null) {
+      if (!DATE.test(p.price_checked ?? "")) errors.push(`${at}: a price needs price_checked (YYYY-MM-DD)`);
+      else {
+        const age = Math.floor((today - Date.parse(p.price_checked + "T00:00:00Z")) / 86_400_000);
+        if (age < -1) errors.push(`${at}: price_checked ${p.price_checked} is in the future`);
+        if (age > MAX_AGE_DAYS) warnings.stale.push(`${at} (${p.price_checked}, ${age} days)`);
+      }
+      if (p.price_source && !PRICE_SOURCES.includes(p.price_source)) errors.push(`${at}: unknown price_source "${p.price_source}"`);
+      if (API_ONLY.includes(p.price_source)) warnings.apiOnly.push(at);
+    } else warnings.noPrice++;
+
+    // specs
+    for (const [field, test, required] of SPEC_RULES[c]) {
+      const v = p.specs[field];
+      if (v === undefined) { if (required) errors.push(`${at}: specs.${field} is missing`); continue; }
+      if (!test(v)) errors.push(`${at}: specs.${field} has a bad value: ${JSON.stringify(v)}`);
     }
-    if (!str(p.source_url) || !/^https:\/\//.test(p.source_url)) err("source_url (https) required");
-    if (/pcpartpicker/i.test(JSON.stringify(p))) err("must not reference PCPartPicker");
-    if (p.data_source !== "techfuelhq" && p.data_source !== "holorig") err("data_source must be techfuelhq or holorig");
-    for (const [field, test, required] of SPEC_RULES[cat] || []) {
-      const v = p.specs?.[field];
-      if (v === undefined || v === null) { if (required) err(`specs.${field} required`); continue; }
-      if (!test(v)) err(`specs.${field} has an invalid value: ${JSON.stringify(v)}`);
+    for (const [k, [lo, hi]] of Object.entries(DIM_RANGE)) {
+      const v = p.dimensions?.[k];
+      if (v != null && !(num(v) && v >= lo && v <= hi)) errors.push(`${at}: dimensions.${k} = ${v} is outside ${lo}-${hi} mm`);
     }
-    if (cat === "gpu" && !numOrNull(p.dimensions?.length_mm)) err("dimensions.length_mm must be a number or null");
-    for (const [field, test] of OPT[cat] || []) {
-      const v = p.specs?.[field];
-      if (v !== undefined && v !== null && !test(v)) err(`specs.${field} has an invalid value: ${JSON.stringify(v)}`);
-    }
-    for (const [path, [lo, hi]] of Object.entries(RANGE[cat] || {})) {
-      const v = get(p, path);
-      if (num(v) && (v < lo || v > hi)) err(`${path} = ${v} is outside the sane range ${lo}–${hi} (typo or wrong unit?)`);
-    }
-    if (cat === "cooler" && p.specs?.type === "aio" && num(p.dimensions?.radiator_mm) && ![120, 140, 240, 280, 360, 420].includes(p.dimensions.radiator_mm)) err(`radiator_mm ${p.dimensions.radiator_mm} isn't a standard size`);
-    if (cat === "cooler" && p.specs?.type === "air" && p.dimensions?.height_mm === undefined) err("air cooler needs dimensions.height_mm (null if unknown)");
-    if (cat === "ram" && num(p.specs?.modules) && num(p.specs?.module_gb) && num(p.specs?.capacity_gb) && p.specs.modules * p.specs.module_gb !== p.specs.capacity_gb) err("capacity_gb must equal modules x module_gb");
-    if (cat === "case" && Array.isArray(p.specs?.supports_form_factors) && !p.specs.supports_form_factors.includes(p.specs.form_factor) && p.specs.form_factor !== "E-ATX") err("supports_form_factors must include the case's own form_factor");
-    if (p.unverified !== undefined && typeof p.unverified !== "boolean") err("unverified must be true/false");
-    if (p.unverified) unverified.push(`${p.id}${p.unverified_fields?.length ? ` (${p.unverified_fields.join(", ")})` : ""}`);
-    if (p.price_url !== undefined && p.price_url !== null && !/^https:\/\//.test(p.price_url)) err("price_url must be https");
-    if (p.sources !== undefined && !(Array.isArray(p.sources) && p.sources.every((u) => /^https:\/\//.test(u)))) err("sources must be a list of https URLs");
-    for (const w of WANTED[cat] || []) {
-      if (cat === "gpu" && p.specs?.family_only) continue;
-      const v = get(p, w);
-      if (v === null || v === undefined) (gaps[`${cat}.${w}`] ??= []).push(p.id);
-    }
-    if (num(p.price_usd) && DATE.test(p.price_checked || "")) {
-      const age = Math.floor((today - new Date(p.price_checked + "T00:00:00Z")) / 864e5);
-      if (age > MAX_AGE_DAYS) stale.push(`${p.id} (${p.price_checked}, ${age} days)`);
-      if (age < 0) err(`price_checked ${p.price_checked} is in the future`);
-    }
+    // category sanity
+    if (c === "ram" && p.specs.sticks * p.specs.capacity_per_stick_gb !== p.specs.capacity_gb) errors.push(`${at}: sticks x per-stick != capacity`);
+    if (c === "cooler" && p.specs.type === "aio" && p.specs.radiator_mm == null) errors.push(`${at}: an AIO needs radiator_mm`);
+    if (c === "cpu" && p.specs.threads < p.specs.cores) errors.push(`${at}: fewer threads than cores`);
+
+    // null fields should be listed as unverified (SCHEMA: "Unknown = null and the field name goes in unverified")
+    for (const [field] of SPEC_RULES[c]) if (!NEW_FIELDS.has(field) && isNullAt(p, `specs.${field}`) && !p.unverified?.includes(`specs.${field}`)) warnings.unlisted.push(`${at}: specs.${field}`);
   }
 }
 
-console.log(`check-data: ${total} parts in ${files.length} files`);
-if (stale.length) {
-  console.log(`\n⚠ ${stale.length} price(s) older than ${MAX_AGE_DAYS} days — recheck them:`);
-  for (const s of stale) console.log("   " + s);
-}
-console.log(`\nℹ ${unpriced.length} part(s) have no reference price (shown as "no price on file").`);
-if (unverified.length) console.log(`ℹ ${unverified.length} part(s) marked unverified: ${unverified.join("; ")}`);
-const gapLines = Object.entries(gaps).map(([k, ids]) => `   ${k}: ${ids.length} missing`);
-if (gapLines.length) console.log(`ℹ data gaps (checks that will say "couldn't check"):\n${gapLines.join("\n")}`);
-if (process.argv.includes("--gaps")) for (const [k, ids] of Object.entries(gaps)) console.log(`   ${k}: ${ids.join(", ")}`);
+const head = `check-data: ${total} parts in ${CATEGORIES.length} categories`;
 if (errors.length) {
-  console.error(`\n✖ ${errors.length} schema error(s):`);
-  for (const e of errors) console.error("   " + e);
-  process.exit(1);
+  console.error(`${head}: ${errors.length} error(s)`);
+  for (const e of errors) console.error("  ✗ " + e);
 }
-console.log("\n✔ schema OK");
+const w = (label, list) => list.length && console.log(`  ! ${list.length} ${label}${VERBOSE ? ":\n      " + list.join("\n      ") : ""}`);
+if (!errors.length) console.log(`${head}: OK`);
+w(`price(s) older than ${MAX_AGE_DAYS} days (hidden on the site after 14)`, warnings.stale);
+w("Amazon/Walmart price(s) (never shown without their official APIs)", warnings.apiOnly);
+w("null spec(s) not listed in \"unverified\" (run with --verbose)", warnings.unlisted);
+console.log(`  · ${warnings.noPrice} part(s) without a price ("Check price" on the site)`);
+process.exit(errors.length ? 1 : 0);

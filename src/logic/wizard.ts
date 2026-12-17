@@ -4,13 +4,16 @@
  *
  * How: try graphics cards and CPUs in order of what suits the use case, fill every other slot with the
  * cheapest part that keeps the build error-free, and return the first combination that fits the budget.
- * Parts without a dated price are only used when no priced part fits a slot (and are reported as such).
+ * Only prices that can be shown (checked within 14 days) count. CPUs and graphics cards must have one; other
+ * slots use a priced part when one fits, else the best unpriced one (reported as "check price").
  * No FPS claims anywhere: reasons talk about classes, memory and fit.
  */
 import type { Catalog } from "./catalog";
 import { resolve, partName } from "./catalog";
 import { evaluate } from "./compat";
 import { estimatePower } from "./power";
+import { classOf, CLASS_LABEL } from "./classes";
+import { shownPrice } from "./prices";
 import type { Build, Category, Part } from "./types";
 import { emptyBuild } from "./types";
 
@@ -61,8 +64,7 @@ export interface WizardResult {
   note: string | null;
 }
 
-const price = (p: Part | null | undefined) => p?.price_usd ?? null;
-const cost = (p: Part) => p.price_usd ?? Number.POSITIVE_INFINITY;
+const cost = (p: Part) => shownPrice(p) ?? Number.POSITIVE_INFINITY;
 /** Cheapest first; unpriced parts last (they can't be budgeted). */
 const byCost = (a: Part, b: Part) => cost(a) - cost(b) || a.id.localeCompare(b.id);
 
@@ -71,12 +73,13 @@ function buildTotal(b: Build, cat: Catalog): { total: number; unpriced: number }
   let total = 0, unpriced = 0;
   const add = (p: Part | null, n = 1) => {
     if (!p) return;
-    if (p.price_usd === null) unpriced++;
-    else total += p.price_usd * n;
+    const v = shownPrice(p);
+    if (v === null) unpriced++;
+    else total += v * n;
   };
   add(rb.cpu); add(rb.cooler); add(rb.motherboard); add(rb.gpu); add(rb.psu); add(rb.case);
   if (rb.ram) add(rb.ram.part, rb.ram.qty);
-  if (rb.fans) add(rb.fans.part, rb.fans.qty);
+  if (rb.fan) add(rb.fan.part, rb.fan.qty);
   rb.storage.forEach((s) => add(s));
   return { total: Math.round(total * 100) / 100, unpriced };
 }
@@ -87,7 +90,7 @@ function fill(b: Build, cat: Catalog, c: Category, cands: Part[]): Build | null 
     const next: Build = { ...b, storage: b.storage.slice() };
     if (c === "ram") next.ram = { id: p.id, qty: 1 };
     else if (c === "storage") next.storage = [p.id];
-    else if (c === "fans") next.fans = { id: p.id, qty: 1 };
+    else if (c === "fan") next.fan = { id: p.id, qty: 1 };
     else (next as unknown as Record<string, string | null>)[c] = p.id;
     if (evaluate(next, cat).errorCount === 0) return next;
   }
@@ -112,38 +115,39 @@ export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): Wizar
 }
 
 function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wanted: Profile = prof): WizardResult | null {
-  const cpus = (cat.list("cpu") as Part<"cpu">[]).filter((p) => p.price_usd !== null && !p.unverified);
-  const gpus = (cat.list("gpu") as Part<"gpu">[]).filter((p) => p.price_usd !== null && !p.specs.family_only && p.dimensions.length_mm != null);
+  const cpus = (cat.list("cpu") as Part<"cpu">[]).filter((p) => shownPrice(p) !== null && classOf(p) != null);
+  const gpus = (cat.list("gpu") as Part<"gpu">[]).filter((p) => shownPrice(p) !== null && classOf(p) != null && p.specs.length_mm != null);
+  const tier = (p: Part) => classOf(p) ?? 0;
 
   const gamingOnly = use.startsWith("gaming");
   const cpuScore = (p: Part<"cpu">) => {
     const s = p.specs;
     // office: the cheapest CPU with graphics and at least 6 cores is the right pick, not the fastest
     if (use === "office") return (s.cores ?? 0) >= 6 ? 1000 - cost(p) : -cost(p);
-    let score = (s.perf_tier ?? 0) * 10 + prof.cores * (s.cores ?? 0) * 0.5;
+    let score = tier(p) * 10 + prof.cores * (s.cores ?? 0) * 0.5;
     // games use ~8 cores; 3D V-Cache helps games a lot; more cores is money better spent on the GPU
     if (gamingOnly) score += (/X3D/.test(p.model) ? 6 : 0) - Math.max(0, (s.cores ?? 8) - 8) * 0.6;
     return score;
   };
-  const gpuScore = (p: Part<"gpu">) => (p.specs.perf_tier ?? 0) * 10 + Math.min(p.specs.vram_gb, 24) * 0.2;
+  const gpuScore = (p: Part<"gpu">) => tier(p) * 10 + Math.min(p.specs.vram_gb, 24) * 0.2;
 
   const gpuCands: (Part<"gpu"> | null)[] = prof.needGpu
     ? gpus
-        .filter((g) => (g.specs.perf_tier ?? 0) >= prof.minGpuTier && g.specs.vram_gb >= prof.minVram && cost(g) <= budgetUsd * (prof.gpuShare + 0.12))
+        .filter((g) => tier(g) >= prof.minGpuTier && g.specs.vram_gb >= prof.minVram && cost(g) <= budgetUsd * (prof.gpuShare + 0.12))
         .sort((a, b) => gpuScore(b) - gpuScore(a) || cost(b) - cost(a))
     : [null];
   // relax the minimums when the budget is tight, rather than returning nothing
   if (prof.needGpu && gpuCands.length === 0) gpuCands.push(...gpus.filter((g) => cost(g) <= budgetUsd * (prof.gpuShare + 0.12)).sort((a, b) => gpuScore(b) - gpuScore(a)));
   const cpuCands = cpus
-    .filter((c) => cost(c) <= budgetUsd * (prof.cpuShare + 0.1) && (prof.needGpu || c.specs.igpu))
+    .filter((c) => cost(c) <= budgetUsd * (prof.cpuShare + 0.1) && (prof.needGpu || c.specs.integrated_graphics))
     .sort((a, b) => cpuScore(b) - cpuScore(a) || cost(a) - cost(b));
 
   const ramFor = (type: string) => {
-    const all = (cat.list("ram") as Part<"ram">[]).filter((r) => r.specs.memory_type === type);
-    const exact = all.filter((r) => r.specs.capacity_gb === prof.ramGb && r.specs.modules === 2);
+    const all = (cat.list("ram") as Part<"ram">[]).filter((r) => r.specs.type === type);
+    const exact = all.filter((r) => r.specs.capacity_gb === prof.ramGb && r.specs.sticks === 2);
     return exact.length ? exact : all.filter((r) => r.specs.capacity_gb >= Math.min(prof.ramGb, 32));
   };
-  const drives = (cat.list("storage") as Part<"storage">[]).filter((s) => s.specs.interface === "nvme");
+  const drives = (cat.list("storage") as Part<"storage">[]).filter((s) => s.specs.type === "NVMe SSD");
   const driveCands = () => {
     const ex = drives.filter((s) => s.specs.capacity_gb >= prof.storageGb && s.specs.capacity_gb <= prof.storageGb * 2.1);
     return ex.length ? ex : drives;
@@ -156,7 +160,7 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
       if (cost(cpu) + (gpu ? cost(gpu) : 0) > budgetUsd * 0.8) continue;
       let b: Build | null = { ...emptyBuild(), cpu: cpu.id, gpu: gpu?.id ?? null };
       // board: same socket, supported chipset; prefer ATX/mATX (the 3D and most cases)
-      const boards = (cat.list("motherboard") as Part<"motherboard">[]).filter((m) => m.specs.socket === cpu.specs.socket && m.specs.form_factor !== "ITX");
+      const boards = (cat.list("motherboard") as Part<"motherboard">[]).filter((m) => m.specs.socket === cpu.specs.socket && m.specs.form_factor !== "Mini-ITX");
       b = fill(b, cat, "motherboard", boards);
       if (!b) continue;
       const mb = cat.get(b.motherboard!, "motherboard") as Part<"motherboard">;
@@ -165,10 +169,11 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
       b = fill(b, cat, "storage", driveCands());
       if (!b) continue;
       // cooler: skip when the CPU has a box cooler and it's an office build; prefer ones rated for the CPU
-      if (!(use === "office" && cpu.specs.box_cooler)) {
-        const coolers = (cat.list("cooler") as Part<"cooler">[]).filter((c) => c.specs.sockets?.includes(cpu.specs.socket) && (!c.specs.tdp_rating_w || c.specs.tdp_rating_w >= cpu.specs.tdp_w));
-        const air = coolers.filter((c) => c.specs.type === "air" && c.specs.style !== "low-profile");
-        b = fill(b, cat, "cooler", cpu.specs.tdp_w >= 200 ? coolers.filter((c) => c.specs.type === "aio") : air) ?? fill(b, cat, "cooler", coolers);
+      if (!(use === "office" && cpu.specs.cooler_included === true)) {
+        const cpuW = estimatePower(resolve(b, cat)).cpuW;
+        const coolers = (cat.list("cooler") as Part<"cooler">[]).filter((c) => c.specs.supported_sockets.includes(cpu.specs.socket) && (!c.specs.tdp_rating_w || c.specs.tdp_rating_w >= cpuW));
+        const air = coolers.filter((c) => c.specs.type === "air" && !c.specs.low_profile);
+        b = fill(b, cat, "cooler", cpuW >= 200 ? coolers.filter((c) => c.specs.type === "aio") : air) ?? fill(b, cat, "cooler", coolers);
         if (!b) continue;
       }
       // PSU: smallest that covers the recommendation (fill's error check covers wattage, plugs and size)
@@ -189,13 +194,13 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
 }
 
 function noteFor(b: Build, cat: Catalog, prof: Profile, gpu: Part<"gpu"> | null): string | null {
-  if (gpu && (gpu.specs.perf_tier ?? 0) < prof.minGpuTier) return "This budget is tight for that use, so the graphics card is a class lower than we'd like. Raise the budget for a stronger card.";
+  if (gpu && (classOf(gpu) ?? 0) < prof.minGpuTier) return "This budget is tight for that use, so the graphics card is a class lower than we'd like. Raise the budget for a stronger card.";
   const rb = resolve(b, cat);
   if (rb.ram && rb.ram.part.specs.capacity_gb < prof.ramGb) return `We picked ${rb.ram.part.specs.capacity_gb} GB of RAM to stay on budget; ${prof.ramGb} GB would be better for this.`;
   return null;
 }
 
-const TIER = ["", "entry", "mid-range", "high-end", "flagship"];
+const TIER = CLASS_LABEL.map((x) => x.toLowerCase());
 
 function reasons(b: Build, cat: Catalog, use: UseCase, budget: number): WizardPick[] {
   const rb = resolve(b, cat);
@@ -205,39 +210,39 @@ function reasons(b: Build, cat: Catalog, use: UseCase, budget: number): WizardPi
   if (rb.cpu) {
     const s = rb.cpu.specs;
     pick("cpu", rb.cpu, use === "office"
-      ? `Plenty for office work, with built-in graphics so you don't need a graphics card${s.box_cooler ? ", and a cooler in the box" : ""}.`
+      ? `Plenty for office work, with built-in graphics so you don't need a graphics card${s.cooler_included ? ", and a cooler in the box" : ""}.`
       : prof(use).cores > 0
         ? `${s.cores} cores${s.threads ? ` / ${s.threads} threads` : ""}: ${use === "editing" ? "exports and renders scale with cores" : "room to game and encode a stream at once"}.`
-        : `A ${TIER[s.perf_tier ?? 0] || "solid"} CPU that keeps up with the graphics card in games${/X3D/.test(rb.cpu.model) ? "; the extra 3D V-Cache helps a lot in games" : ""}.`);
+        : `A ${TIER[classOf(rb.cpu) ?? 0] || "solid"} CPU that keeps up with the graphics card in games${/X3D/.test(rb.cpu.model) ? "; the extra 3D V-Cache helps a lot in games" : ""}.`);
   }
   if (rb.gpu) {
     const s = rb.gpu.specs;
     pick("gpu", rb.gpu, gaming
-      ? `The strongest card in our list that fits your budget for ${use === "gaming-4k" ? "4K" : use === "gaming-1440" ? "1440p" : use === "gaming-1080" ? "1080p" : "gaming"}: ${TIER[s.perf_tier ?? 0]} class with ${s.vram_gb} GB of video memory.`
+      ? `The strongest card in our list that fits your budget for ${use === "gaming-4k" ? "4K" : use === "gaming-1440" ? "1440p" : use === "gaming-1080" ? "1080p" : "gaming"}: ${TIER[classOf(rb.gpu) ?? 0]} class with ${s.vram_gb} GB of video memory.`
       : `${s.vram_gb} GB of video memory speeds up previews, effects and GPU encoding.`);
   }
   if (rb.motherboard) {
     const s = rb.motherboard.specs;
-    pick("motherboard", rb.motherboard, `The best-priced ${s.socket} board that fits this CPU (${s.chipset}), with ${s.m2_slots} M.2 slot${s.m2_slots === 1 ? "" : "s"} for fast drives${s.wifi ? " and Wi-Fi" : ""}.`);
+    pick("motherboard", rb.motherboard, `The best-priced ${s.socket} board that fits this CPU (${s.chipset}), with ${s.m2_slots.length} M.2 slot${s.m2_slots.length === 1 ? "" : "s"} for fast drives${s.wifi ? " and Wi-Fi" : ""}.`);
   }
   if (rb.ram) {
     const s = rb.ram.part.specs;
-    pick("ram", rb.ram.part, `${s.capacity_gb} GB (${s.modules} sticks, so both memory channels are used)${use === "editing" ? ": editing large files eats RAM" : use === "office" ? ": comfortable for lots of tabs" : ": the sweet spot for games in 2026"}.`);
+    pick("ram", rb.ram.part, `${s.capacity_gb} GB (${s.sticks} sticks, so both memory channels are used)${use === "editing" ? ": editing large files eats RAM" : use === "office" ? ": comfortable for lots of tabs" : ": the sweet spot for games in 2026"}.`);
   }
   for (const s of rb.storage) pick("storage", s, `${s.specs.capacity_gb >= 1000 ? `${s.specs.capacity_gb / 1000} TB` : `${s.specs.capacity_gb} GB`} NVMe SSD: fast loading${use.startsWith("gaming") ? ", with room for a good game library" : ""}.`);
   if (rb.cooler) {
     const s = rb.cooler.specs;
     pick("cooler", rb.cooler, s.type === "aio"
-      ? `A ${rb.cooler.dimensions.radiator_mm} mm liquid cooler: this CPU can put out ${rb.cpu?.specs.tdp_w} W of heat.`
+      ? `A ${s.radiator_mm} mm liquid cooler: this CPU can draw ~${estimatePower(rb).cpuW} W at full boost.`
       : `Quieter and cooler than a stock fan${s.tdp_rating_w ? `, rated for ${s.tdp_rating_w} W` : ""}, and it fits the case.`);
-  } else if (rb.cpu?.specs.box_cooler) {
+  } else if (rb.cpu?.specs.cooler_included) {
     out.push({ category: "cooler", partId: "", why: "No extra cooler: the one in the CPU's box is enough for office work." });
   }
   if (rb.psu) {
     const p = estimatePower(rb);
-    pick("psu", rb.psu, `${rb.psu.specs.wattage_w} W covers the ~${p.drawW} W this build can draw with healthy headroom${rb.gpu?.specs.power_connectors?.pin16 ? ", with a native 16-pin cable for the card" : ""}.`);
+    pick("psu", rb.psu, `${rb.psu.specs.wattage_w} W covers the ~${p.loadW} W this build can draw with healthy headroom${rb.gpu?.specs.connector_16pin_needed && (rb.psu.specs.connector_12v2x6_count ?? 0) > 0 ? ", with a native 16-pin cable for the card" : ""}.`);
   }
-  if (rb.case) pick("case", rb.case, `Fits everything: the board, the ${rb.gpu?.dimensions.length_mm ? `${rb.gpu.dimensions.length_mm} mm graphics card` : "parts"} and the cooler, for the lowest price that does.`);
+  if (rb.case) pick("case", rb.case, `Fits everything: the board, the ${rb.gpu?.specs.length_mm ? `${rb.gpu.specs.length_mm} mm graphics card` : "parts"} and the cooler, for the lowest price that does.`);
   void budget;
   return out;
 }

@@ -1,7 +1,7 @@
 /**
  * Sharing: the build lives in the URL hash (#b=...), so links work with no server and the build never
  * reaches any server log. Format (v1): fields joined by "~", base64url-encoded:
- *   1 ~ cpu ~ cooler ~ motherboard ~ ram*qty ~ gpu ~ storage1,storage2 ~ psu ~ case ~ fans*qty
+ *   1 ~ cpu ~ cooler ~ motherboard ~ ram*qty ~ gpu ~ storage1,storage2 ~ psu ~ case ~ fan*qty
  * Unknown ids are dropped on decode, so old links degrade gracefully when the catalog changes.
  */
 import type { Build } from "./types";
@@ -35,7 +35,7 @@ const clampQty = (n: number, max: number) => Math.min(max, Math.max(1, Number.is
 
 export function encodeBuild(b: Build): string {
   const qty = (x: { id: string; qty: number } | null) => (x ? `${x.id}*${x.qty}` : "");
-  const f = [VERSION, b.cpu ?? "", b.cooler ?? "", b.motherboard ?? "", qty(b.ram), b.gpu ?? "", b.storage.join(","), b.psu ?? "", b.case ?? "", qty(b.fans)];
+  const f = [VERSION, b.cpu ?? "", b.cooler ?? "", b.motherboard ?? "", qty(b.ram), b.gpu ?? "", b.storage.join(","), b.psu ?? "", b.case ?? "", qty(b.fan)];
   return b64urlEncode(f.join("~"));
 }
 
@@ -45,7 +45,7 @@ export function decodeBuild(code: string, cat?: Catalog): Build | null {
   const f = raw.split("~");
   if (f[0] !== VERSION || f.length !== 10) return null;
   const ok = (id: string, c: Parameters<Catalog["get"]>[1]) => (id && (!cat || cat.get(id, c)) ? id : null);
-  const qty = (s: string, c: "ram" | "fans", max: number) => {
+  const qty = (s: string, c: "ram" | "fan", max: number) => {
     if (!s) return null;
     const [id, n] = s.split("*");
     return ok(id, c) ? { id, qty: clampQty(+n, max) } : null;
@@ -59,13 +59,13 @@ export function decodeBuild(code: string, cat?: Catalog): Build | null {
   b.storage = f[6] ? f[6].split(",").filter((id) => ok(id, "storage")).slice(0, MAX_STORAGE) : [];
   b.psu = ok(f[7], "psu");
   b.case = ok(f[8], "case");
-  b.fans = qty(f[9], "fans", MAX_FAN_PACKS);
+  b.fan = qty(f[9], "fan", MAX_FAN_PACKS);
   return b;
 }
 
 /**
  * Short codes (v2, the default): every part id gets a stable 5-character code (FNV-1a hash, base36), so a
- * link is about 60 characters instead of 300. Segments: cpu.cooler.board.ram_qty.gpu.drive-drive.psu.case.fans_qty
+ * link is about 60 characters instead of 300. Segments: cpu.cooler.board.ram_qty.gpu.drive-drive.psu.case.fan_qty
  * The code depends only on the id, so adding parts never changes an old link (tests guard against collisions).
  */
 export function shortCode(id: string): string {
@@ -80,7 +80,7 @@ export function shortCode(id: string): string {
 export function encodeShort(b: Build): string {
   const c = (id: string | null) => (id ? shortCode(id) : "");
   const q = (x: { id: string; qty: number } | null) => (x ? shortCode(x.id) + (x.qty > 1 ? `_${x.qty}` : "") : "");
-  return ["2", c(b.cpu), c(b.cooler), c(b.motherboard), q(b.ram), c(b.gpu), b.storage.map(shortCode).join("-"), c(b.psu), c(b.case), q(b.fans)].join(".").replace(/\.+$/, "");
+  return ["2", c(b.cpu), c(b.cooler), c(b.motherboard), q(b.ram), c(b.gpu), b.storage.map(shortCode).join("-"), c(b.psu), c(b.case), q(b.fan)].join(".").replace(/\.+$/, "");
 }
 
 const codeMaps = new WeakMap<Catalog, Map<string, string>>();
@@ -101,7 +101,7 @@ export function decodeShort(code: string, cat: Catalog): Build | null {
     const v = s ? m.get(s) : undefined;
     return v && cat.get(v, c) ? v : null;
   };
-  const qty = (s: string | undefined, c: "ram" | "fans", max: number) => {
+  const qty = (s: string | undefined, c: "ram" | "fan", max: number) => {
     if (!s) return null;
     const [k, n] = s.split("_");
     const v = id(k, c);
@@ -116,7 +116,7 @@ export function decodeShort(code: string, cat: Catalog): Build | null {
   b.storage = (f[6] ? f[6].split("-") : []).map((k) => id(k, "storage")).filter((x): x is string => !!x).slice(0, MAX_STORAGE);
   b.psu = id(f[7], "psu");
   b.case = id(f[8], "case");
-  b.fans = qty(f[9], "fans", MAX_FAN_PACKS);
+  b.fan = qty(f[9], "fan", MAX_FAN_PACKS);
   return b;
 }
 
@@ -139,7 +139,7 @@ export function buildFromHash(hash: string, cat?: Catalog): Build | null {
 
 const LABEL: Record<string, string> = {
   cpu: "CPU", cooler: "CPU Cooler", motherboard: "Motherboard", ram: "Memory", gpu: "Video Card",
-  storage: "Storage", psu: "Power Supply", case: "Case", fans: "Case Fans",
+  storage: "Storage", psu: "Power Supply", case: "Case", fan: "Case Fans",
 };
 
 /** Markdown for Reddit (r/buildapc etc.): a parts table, total, and the compatibility notes. */
@@ -148,10 +148,10 @@ export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider:
   const sum = priceBuild(rb, provider);
   const rows = sum.lines.map((l) => {
     const name = `${partName(l.part)}${l.qty > 1 ? ` (x${l.qty})` : ""}`;
-    const price = l.total !== null ? `${formatMoney(l.total)} (checked ${formatDate(l.quote!.checked)})` : "no price on file";
+    const price = l.total !== null ? `${formatMoney(l.total)} (checked ${formatDate(l.quote!.checked)})` : "check price";
     return `| ${LABEL[l.part.category]} | ${name.replace(/\|/g, "/")} | ${price} |`;
   });
-  const issues = ev.issues.filter((i) => i.severity !== "info" || i.code === "bottleneck" || i.code === "unknown");
+  const issues = ev.issues.filter((i) => i.severity !== "info" || i.code === "PAIRING");
   const notes = issues.length
     ? issues.map((i) => `- **${i.severity === "error" ? "Problem" : i.severity === "warning" ? "Heads-up" : "Note"}:** ${i.title}. ${i.message}`).join("\n")
     : "- No compatibility problems found.";
@@ -161,7 +161,7 @@ export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider:
     ...rows,
     `| | **Total${sum.unpricedCount ? ` (${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} without a price)` : ""}** | **${formatMoney(sum.total)}** |`,
     "",
-    `Estimated power draw: ~${ev.power.drawW} W (recommended PSU: ${ev.power.recommendedW} W+)`,
+    `Estimated load: ~${ev.power.loadW} W (recommended PSU: ${ev.power.recommendedW} W+)`,
     "",
     "**Compatibility (HoloRig):**",
     notes,

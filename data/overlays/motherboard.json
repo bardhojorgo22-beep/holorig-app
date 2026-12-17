@@ -1,0 +1,96 @@
+{
+  "_about": "Structured fields the compatibility rules need (docs/compatibility-rules.md section 3), transcribed from each board's own lane_sharing_notes and m2 notes in research/holorig/data/motherboard.json (which come from the maker's spec page or manual). Nothing here is new information: every entry restates a note. Slots not mentioned keep null (unknown).",
+  "asus-rog-crosshair-x870e-hero": {
+    "lane_sharing_rules": [
+      { "when_used": "M.2_2", "affects": "PCIEX16_1", "effect": "x8" },
+      { "when_used": "M.2_3", "affects": "PCIEX16_1", "effect": "x8" },
+      { "when_used": "M.2_2", "affects": "PCIEX16_2", "effect": "disabled" },
+      { "when_used": "M.2_3", "affects": "PCIEX16_2", "effect": "x4" }
+    ],
+    "m2": { "M.2_2": { "unavailable_with": ["Ryzen 8000"] }, "M.2_3": { "unavailable_with": ["Ryzen 8000"] } }
+  },
+  "msi-mag-x870e-tomahawk-wifi": {
+    "lane_sharing_rules": [{ "when_used": "M.2_2", "affects": "USB4_REAR", "effect": "half_bandwidth" }],
+    "m2": { "M.2_2": { "unavailable_with": ["8500G", "8300G"] } }
+  },
+  "gigabyte-x870e-aorus-elite-wifi7": {
+    "lane_sharing_rules": [
+      { "when_used": "M2B_CPU", "affects": "PCIEX16", "effect": "x8" },
+      { "when_used": "M2C_CPU", "affects": "PCIEX16", "effect": "x8" }
+    ],
+    "m2": {
+      "M2A_CPU": { "sata": false }, "M2B_CPU": { "sata": false, "unavailable_with": ["Ryzen 8000"] },
+      "M2C_CPU": { "sata": false, "unavailable_with": ["Ryzen 8000"] }, "M2D_SB": { "sata": false }
+    }
+  },
+  "asus-tuf-gaming-x870-plus-wifi": {
+    "lane_sharing_rules": [
+      { "when_used": "M.2_2", "affects": "PCIEX16(G5)", "effect": "x8" },
+      { "when_used": "M.2_4", "affects": "PCIEX16(G4)", "effect": "disabled" }
+    ],
+    "m2": { "M.2_2": { "unavailable_with": ["Ryzen 8000"] } }
+  },
+  "asrock-x870-steel-legend-wifi": {
+    "lane_sharing_rules": [{ "when_used": "M2_3", "affects": "PCIE2", "effect": "disabled" }]
+  },
+  "gigabyte-x870-aorus-elite-wifi7": {
+    "lane_sharing_rules": [
+      { "when_used": "M2B_CPU", "affects": "PCIEX16", "effect": "x8" },
+      { "when_used": "M2C_CPU", "affects": "PCIEX16", "effect": "x8" },
+      { "when_used": "M2D_SB", "affects": "PCIEX4", "effect": "disabled" }
+    ],
+    "m2": { "M2B_CPU": { "unavailable_with": ["Ryzen 8000"] }, "M2C_CPU": { "unavailable_with": ["Ryzen 8000"] } }
+  },
+  "msi-mag-b850-tomahawk-max-wifi": {
+    "lane_sharing_rules": [{ "when_used": "M.2_3", "affects": "PCI_E3", "effect": "x2" }]
+  },
+  "asrock-b850m-pro-rs-wifi": {
+    "lane_sharing_rules": [{ "when_used": "M2_3", "affects": "PCIE2", "effect": "disabled" }]
+  },
+  "asus-rog-strix-b650e-f-gaming-wifi": {
+    "lane_sharing_rules": [{ "when_used": "M.2_3", "affects": "PCIEX16_2", "effect": "disabled" }]
+  },
+  "msi-pro-b650m-a-wifi": {
+    "m2": { "M.2_2": { "unavailable_with": ["8500G", "8300G"] } }
+  },
+  "msi-b550-a-pro": {
+    "lane_sharing_rules": [{ "when_used": "M.2_2", "affects": "PCI_E3", "effect": "disabled" }],
+    "m2": { "M.2_1": { "sata": true }, "M.2_2": { "sata": false } }
+  },
+  "msi-mag-b550-tomahawk-wifi": { "m2": { "M.2_1": { "sata": true } } },
+  "gigabyte-b550-aorus-elite-ax-v2": { "m2": { "M2A_CPU": { "sata": true }, "M2B_SB": { "sata": true } } },
+  "asus-tuf-gaming-b550-plus-wifi-ii": {
+    "lane_sharing_rules": [{ "when_used": "M.2_2", "affects": "SATA_5,SATA_6", "effect": "disabled" }],
+    "m2": { "M.2_1": { "sata": true }, "M.2_2": { "sata": true } }
+  },
+  "asrock-b550m-pro4": {
+    "lane_sharing_rules": [{ "when_used": "M2_2", "affects": "SATA_5,SATA_6", "effect": "disabled" }],
+    "m2": { "M2_2": { "sata": true } }
+  },
+  "msi-a520m-a-pro": { "m2": { "M.2_1": { "sata": true } } },
+  "gigabyte-x570s-aorus-elite-ax": { "m2": { "M2A_CPU": { "sata": true }, "M2B_SB": { "sata": true }, "M2C_SB": { "sata": true } } },
+  "asus-rog-strix-z890-e-gaming-wifi": {
+    "cudimm_support": true,
+    "lane_sharing_rules": [
+      { "when_used": "M.2_3", "affects": "PCIEX16(G5)", "effect": "x8" },
+      { "when_used": "M.2_4", "affects": "PCIEX16(G5)", "effect": "x8" }
+    ],
+    "m2": { "M.2_7": { "sata": true } }
+  },
+  "msi-mag-z890-tomahawk-wifi": { "m2": { "M.2_4": { "sata": true } } },
+  "gigabyte-z890-aorus-elite-wifi7": { "m2": { "M2M_SB": { "sata": true } } },
+  "asrock-z890-steel-legend-wifi": { "m2": { "M2_3": { "sata": true } } },
+  "asrock-z890-pro-rs-wifi": { "m2": { "M2_4": { "sata": true } } },
+  "msi-pro-b760m-a-ddr4-ii": {
+    "lane_sharing_rules": [{ "when_used": "M.2_2", "affects": "SATA_8", "effect": "disabled", "only_sata_drive": true }],
+    "m2": { "M.2_2": { "sata": true } }
+  },
+  "msi-pro-z790-p-wifi-ddr4": { "m2": { "M.2_3": { "sata": true }, "M.2_4": { "sata": true } } },
+  "msi-mag-b760-tomahawk-wifi": { "m2": { "M.2_3": { "sata": true } } },
+  "asus-tuf-gaming-z790-plus-wifi": { "m2": { "M.2_4": { "sata": true } } },
+  "gigabyte-z790-aorus-elite-ax": { "m2": { "M2M_SB": { "sata": true } } },
+  "msi-pro-h610m-b-ddr4": {
+    "lane_sharing_rules": [{ "when_used": "M2_1", "affects": "SATA_7", "effect": "disabled", "only_sata_drive": true }],
+    "m2": { "M2_1": { "sata": true } }
+  }
+}

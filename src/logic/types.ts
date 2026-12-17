@@ -1,134 +1,241 @@
-/** Shared data shapes. Mirrors data/parts/*.json (schema in PLAN.md). Pure: no DOM, no three.js. */
+/**
+ * Part data types. These follow research/holorig/data/SCHEMA.md exactly (field names, units, null = not stated
+ * by the maker), plus the nullable NEW FIELDS docs/compatibility-rules.md asks for (marked NEW), which
+ * scripts/build-data.mjs adds. Units: mm, W, GHz, MT/s, GB, USD.
+ */
 
-export type Category = "cpu" | "cooler" | "motherboard" | "ram" | "gpu" | "storage" | "psu" | "case" | "fans";
+export type Category = "cpu" | "cooler" | "motherboard" | "ram" | "gpu" | "storage" | "psu" | "case" | "fan";
 
-/** Part-list order in the builder. */
-export const CATEGORIES: Category[] = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fans"];
+/** Order used everywhere (part list, share codes, presets). */
+export const CATEGORIES: Category[] = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
 
-export type FormFactor = "E-ATX" | "ATX" | "mATX" | "ITX";
-export type PsuFormFactor = "ATX" | "SFX" | "SFX-L";
+export type Socket = "AM5" | "AM4" | "LGA1700" | "LGA1851";
 export type MemoryType = "DDR4" | "DDR5";
+export type BoardFormFactor = "ATX" | "Micro-ATX" | "Mini-ITX" | "E-ATX";
+export type PsuFormFactor = "ATX" | "SFX" | "SFX-L";
+export type CpuFamily = "Ryzen 9000" | "Ryzen 8000" | "Ryzen 7000" | "Ryzen 5000" | "Ryzen 5000G" | "Core 12th Gen" | "Core 13th Gen" | "Core 14th Gen" | "Core Ultra 200S" | "Core Ultra 200S Plus";
 
 export interface CpuSpecs {
-  socket: string;
-  cores?: number;
-  threads?: number;
-  boost_ghz?: number;
+  socket: Socket;
+  series: string;
+  cores: number;
+  threads: number;
+  base_clock_ghz: number | null;
+  boost_clock_ghz: number | null;
+  /** AMD default TDP / Intel Processor Base Power. */
   tdp_w: number;
+  /** AMD PPT if listed / Intel Maximum Turbo Power. */
+  max_power_w: number | null;
+  integrated_graphics: boolean;
+  igpu_name: string | null;
   memory_types: MemoryType[];
-  supported_chipsets: string[];
-  bios_update_chipsets?: string[];
-  perf_tier: number | null;
-  igpu: boolean;
-  box_cooler: boolean | null;
-  /** Intel Maximum Turbo Power (W), when published. */
-  max_turbo_w?: number | null;
-  /** Official max memory speed per type (MT/s), e.g. { DDR5: 5600 }. */
-  mem_max_mts?: Partial<Record<MemoryType, number>> | null;
+  max_memory_speed_ddr4: number | null;
+  max_memory_speed_ddr5: number | null;
+  cooler_included: boolean | null;
+  cooler_name: string | null;
+  pcie_version: string | null;
+  part_number: string | null;
+  /** NEW: normalised generation, read from the model name (for the BIOS / chipset tables). */
+  family: CpuFamily | null;
+  /** NEW */
+  max_memory_gb: number | null;
+  /** NEW: official speed with 2 DIMMs per channel. */
+  max_memory_speed_2dpc: number | null;
 }
+
 export interface CoolerSpecs {
   type: "air" | "aio";
-  style?: "tower" | "dual-tower" | "low-profile" | "aio";
-  sockets: string[] | null;
-  fans?: number;
-  fan_count?: number | null;
-  fan_size_mm?: number;
-  rgb?: boolean | null;
-  /** Cooling capacity the maker publishes (W), if any. */
-  tdp_rating_w?: number | null;
+  low_profile: boolean;
+  supported_sockets: string[];
+  height_mm: number | null;
+  radiator_mm: number | null;
+  radiator_thickness_mm: number | null;
+  tdp_rating_w: number | null;
+  fan_count: number | null;
+  fan_size_mm: number | null;
+  rgb: boolean | null;
+  ram_clearance_mm: number | null;
+  part_number?: string | null;
 }
+
+export interface M2Slot {
+  name: string;
+  pcie_gen: number;
+  lanes: number;
+  source: "CPU" | "Chipset" | string;
+  sizes: string;
+  /** NEW: slot also takes M.2 SATA drives (null = not stated). */
+  sata: boolean | null;
+  /** NEW: CPU families or model fragments this slot doesn't work with (e.g. "Ryzen 8000", "8500G"). */
+  unavailable_with: string[] | null;
+  /** NEW: "front" | "back" (null = not stated). */
+  location: "front" | "back" | null;
+}
+
+export interface PcieSlot {
+  name: string;
+  pcie_gen: number;
+  electrical_lanes: number;
+  source: string;
+}
+
+export type LaneEffect = "x8" | "x4" | "x2" | "half_bandwidth" | "disabled";
+export interface LaneRule {
+  when_used: string;
+  /** A slot name, "USB4_REAR", or "SATA_5,SATA_6". */
+  affects: string;
+  effect: LaneEffect;
+  /** Only when the drive in when_used is an M.2 SATA drive. */
+  only_sata_drive?: boolean;
+}
+
 export interface MotherboardSpecs {
-  socket: string;
+  socket: Socket;
   chipset: string;
-  form_factor: FormFactor;
+  form_factor: BoardFormFactor;
   memory_type: MemoryType;
-  ram_slots: number;
-  ram_max_gb: number | null;
-  m2_slots: number;
-  pcie_gen?: string;
-  /** Highest memory speed the board lists (MT/s, incl. OC). */
-  ram_max_mts?: number | null;
-  sata_ports?: number | null;
-  /** Plain note on M.2/SATA lane sharing from the spec page or manual. */
-  lane_sharing?: string | null;
-  wifi?: boolean | null;
+  dimm_slots: number;
+  max_memory_gb: number | null;
+  max_memory_speed_mts: number | null;
+  m2_slots: M2Slot[];
+  sata_ports: number | null;
+  pcie_x16_slots: PcieSlot[];
+  lane_sharing_notes: string[];
+  wifi: string | null;
+  bluetooth: string | null;
+  lan: string | null;
+  bios_flashback: boolean | null;
+  cpu_support: string[];
+  bios_update_notes: string | null;
+  usb_c_front_header: boolean | null;
+  part_number: string | null;
+  /** NEW */
+  lane_sharing_rules: LaneRule[] | null;
+  /** NEW */
+  cudimm_support: boolean | null;
+  /** NEW: e.g. ["HDMI","DP"]; null = not on file. */
+  video_outputs: string[] | null;
 }
+
 export interface RamSpecs {
-  memory_type: MemoryType;
+  type: MemoryType;
   capacity_gb: number;
-  modules: number;
-  module_gb: number;
-  speed_mts?: number;
-  cas?: number;
-  rgb?: boolean | null;
-  profile?: "XMP" | "EXPO" | "XMP+EXPO" | null;
+  sticks: number;
+  capacity_per_stick_gb: number;
+  speed_mts: number;
+  cas_latency: number | null;
+  timings: string | null;
+  voltage_v: number | null;
+  height_mm: number | null;
+  rgb: boolean | null;
+  profiles: string[];
+  part_number: string | null;
+  /** NEW */
+  cudimm: boolean | null;
 }
+
 export interface GpuSpecs {
+  chip_maker: "NVIDIA" | "AMD" | "Intel";
+  chip: string;
+  board_partner: string;
   vram_gb: number;
+  vram_type: string | null;
+  length_mm: number | null;
+  slot_thickness: number | null;
+  fan_count: number | null;
   board_power_w: number;
-  psu_min_w: number | null;
-  psu_min_vendor?: string | null;
-  board_psu_w?: number | null;
-  power_connectors: { pin16: number; pin8: number } | null;
-  pcie?: string | null;
-  perf_tier: number | null;
-  family_only?: boolean;
-  /** Slot width (e.g. 2.5). */
-  slots?: number | null;
-  /** Number of fans on the cooler (1-3). */
-  fans?: number | null;
+  recommended_psu_w: number | null;
+  power_connectors: string[];
+  pcie_interface: string | null;
+  factory_oc: boolean | null;
+  outputs: string | null;
+  part_number: string | null;
+  /** NEW (parsed from power_connectors) */
+  pcie_8pin_needed: number;
+  pcie_6pin_needed: number;
+  connector_16pin_needed: number;
+  /** NEW: the 16-pin cable rating the card needs (300/450/600), null = not stated. */
+  connector_16pin_watts: number | null;
+  /** NEW: 8-pin plugs on the adapter in the box, if stated. */
+  adapter_8pin_count: number | null;
 }
+
 export interface StorageSpecs {
-  interface: "nvme" | "sata";
-  gen: number | null;
+  type: "NVMe SSD" | "SATA SSD" | "HDD";
+  interface: string;
+  pcie_gen: number | null;
   capacity_gb: number;
-  form_factor: "m2" | "2.5";
-  read_mbps?: number;
-  write_mbps?: number;
+  form_factor: string;
+  read_mbps: number | null;
+  write_mbps: number | null;
+  rpm: number | null;
+  cache: string | null;
+  tbw: number | null;
+  heatsink: boolean | null;
+  part_number: string | null;
 }
+
 export interface PsuSpecs {
   wattage_w: number;
-  efficiency?: string;
   form_factor: PsuFormFactor;
-  atx_version?: string;
-  modular?: string;
-  pcie5_16pin: number | null;
-  /** 6+2-pin PCIe connectors. */
-  pcie8_count?: number | null;
+  efficiency: string | null;
+  cybenetics: string | null;
+  modular: "full" | "semi" | "none" | null;
+  pcie_8pin_count: number | null;
+  connector_12v2x6_count: number | null;
+  connector_16pin_type: "12V-2x6" | "12VHPWR" | null;
+  atx_version: string | null;
+  pcie_version: string | null;
+  fan_mm: number | null;
+  warranty_years: number | null;
+  part_number: string | null;
+  /** NEW */
+  connector_16pin_watts: number | null;
+  /** NEW: separate PCIe cables, when a PSU lists "x connectors on y cables". */
+  pcie_8pin_cables: number | null;
 }
+
+export type RadPosition = "front" | "top" | "rear" | "side" | "bottom";
+
 export interface CaseSpecs {
-  form_factor: FormFactor;
-  supports_form_factors: FormFactor[];
+  type: "Mini-ITX" | "Micro-ATX" | "Mid Tower" | "Full Tower" | "SFF";
+  motherboard_support: string[];
   max_gpu_length_mm: number | null;
-  gpu_length_restricted_mm?: number | null;
-  gpu_restricted_layout?: string | null;
-  max_cooler_mm: number | null;
-  max_radiator_mm: number | null;
-  radiator_note?: string | null;
-  radiator_top_mm?: number | null;
-  radiator_front_mm?: number | null;
-  /** Some cases mount the main radiator at the side or bottom (O11-style, small cases). */
-  radiator_side_mm?: number | null;
-  radiator_bottom_mm?: number | null;
-  /** GPU thickness limit in mm, for cases that state it that way (SFF). */
-  max_gpu_thickness_mm?: number | null;
-  psu_form_factors?: PsuFormFactor[] | null;
-  max_psu_length_mm?: number | null;
-  expansion_slots?: number | null;
-  max_gpu_slots?: number | null;
-  /** Total 120 mm fan positions. */
-  fan_mounts?: number | null;
-  fans_included?: number | null;
-  size_class?: "ITX" | "mATX" | "Mid tower" | "Full tower" | null;
+  max_cooler_height_mm: number | null;
+  radiator_support: Partial<Record<RadPosition, number[]>>;
+  psu_form_factor: PsuFormFactor[];
+  max_psu_length_mm: number | null;
+  expansion_slots: number | null;
+  included_fans: string | null;
+  fan_mounts: number | null;
+  drive_bays: { "3.5"?: number | null; "2.5"?: number | null } | null;
+  front_usb_c: boolean | null;
+  side_panel: string | null;
+  part_number: string | null;
+  /** NEW: litres, from the outer dimensions. */
+  volume_l: number | null;
+  /** NEW */
+  max_gpu_thickness_mm: number | null;
+  /** NEW: card height off the slot. */
+  max_gpu_width_mm: number | null;
+  /** NEW */
+  max_gpu_length_with_front_rad_mm: number | null;
+  /** NEW: per position, radiator + fan thickness limit. */
+  radiator_max_thickness_mm: Partial<Record<RadPosition, number>> | null;
 }
+
 export interface FanSpecs {
   size_mm: number;
-  pack_count: number;
-  max_rpm?: number | null;
-  airflow_cfm?: number | null;
-  noise_dba?: number | null;
-  static_pressure_mmh2o?: number | null;
+  rpm_max: number | null;
+  rpm_min: number | null;
+  airflow_cfm: number | null;
+  static_pressure_mmh2o: number | null;
+  noise_dba: number | null;
   rgb: boolean | null;
+  pwm: boolean | null;
+  pack_count: number;
+  connector: string | null;
+  part_number: string | null;
 }
 
 export interface SpecsByCategory {
@@ -140,7 +247,17 @@ export interface SpecsByCategory {
   storage: StorageSpecs;
   psu: PsuSpecs;
   case: CaseSpecs;
-  fans: FanSpecs;
+  fan: FanSpecs;
+}
+
+export interface Dimensions {
+  length_mm?: number | null;
+  width_mm?: number | null;
+  height_mm?: number | null;
+  depth_mm?: number | null;
+  thickness_mm?: number | null;
+  radiator_length_mm?: number | null;
+  radiator_width_mm?: number | null;
 }
 
 export interface Part<C extends Category = Category> {
@@ -149,20 +266,17 @@ export interface Part<C extends Category = Category> {
   brand: string;
   model: string;
   specs: SpecsByCategory[C];
-  dimensions: { length_mm?: number | null; height_mm?: number | null; thickness_mm?: number | null; depth_mm?: number | null; radiator_mm?: number | null; radiator_thickness_mm?: number | null };
+  dimensions: Dimensions;
   price_usd: number | null;
   price_checked: string | null;
   price_source: string | null;
+  price_url: string | null;
+  /** Manufacturer spec page (or official manual PDF). */
   source_url: string;
-  data_source: "techfuelhq" | "holorig";
+  extra_sources: string[];
+  /** Dotted paths of fields not confirmed on an official source, e.g. "specs.height_mm". */
+  unverified: string[];
   notes?: string;
-  price_url?: string | null;
-  sources?: string[];
-  /** Some specs couldn't be confirmed on a maker page. */
-  unverified?: boolean;
-  unverified_fields?: string[];
-  connector_source?: string;
-  radiator_source?: string;
 }
 
 /** A whole build. Ids refer to catalog parts; null / empty = not picked yet. */
@@ -175,18 +289,18 @@ export interface Build {
   storage: string[];
   psu: string | null;
   case: string | null;
-  fans: { id: string; qty: number } | null;
+  fan: { id: string; qty: number } | null;
 }
 
 export function emptyBuild(): Build {
-  return { cpu: null, cooler: null, motherboard: null, ram: null, gpu: null, storage: [], psu: null, case: null, fans: null };
+  return { cpu: null, cooler: null, motherboard: null, ram: null, gpu: null, storage: [], psu: null, case: null, fan: null };
 }
 
 export function copyBuild(b: Build): Build {
   return {
     ...b,
     ram: b.ram ? { ...b.ram } : null,
-    fans: b.fans ? { ...b.fans } : null,
+    fan: b.fan ? { ...b.fan } : null,
     storage: b.storage.slice(),
   };
 }
@@ -195,3 +309,32 @@ export function copyBuild(b: Build): Build {
 export const MAX_STORAGE = 4;
 export const MAX_RAM_KITS = 2;
 export const MAX_FAN_PACKS = 4;
+
+/** True when the part's maker page didn't confirm this dotted path (e.g. "specs.height_mm"). */
+export function isUnverified(p: Part | null | undefined, path: string): boolean {
+  return !!p && p.unverified.includes(path);
+}
+
+/**
+ * Fields the compatibility checks rely on. A part gets the "Unconfirmed" badge only when one of these is in its
+ * unverified list: trivia such as a part number or a boxed cooler's name doesn't earn a badge (the spec table
+ * still marks every unconfirmed row).
+ */
+export const COMPAT_FIELDS = new Set([
+  "specs.socket", "specs.tdp_w", "specs.max_power_w", "specs.memory_types", "specs.max_memory_speed_ddr5", "specs.max_memory_speed_ddr4",
+  "specs.integrated_graphics", "specs.cooler_included", "specs.series",
+  "specs.supported_sockets", "specs.height_mm", "specs.radiator_mm", "specs.radiator_thickness_mm", "specs.ram_clearance_mm", "specs.tdp_rating_w", "specs.low_profile",
+  "specs.chipset", "specs.form_factor", "specs.memory_type", "specs.dimm_slots", "specs.max_memory_gb", "specs.m2_slots", "specs.sata_ports",
+  "specs.pcie_x16_slots", "specs.lane_sharing_rules", "specs.bios_flashback", "specs.usb_c_front_header", "specs.video_outputs", "specs.wifi",
+  "specs.type", "specs.capacity_gb", "specs.sticks", "specs.speed_mts", "specs.profiles", "specs.cudimm",
+  "specs.length_mm", "specs.slot_thickness", "specs.board_power_w", "specs.recommended_psu_w", "specs.power_connectors", "specs.connector_16pin_watts", "specs.pcie_interface",
+  "specs.pcie_gen", "specs.heatsink",
+  "specs.wattage_w", "specs.connector_12v2x6_count", "specs.pcie_8pin_count", "specs.atx_version", "specs.modular",
+  "specs.motherboard_support", "specs.max_gpu_length_mm", "specs.max_cooler_height_mm", "specs.radiator_support", "specs.psu_form_factor",
+  "specs.max_psu_length_mm", "specs.expansion_slots", "specs.fan_mounts", "specs.drive_bays", "specs.front_usb_c", "specs.pack_count", "specs.size_mm",
+]);
+
+/** Unverified fields that matter for compatibility (drives the "Unconfirmed" badge). */
+export function unconfirmedCompatFields(p: Part): string[] {
+  return p.unverified.filter((x) => COMPAT_FIELDS.has(x) || x.startsWith("dimensions."));
+}

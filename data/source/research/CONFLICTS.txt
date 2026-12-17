@@ -1,5 +1,0 @@
-gpu: left out gpu-asus-prime-rx9070xt-o16g: required spec not verified (board_power_w)
-gpu: left out gpu-xfx-swift-rx9070xt-triple-fan: required spec not verified (board_power_w)
-gpu: left out gpu-xfx-swift-rx9070-oc-triple-fan: required spec not verified (board_power_w)
-psu-1000w-plat.specs.pcie5_16pin: corrected 2 -> 1 (maker page)
-psu-msi-mpg-a850gs-pcie5.specs.pcie5_16pin: corrected 2 -> 1 (maker page)

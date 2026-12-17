@@ -46,12 +46,42 @@ export function storeSearchLinks(part: Part): StoreLink[] {
   ];
 }
 
-/** v1 provider: the dated reference prices in data/parts (USD only). */
+/** Reference prices older than this are hidden ("Check price" instead). */
+export const STALE_DAYS = 14;
+/** Stores whose prices may only be shown from their official APIs (none connected): never show a typed-in one. */
+export const API_ONLY_STORES = ["Amazon", "Walmart"];
+
+let todayOverride: string | null = null;
+/** For tests and the static page generator: pin "today" (YYYY-MM-DD). */
+export function setPriceToday(iso: string | null): void {
+  todayOverride = iso;
+}
+export function priceToday(): string {
+  return todayOverride ?? new Date().toISOString().slice(0, 10);
+}
+export function ageDays(checked: string, today = priceToday()): number {
+  return Math.floor((Date.parse(today) - Date.parse(checked)) / 86_400_000);
+}
+
+/** Why a part shows "Check price" instead of a number, or null when the price can be shown. */
+export function priceHiddenReason(part: Part, today = priceToday()): "none" | "stale" | "api-only" | null {
+  if (part.price_usd === null || !part.price_checked) return "none";
+  if (part.price_source && API_ONLY_STORES.includes(part.price_source)) return "api-only";
+  if (ageDays(part.price_checked, today) > STALE_DAYS) return "stale";
+  return null;
+}
+
+/** The part's reference price when it can be shown (fresh, from an allowed store), else null. */
+export function shownPrice(part: Part, today = priceToday()): number | null {
+  return priceHiddenReason(part, today) ? null : part.price_usd;
+}
+
+/** v1 provider: the dated reference prices in data/parts (USD only), hidden when older than 14 days. */
 export class StaticPriceProvider implements PriceProvider {
   readonly id = "static";
   quote(part: Part, currency: Currency): PriceQuote | null {
-    if (currency !== "USD" || part.price_usd === null || !part.price_checked) return null;
-    return { amount: part.price_usd, currency: "USD", checked: part.price_checked, source: part.price_source ?? "reference price", live: false };
+    if (currency !== "USD" || priceHiddenReason(part)) return null;
+    return { amount: part.price_usd!, currency: "USD", checked: part.price_checked!, source: part.price_source ?? "reference price", live: false };
   }
   links(part: Part): StoreLink[] {
     return storeSearchLinks(part);
@@ -86,7 +116,7 @@ export function buildLines(rb: ResolvedBuild): { part: Part; qty: number }[] {
   for (const s of rb.storage) push(s);
   push(rb.psu);
   push(rb.case);
-  if (rb.fans) push(rb.fans.part, rb.fans.qty);
+  if (rb.fan) push(rb.fan.part, rb.fan.qty);
   return lines;
 }
 

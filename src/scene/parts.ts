@@ -37,7 +37,11 @@ export interface VisualOpts {
   fanCount?: number;
   fanRgb?: boolean;
   /** CPUCooler. */
-  cooler?: { type: "air" | "aio"; lowProfile: boolean; radiatorFans: number; rgb: boolean };
+  cooler?: { type: "air" | "aio"; lowProfile: boolean; radiatorFans: number; rgb: boolean; mount?: "top" | "front" | "side" | "bottom" | "rear" };
+  /** RAM: lit heat-spreaders. */
+  rgb?: boolean;
+  /** GPU: fans on the cooler shroud (1-3). */
+  gpuFans?: number;
   /** Storage. */
   drives?: ("m2" | "2.5")[];
 }
