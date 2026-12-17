@@ -325,7 +325,7 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-9600",
@@ -526,16 +526,16 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 169,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-5-7600x-ryzen-5-7000-series-raphael-zen-4-socket-am5/p/N82E16819113770",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-7600",
@@ -653,10 +653,10 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 229.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-5-8600g-desktop-processor-6-cores-12-threads-4-3ghz-base-5-0ghz-turbo-socket-am5-65w-tdp-boxed-100-100001237box.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
@@ -664,7 +664,7 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-7-5700x3d",
@@ -836,7 +836,7 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-5600",
@@ -954,10 +954,10 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-5-5500-desktop-processor-6-cores-12-threads-3-6ghz-base-clock-4-2ghz-boost-65w-tdp-box-100-100000457box.html",
     "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
@@ -965,7 +965,7 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null
+    "in_stock": false
   },
   {
     "id": "intel-core-i9-14900k",
@@ -1174,10 +1174,10 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 159.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i5-14400f-14th-gen-processor-10-cores-16-threads-4-6-2-5ghz-base-clock-4-7ghz-turbo-65w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/ordering.html"
@@ -1186,7 +1186,7 @@
       "specs.cooler_included",
       "specs.cooler_name"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "intel-core-i3-14100f",
@@ -1219,10 +1219,10 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 104.97,
-    "price_checked": "2026-10-20",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-i3-14th-gen-core-i3-14100f-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118492",
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i3-14100f-14th-gen-processor-4-cores-8-threads-4-0-3-5ghz-base-clock-4-7ghz-turbo-60w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [],
     "unverified": [
@@ -1230,7 +1230,7 @@
       "specs.cooler_name",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "intel-core-ultra-9-285k",

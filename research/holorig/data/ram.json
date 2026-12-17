@@ -21,16 +21,17 @@
       "part_number": "CMH32GX5M2B6000C30"
     },
     "dimensions": {},
-    "price_usd": 639.99,
-    "price_checked": "2026-10-21",
+    "price_usd": 657.99,
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820982008",
+    "price_url": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance&cm_sp=CAT_Memory_10-_-VisNav-_-CORSAIR-Vengeance-RGB-DDR5-Memory_2",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000c30/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmh32gx5m2b6000c30",
     "extra_sources": [],
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k",
@@ -55,16 +56,17 @@
       "part_number": "CMH32GX5M2B6000Z30K"
     },
     "dimensions": {},
-    "price_usd": 569.99,
-    "price_checked": "2026-10-21",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-gray/p/N82E16820236909",
+    "price_usd": 657.99,
+    "price_checked": "2026-12-14",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/corsair-vengeance-rgb-32gb-2x16gb-ddr5-6000mhz-c30-amd-expo-intel-xmp-udimm-desktop-memory-gray/J39QHH5PXG",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000z30k/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6000z30k",
     "extra_sources": [],
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30",
@@ -98,7 +100,8 @@
       "specs.timings",
       "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-32gb-6400-cl32-cmh32gx5m2b6400c32",
@@ -156,16 +159,17 @@
       "part_number": "CMH64GX5M2D6000Z40"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 1079.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance&cm_sp=CAT_Memory_10-_-VisNav-_-CORSAIR-Vengeance-RGB-DDR5-Memory_2",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh64gx5m2d6000z40/vengeance-rgb-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmh64gx5m2d6000z40",
     "extra_sources": [],
     "unverified": [
       "specs.timings",
       "specs.height_mm"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
@@ -256,14 +260,15 @@
     },
     "dimensions": {},
     "price_usd": 709.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-15",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/kingston-technology-corp-fury-beast-32gb-ddr5-6000-cas-latency-cl30-memory-black/p/N82E16820242861",
     "source_url": "https://www.kingston.com/datasheets/KF560C30BBEAK2-32.pdf",
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF560C30BBEAK2-32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "kingston-fury-renegade-ddr5-32gb-6400-cl32-kf564c32rsk2-32",
@@ -353,13 +358,14 @@
       "part_number": "FF3D516G6000HC38ADC01"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 279.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/pl?d=FF3D516G6000HC38ADC01",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-5600-cl36-ff3d532g5600hc36bdc01",
@@ -416,14 +422,15 @@
     },
     "dimensions": {},
     "price_usd": 569.99,
-    "price_checked": "2026-12-15",
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820331845",
+    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
     "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC30DC01/",
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-white-ff4d532g6000hc30dc01",
@@ -448,15 +455,16 @@
       "part_number": "FF4D532G6000HC30DC01"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 569.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
     "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-white/delta-rgb-ddr5-white-FF4D532G6000HC30DC01/",
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": false
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01",
@@ -482,12 +490,13 @@
     },
     "dimensions": {},
     "price_usd": 669.99,
-    "price_checked": "2026-12-15",
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl28-desktop-memory-white/p/N82E16820985265",
+    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6400-cl32-ff3d532g6400hc32adc01",
@@ -513,12 +522,13 @@
     },
     "dimensions": {},
     "price_usd": 659.99,
-    "price_checked": "2026-12-15",
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6400-cas-latency-cl32-desktop-memory-black/p/N82E16820985153",
+    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01",
@@ -544,12 +554,13 @@
     },
     "dimensions": {},
     "price_usd": 679.99,
-    "price_checked": "2026-12-15",
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-7200-cas-latency-cl34-desktop-memory-white/p/N82E16820331924",
+    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-64gb-6000-cl30-ff3d564g6000hc30cdc01",
@@ -759,7 +770,7 @@
       "cas_latency": 16,
       "timings": "16-18-18",
       "voltage_v": 1.35,
-      "height_mm": 34.0,
+      "height_mm": 34,
       "rgb": null,
       "profiles": [
         "XMP"
@@ -791,7 +802,7 @@
       "cas_latency": 16,
       "timings": "16-20-20",
       "voltage_v": 1.35,
-      "height_mm": 34.0,
+      "height_mm": 34,
       "rgb": null,
       "profiles": [
         "XMP"
@@ -823,7 +834,7 @@
       "cas_latency": 18,
       "timings": "18-22-22",
       "voltage_v": 1.35,
-      "height_mm": 34.0,
+      "height_mm": 34,
       "rgb": false,
       "profiles": [
         "XMP"
@@ -889,7 +900,7 @@
       "cas_latency": 18,
       "timings": "18-22-22",
       "voltage_v": 1.35,
-      "height_mm": 43.0,
+      "height_mm": 43,
       "rgb": true,
       "profiles": [
         "XMP"
@@ -921,7 +932,7 @@
       "cas_latency": 16,
       "timings": "16-20-20-40",
       "voltage_v": 1.35,
-      "height_mm": 32.0,
+      "height_mm": 32,
       "rgb": null,
       "profiles": [
         "XMP 2.0"
@@ -953,7 +964,7 @@
       "cas_latency": 18,
       "timings": "18-22-22-42",
       "voltage_v": 1.35,
-      "height_mm": 49.0,
+      "height_mm": 49,
       "rgb": true,
       "profiles": [
         "XMP 2.0"

@@ -17,7 +17,9 @@ const MAX_AGE_DAYS = +arg("max-age", 30);
 const CATEGORIES = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Walmart"];
+const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Central Computers", "Walmart"];
+// keep in step with NOT_A_LISTING in src/logic/prices.ts
+const NOT_A_LISTING = /\/c\/(buy|search|accessories)\/|\/p\/pl\?|\/s\?|\/search\/|\/sch\/|[?&](q|k|d|N|_nkw|query|keyword)=/i;
 const API_ONLY = ["Amazon", "Walmart"];
 
 const num = (v) => typeof v === "number" && Number.isFinite(v);
@@ -83,7 +85,7 @@ const NEW_FIELDS = new Set(["family", "max_memory_gb", "max_memory_speed_2dpc", 
 const DIM_RANGE = { length_mm: [10, 700], width_mm: [10, 400], height_mm: [5, 700], depth_mm: [10, 700], thickness_mm: [10, 120] };
 
 const errors = [];
-const warnings = { stale: [], unlisted: [], apiOnly: [], noPrice: 0 };
+const warnings = { stale: [], unlisted: [], apiOnly: [], notListing: [], noPrice: 0 };
 const ids = new Map();
 let total = 0;
 const isNullAt = (p, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), p) === null;
@@ -128,6 +130,7 @@ for (const c of CATEGORIES) {
     if (p.price_url !== undefined && p.price_url !== null) {
       if (!/^https:\/\//.test(p.price_url)) errors.push(`${at}: price_url must be an https link or null`);
       else if (/[?&](tag|affid|aff_id|affiliate|ref|ascsubtag|campid|mkcid|mkevt|utm_[a-z]+|cjevent|irclickid|clickid)=/i.test(p.price_url)) errors.push(`${at}: price_url has a tracking/affiliate parameter: ${p.price_url}`);
+      else if (NOT_A_LISTING.test(p.price_url)) warnings.notListing.push(`${at}: ${p.price_url}`);
     }
     if (p.in_stock !== undefined && p.in_stock !== null && typeof p.in_stock !== "boolean") errors.push(`${at}: in_stock must be true, false or null`);
 
@@ -161,5 +164,6 @@ if (!errors.length) console.log(`${head}: OK`);
 w(`price(s) older than ${MAX_AGE_DAYS} days (hidden on the site after 14)`, warnings.stale);
 w("Amazon/Walmart price(s) (never shown without their official APIs)", warnings.apiOnly);
 w("null spec(s) not listed in \"unverified\" (run with --verbose)", warnings.unlisted);
+w("price_url(s) that are search or category pages, not a product listing (price kept, no \"View at\" button)", warnings.notListing);
 console.log(`  · ${warnings.noPrice} part(s) without a price (hidden by default on the site; see npm run price-report)`);
 process.exit(errors.length ? 1 : 0);

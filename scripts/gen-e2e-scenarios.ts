@@ -32,7 +32,16 @@ const LEGACY_4K: Build = {
   ram: { id: "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01", qty: 1 }, gpu: "asus-prime-geforce-rtx-5080-16gb-oc",
   storage: ["samsung-9100-pro-2tb"], psu: "be-quiet-power-zone-2-1000w", case: "lian-li-o11-vision-compact", fan: { id: "lian-li-uni-fan-tl-120-3-pack", qty: 1 },
 };
-const BASES = [...PRESETS.map((pr) => ({ id: pr.id, build: presetBuild(pr, cat) ?? pr.build })), { id: "1440p", build: LEGACY_1440P }, { id: "4k", build: LEGACY_4K }];
+// the pre-2026-12-17 Budget build: a box-cooled CPU and no cooler, so a CPU swap reaches COOL-STOCK
+const LEGACY_BUDGET: Build = {
+  cpu: "amd-ryzen-5-5600x", cooler: null, motherboard: "asus-tuf-gaming-b550-plus-wifi-ii",
+  ram: { id: "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16", qty: 1 }, gpu: "asrock-intel-arc-b580-challenger-12gb-oc",
+  storage: ["samsung-990-evo-plus-1tb"], psu: "be-quiet-pure-power-13-m-750w", case: "nzxt-h6-flow", fan: null,
+};
+const BASES = [
+  ...PRESETS.map((pr) => ({ id: pr.id, build: presetBuild(pr, cat) ?? pr.build })),
+  { id: "1440p", build: LEGACY_1440P }, { id: "4k", build: LEGACY_4K }, { id: "budget", build: LEGACY_BUDGET },
+];
 for (const pr of BASES) {
   const base = pr.build;
   const baseCodes = new Set(evaluate(base, cat).issues.filter((i) => i.severity === "error").map((i) => i.code));

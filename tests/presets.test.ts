@@ -32,7 +32,6 @@ function expectGood(b: Build | null, label: string, c: Catalog = cat, today = TO
 
 describe("presets today", () => {
   for (const p of PRESETS) {
-    if (p.id === "sff") continue;
     it(`${p.label}: as written, complete, compatible and fully priced`, () => {
       expect(p.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expectGood(p.build, p.label);
@@ -42,10 +41,22 @@ describe("presets today", () => {
       expect(presetBuild(p, cat, TODAY)).toEqual(p.build);
     });
   }
-  it("Small form factor is not offered until a low-profile cooler that fits the Ridge has a price", () => {
-    const sff = PRESETS.find((p) => p.id === "sff")!;
-    expect(presetBuild(sff, cat, TODAY)).toBeNull();
-    expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation"]);
+  it("all six presets are offered (Small form factor is back since the 2026-12-17 price pass)", () => {
+    expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation", "sff"]);
+  });
+  it("Small form factor is really small: Mini-ITX, SFX, a low-profile cooler and a case under 20 litres", () => {
+    const rb = resolve(presetBuild(PRESETS.find((p) => p.id === "sff")!, cat, TODAY)!, cat);
+    expect(rb.motherboard!.specs.form_factor).toBe("Mini-ITX");
+    expect(rb.psu!.specs.form_factor).toBe("SFX");
+    expect(rb.cooler!.specs.low_profile).toBe(true);
+    expect(rb.case!.specs.volume_l).toBeLessThan(20);
+  });
+  it("Budget is AM5 with DDR5 (it fits under $1,500 since DDR5 16 GB kits are priced)", () => {
+    const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
+    const rb = resolve(b, cat);
+    expect(rb.cpu!.specs.socket).toBe("AM5");
+    expect(rb.ram!.part.specs.type).toBe("DDR5");
+    expect(priceBuild(rb, defaultPriceProvider).total).toBeLessThan(1500);
   });
   it("every offered preset is good, and the starter build is the 1440p one", () => {
     for (const { preset, build } of availablePresets(cat, TODAY)) expectGood(build, preset.label);

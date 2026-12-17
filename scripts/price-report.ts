@@ -8,7 +8,7 @@
  *   npm run price-report -- --json             machine-readable
  */
 import { catalog } from "../src/logic/catalog";
-import { priceHiddenReason, setPriceToday, priceToday, STALE_DAYS, ageDays } from "../src/logic/prices";
+import { listingUrl, priceHiddenReason, setPriceToday, priceToday, STALE_DAYS, ageDays } from "../src/logic/prices";
 import { PRESETS, availablePresets } from "../src/logic/presets";
 import { CATEGORIES, type Part } from "../src/logic/types";
 
@@ -32,7 +32,7 @@ for (const c of CATEGORIES) {
     } else if (why === "stale") { r.stale++; lists[c].stale.push(`${p.id} (${p.price_checked})`); }
     else if (why === "api-only") { r.apiOnly++; lists[c].unpriced.push(`${p.id} (${p.price_source}: API only)`); }
     else { r.unpriced++; lists[c].unpriced.push(p.id); }
-    if (p.price_url) r.withUrl++;
+    if (listingUrl(p)) r.withUrl++; // exact product listings only (not search / category pages)
     if (p.in_stock === false) r.outOfStock++;
   }
   rows.push(r);

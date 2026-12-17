@@ -65,13 +65,14 @@
       "width_mm": 125,
       "depth_mm": 112
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 129.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nh-u12a-high-performance-cpu-coolerfor-amd-am4-3-intel-lga115x-and-20xx.html",
     "source_url": "https://www.noctua.at/en/products/nh-u12a/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "noctua-nh-u12s-redux",
@@ -101,13 +102,14 @@
       "width_mm": 125,
       "depth_mm": 71
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 59.99,
+    "price_checked": "2026-10-12",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nh-u12s-redux-high-performance-cpu-coolernf-p12-redux-1700-pwm-120mm-fan-grey.html",
     "source_url": "https://noctua.at/en/nh-u12s-redux/specification",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "thermalright-peerless-assassin-120-se",
@@ -510,13 +512,14 @@
       "width_mm": 114,
       "depth_mm": 92
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 49.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nh-l9a-am5-premium-low-profile-cpu-coolerfor-amd-am5-socket-lga1718-brown-nf-a9x14-slim-92mm-fan.html",
     "source_url": "https://www.noctua.at/en/products/nh-l9a-am5/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "noctua-nh-l12s",
@@ -546,13 +549,14 @@
       "width_mm": 128,
       "depth_mm": 146
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 74.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nh-l12s-70mm-low-profile-cpu-cooler-with-quiet-120mm-pwm-fan.html",
     "source_url": "https://www.noctua.at/en/products/nh-l12s/specifications",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": true
   },
   {
     "id": "thermalright-axp90-x47",

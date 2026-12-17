@@ -104,3 +104,119 @@ no console errors without WebGL, and part rows named by their visible text.
 check-data OK; 44 screenshots, no console errors. Lighthouse (default run, scores perf / a11y / BP / SEO): home
 100/100/100/100 mobile and desktop; builder 99/100/100/100 mobile (LCP 1.6 s), 100/100/100/100 desktop; /parts/,
 a part page, /guides/, /about/ 100/100/100/100 desktop.
+
+## 2026-12-17 (late): Vision's price pass merged
+
+**Merge.** New `scripts/merge-vision.mjs <folder>` merges Vision's `data/*.json` into `research/holorig/data` by part
+id: Vision's price fields (`price_usd`, `price_checked`, `price_source`, `price_url`, `in_stock`) and any spec Vision
+changed win; fields only we have stay; new ids are added (none this time). Source: `~/Documents/holorig-data-2026-12-17/`
+(identical to the zip). Vision changed **price fields only, in 48 parts** (cpu, cooler, ram, gpu, fan); case,
+motherboard, psu and storage files are byte-identical to ours. No spec changes, no new parts.
+
+Two fixes on the way in, so check-data passes without changing what Vision found:
+- `price_source` "B&H Photo" is written as "B&H" (SCHEMA name); "Central Computers" added to the allowed stores.
+- 26 `price_url`s are search or category pages, not a product listing (B&H `/c/buy/…` category pages, Newegg
+  `/p/pl?d=…` searches, one B&H "fans for the HYTE Y60" list for a Lian Li fan). The price stays; the site doesn't
+  show them as "View at <store>" (`listingUrl()` in prices.ts), and check-data lists them as a warning for the next
+  pass. No `price_url` has a tracking or affiliate parameter (check-data rejects those).
+
+Changed parts (price before → after; store and date; in_stock):
+- cpu/amd-ryzen-5-9600x: in_stock true
+- cpu/amd-ryzen-5-7600x: price null → 169; Newegg 2026-12-17; listing url; in_stock true
+- cpu/amd-ryzen-5-8600g: price null → 229.99; Central Computers 2026-12-17; listing url; in_stock true
+- cpu/amd-ryzen-5-5600x: in_stock true
+- cpu/amd-ryzen-5-5500: price null → 99.99; Central Computers 2026-12-17; listing url; in_stock false
+- cpu/intel-core-i5-14400f: price null → 159.99; Central Computers 2026-12-17; listing url; in_stock true
+- cpu/intel-core-i3-14100f: price 104.97 → 99.99; Central Computers 2026-12-17; listing url; in_stock true
+- cooler/noctua-nh-u12a: price null → 129.99; Central Computers 2026-12-17; listing url; in_stock true
+- cooler/noctua-nh-u12s-redux: price null → 59.99; Central Computers 2026-10-12; listing url; in_stock true
+- cooler/noctua-nh-l9a-am5: price null → 49.99; Central Computers 2026-12-17; listing url; in_stock true
+- cooler/noctua-nh-l12s: price null → 74.99; Central Computers 2026-12-17; listing url; in_stock true
+- ram/corsair-vengeance-rgb-ddr5-32gb-6000-cl30-cmh32gx5m2b6000c30: price 639.99 → 657.99; Newegg 2026-12-17; listing url; in_stock true
+- ram/corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k: price 569.99 → 657.99; Best Buy 2026-12-14; listing url; in_stock null
+- ram/corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30: in_stock true
+- ram/corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40: price null → 1079.99; Newegg 2026-12-17; listing url; in_stock true
+- ram/kingston-fury-beast-rgb-ddr5-32gb-6000-cl30-kf560c30bbeak2-32: Newegg 2026-12-15; in_stock true
+- ram/teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01: price null → 279.99; Newegg 2026-12-17; listing url; in_stock true
+- ram/teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01: Newegg 2026-12-17; listing url; in_stock true
+- ram/teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-white-ff4d532g6000hc30dc01: price null → 569.99; Newegg 2026-12-17; listing url; in_stock false
+- ram/teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01: Newegg 2026-12-17; listing url; in_stock true
+- ram/teamgroup-t-force-delta-rgb-ddr5-32gb-6400-cl32-ff3d532g6400hc32adc01: Newegg 2026-12-17; listing url; in_stock true
+- ram/teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01: Newegg 2026-12-17; listing url; in_stock true
+- gpu/msi-geforce-rtx-5070-12g-ventus-2x-oc: listing url; in_stock false
+- gpu/msi-geforce-rtx-5080-16g-gaming-trio-oc: listing url; in_stock false
+- gpu/msi-geforce-rtx-5060-ti-16g-shadow-2x-oc-plus: price null → 849.99; B&H 2026-12-17; listing url; in_stock false
+- gpu/msi-geforce-rtx-5050-8g-ventus-2x-oc: price null → 409.99; B&H 2026-12-17; listing url; in_stock false
+- gpu/asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc: price null → 1579; B&H 2026-12-17; listing url; in_stock false
+- gpu/asus-prime-geforce-rtx-5070-12gb-oc: price null → 949; B&H 2026-12-17; listing url; in_stock false
+- gpu/asus-prime-geforce-rtx-5060-ti-16gb-oc: price null → 899.99; B&H 2026-12-17; listing url; in_stock false
+- gpu/msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus: price null → 489.99; Micro Center 2026-12-13; listing url; in_stock true
+- gpu/msi-geforce-rtx-5060-8g-ventus-2x-oc: price 519.95 → 529.99; Micro Center 2026-12-12; listing url; in_stock true
+- gpu/asus-prime-geforce-rtx-5080-16gb-oc: B&H 2026-12-17; listing url; in_stock false
+- gpu/gigabyte-geforce-rtx-5060-ti-gaming-oc-16g: price 849.99 → 819.99; Best Buy 2026-12-10; listing url; in_stock null
+- gpu/gigabyte-geforce-rtx-5060-windforce-oc-8g: price null → 499.99; Micro Center 2026-12-14; listing url; in_stock true
+- gpu/pny-geforce-rtx-5080-argb-epic-x-oc-triple-fan: B&H 2026-12-17; listing url; in_stock true
+- gpu/asus-tuf-gaming-radeon-rx-9070-xt-oc-edition: price null → 1199.99; B&H 2026-12-17; listing url; in_stock false
+- gpu/sapphire-pulse-radeon-rx-9060-xt-16gb: in_stock true
+- gpu/asrock-radeon-rx-9060-xt-challenger-16gb-oc: price null → 709.99; Micro Center 2026-12-17; listing url; in_stock true
+- gpu/asrock-intel-arc-b580-challenger-12gb-oc: price 329.99 → 379.99; Micro Center 2026-12-15; listing url; in_stock true
+- gpu/asrock-intel-arc-b570-challenger-10gb-oc: price 289.99 → 249.99; Central Computers 2026-12-17; listing url; in_stock true
+- fan/arctic-p12-pro: price null → 9.99; Central Computers 2026-12-17; listing url; in_stock true
+- fan/noctua-nf-a12x25-g2-pwm: price null → 34.99; Central Computers 2026-12-17; listing url; in_stock true
+- fan/noctua-nf-p12-redux-1700-pwm: price null → 16.99; Central Computers 2026-12-17; listing url; in_stock true
+- fan/noctua-nf-a14-pwm: price null → 24.95; Central Computers 2026-12-17; listing url; in_stock true
+- fan/be-quiet-silent-wings-4-120mm-pwm: price null → 24.99; Central Computers 2026-12-17; listing url; in_stock true
+- fan/be-quiet-pure-wings-3-120mm-pwm: price null → 11.9; Newegg 2026-12-17; listing url; in_stock true
+- fan/lian-li-uni-fan-sl-inf-120: price null → 20.99; B&H 2026-12-17; listing url; in_stock false
+- fan/corsair-icue-link-rx120-rgb: price null → 23.99; B&H 2026-12-17; listing url; in_stock true
+
+**price-report, before → after** (today 2026-12-17; "priced" = current price ≤ 14 days old; Vision's "125 priced"
+is our 120 current + 5 stale):
+
+| Category | Priced before | Priced after | Stale before → after | Unpriced before → after | Out of stock after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| cpu | 14 | 19 | 1 → 0 | 20 → 16 | 1 |
+| cooler | 7 | 10 | 2 → 3 | 21 → 17 | 0 |
+| motherboard | 14 | 14 | 1 → 1 | 25 → 25 | 0 |
+| ram | 10 | 15 | 2 → 0 | 18 → 15 | 1 |
+| gpu | 13 | 22 | 0 → 0 | 27 → 18 | 9 |
+| storage | 8 | 8 | 0 → 0 | 22 → 22 | 0 |
+| psu | 16 | 16 | 1 → 1 | 13 → 13 | 0 |
+| case | 8 | 8 | 0 → 0 | 27 → 27 | 0 |
+| fan | 0 | 8 | 0 → 0 | 15 → 7 | 1 |
+| **all (285)** | **90** | **120** | 7 → 5 | 188 → 160 | 12 |
+
+**Starter builds re-picked** for value among priced, in-stock parts (all six offered again):
+
+| Build | Total | Key parts |
+| --- | ---: | --- |
+| Budget | $1,402.84 | Ryzen 5 7600X, A620M, 16 GB DDR5-6000, Arc B580 12 GB (was AM4 / DDR4, $1,267.85) |
+| 1080p | $2,195.84 | Ryzen 5 7600X, X870 Steel Legend, 32 GB DDR5, RX 9060 XT 16 GB, Pop Air |
+| 1440p | $2,896.93 | Ryzen 7 7800X3D, X870 Steel Legend, 32 GB DDR5, RX 9070 XT 16 GB (the RTX 5070 is out of stock) |
+| 4K | $3,961.93 | Ryzen 7 9800X3D, RTX 5090 FE ($2,000; every in-stock RTX 5080 costs more), 1200 W, Lancool 217 |
+| Creator | $4,371.84 | Ryzen 9 9950X, **64 GB** DDR5 (now priced), RTX 5070 Ti 16 GB, 4 TB 990 Pro, Torrent |
+| SFF (back) | $2,889.93 | Ryzen 7 9700X (65 W), Noctua NH-L9a-AM5 (37 mm), B650I Edge, RX 9070 XT, SF750, Fractal Ridge (16.3 L) |
+
+**"Build for me" minimums** (lowest budget with a full, compatible, priced build; $10 steps):
+
+| Use | Before | After |
+| --- | ---: | ---: |
+| Gaming 1080p | $1,280 | **$1,120** |
+| Gaming 1440p / 4K, streaming | $1,400 | **$1,240** |
+| Editing | $1,400 | **$1,360** |
+| Office | $1,480 | **$1,060** |
+
+The $600–$6,000 sweep ($100 steps) passes for every use case; the test now pins these minimums (rounded up to $100).
+Two wizard bugs the new prices exposed, both fixed:
+- Editing returned nothing at $1,800: a priced 64 GB DDR5 kit ($1,080) became the only RAM option on DDR5 platforms.
+  RAM now steps down a size (64 → 32 GB) before a CPU/GPU pair is given up.
+- Only the 12 best-scoring CPUs were tried per card, so at some budgets all 12 were DDR5 platforms that can't fit and
+  the $189 Ryzen 7 5700X was never reached. CPUs whose cheapest possible full build is over budget are now skipped first.
+- 16 GB of RAM is a last pass (not for editing), only when no 32 GB build fits; the result says so. At $1,500+
+  every gaming build still has 32 GB (tested).
+
+Tests: SFF is offered and really small (ITX, SFX, low-profile cooler, < 20 L); Budget is AM5/DDR5 under $1,500;
+e2e scenarios regenerate from the new presets plus the old Budget build (keeps COOL-STOCK: 15 error types); the
+"unpriced" picker test now searches an unpriced fan instead of assuming no fan has a price.
+Screenshots: the first 1440p re-pick used the $110 A620 board, and the builder opened with "A620 boards: EXPO only on
+some models" plus fix buttons; 1080p and 1440p moved to the X870 Steel Legend.

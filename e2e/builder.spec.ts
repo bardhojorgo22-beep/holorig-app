@@ -174,10 +174,14 @@ test("the picker hides unpriced parts until 'Show unpriced parts' is on", async 
   await expect.poll(() => picker.locator(".prow").count()).toBeGreaterThan(priced);
   await expect(picker.locator(".price.soon").first()).toHaveText("Price coming soon");
   await picker.locator(".close").click();
-  // fans: none priced yet, so the list says how to see them
+  // a search that only matches unpriced parts: the list says how to see them, and the switch shows them
   await page.locator('.row[data-cat="fan"]').click();
   await page.locator(".picker .unpriced").uncheck();
+  await page.locator('.picker input[type="search"]').fill("Phanteks T30");
   await expect(page.locator(".picker .empty-state")).toContainText(/Show unpriced parts/);
+  await page.locator(".picker .unpriced").check();
+  await expect(page.locator(".picker .prow")).toHaveCount(1);
+  await expect(page.locator(".picker .prow .price.soon")).toHaveText("Price coming soon");
 });
 
 test("parts list hides unpriced parts behind the switch; an unpriced part page says Price coming soon", async ({ page }) => {

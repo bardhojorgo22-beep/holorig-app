@@ -8,7 +8,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
-import { formatDate, formatMoney, inStock, partLinks, shownPrice, STALE_DAYS } from "../src/logic/prices";
+import { formatDate, formatMoney, inStock, listingUrl, partLinks, shownPrice, STALE_DAYS } from "../src/logic/prices";
 import { reportSpecUrl } from "../src/ui/report";
 import { CATEGORY_INFO, specLines } from "../src/ui/describe";
 import { CATEGORIES, type Category, type Part } from "../src/logic/types";
@@ -96,7 +96,8 @@ const SOON = `<b>Price coming soon</b>. We're checking current prices for this p
 function priceBlock(p: Part): string {
   const v = shownPrice(p);
   if (v == null) return `<p class="price-row">${SOON}</p>`;
-  const src = p.price_source ? ` at ${p.price_url ? `<a href="${esc(p.price_url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
+  const url = listingUrl(p);
+  const src = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
   const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
   return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>`;
 }
@@ -174,8 +175,8 @@ function partPage(p: Part): string {
     <ul>${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>
     <p>Spotted a wrong value? <a href="${esc(report)}" rel="noopener">Report wrong spec</a>.</p>
     <h2>Check current prices</h2>
-    ${p.price_url ? `<p><a class="btn" href="${esc(p.price_url)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}
-    <p>${p.price_url ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
+    ${listingUrl(p) ? `<p><a class="btn" href="${esc(listingUrl(p)!)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}
+    <p>${listingUrl(p) ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
   return page({
     path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
     jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],

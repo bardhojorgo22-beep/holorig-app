@@ -55,17 +55,17 @@
       "part_number": "ACFAN00305A"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 9.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/arctic-acfan00305a-p12-pro-powerful-premium-fan-120-mm-pwm-fan-600-3000-rpm-0-rpm-5-pwm-fluid-dynamic-bearing-4-pin-black.html",
     "source_url": "https://www.arctic.de/us/P12-Pro/ACFAN00305A",
     "extra_sources": [],
     "unverified": [
       "specs.noise_dba"
     ],
     "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM.",
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "noctua-nf-a12x25-g2-pwm",
@@ -90,17 +90,17 @@
       "width_mm": 120,
       "thickness_mm": 25
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 34.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nf-a12x25-g2-pwm-premium-quality-quiet120mm-pc-fan.html",
     "source_url": "https://noctua.at/en/nf-a12x25-g2-pwm/specification",
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number.",
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "arctic-p14-pwm-pst",
@@ -160,17 +160,17 @@
       "width_mm": 120,
       "thickness_mm": 25
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 16.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nf-p12-redux-1700-pwm-high-performance-cooling-fan-4-pin-1700-rpm-120mm-grey.html",
     "source_url": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed.",
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "noctua-nf-a14-pwm",
@@ -195,17 +195,17 @@
       "width_mm": 140,
       "thickness_mm": 25
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 24.95,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/noctua-nf-a14-pwm-140mm-ultra-low-noise-sso2bearing-case-fan.html",
     "source_url": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
     "extra_sources": [],
     "unverified": [
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed.",
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "be-quiet-silent-wings-4-120mm-pwm",
@@ -226,16 +226,16 @@
       "part_number": "BL093"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 24.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/be-quiet-bl093-silent-wings-4-120mm-case-fan-1600rpm-18-9dba-black.html",
     "source_url": "https://www.bequiet.com/en-row/products/silent-wings-4-120mm-pwm",
     "extra_sources": [],
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "be-quiet-pure-wings-3-120mm-pwm",
@@ -256,16 +256,16 @@
       "part_number": "BL105"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 11.9,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/1YF-001D-000R4",
     "source_url": "https://www.bequiet.com/en/casefans/4606",
     "extra_sources": [],
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": null
+    "in_stock": true
   },
   {
     "id": "lian-li-uni-fan-sl-inf-120",
@@ -290,15 +290,15 @@
       "width_mm": 122.1,
       "thickness_mm": 25
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 20.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
     "source_url": "https://lian-li.com/product/uni-fan-sl-infinity/",
     "extra_sources": [],
     "unverified": [],
     "notes": "Single pack has no controller; triple pack UF-SLIN120-3B includes a controller. 0 rpm stop supported. Frame is 120 x 122.1 x 25 mm.",
-    "in_stock": null
+    "in_stock": false
   },
   {
     "id": "lian-li-uni-fan-tl-120-3-pack",
@@ -485,14 +485,14 @@
       "part_number": "CO-9051017-WW"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 23.99,
+    "price_checked": "2026-12-17",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/buy/corsair-fan/ci/61004",
     "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051017-ww/icue-link-rx120-rgb-120mm-pwm-single-fan-expansion-co-9051017-ww",
     "extra_sources": [],
     "unverified": [],
     "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17.",
-    "in_stock": null
+    "in_stock": true
   }
 ]

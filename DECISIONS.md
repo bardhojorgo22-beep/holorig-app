@@ -134,3 +134,15 @@ Each entry: what I decided and why. Change any of these freely.
     home page's eyebrow and "Open in builder" links, and the builder's "+ Choose" now use `--link` / `--accent-text`
     in the light theme (dark theme unchanged). Lighthouse runs in the light theme by default, which is how this
     showed up (home and /parts/ accessibility 95 → 100).
+46. **Vision's data is merged, never copied over ours** (`scripts/merge-vision.mjs`): by id, Vision's price fields and
+    changed specs win, our extra fields stay, new ids must pass check-data. Store names are normalised to SCHEMA's
+    ("B&H Photo" → "B&H").
+47. **A search or category page is not a listing.** Such a `price_url` keeps its price but gets no "View at <store>"
+    button (the page wouldn't show that product at that price); check-data warns so Vision can replace them.
+48. **Budget is AM5 / DDR5 now** ($1,403 with the Ryzen 5 7600X, A620 and a 16 GB DDR5 kit). It is $135 more than the
+    AM4 build but has a socket with upgrades ahead and no BIOS heads-up. It keeps the A620 board, with an
+    accurate info note (EXPO only on some A620 boards, so the kit may run at 5200 MT/s). The next AM5 board up costs
+    $133 more. 1080p and 1440p use the X870 Steel Legend so the starter shown first has no caveats.
+49. **4K uses the RTX 5090 Founders Edition**: at $1,999.99 it costs less than every RTX 5080 in stock today.
+50. **The wizard trades RAM size before giving up**, and only to 16 GB when no 32 GB build fits (editing never below
+    32 GB). A lower first working budget beats "nothing fits", and the note says what we gave up.

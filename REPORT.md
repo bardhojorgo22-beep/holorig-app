@@ -4,6 +4,21 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
+## Prices update (2026-12-17, late)
+
+Vision's price pass is merged by part id (prices only, in 48 parts; no spec changes, no new parts; our own fields
+kept). **120 of 285 parts now have a current price (was 90)**, 5 stale, 160 unpriced, 12 out of stock. By category
+(priced before → after): CPUs 14 → 19, coolers 7 → 10, RAM 10 → 15, graphics cards 13 → 22, fans 0 → 8; boards
+(14), storage (8), power supplies (16) and cases (8) unchanged. 26 of Vision's links are search or category pages
+rather than product listings; those keep their price but get no "View at" button, and check-data lists them.
+
+- **All six starter builds are offered again**, Small form factor included (Ryzen 7 9700X under a 37 mm Noctua in
+  the 16-litre Fractal Ridge, $2,890). Budget is now AM5 with DDR5 ($1,403); Creator is back to 64 GB.
+- **"Build for me" works from lower budgets:** gaming at 1080p from $1,120 (was $1,280); 1440p, 4K and streaming
+  from $1,240 (was $1,400); editing from $1,360 (was $1,400); office from $1,060 (was $1,480). Two wizard bugs
+  that the new prices showed are fixed (editing found nothing at $1,800).
+- Tests: 214 unit, 39 end-to-end pass; 44 screenshots, no console errors.
+
 ## Polish pass before deploy (2026-12-17, evening)
 
 - **3D errors:** only the problem part glows (an edge glow, red or amber); the case and everything else stay solid.

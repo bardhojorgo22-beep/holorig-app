@@ -48,11 +48,23 @@ export function storeName(part: Part): string {
   }
 }
 
+/**
+ * Search results and category pages aren't a listing for one product (some research prices were read off them).
+ * Such a price_url is never shown as "View at <store>"; check-data lists them for the next price pass.
+ */
+export const NOT_A_LISTING = /\/c\/(buy|search|accessories)\/|\/p\/pl\?|\/s\?|\/search\/|\/sch\/|[?&](q|k|d|N|_nkw|query|keyword)=/i;
+
+/** The part's exact product listing, or null when there's none (or price_url is a search / category page). */
+export function listingUrl(part: Part): string | null {
+  return part.price_url && !NOT_A_LISTING.test(part.price_url) ? part.price_url : null;
+}
+
 /** The exact listing (price_url) first when there is one, then plain store searches (never affiliate-tagged). */
 export function partLinks(part: Part): StoreLink[] {
   const search = storeSearchLinks(part);
-  if (!part.price_url) return search;
-  const exact: StoreLink = { store: storeName(part), url: part.price_url, exact: true };
+  const url = listingUrl(part);
+  if (!url) return search;
+  const exact: StoreLink = { store: storeName(part), url, exact: true };
   return [exact, ...search.filter((l) => l.store !== exact.store)];
 }
 

@@ -4,7 +4,9 @@
 - 3D error state (problem part glows, all solid), non-overlapping explode labels, prices hidden until priced,
   priced-only starter builds and wizard, `price_url` / `in_stock`, `npm run price-report`, picker shows every part
   with Won't fit reasons. 211 unit + 39 e2e pass, 44 screenshots, Lighthouse 100s (builder mobile 99). See REPORT.md.
-- Waiting on Vision: price data (`npm run price-report` lists the gaps; SFF starter needs its cooler priced).
+- Vision's price pass merged (2026-12-17 late): 120 of 285 priced, all six starter builds offered, lower wizard
+  minimums. Still unpriced: most cases (27), boards (25), storage (22). `npm run price-report` lists the gaps;
+  next delivery: `node scripts/merge-vision.mjs <folder>` then `npm run build-data`.
 
 ## Master plan run (2026-12-17): **complete, not deployed**
 Read **REPORT.md** first.

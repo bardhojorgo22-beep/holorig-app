@@ -16,7 +16,7 @@ Unknown / not stated by the manufacturer = `null` (and the field name goes in `u
   "dimensions": { },                    // mm, only where relevant
   "price_usd": 299.0,                   // number or null
   "price_checked": "2026-12-17",        // date the retailer page was read, or null
-  "price_source": "Newegg",             // Amazon | Newegg | Best Buy | B&H | Micro Center | null
+  "price_source": "Newegg",             // Amazon | Newegg | Best Buy | B&H | Micro Center | Central Computers | null (write "B&H", not "B&H Photo")
   "price_url": "https://...",           // the exact retailer listing actually read (no affiliate/tracking tags), or null
   "in_stock": true,                     // stock at price_source on price_checked: true | false | null (not recorded)
   "source_url": "https://...",          // manufacturer spec page (or official manual PDF)
@@ -28,7 +28,7 @@ Unknown / not stated by the manufacturer = `null` (and the field name goes in `u
 
 Price rules: only a listing actually opened, sold by the retailer itself (not a marketplace/third-party seller) where possible, new condition. If only a marketplace price exists, `price_usd` = null. `price_checked` = the date the page copy was retrieved (if the fetch tool reports an older stored copy, use that date).
 
-`price_url` and `in_stock` (added 2026-12-17, both nullable): HoloRig shows `price_url` as the "View at <store>" button, so it must be the exact product listing, not a search page, with no affiliate or tracking parameters (`tag=`, `affid=`, `utm_*`, …; `npm run check-data` rejects them). `in_stock: false` shows "Out of stock" next to the price, and the part is skipped by starter builds and "Build for me". A part counts as priced only when `price_usd` is set and `price_checked` is at most 14 days old; track progress with `npm run price-report`.
+`price_url` and `in_stock` (added 2026-12-17, both nullable): HoloRig shows `price_url` as the "View at <store>" button, so it must be the exact product listing, not a search or category page (those keep their price but get no button; check-data lists them), with no affiliate or tracking parameters (`tag=`, `affid=`, `utm_*`, …; `npm run check-data` rejects them). `in_stock: false` shows "Out of stock" next to the price, and the part is skipped by starter builds and "Build for me". A part counts as priced only when `price_usd` is set and `price_checked` is at most 14 days old; track progress with `npm run price-report`.
 
 ## Category `specs` fields
 

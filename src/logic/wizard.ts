@@ -107,14 +107,21 @@ export function suggestBudget(budgetUsd: number, use: UseCase, cat: Catalog): nu
 }
 
 export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): WizardResult | null {
-  const strict = search(budgetUsd, use, cat, PROFILES[use]);
-  if (strict || !PROFILES[use].needGpu) return strict;
+  const want = PROFILES[use];
   // tight budget: accept a graphics card one class lower / with less memory, and say so
-  const relaxed = { ...PROFILES[use], minGpuTier: Math.max(0, PROFILES[use].minGpuTier - 1), minVram: 8, gpuShare: PROFILES[use].gpuShare + 0.05 };
-  return search(budgetUsd, use, cat, relaxed, PROFILES[use]);
+  const relaxed = { ...want, minGpuTier: Math.max(0, want.minGpuTier - 1), minVram: 8, gpuShare: want.gpuShare + 0.05 };
+  const passes: [Profile, number][] = [[want, 32], ...(want.needGpu ? [[relaxed, 32] as [Profile, number]] : [])];
+  // last resort, only when nothing fits with 32 GB: 16 GB of RAM (not for editing), so the lowest budgets still
+  // get a full build; noteFor() says so. Never used when a 32 GB build fits, so it can't trade RAM for a bigger card.
+  if (want.ramGb < 64) passes.push([want, 16], ...(want.needGpu ? [[relaxed, 16] as [Profile, number]] : []));
+  for (const [prof, ramFloor] of passes) {
+    const r = search(budgetUsd, use, cat, prof, ramFloor, want);
+    if (r) return r;
+  }
+  return null;
 }
 
-function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wanted: Profile = prof): WizardResult | null {
+function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ramFloor: number, wanted: Profile = prof): WizardResult | null {
   const priced = <C extends Category>(c: C) => (cat.list(c) as Part<C>[]).filter((p) => buyable(p));
   const cpus = priced("cpu").filter((p) => classOf(p) != null);
   const gpus = priced("gpu").filter((p) => classOf(p) != null && p.specs.length_mm != null);
@@ -143,10 +150,16 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
     .filter((c) => cost(c) <= budgetUsd * (prof.cpuShare + 0.1) && (prof.needGpu || c.specs.integrated_graphics))
     .sort((a, b) => cpuScore(b) - cpuScore(a) || cost(a) - cost(b));
 
-  const ramFor = (type: string) => {
+  // RAM, best first: the profile's capacity as a 2-stick kit, then smaller sizes (cheapest first in each), so a
+  // priced-but-expensive kit (64 GB DDR5 is $1,000+) can't sink a build that fits the budget with less. The floor
+  // (ramFloor) is set by buildForMe; noteFor() says when we went below the profile.
+  const ramOptions = (type: string): Part<"ram">[][] => {
     const all = priced("ram").filter((r) => r.specs.type === type);
     const exact = all.filter((r) => r.specs.capacity_gb === prof.ramGb && r.specs.sticks === 2);
-    return exact.length ? exact : all.filter((r) => r.specs.capacity_gb >= Math.min(prof.ramGb, 32));
+    const rest = all.filter((r) => !exact.includes(r) && r.specs.capacity_gb >= Math.min(prof.ramGb, ramFloor));
+    const sizes = [...new Set(rest.map((r) => r.specs.capacity_gb))].sort((a, b) => b - a);
+    const byCost = (l: Part<"ram">[]) => [...l].sort((a, b) => cost(a) - cost(b));
+    return [exact, ...sizes.map((gb) => rest.filter((r) => r.specs.capacity_gb === gb))].filter((l) => l.length).map(byCost);
   };
   const drives = priced("storage").filter((s) => s.specs.type === "NVMe SSD");
   const driveCands = () => {
@@ -154,44 +167,63 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
     return ex.length ? ex : drives;
   };
 
+  // the cheapest the rest of a build can be around a CPU: skip CPUs that can't fit before picking the top 12, or a
+  // budget whose best-scoring CPUs all sit on pricey platforms (DDR5 kits are $280+) would find nothing at all
+  const minCost = (l: Part[]) => (l.length ? Math.min(...l.map(cost)) : Infinity);
+  const fixedFloor = minCost(drives) + minCost(priced("psu")) + minCost(priced("case"));
+  const floorFor = new Map<Part<"cpu">, number>();
+  for (const c of cpuCands) {
+    const boards = priced("motherboard").filter((m) => m.specs.socket === c.specs.socket && m.specs.form_factor !== "Mini-ITX");
+    const platform = Math.min(...boards.map((m) => cost(m) + minCost(ramOptions(m.specs.memory_type).flat())), Infinity);
+    const cooling = use === "office" && c.specs.cooler_included === true ? 0 : minCost(priced("cooler").filter((x) => x.specs.supported_sockets.includes(c.specs.socket)));
+    floorFor.set(c, cost(c) + platform + cooling + fixedFloor);
+  }
+
   let tries = 0;
   for (const gpu of gpuCands.slice(0, 20)) {
-    for (const cpu of cpuCands.slice(0, 12)) {
+    const fits = cpuCands.filter((c) => floorFor.get(c)! + (gpu ? cost(gpu) : 0) <= budgetUsd);
+    for (const cpu of fits.slice(0, 12)) {
       if (++tries > 240) break;
       if (cost(cpu) + (gpu ? cost(gpu) : 0) > budgetUsd * 0.8) continue;
-      let b: Build | null = { ...emptyBuild(), cpu: cpu.id, gpu: gpu?.id ?? null };
+      const start: Build = { ...emptyBuild(), cpu: cpu.id, gpu: gpu?.id ?? null };
       // board: same socket, supported chipset; prefer ATX/mATX (the 3D and most cases)
       const boards = priced("motherboard").filter((m) => m.specs.socket === cpu.specs.socket && m.specs.form_factor !== "Mini-ITX");
-      b = fill(b, cat, "motherboard", boards);
-      if (!b) continue;
-      const mb = cat.get(b.motherboard!, "motherboard") as Part<"motherboard">;
-      b = fill(b, cat, "ram", ramFor(mb.specs.memory_type));
-      if (!b) continue;
-      b = fill(b, cat, "storage", driveCands());
-      if (!b) continue;
-      // cooler: skip when the CPU has a box cooler and it's an office build; prefer ones rated for the CPU
-      if (!(use === "office" && cpu.specs.cooler_included === true)) {
-        const cpuW = estimatePower(resolve(b, cat)).cpuW;
-        const coolers = priced("cooler").filter((c) => c.specs.supported_sockets.includes(cpu.specs.socket) && (!c.specs.tdp_rating_w || c.specs.tdp_rating_w >= cpuW));
-        const air = coolers.filter((c) => c.specs.type === "air" && !c.specs.low_profile);
-        b = fill(b, cat, "cooler", cpuW >= 200 ? coolers.filter((c) => c.specs.type === "aio") : air) ?? fill(b, cat, "cooler", coolers);
-        if (!b) continue;
+      const withBoard = fill(start, cat, "motherboard", boards);
+      if (!withBoard) continue;
+      const mb = cat.get(withBoard.motherboard!, "motherboard") as Part<"motherboard">;
+      for (const rams of ramOptions(mb.specs.memory_type)) {
+        const r = complete(fill(withBoard, cat, "ram", rams), cpu, gpu);
+        if (r) return r;
       }
-      // PSU: smallest that covers the recommendation (fill's error check covers wattage, plugs and size)
-      const rec = estimatePower(resolve(b, cat)).recommendedW;
-      const psus = priced("psu").filter((p) => p.specs.wattage_w >= rec && p.specs.form_factor === "ATX");
-      b = fill(b, cat, "psu", psus);
-      if (!b) continue;
-      b = fill(b, cat, "case", priced("case"));
-      if (!b) continue;
-      const ev = evaluate(b, cat);
-      if (ev.errorCount) continue;
-      const { total, unpriced } = buildTotal(b, cat);
-      if (total > budgetUsd) continue;
-      return { build: b, picks: reasons(b, cat, use, budgetUsd), totalUsd: total, unpriced, note: noteFor(b, cat, wanted, gpu) };
     }
   }
   return null;
+
+  function complete(b: Build | null, cpu: Part<"cpu">, gpu: Part<"gpu"> | null): WizardResult | null {
+    if (!b) return null;
+    b = fill(b, cat, "storage", driveCands());
+    if (!b) return null;
+    // cooler: skip when the CPU has a box cooler and it's an office build; prefer ones rated for the CPU
+    if (!(use === "office" && cpu.specs.cooler_included === true)) {
+      const cpuW = estimatePower(resolve(b, cat)).cpuW;
+      const coolers = priced("cooler").filter((c) => c.specs.supported_sockets.includes(cpu.specs.socket) && (!c.specs.tdp_rating_w || c.specs.tdp_rating_w >= cpuW));
+      const air = coolers.filter((c) => c.specs.type === "air" && !c.specs.low_profile);
+      b = fill(b, cat, "cooler", cpuW >= 200 ? coolers.filter((c) => c.specs.type === "aio") : air) ?? fill(b, cat, "cooler", coolers);
+      if (!b) return null;
+    }
+    // PSU: smallest that covers the recommendation (fill's error check covers wattage, plugs and size)
+    const rec = estimatePower(resolve(b, cat)).recommendedW;
+    const psus = priced("psu").filter((p) => p.specs.wattage_w >= rec && p.specs.form_factor === "ATX");
+    b = fill(b, cat, "psu", psus);
+    if (!b) return null;
+    b = fill(b, cat, "case", priced("case"));
+    if (!b) return null;
+    const ev = evaluate(b, cat);
+    if (ev.errorCount) return null;
+    const { total, unpriced } = buildTotal(b, cat);
+    if (total > budgetUsd) return null;
+    return { build: b, picks: reasons(b, cat, use, budgetUsd), totalUsd: total, unpriced, note: noteFor(b, cat, wanted, gpu) };
+  }
 }
 
 function noteFor(b: Build, cat: Catalog, prof: Profile, gpu: Part<"gpu"> | null): string | null {

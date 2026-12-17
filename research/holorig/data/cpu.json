@@ -26,7 +26,7 @@
       "part_number": "100-100000719WOF"
     },
     "dimensions": {},
-    "price_usd": 699.0,
+    "price_usd": 699,
     "price_checked": "2026-12-16",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113884",
@@ -63,7 +63,7 @@
       "part_number": "100-100001277WOF"
     },
     "dimensions": {},
-    "price_usd": 499.0,
+    "price_usd": 499,
     "price_checked": "2026-12-15",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113841",
@@ -137,7 +137,7 @@
       "part_number": "100-100000662WOF"
     },
     "dimensions": {},
-    "price_usd": 369.0,
+    "price_usd": 369,
     "price_checked": "2026-12-14",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113842",
@@ -174,7 +174,7 @@
       "part_number": "100-100001973WOF"
     },
     "dimensions": {},
-    "price_usd": 454.0,
+    "price_usd": 454,
     "price_checked": "2026-12-17",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-9850x3d-ryzen-7-9000-series-granite-ridge-socket-am5-desktop-processor/p/N82E16819113934",
@@ -211,7 +211,7 @@
       "part_number": "100-100001084WOF"
     },
     "dimensions": {},
-    "price_usd": 444.0,
+    "price_usd": 444,
     "price_checked": "2026-12-17",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9800x3d-granite-ridge-zen-5-socket-am5-desktop-cpu-processor/p/N82E16819113877",
@@ -248,7 +248,7 @@
       "part_number": "100-100001404WOF"
     },
     "dimensions": {},
-    "price_usd": 299.0,
+    "price_usd": 299,
     "price_checked": "2026-12-16",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9700x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113843",
@@ -285,7 +285,7 @@
       "part_number": "100-100001405WOF"
     },
     "dimensions": {},
-    "price_usd": 209.0,
+    "price_usd": 209,
     "price_checked": "2026-12-17",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-5-9000-series-ryzen-5-9600x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113844",
@@ -293,7 +293,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-9600",
@@ -345,7 +346,7 @@
       "cores": 8,
       "threads": 16,
       "base_clock_ghz": 4.2,
-      "boost_clock_ghz": 5.0,
+      "boost_clock_ghz": 5,
       "tdp_w": 120,
       "max_power_w": null,
       "integrated_graphics": true,
@@ -361,7 +362,7 @@
       "part_number": "100-100000910WOF"
     },
     "dimensions": {},
-    "price_usd": 389.0,
+    "price_usd": 389,
     "price_checked": "2026-12-12",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-7800x3d-ryzen-7-7000-series-raphael-zen-4-socket-am5/p/N82E16819113793",
@@ -475,15 +476,16 @@
       "part_number": "100-100000593WOF"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 169,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-5-7600x-ryzen-5-7000-series-raphael-zen-4-socket-am5/p/N82E16819113770",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-7600",
@@ -574,7 +576,7 @@
       "cores": 6,
       "threads": 12,
       "base_clock_ghz": 4.3,
-      "boost_clock_ghz": 5.0,
+      "boost_clock_ghz": 5,
       "tdp_w": 65,
       "max_power_w": null,
       "integrated_graphics": true,
@@ -590,17 +592,18 @@
       "part_number": "100-100001237BOX"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 229.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-5-8600g-desktop-processor-6-cores-12-threads-4-3ghz-base-5-0ghz-turbo-socket-am5-65w-tdp-boxed-100-100001237box.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-7-5700x3d",
@@ -612,7 +615,7 @@
       "series": "Ryzen 5000 Series",
       "cores": 8,
       "threads": 16,
-      "base_clock_ghz": 3.0,
+      "base_clock_ghz": 3,
       "boost_clock_ghz": 4.1,
       "tdp_w": 105,
       "max_power_w": null,
@@ -666,7 +669,7 @@
       "part_number": "100-100000926WOF"
     },
     "dimensions": {},
-    "price_usd": 189.0,
+    "price_usd": 189,
     "price_checked": "2026-12-16",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-5000-series-ryzen-7-5700x-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113735",
@@ -746,7 +749,7 @@
       "part_number": "100-100000065BOX"
     },
     "dimensions": {},
-    "price_usd": 179.0,
+    "price_usd": 179,
     "price_checked": "2026-12-17",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-5-5000-series-ryzen-5-5600x-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113666",
@@ -756,7 +759,8 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "amd-ryzen-5-5600",
@@ -863,17 +867,18 @@
       "part_number": "100-100000457BOX"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-5-5500-desktop-processor-6-cores-12-threads-3-6ghz-base-clock-4-2ghz-boost-65w-tdp-box-100-100000457box.html",
     "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": false
   },
   {
     "id": "intel-core-i9-14900k",
@@ -886,7 +891,7 @@
       "cores": 24,
       "threads": 32,
       "base_clock_ghz": 3.2,
-      "boost_clock_ghz": 6.0,
+      "boost_clock_ghz": 6,
       "tdp_w": 125,
       "max_power_w": 253,
       "integrated_graphics": true,
@@ -1063,10 +1068,10 @@
       "part_number": "BX8071514400F"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 159.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i5-14400f-14th-gen-processor-10-cores-16-threads-4-6-2-5ghz-base-clock-4-7ghz-turbo-65w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/ordering.html"
@@ -1074,7 +1079,8 @@
     "unverified": [
       "specs.cooler_included",
       "specs.cooler_name"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "intel-core-i3-14100f",
@@ -1104,17 +1110,18 @@
       "part_number": null
     },
     "dimensions": {},
-    "price_usd": 104.97,
-    "price_checked": "2026-10-20",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-i3-14th-gen-core-i3-14100f-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118492",
+    "price_usd": 99.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i3-14100f-14th-gen-processor-4-cores-8-threads-4-0-3-5ghz-base-clock-4-7ghz-turbo-60w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [],
     "unverified": [
       "specs.cooler_included",
       "specs.cooler_name",
       "specs.part_number"
-    ]
+    ],
+    "in_stock": true
   },
   {
     "id": "intel-core-ultra-9-285k",

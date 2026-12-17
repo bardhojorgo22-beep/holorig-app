@@ -12,6 +12,9 @@ const BUDGETS = [700, 1000, 1500, 2000, 3000, 4500];
 const SWEEP = Array.from({ length: 55 }, (_, i) => 600 + i * 100);
 
 describe("build for me: budget sweep", () => {
+  // lowest $100 step that gives a full, compatible, priced build with the 2026-12-17 prices (exact: $1,120 / $1,240 /
+  // $1,240 / $1,240 / $1,360 / $1,060). If one goes up, a price change or a wizard change made the wizard worse.
+  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 1200, "gaming-1440": 1300, "gaming-4k": 1300, streaming: 1300, editing: 1400, office: 1100 };
   for (const u of USE_CASES) {
     it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
       let first: number | null = null;
@@ -31,10 +34,11 @@ describe("build for me: budget sweep", () => {
         const rb = resolve(r.build, cat);
         for (const p of [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case, rb.fan?.part]) if (p) expect(buyable(p), `${where}: ${p.id} priced`).toBe(true);
         expect(rb.cooler !== null || rb.cpu!.specs.cooler_included === true, `${where}: cooled`).toBe(true);
+        // 16 GB only at the very bottom (a last resort when no 32 GB build fits); never traded for a bigger card
+        if (budget >= MINIMUM[u.id] + 300) expect(rb.ram!.part.specs.capacity_gb, `${where}: RAM`).toBeGreaterThanOrEqual(u.id === "office" ? 16 : 32);
       }
       expect(first, `${u.id}: some budget up to $6,000 works`).not.toBeNull();
-      // December 2026 prices of priced parts: DDR5 kits from $570, cheapest priced CPU with graphics is AM5
-      expect(first!, `${u.id}: works from $1,500 or less`).toBeLessThanOrEqual(1500);
+      expect(first!, `${u.id}: works from $${MINIMUM[u.id]}`).toBeLessThanOrEqual(MINIMUM[u.id]);
       // below the first working budget, the wizard points to one that works
       if (first! > SWEEP[0]) {
         const s = suggestBudget(first! - 100, u.id, cat);
