@@ -1,0 +1,43 @@
+/** Beginner mode: one-line explanations, shown when you hover a spec. Plain words, no jargon chains. */
+export const GLOSSARY: Record<string, string> = {
+  socket: "The CPU's plug shape. A CPU only fits a motherboard with the same socket (for example AM5 or LGA1851).",
+  chipset: "The motherboard's helper chip. It decides which CPUs, USB ports and extra drives the board supports.",
+  cores: "Separate workers inside the CPU. More cores help with video editing and many apps at once; games use about 6–8.",
+  threads: "Tasks the CPU can juggle at once. Usually 1 or 2 per core.",
+  boost: "The CPU's top speed (GHz) when it's working hard. Higher is faster, within the same family.",
+  tdp: "How much power (watts) the part is rated to use and turn into heat. Used to size the PSU and cooler.",
+  igpu: "Graphics built into the CPU. Enough for the desktop and video, too slow for most new games.",
+  vram: "The graphics card's own memory. More VRAM lets games use sharper textures at high resolutions.",
+  board_power: "The most power the graphics card is designed to draw. It's the biggest number in most builds.",
+  psu_min: "The smallest power supply the GPU maker recommends for a typical PC with this card.",
+  length: "Graphics card length. It must be shorter than the case's maximum, or it won't fit.",
+  connectors: "The power plugs the graphics card needs from the power supply: 8-pin plugs or one newer 16-pin plug.",
+  pcie: "The slot generation and width the card uses. Newer cards work in older slots, a little slower.",
+  memory_type: "DDR4 or DDR5. The RAM, motherboard and CPU must all use the same type: the slots are shaped differently.",
+  capacity: "How much the RAM or drive holds. 32 GB of RAM suits gaming; 1–2 TB of storage holds a good game library.",
+  speed: "RAM speed in MT/s. Faster RAM helps a little in games, mostly on AMD Ryzen.",
+  cas: "RAM latency (CL). Lower is quicker to respond, at the same speed.",
+  sticks: "How many memory modules. Must not be more than the board's memory slots.",
+  form_factor: "The size standard: ATX (full size), mATX (shorter) or ITX (small). A case lists which boards fit.",
+  ram_slots: "How many RAM sticks the board can hold.",
+  m2_slots: "Slots for M.2 SSDs, the small fast drives that screw onto the board.",
+  interface: "How the drive connects. NVMe (M.2) is several times faster than SATA.",
+  read: "How fast the drive reads big files. Faster drives load games and copy files quicker.",
+  wattage: "The most power the PSU can deliver. Pick about 35 % more than the build draws.",
+  efficiency: "80 PLUS rating. Gold or better wastes less power as heat, so it runs cooler and quieter.",
+  modular: "Fully modular PSUs let you plug in only the cables you use: tidier and better airflow.",
+  pin16: "The newer 12V-2x6 (12VHPWR) plug used by many recent graphics cards.",
+  max_gpu: "The longest graphics card the case can hold.",
+  max_cooler: "The tallest CPU air cooler that fits under the case's side panel.",
+  radiator: "Liquid coolers have a radiator (120, 240, 280 or 360 mm long). The case needs a mount that size.",
+  height: "Air cooler height. It must be lower than the case's CPU cooler limit.",
+  airflow: "How much air the fan moves (CFM). Higher cools better but is often louder.",
+  noise: "How loud the fan is at full speed (dBA). Under 25 dBA is very quiet.",
+  rgb: "Built-in colour lighting. Purely for looks; RGB fans need a matching header or controller.",
+  draw: "Our estimate: CPU power + graphics card power + 100 W for everything else.",
+  tier: "A rough performance class (entry, mid, high, flagship) used for the CPU/GPU balance note.",
+};
+
+export function explain(key: string): string | null {
+  return GLOSSARY[key] ?? null;
+}

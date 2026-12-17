@@ -1,0 +1,47 @@
+import { defineConfig, Plugin } from "vite";
+import { resolve } from "node:path";
+
+/**
+ * Plain static multi-page build in dist/ (works on Cloudflare Pages or any static host).
+ * SITE_URL (env) is the public origin used in canonical links, Open Graph tags and the sitemap.
+ */
+const SITE_URL = (process.env.SITE_URL || "https://holorig.pages.dev").replace(/\/$/, "");
+const PAGES = [
+  { path: "/", file: "index.html", priority: "1.0" },
+  { path: "/builder/", file: "builder/index.html", priority: "0.9" },
+  { path: "/about/", file: "about/index.html", priority: "0.5" },
+  { path: "/credits/", file: "credits/index.html", priority: "0.4" },
+  { path: "/privacy/", file: "privacy/index.html", priority: "0.3" },
+];
+
+function seo(): Plugin {
+  return {
+    name: "holorig-seo",
+    transformIndexHtml(html) {
+      return html.replaceAll("%SITE_URL%", SITE_URL);
+    },
+    generateBundle() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join("\n");
+      this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
+      this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n` });
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [seo()],
+  build: {
+    outDir: "dist",
+    assetsInlineLimit: 0,
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      input: Object.fromEntries(PAGES.map((p) => [p.file.replace(/\/?index\.html$/, "") || "home", resolve(import.meta.dirname, p.file)])),
+      output: {
+        manualChunks: (id) => (id.includes("node_modules/three") ? "three" : id.includes("/data/parts/") || id.includes("/src/logic/") ? "catalog" : undefined),
+      },
+    },
+  },
+  server: { port: 5173 },
+  test: { include: ["tests/**/*.test.ts"] },
+} as never);

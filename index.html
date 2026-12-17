@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HoloRig: build your PC in 3D, with checks in plain English</title>
+  <meta name="description" content="A free PC part picker you can see. Pick parts, watch them snap into a 3D PC, and get plain-English compatibility checks, one-click fixes and dated prices. No sign-up, no tracking.">
+  <link rel="canonical" href="%SITE_URL%/">
+  <meta name="theme-color" content="#07090e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoloRig">
+  <meta property="og:title" content="HoloRig: build your PC in 3D">
+  <meta property="og:description" content="A free PC part picker you can see: 3D parts, plain-English compatibility checks and one-click fixes.">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A white gaming PC with RGB lighting, rendered in 3D in the HoloRig builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HoloRig: build your PC in 3D">
+  <meta name="twitter:description" content="A free PC part picker you can see: 3D parts, plain-English compatibility checks and one-click fixes.">
+  <meta name="twitter:image" content="%SITE_URL%/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HoloRig","url":"%SITE_URL%/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free 3D PC builder with plain-English compatibility checks."}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HoloRig</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/builder/">Builder</a>
+      <a href="/about/">About</a>
+      <a href="/credits/">Credits</a>
+    </nav>
+    <span class="header-spacer"></span>
+    <a class="btn small primary" href="/builder/">Open builder</a>
+    <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Free · no sign-up · no tracking</span>
+        <h1>Build your PC <span class="grad">in 3D.</span></h1>
+        <p class="lead">Pick parts and watch them snap into place. HoloRig checks that everything fits and tells you why in plain English, with a one-click fix when something's off.</p>
+        <div class="ctas">
+          <a class="btn primary big" href="/builder/">Build your PC</a>
+          <a class="btn big" href="/builder/#preset=budget">Start from a budget build</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>17 compatibility checks</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Specs from manufacturer pages</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Every price shows its date</span>
+        </div>
+      </div>
+      <div class="hero-3d" aria-label="A 3D PC slowly turning">
+        <div class="canvas-host" id="hero-canvas"></div>
+        <div class="skeleton" id="hero-skeleton"><div class="box"></div></div>
+        <span class="tag glass">The 1440p build · drag to spin</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>A part picker you can actually see</h2>
+      <p class="sub">Most builders give you a spreadsheet. HoloRig gives you the PC: change the graphics card and a longer one slides in; add RAM and new sticks click into the slots.</p>
+      <div class="features">
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>Every part in 3D</h3><p>GPU length, RAM stick count, air or liquid cooler and case size all change the model. Hit Explode to pull it apart with labels.</p></div>
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Checks in plain English</h3><p>Socket, DDR4 vs DDR5, GPU and cooler clearance, power supply size and plugs: explained the way a friend would.</p>
+          <div class="example"><b>This graphics card is too long for the case</b>The card is 358 mm but the case fits up to 341 mm. It won't close.<span class="fix">Fix it: swap to a bigger case</span></div></div>
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Honest prices</h3><p>Every price shows the day it was checked, plus links to check the current price at big stores. We never pretend a price is live.</p></div>
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></div><h3>Share in one click</h3><p>Your whole build lives in the link. Copy it, or export a tidy table for Reddit. Save builds in your browser.</p></div>
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></div><h3>Beginner mode</h3><p>Turn it on and hover any spec (VRAM, TDP, CL, M.2) for a one-line explanation.</p></div>
+        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by default</h3><p>No accounts, no ads, no analytics, no cookies. Your builds stay in your browser.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Start from a build that works</h2>
+      <p class="sub">Five starting points, each checked by the same engine. Open one and change anything.</p>
+      <div class="presets-grid" id="presets-grid"></div>
+      <p style="color:var(--faint);font-size:14px;margin-top:14px">Totals use reference prices with their check dates. * Some parts have no price on file yet and aren't counted.</p>
+    </section>
+
+    <section class="section">
+      <div class="honest">
+        <div class="glass"><h3>Where the data comes from</h3><p>Part specs come from manufacturer pages, starting from the open <a href="/credits/#data">TechFuelHQ dataset</a> (CC BY 4.0) and extended by hand. When we don't know a spec, the builder says so instead of guessing.</p></div>
+        <div class="glass"><h3>What the checks can't know</h3><p>We check the specs makers publish. Some fits depend on the exact case layout or BIOS version, so the builder flags those as heads-ups. <a href="/about/">How the checks work</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Ready to build?</h2>
+      <a class="btn primary big" href="/builder/">Build your PC</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <a class="brand" href="/" style="font-size:18px"><span class="mark" aria-hidden="true" style="width:26px;height:26px"></span>HoloRig</a>
+      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="https://github.com/bardhojorgo22-beep/holorig-app" rel="noopener">Source on GitHub</a></nav>
+      <p class="note">Product names belong to their owners. HoloRig isn't affiliated with any brand or store. Prices are reference prices with check dates, not live offers.</p>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/home.ts"></script>
+</body>
+</html>

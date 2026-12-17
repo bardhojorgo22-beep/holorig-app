@@ -1,0 +1,264 @@
+/**
+ * Stage: renderer, camera, orbit controls, studio lighting (Poly Haven CC0 HDRI + key / rim lights),
+ * the dark grid floor, the glowing stand (Lens HoloBase) and the bloom composer.
+ * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
+ * ?low=1 (opts.low): no bloom, no shadows, pixel ratio 1.
+ */
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+
+export const PC_HALF_HEIGHT_CM = 10;
+export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
+const BG = 0x07090e;
+const BASE_RGB = new THREE.Color(0.37, 0.92, 0.83);
+const BASE_RGB_SOFT = new THREE.Color(0.55, 0.75, 1.0);
+
+export interface StageOptions {
+  low: boolean;
+  /** Home hero: slower camera, no zoom. */
+  hero?: boolean;
+  hdrUrl?: string;
+}
+
+export class Stage {
+  readonly renderer: THREE.WebGLRenderer;
+  readonly scene = new THREE.Scene();
+  readonly camera: THREE.PerspectiveCamera;
+  readonly controls: OrbitControls;
+  readonly pcRoot = new THREE.Group();
+  readonly base = new THREE.Group();
+  readonly low: boolean;
+  private baseSpin: THREE.Object3D;
+  private baseMats: THREE.ShaderMaterial[] = [];
+  private composer: EffectComposer | null = null;
+  private bloom: UnrealBloomPass | null = null;
+  private host: HTMLElement;
+  private ro: ResizeObserver;
+
+  constructor(host: HTMLElement, opts: StageOptions) {
+    this.host = host;
+    this.low = opts.low;
+    const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
+    r.setPixelRatio(opts.low ? 1 : Math.min(window.devicePixelRatio, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = 1.0;
+    r.outputColorSpace = THREE.SRGBColorSpace;
+    r.shadowMap.enabled = !opts.low;
+    r.shadowMap.type = THREE.PCFShadowMap;
+    r.domElement.setAttribute("aria-label", "3D view of the PC build");
+    r.domElement.setAttribute("role", "img");
+    host.appendChild(r.domElement);
+    this.renderer = r;
+
+    this.scene.background = new THREE.Color(BG);
+    this.scene.fog = new THREE.Fog(BG, 220, 520);
+    // A cheap procedural studio first; the HDRI replaces it when it has loaded.
+    const pmrem = new THREE.PMREMGenerator(r);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.8;
+    if (opts.hdrUrl) {
+      new HDRLoader().load(opts.hdrUrl, (tex) => {
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        const env = pmrem.fromEquirectangular(tex).texture;
+        tex.dispose();
+        this.scene.environment = env;
+        this.scene.environmentIntensity = 0.9;
+        this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
+      });
+    }
+
+    this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+    this.camera.position.set(34, 12, 70);
+    this.controls = new OrbitControls(this.camera, r.domElement);
+    this.controls.target.set(0, -0.5, 0);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.08;
+    this.controls.minDistance = 30;
+    this.controls.maxDistance = 150;
+    this.controls.maxPolarAngle = Math.PI * 0.53;
+    this.controls.minPolarAngle = Math.PI * 0.12;
+    this.controls.enablePan = false;
+    this.controls.zoomSpeed = 0.8;
+    this.controls.rotateSpeed = 0.7;
+    if (opts.hero) {
+      this.controls.enableZoom = false;
+      this.controls.autoRotate = true;
+      this.controls.autoRotateSpeed = 0.9;
+    }
+    this.controls.update();
+
+    // soft studio key light (casts the contact shadows), a cool rim and a warm fill
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(18, 42, 30);
+    key.castShadow = !opts.low;
+    key.shadow.mapSize.set(2048, 2048);
+    const sc = key.shadow.camera;
+    sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 5; sc.far = 120;
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.04;
+    key.shadow.radius = 4;
+    this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0x8fd8ff, 0.7);
+    rim.position.set(-30, 20, -30);
+    this.scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xffe6cc, 0.25);
+    fill.position.set(30, 5, -10);
+    this.scene.add(fill);
+
+    this.makeFloor();
+    this.scene.add(this.pcRoot);
+    this.base.position.y = FLOOR_Y + 0.06;
+    this.scene.add(this.base);
+    this.baseSpin = this.makeBase();
+
+    if (!opts.low) {
+      const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+      this.composer = new EffectComposer(r, rt);
+      this.composer.addPass(new RenderPass(this.scene, this.camera));
+      // high threshold: only the ARGB strips, fan rings and warning glow bloom, never the white case
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.45, 0.92);
+      this.composer.addPass(this.bloom);
+      this.composer.addPass(new OutputPass());
+    }
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(host);
+    this.resize();
+  }
+
+  private makeFloor(): void {
+    const geo = new THREE.PlaneGeometry(1200, 1200);
+    geo.rotateX(-Math.PI / 2);
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uBase: { value: new THREE.Color(0x14171d) }, uLine: { value: new THREE.Color(0x2a2f38) }, uFog: { value: new THREE.Color(BG) } },
+      vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform vec3 uFog;
+        float grid(vec2 p, float s, float w){ vec2 g = abs(fract(p/s - 0.5) - 0.5) * s; vec2 fw = fwidth(p) * 1.2; vec2 l = 1.0 - smoothstep(vec2(w), vec2(w) + fw, g); return max(l.x, l.y); }
+        void main(){
+          float d = length(vW.xz);
+          float major = grid(vW.xz, 25.0, 0.16);
+          float minor = grid(vW.xz, 5.0, 0.05) * 0.4;
+          vec3 c = mix(uBase, uLine, max(major, minor));
+          c *= mix(1.0, 0.5, smoothstep(50.0, 320.0, d));
+          c += vec3(0.02, 0.05, 0.05) * (1.0 - smoothstep(0.0, 34.0, d));
+          c = mix(c, uFog, smoothstep(180.0, 480.0, d));
+          gl_FragColor = vec4(c, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const floor = new THREE.Mesh(geo, mat);
+    floor.position.y = FLOOR_Y;
+    floor.userData.noPick = true;
+    this.scene.add(floor);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(140, 140).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.5 }));
+    sh.position.y = FLOOR_Y + 0.01;
+    sh.receiveShadow = true;
+    sh.userData.noPick = true;
+    this.scene.add(sh);
+  }
+
+  /** HoloBase: faint light pool, three thin rings, a slow dashed ring. */
+  private makeBase(): THREE.Object3D {
+    const ringMat = (col: THREE.Color, alpha: number, dashes = 0) => {
+      const m = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uCol: { value: col }, uA: { value: alpha }, uLevel: { value: 1 }, uDash: { value: dashes } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `varying vec2 vUv; uniform vec3 uCol; uniform float uA; uniform float uLevel; uniform float uDash;
+          void main(){ float edge = sin(vUv.y * 3.14159); float a = uA * uLevel * (0.35 + 0.65 * edge);
+            if (uDash > 0.0) { float f = fract(vUv.x * uDash); a *= step(0.45, f); }
+            gl_FragColor = vec4(uCol * a * 2.4, 1.0); }`,
+      });
+      this.baseMats.push(m);
+      return m;
+    };
+    const ring = (r: number, w: number, col: THREE.Color, a: number, dashes = 0) => {
+      const g = new THREE.RingGeometry(r - w / 2, r + w / 2, 128, 1);
+      const pos = g.attributes.position;
+      const uv = g.attributes.uv;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i);
+        uv.setXY(i, Math.atan2(y, x) / (Math.PI * 2) + 0.5, (Math.sqrt(x * x + y * y) - (r - w / 2)) / w);
+      }
+      g.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(g, ringMat(col, a, dashes));
+      m.userData.noPick = true;
+      m.renderOrder = 1;
+      return m;
+    };
+    const pool = new THREE.Mesh(
+      new THREE.CircleGeometry(15, 64).rotateX(-Math.PI / 2),
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uLevel: { value: 1 } },
+        vertexShader: `varying vec2 vP; void main(){ vP = position.xz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `varying vec2 vP; uniform float uLevel; void main(){ float d = length(vP)/15.0; float a = (1.0 - smoothstep(0.5, 1.0, d)) * 0.09 * uLevel; gl_FragColor = vec4(vec3(0.45,0.95,0.9)*a, 1.0); }`,
+      })
+    );
+    this.baseMats.push(pool.material as THREE.ShaderMaterial);
+    pool.userData.noPick = true;
+    this.base.add(pool);
+    this.base.add(ring(14.2, 0.45, BASE_RGB, 0.8));
+    this.base.add(ring(15.6, 0.26, BASE_RGB_SOFT, 0.42));
+    this.base.add(ring(12.4, 0.2, BASE_RGB_SOFT, 0.32));
+    const spin = new THREE.Group();
+    spin.add(ring(17, 0.3, BASE_RGB_SOFT, 0.5, 48));
+    this.base.add(spin);
+    return spin;
+  }
+
+  setBaseLevel(level: number): void {
+    for (const m of this.baseMats) m.uniforms.uLevel.value = level;
+  }
+
+  setBloomStrength(s: number): void {
+    if (this.bloom) this.bloom.strength = s;
+  }
+
+  update(dt: number): void {
+    this.baseSpin.rotation.y += dt * ((Math.PI * 2) / 40);
+    this.controls.update(dt);
+  }
+
+  render(): void {
+    if (this.composer) this.composer.render();
+    else this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Fit the camera distance so a sphere of `radius` cm fills the view (portrait screens zoom out). */
+  frame(radius: number): void {
+    const v = (this.camera.fov * Math.PI) / 180;
+    const h = 2 * Math.atan(Math.tan(v / 2) * this.camera.aspect);
+    const dist = radius / Math.sin(Math.min(v, h) / 2);
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.camera.position.copy(this.controls.target).addScaledVector(dir, Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, dist)));
+  }
+
+  private resize(): void {
+    const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+    this.renderer.domElement.style.width = "100%";
+    this.renderer.domElement.style.height = "100%";
+    if (this.composer) {
+      const pr = this.renderer.getPixelRatio();
+      this.composer.setPixelRatio(pr);
+      this.composer.setSize(w, h);
+    }
+  }
+
+  dispose(): void {
+    this.ro.disconnect();
+    this.renderer.dispose();
+  }
+}

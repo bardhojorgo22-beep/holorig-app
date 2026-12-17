@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PC Builder: pick parts, see them in 3D | HoloRig</title>
+  <meta name="description" content="Build a PC in 3D. Pick a CPU, graphics card, RAM and more, and HoloRig checks that everything fits in plain English, with one-click fixes and dated reference prices.">
+  <link rel="canonical" href="%SITE_URL%/builder/">
+  <meta name="theme-color" content="#07090e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HoloRig">
+  <meta property="og:title" content="HoloRig PC Builder: see your PC in 3D">
+  <meta property="og:description" content="Pick parts, watch them snap into a 3D PC, and get plain-English compatibility checks with one-click fixes.">
+  <meta property="og:url" content="%SITE_URL%/builder/">
+  <meta property="og:image" content="%SITE_URL%/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A white gaming PC with RGB lighting, rendered in 3D in the HoloRig builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HoloRig PC Builder: see your PC in 3D">
+  <meta name="twitter:description" content="Pick parts, watch them snap into a 3D PC, and get plain-English compatibility checks with one-click fixes.">
+  <meta name="twitter:image" content="%SITE_URL%/og.png">
+  <link rel="preload" href="/models/PCCase.glb" as="fetch" crossorigin>
+</head>
+<body class="builder">
+  <a class="skip" href="#part-list">Skip to the part list</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HoloRig</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/builder/" aria-current="page">Builder</a>
+      <a href="/about/">About</a>
+      <a href="/credits/">Credits</a>
+    </nav>
+    <span class="header-spacer"></span>
+    <label class="toggle" title="Hover a dotted spec to see what it means"><input type="checkbox" id="beginner"> <span>Beginner<span class="hide-sm"> mode</span></span></label>
+    <button class="btn small ghost" id="sound" type="button"></button>
+    <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+
+  <main class="app">
+    <section class="stage" aria-label="3D view of your PC">
+      <div class="canvas-host" id="canvas-host"></div>
+      <div class="vignette"></div>
+      <div class="labels" id="labels"></div>
+      <div class="skeleton" id="skeleton" aria-live="polite">
+        <div class="box"></div>
+        <div class="txt">Loading the 3D parts…<div class="bar"><i></i></div></div>
+      </div>
+      <button class="status-pill glass" id="status-pill" type="button"></button>
+      <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
+      <aside class="spec-card glass hidden" id="spec-card" aria-live="polite"></aside>
+      <div class="stage-tools">
+        <button class="btn primary" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
+        <button class="btn" id="reset-view" type="button">Reset view</button>
+      </div>
+      <div class="stage-foot"><a href="/credits/">3D model credits</a><a href="#" id="low-toggle">Low graphics</a></div>
+    </section>
+
+    <aside class="side" aria-label="Your build">
+      <div class="side-scroll">
+        <h2>Start from a build</h2>
+        <div class="presets" id="presets"></div>
+        <h2>Compatibility</h2>
+        <div class="issues" id="issues" aria-live="polite"></div>
+        <h2>Parts</h2>
+        <div class="part-list" id="part-list"></div>
+        <button class="btn small ghost" id="my-builds" type="button" style="width:100%;margin:14px 0 6px">My saved builds</button>
+      </div>
+      <div class="total">
+        <div class="head"><span class="lbl">Build total</span><span class="sum" id="total-sum">$0</span></div>
+        <div class="sub" id="total-sub"></div>
+        <div class="power"><div class="bar"><i id="power-bar"></i></div><div class="txt" id="power-txt"></div></div>
+        <div class="actions">
+          <button class="btn primary" id="copy-link" type="button">Copy link</button>
+          <button class="btn" id="export" type="button">Reddit text</button>
+          <button class="btn" id="save" type="button">Save</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="/src/pages/builder.ts"></script>
+</body>
+</html>
