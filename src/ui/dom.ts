@@ -114,6 +114,7 @@ export function installTips(): void {
 
 /** Mobile menu toggle in the site header. */
 export function installMenu(): void {
+  installThemeToggle();
   const b = document.querySelector<HTMLButtonElement>(".menu-btn");
   const nav = document.querySelector<HTMLElement>(".site-nav");
   b?.addEventListener("click", () => {
@@ -176,4 +177,35 @@ export function startWhenIdle(fn: () => void): void {
   const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => fn(), { timeout: 1500 }) : setTimeout(fn, 200));
   if (document.readyState === "complete") go();
   else addEventListener("load", go, { once: true });
+}
+
+// ------------------------------------------------------------------ light / dark theme
+const SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>`;
+
+/** A sun/moon button in the header. The choice is saved in this browser; until then the system setting decides. */
+export function installThemeToggle(): void {
+  const header = document.querySelector(".site-header");
+  if (!header || header.querySelector(".theme-btn")) return;
+  const root = document.documentElement;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn small ghost theme-btn";
+  const paint = () => {
+    const light = root.dataset.theme === "light";
+    b.innerHTML = light ? MOON : SUN;
+    b.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    b.title = b.getAttribute("aria-label")!;
+  };
+  b.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("holorig.theme", root.dataset.theme);
+    } catch {
+      /* private mode: the choice lasts for this page */
+    }
+    paint();
+  });
+  paint();
+  header.insertBefore(b, header.querySelector(".menu-btn"));
 }

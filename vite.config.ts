@@ -29,7 +29,9 @@ function seo(): Plugin {
   return {
     name: "holorig-seo",
     transformIndexHtml(html) {
-      return html.replaceAll("%SITE_URL%", SITE_URL);
+      // theme before first paint (no flash): saved choice, else the system setting. See installThemeToggle (src/ui/dom.ts).
+      const theme = `<script>try{var t=localStorage.getItem("holorig.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>`;
+      return html.replaceAll("%SITE_URL%", SITE_URL).replace(/<head>/i, `<head>\n  ${theme}`);
     },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10);

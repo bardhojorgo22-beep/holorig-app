@@ -201,3 +201,22 @@ describe("compare + rename", () => {
     expect(renameSaved("nope", "x", kv)).toBe(false);
   });
 });
+
+describe("page claims match the engine", () => {
+  it("the number of checks on the home and about pages is the number of rules", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { RULE_IDS } = await import("../src/logic/compat");
+    for (const f of ["index.html", "about/index.html"]) {
+      const html = readFileSync(f, "utf8");
+      const m = [...html.matchAll(/(\d+) (?:compatibility )?checks/g)].map((x) => +x[1]);
+      expect(m.length, f).toBeGreaterThan(0);
+      for (const n of m) expect(n, f).toBe(RULE_IDS.length);
+    }
+  });
+  it("the part count on the about page matches the catalog", async () => {
+    const { readFileSync } = await import("node:fs");
+    const html = readFileSync("about/index.html", "utf8");
+    const n = +(/(\d+) parts/.exec(html)?.[1] ?? 0);
+    expect(n).toBe(CATEGORIES.reduce((s, c) => s + cat.list(c).length, 0));
+  });
+});

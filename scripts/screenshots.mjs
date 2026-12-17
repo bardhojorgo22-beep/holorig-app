@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Playwright screenshots of the built site (run `npm run build` first; this starts `vite preview`).
- *   node scripts/screenshots.mjs            -> screenshots/*.png (home, valid build, errors, exploded, mobile)
+ *   node scripts/screenshots.mjs            -> docs/screenshots/*.jpg (every page, desktop + mobile, dark + light,
+ *                                              builder valid / errors / exploded / picker / wizard / compare)
+ *   node scripts/screenshots.mjs --only=xyz -> just the shots whose name contains xyz
  *   node scripts/screenshots.mjs --og       -> also public/og.png (1200x630 share preview) and favicon PNGs
  * Fails if any page logs a console error.
  */
@@ -12,8 +14,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}`;
-const OUT = "screenshots";
+const OUT = "docs/screenshots";
 const OG = process.argv.includes("--og");
+const ONLY = process.argv.find((a) => a.startsWith("--only="))?.slice(7);
 mkdirSync(OUT, { recursive: true });
 
 const server = spawn("npx", ["vite", "preview", "--host", "127.0.0.1", "--port", String(PORT), "--strictPort", "--bypass-lock"], { stdio: "ignore", detached: true });
@@ -30,100 +33,113 @@ for (let i = 0; i < 120; i++) {
 
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const errors = [];
+const DESKTOP = { viewport: { width: 1440, height: 900 } };
+const MOBILE = { viewport: { width: 390, height: 844 }, mobile: true, dpr: 2 };
 
-async function open(path, viewport = { width: 1440, height: 900 }, opts = {}) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: opts.dpr ?? 1, isMobile: !!opts.mobile, hasTouch: !!opts.mobile });
+/** Open a page in a fresh context with the theme preset (as if chosen with the header toggle). */
+async function open(path, { viewport, mobile = false, dpr = 1, theme = "dark", wait = 600 } = {}) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: mobile, colorScheme: theme });
+  await ctx.addInitScript((t) => localStorage.setItem("holorig.theme", t), theme);
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${path}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${path}: ${e.message}`));
-  await page.goto(BASE + path.replace(/^([^?#]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + "&q=high" : "?q=high")));
-  console.log("    open", path); await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
-  await settle(page, opts.settle);
+  // full 3D quality on desktop (software GL would trip the watchdog); phones use the automatic setting
+  const url = mobile ? path : path.replace(/^([^?#]*)(\?[^#]*)?/, (m, a, q) => a + (q ? q + "&q=high" : "?q=high"));
+  await page.goto(BASE + url);
+  await page.waitForLoadState("load");
+  if (/^\/(builder\/)?(\?|#|$)/.test(path)) await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 90_000 });
+  await settle(page, wait);
   return { page, ctx };
 }
 async function settle(page, extra = 600) {
-  await page.waitForFunction(() => !window.holorig?.view || window.holorig.view.settled(), null, { timeout: 60_000 });
+  await page.waitForFunction(() => !window.holorig?.view || window.holorig.view.settled(), null, { timeout: 90_000 });
   await page.waitForTimeout(extra);
 }
 const shot = async (page, name) => {
-  await page.screenshot({ path: `${OUT}/${name}.png` });
-  console.log(`  ✓ ${OUT}/${name}.png`);
+  await page.screenshot({ path: `${OUT}/${name}.jpg`, type: "jpeg", quality: 82 });
+  console.log(`  ✓ ${OUT}/${name}.jpg`);
 };
+const want = (name) => !ONLY || name.includes(ONLY);
 
 console.log("screenshots:");
-{
-  const { page, ctx } = await open("/");
-  await shot(page, "1-home");
-  await ctx.close();
-}
-{
-  const { page, ctx } = await open("/builder/#preset=1440p");
-  await shot(page, "2-builder-valid");
-  // click the GPU in 3D: spec card
-  await page.click("#part-list .row[data-cat=gpu]");
-  await page.waitForTimeout(500);
-  await shot(page, "2b-picker-gpu");
-  await page.keyboard.press("Escape");
-  await page.click("#explode");
-  await settle(page, 800);
-  await shot(page, "4-exploded");
-  await ctx.close();
-}
-{
-  // a build with problems: DDR4 kit on an AM5 board, 4K card in a small case, small PSU
-  const { page, ctx } = await open("/builder/#preset=4k");
-  await page.evaluate(() => {
-    const h = window.holorig;
-    const b = structuredClone(h.build);
-    b.ram = { id: "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32", qty: 1 };
-    b.case = "fractal-design-terra";
-    b.psu = "corsair-cx650";
-    h.setBuild(b);
-  });
-  await settle(page, 1500);
-  await shot(page, "3-builder-errors");
-  await ctx.close();
-}
-{
-  const { page, ctx } = await open("/builder/#preset=1440p");
-  await page.click("text=Build for me");
-  await page.waitForSelector(".wiz-use");
-  await page.click('.wiz-use[data-use="gaming-1440"]');
-  await page.click(".dialog .go");
-  await page.waitForSelector(".wiz-result, .wiz-out .issue", { timeout: 60_000 });
-  await page.waitForTimeout(400);
-  await shot(page, "7-wizard");
-  await page.keyboard.press("Escape");
-  await page.click("#compare");
-  await page.waitForSelector(".cmp");
-  await page.selectOption(".dialog select.b", "p:budget");
-  await page.waitForTimeout(300);
-  await shot(page, "8-compare");
-  await ctx.close();
-}
-{
-  const { page, ctx } = await open("/builder/#preset=1080p", { width: 390, height: 844 }, { mobile: true, dpr: 2 });
-  await shot(page, "5-mobile-builder");
-  await ctx.close();
-}
-{
-  const { page, ctx } = await open("/", { width: 390, height: 844 }, { mobile: true, dpr: 2 });
-  await shot(page, "5b-mobile-home");
-  await ctx.close();
-}
-for (const p of ["/credits/", "/about/", "/privacy/", "/parts/", "/parts/amd-ryzen-7-9800x3d/", "/guides/", "/guides/how-much-psu-do-i-need/"]) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await ctx.newPage();
-  page.on("console", (m) => m.type() === "error" && errors.push(`${p}: ${m.text()}`));
-  await page.goto(BASE + p);
-  await page.waitForTimeout(300);
-  await shot(page, `6-${p.split("/").filter(Boolean).join("-")}`);
-  await ctx.close();
+const PAGES = [
+  ["home", "/"],
+  ["about", "/about/"],
+  ["credits", "/credits/"],
+  ["privacy", "/privacy/"],
+  ["affiliate-unlisted", "/affiliate/"],
+  ["parts", "/parts/"],
+  ["part-page", "/parts/amd-ryzen-7-9800x3d/"],
+  ["guides", "/guides/"],
+  ["guide", "/guides/how-much-psu-do-i-need/"],
+];
+const MOBILE_PAGES = new Set(["home", "part-page", "guide"]);
+
+for (const theme of ["dark", "light"]) {
+  for (const [name, path] of PAGES) {
+    for (const [dev, opts] of [["desktop", DESKTOP], ["mobile", MOBILE]]) {
+      const n = `${name}-${dev}-${theme}`;
+      if ((dev === "mobile" && !MOBILE_PAGES.has(name)) || !want(n)) continue;
+      const { page, ctx } = await open(path, { ...opts, theme });
+      await shot(page, n);
+      await ctx.close();
+    }
+  }
+  // builder: valid build, a picker, exploded view
+  for (const [dev, opts] of [["desktop", DESKTOP], ["mobile", MOBILE]]) {
+    if (!want(`builder-valid-${dev}-${theme}`) && !want(`builder-exploded-${dev}-${theme}`)) continue;
+    const { page, ctx } = await open("/builder/#preset=1440p", { ...opts, theme });
+    await shot(page, `builder-valid-${dev}-${theme}`);
+    if (dev === "desktop") {
+      await page.click("#part-list .row[data-cat=gpu]");
+      await page.waitForTimeout(600);
+      await shot(page, `builder-picker-${dev}-${theme}`);
+      await page.keyboard.press("Escape");
+      await page.click("#explode");
+      await settle(page, 900);
+      await shot(page, `builder-exploded-${dev}-${theme}`);
+    }
+    await ctx.close();
+  }
+  // builder with problems: DDR4 kit on an AM5 board, a big card in a small case, a small PSU
+  for (const [dev, opts] of [["desktop", DESKTOP], ["mobile", MOBILE]]) {
+    if (!want(`builder-errors-${dev}-${theme}`)) continue;
+    const { page, ctx } = await open("/builder/#preset=4k", { ...opts, theme });
+    await page.evaluate(() => {
+      const h = window.holorig;
+      const b = structuredClone(h.build);
+      b.ram = { id: "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32", qty: 1 };
+      b.case = "fractal-design-terra";
+      b.psu = "corsair-cx650";
+      h.setBuild(b);
+    });
+    await settle(page, 1500);
+    if (dev === "mobile") await page.locator("#issues").scrollIntoViewIfNeeded();
+    await shot(page, `builder-errors-${dev}-${theme}`);
+    await ctx.close();
+  }
+  if (want(`builder-wizard-desktop-${theme}`)) {
+    const { page, ctx } = await open("/builder/#preset=1440p", { ...DESKTOP, theme });
+    await page.click("text=Build for me");
+    await page.waitForSelector(".wiz-use");
+    await page.click('.wiz-use[data-use="gaming-1440"]');
+    await page.click(".dialog .go");
+    await page.waitForSelector(".wiz-result, .wiz-out .issue", { timeout: 60_000 });
+    await page.waitForTimeout(400);
+    await shot(page, `builder-wizard-desktop-${theme}`);
+    await page.keyboard.press("Escape");
+    await page.click("#compare");
+    await page.waitForSelector(".cmp");
+    await page.selectOption(".dialog select.b", "p:budget");
+    await page.waitForTimeout(300);
+    await shot(page, `builder-compare-desktop-${theme}`);
+    await ctx.close();
+  }
 }
 
 if (OG) {
   // share preview: the 3D build, big and centred, with a slim title bar
-  const { page, ctx } = await open("/builder/?og=1#preset=1440p", { width: 1200, height: 630 }, { settle: 3500 });
+  const { page, ctx } = await open("/builder/?og=1#preset=1440p", { viewport: { width: 1200, height: 630 }, wait: 3500 });
   await page.addStyleTag({ content: ".side,.site-header,.stage-tools,.stage-foot,.stage-hint,.status-pill,.skip{display:none!important} body.builder{height:630px} .app{grid-template-columns:1fr!important}" });
   await page.evaluate(() => window.dispatchEvent(new Event("resize")));
   await page.waitForTimeout(900);

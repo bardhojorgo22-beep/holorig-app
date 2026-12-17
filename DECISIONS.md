@@ -85,3 +85,10 @@ Each entry: what I decided and why. Change any of these freely.
     Without it the 3D never starts on the live site. Source maps are published (the repo is public).
 34. **3D starts when the browser is idle after load**, not right away: the part list, checks and prices paint
     first. Lighthouse is reported both ways in DEVLOG (default headless = no WebGL; and with the real GPU).
+35. **Light theme** follows the system setting, with a sun/moon toggle in the header (saved per browser). An inline
+    script in every page head sets it before first paint. The 3D stage and the home hero stay a dark studio in
+    both themes (ARGB lighting reads on dark; configurators commonly do this). Colors are tokens:
+    `rgb(var(--ink) / a)` for overlays, plus semantic text tokens. Light text tokens are ≥ 4.5:1 on light panels.
+36. **Screenshots live in docs/screenshots/** (40 JPEGs, 4.9 MB): every page on desktop in dark and light, and
+    home, part page, guide and builder on mobile in both themes. Builder shots cover valid, errors, exploded,
+    picker, wizard and compare. `npm run screenshots` regenerates them and fails on any console error.

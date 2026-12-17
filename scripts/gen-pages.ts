@@ -59,6 +59,7 @@ function page(o: { path: string; title: string; description: string; body: strin
       <a href="/parts/"${o.nav === "parts" ? ' aria-current="page"' : ""}>Parts</a>
       <a href="/guides/"${o.nav === "guides" ? ' aria-current="page"' : ""}>Guides</a>
       <a href="/about/">About</a>
+      <a href="/credits/">Credits</a>
     </nav>
     <span class="header-spacer"></span>
     <a class="btn small primary" href="/builder/">Open builder</a>
