@@ -722,7 +722,9 @@ const hits = (a: Rect, b: Rect, pad = 4) => a.x < b.x + b.w + pad && b.x < a.x +
 const labelOffset = new Map<Category, [number, number]>();
 let leaderSvg: SVGSVGElement | null = null;
 let labelsHidden = false;
-addEventListener("resize", () => { for (const e of labelEls.values()) delete e.dataset.w; });
+addEventListener("resize", () => { for (const e of labelEls.values()) delete e.dataset.w; blockedAt = 0; });
+let blockedCache: Rect[] = [];
+let blockedAt = 0;
 
 /**
  * Explode labels, laid out so they never overlap each other, the stage buttons or the edges, at any angle or size.
@@ -745,15 +747,21 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
     leaderSvg.setAttribute("aria-hidden", "true");
     host.prepend(leaderSvg);
   }
-  // keep clear of the controls drawn over the stage
-  const hr = host.getBoundingClientRect();
-  const blocked: Rect[] = [];
-  if (on) for (const sel of ["#status-pill", ".stage-tools", ".stage-foot", "#spec-card:not(.hidden)", "#stage-hint"]) {
-    const o = document.querySelector<HTMLElement>(sel);
-    if (!o || o.offsetParent === null || getComputedStyle(o).opacity === "0") continue;
-    const r = o.getBoundingClientRect();
-    if (r.width && r.height) blocked.push({ x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height });
+  // keep clear of the controls drawn over the stage. Measured at most every 250 ms: reading layout every frame
+  // forced a style + layout pass per frame while the exploded PC turned (~6 fps on an Iris Xe)
+  const now = performance.now();
+  if (on && now - blockedAt > 250) {
+    blockedAt = now;
+    const hr = host.getBoundingClientRect();
+    blockedCache = [];
+    for (const sel of ["#status-pill", ".stage-tools", ".stage-foot", "#spec-card:not(.hidden)", "#stage-hint"]) {
+      const o = document.querySelector<HTMLElement>(sel);
+      if (!o || o.offsetParent === null || getComputedStyle(o).opacity === "0") continue;
+      const r = o.getBoundingClientRect();
+      if (r.width && r.height) blockedCache.push({ x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height });
+    }
   }
+  const blocked = on ? blockedCache : [];
   const seen = new Set<Category>();
   const placed: Rect[] = [];
   const lines: string[] = [];

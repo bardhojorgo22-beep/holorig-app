@@ -304,3 +304,10 @@ Screenshots: `docs/screenshots/rgb-full/{old,subtle,full}-{valid,exploded}-{desk
 the same colour, with clean white panels, a floor that keeps its grid, and no green flood when exploded. It is a
 little less loud than the old one on purpose.
 Tests: 214 unit, 41 e2e passed (1 skipped).
+
+## 2026-12-17: exploded-label speed-up
+
+The explode labels re-measured the five on-stage controls (getComputedStyle + getBoundingClientRect) every frame,
+forcing a style and layout pass per frame while the exploded PC turned: about 6 fps on the Iris Xe. They are now
+measured at most every 250 ms (and again after a resize), and the labels get their own compositor layer
+(`will-change`), so moving them doesn't repaint their shadows. No visual change. Tests: 214 unit, 41 e2e passed.
