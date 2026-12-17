@@ -1,0 +1,216 @@
+/**
+ * Generates the static content pages at build time (run with vite-node, before `vite build`):
+ *   parts/index.html, parts/<id>/index.html   one page per part in data/parts
+ *   guides/index.html, guides/<slug>/index.html   the beginner guides
+ * The output folders are generated (git-ignored); vite.config.ts picks every page up as a build input
+ * and lists it in sitemap.xml.
+ */
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { catalog, partName } from "../src/logic/catalog";
+import { formatDate, formatMoney, storeSearchLinks } from "../src/logic/prices";
+import { CATEGORY_INFO, specLines } from "../src/ui/describe";
+import { CATEGORIES, type Category, type Part } from "../src/logic/types";
+import { GUIDES } from "./content/guides";
+
+const ROOT = join(import.meta.dirname, "..");
+const cat = catalog();
+const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+const SITE = "%SITE_URL%";
+const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
+
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides"; jsonld?: object[] }): string {
+  const t = esc(o.title), d = esc(o.description);
+  const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${t}</title>
+  <meta name="description" content="${d}">
+  <link rel="canonical" href="${SITE}${o.path}">
+  <meta name="theme-color" content="#07090e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HoloRig">
+  <meta property="og:title" content="${t}">
+  <meta property="og:description" content="${d}">
+  <meta property="og:url" content="${SITE}${o.path}">
+  <meta property="og:image" content="${SITE}/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A white gaming PC with RGB lighting, rendered in 3D in the HoloRig builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${t}">
+  <meta name="twitter:description" content="${d}">
+  <meta name="twitter:image" content="${SITE}/og.png">
+  ${ld}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HoloRig</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/builder/">Builder</a>
+      <a href="/parts/"${o.nav === "parts" ? ' aria-current="page"' : ""}>Parts</a>
+      <a href="/guides/"${o.nav === "guides" ? ' aria-current="page"' : ""}>Guides</a>
+      <a href="/about/">About</a>
+    </nav>
+    <span class="header-spacer"></span>
+    <a class="btn small primary" href="/builder/">Open builder</a>
+    <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main id="main" class="prose${o.nav === "parts" ? " wide" : ""}">
+${o.body}
+  </main>
+  <footer class="site-footer">
+    <div class="inner">
+      <a class="brand" href="/" style="font-size:18px"><span class="mark" aria-hidden="true" style="width:26px;height:26px"></span>HoloRig</a>
+      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/static.ts"></script>
+</body>
+</html>
+`;
+}
+
+const crumbs = (items: [string, string][]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
+});
+
+function priceBlock(p: Part): string {
+  if (p.price_usd == null) {
+    return `<p class="price-row"><b>Check price</b>: we don't have a verified reference price for this part.</p>`;
+  }
+  const src = p.price_source ? ` at ${esc(p.price_source)}` : "";
+  const link = p.price_url ? ` (<a href="${esc(p.price_url)}" rel="nofollow noopener">listing</a>)` : "";
+  return `<p class="price-row"><b>${formatMoney(p.price_usd)}</b> reference price${src}, checked ${formatDate(p.price_checked!)}${link}. Not a live price: it may have changed.</p>`;
+}
+
+/** Short "works with" notes from the catalog itself. */
+function worksWith(p: Part): string {
+  const s = p.specs as any;
+  const link = (q: Part) => `<a href="/parts/${q.id}/">${esc(partName(q))}</a>`;
+  const few = (list: Part[], n = 8) => list.slice(0, n).map((q) => `<li>${link(q)}</li>`).join("") + (list.length > n ? `<li>…and ${list.length - n} more in the builder</li>` : "");
+  switch (p.category) {
+    case "cpu": {
+      const boards = cat.list("motherboard").filter((b) => b.specs.socket === s.socket);
+      return `<h2>Motherboards for this CPU</h2><p>It uses the <strong>${esc(s.socket)}</strong> socket. ${boards.length} board${boards.length === 1 ? "" : "s"} in our list ${boards.length === 1 ? "has" : "have"} it (the builder also checks the BIOS):</p><ul>${few(boards)}</ul>`;
+    }
+    case "motherboard": {
+      const cpus = cat.list("cpu").filter((c) => c.specs.socket === s.socket);
+      const ram = cat.list("ram").filter((r) => r.specs.memory_type === s.memory_type);
+      return `<h2>What works with this board</h2><p>Socket <strong>${esc(s.socket)}</strong>, <strong>${esc(s.memory_type)}</strong> memory. ${cpus.length} CPUs and ${ram.length} memory kits in our list match.</p><ul>${few(cpus, 6)}</ul>`;
+    }
+    case "ram": {
+      const boards = cat.list("motherboard").filter((b) => b.specs.memory_type === s.memory_type);
+      return `<h2>Boards that take this memory</h2><p>This is <strong>${esc(s.memory_type)}</strong> memory: it only fits ${esc(s.memory_type)} boards (${boards.length} in our list).</p><ul>${few(boards, 6)}</ul>`;
+    }
+    case "gpu": {
+      if (p.dimensions?.length_mm == null) return "";
+      const cases = cat.list("case").filter((c) => c.specs.max_gpu_length_mm != null);
+      const fit = cases.filter((c) => c.specs.max_gpu_length_mm! >= p.dimensions!.length_mm!);
+      return `<h2>Cases it fits</h2><p>At <strong>${p.dimensions.length_mm} mm</strong> long, it fits ${fit.length} of the ${cases.length} cases in our list by length (the builder also checks thickness and front radiators).</p>`;
+    }
+    case "cooler": {
+      return s.sockets?.length ? `<h2>Sockets</h2><p>Mounting hardware for: ${s.sockets.map(esc).join(", ")}.</p>` : "";
+    }
+    default:
+      return "";
+  }
+}
+
+const shortUrl = (u: string) => {
+  const x = new URL(u);
+  const path = x.pathname.replace(/\/$/, "");
+  return x.hostname.replace(/^www\./, "") + (path.length > 44 ? path.slice(0, 42) + "…" : path);
+};
+
+function partPage(p: Part): string {
+  const name = partName(p);
+  const info = CATEGORY_INFO[p.category];
+  const lines = specLines(p);
+  const dims = p.dimensions ?? {};
+  const dimRows = Object.entries(dims).filter(([, v]) => v != null).map(([k, v]) => `<tr><th>${esc(k.replace(/_mm$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</th><td>${v} mm</td></tr>`).join("");
+  const unv = p.unverified || p.unverified_fields?.length
+    ? `<p class="note warn">Some values couldn't be checked against the maker's page${p.unverified_fields?.length ? ` (${p.unverified_fields.map(esc).join(", ")})` : ""}. Check them before you buy.</p>` : "";
+  const sources = [p.source_url, ...(p.sources ?? [])].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
+  const desc = `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
+  const body = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/parts/">Parts</a> › <a href="/parts/#${p.category}">${esc(info.label)}</a></nav>
+    <h1>${esc(name)}</h1>
+    <p class="lead">${esc(info.title)}. ${esc(info.whatItDoes)}</p>
+    ${priceBlock(p)}
+    <p><a class="btn primary" href="/builder/#add=${p.id}">Add to my build</a> <a class="btn" href="/builder/#add=${p.id}">See it in 3D</a></p>
+    ${unv}
+    <h2>Specs</h2>
+    <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}</td></tr>`).join("")}${dimRows}</tbody></table>
+    ${worksWith(p)}
+    <h2>Sources</h2>
+    <ul>${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>
+    <h2>Check current prices</h2>
+    <p>Plain store searches, no affiliate links: ${storeSearchLinks(p).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
+  return page({
+    path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
+    jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],
+  });
+}
+
+function partsIndex(): string {
+  const sections = CATEGORIES.map((c: Category) => {
+    const list = cat.list(c).slice().sort((a, b) => partName(a).localeCompare(partName(b)));
+    return `<section id="${c}"><h2>${esc(CATEGORY_INFO[c].title)} <small>${list.length}</small></h2>
+      <ul class="part-index">${list.map((p) => `<li><a href="/parts/${p.id}/">${esc(partName(p))}</a>${p.price_usd != null ? ` <span>${formatMoney(p.price_usd)}</span>` : ""}</li>`).join("")}</ul></section>`;
+  }).join("\n");
+  const n = cat.all().length;
+  return page({
+    path: "/parts/", title: "PC parts list: specs and compatibility | HoloRig", nav: "parts",
+    description: `Specs, dimensions and compatibility notes for ${n} PC parts: CPUs, motherboards, memory, graphics cards, storage, power supplies, cases, coolers and fans.`,
+    body: `<h1>Parts</h1><p class="lead">Every part in HoloRig (${n}), with specs from the makers' own pages. Prices are dated reference prices, not live.</p>
+      <p class="jump">${CATEGORIES.map((c) => `<a href="#${c}">${esc(CATEGORY_INFO[c].label)}</a>`).join(" · ")}</p>${sections}`,
+  });
+}
+
+function guidePage(g: (typeof GUIDES)[number]): string {
+  const others = GUIDES.filter((x) => x.slug !== g.slug);
+  return page({
+    path: `/guides/${g.slug}/`, title: `${g.title} | HoloRig guides`, description: g.description, nav: "guides",
+    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a></nav>
+    <h1>${esc(g.title)}</h1>${g.html}
+    <div class="cta"><p><strong>Try it:</strong> the builder checks all of this for you as you pick parts.</p><a class="btn primary" href="/builder/">Open the builder</a></div>
+    <h2>More guides</h2><ul>${others.map((o) => `<li><a href="/guides/${o.slug}/">${esc(o.title)}</a></li>`).join("")}</ul>`,
+    jsonld: [
+      crumbs([["Guides", "/guides/"], [g.title, `/guides/${g.slug}/`]]),
+      { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, author: { "@type": "Organization", name: "HoloRig" }, image: `${SITE}/og.png` },
+    ],
+  });
+}
+
+function guidesIndex(): string {
+  return page({
+    path: "/guides/", title: "Beginner PC building guides | HoloRig", nav: "guides",
+    description: "Short, plain-English guides for first-time PC builders: CPU sockets, power supply size, DDR4 vs DDR5, air vs AIO coolers, case sizes and a first-build checklist.",
+    body: `<h1>Guides</h1><p class="lead">Short guides for first-time builders. No jargon without an explanation.</p>
+      <ul class="guide-list">${GUIDES.map((g) => `<li><a href="/guides/${g.slug}/"><b>${esc(g.title)}</b><span>${esc(g.short)}</span></a></li>`).join("")}</ul>`,
+  });
+}
+
+function write(rel: string, html: string): void {
+  const f = join(ROOT, rel);
+  mkdirSync(dirname(f), { recursive: true });
+  writeFileSync(f, html);
+}
+
+// The two output folders are fully generated: start clean so removed parts don't leave stale pages.
+for (const d of ["parts", "guides"]) rmSync(join(ROOT, d), { recursive: true, force: true });
+write("parts/index.html", partsIndex());
+for (const p of cat.all()) write(`parts/${p.id}/index.html`, partPage(p));
+write("guides/index.html", guidesIndex());
+for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
+console.log(`✔ generated ${cat.all().length} part pages + ${GUIDES.length} guides`);

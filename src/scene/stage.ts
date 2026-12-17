@@ -243,9 +243,14 @@ export class Stage {
     this.camera.position.copy(this.controls.target).addScaledVector(dir, Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, dist)));
   }
 
-  private resize(): void {
+  /** Horizontal frame shift as a fraction of the width (negative moves the subject right). Used for the share image. */
+  viewShift = 0;
+
+  resize(): void {
     const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
     this.camera.aspect = w / h;
+    if (this.viewShift) this.camera.setViewOffset(w, h, this.viewShift * w, 0, w, h);
+    else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
     this.renderer.domElement.style.width = "100%";

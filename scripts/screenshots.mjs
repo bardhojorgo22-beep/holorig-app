@@ -111,13 +111,13 @@ console.log("screenshots:");
   await shot(page, "5b-mobile-home");
   await ctx.close();
 }
-for (const p of ["/credits/", "/about/", "/privacy/"]) {
+for (const p of ["/credits/", "/about/", "/privacy/", "/parts/", "/parts/cpu-r7-9800x3d/", "/guides/", "/guides/how-much-psu-do-i-need/"]) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${p}: ${m.text()}`));
   await page.goto(BASE + p);
   await page.waitForTimeout(300);
-  await shot(page, `6-${p.replaceAll("/", "")}`);
+  await shot(page, `6-${p.split("/").filter(Boolean).join("-")}`);
   await ctx.close();
 }
 
@@ -129,11 +129,11 @@ if (OG) {
   await page.waitForTimeout(900);
   await page.evaluate(() => {
     const t = document.createElement("div");
-    t.innerHTML = `<div style="display:flex;align-items:center;gap:16px"><span style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#5eead4,#60a5fa,#a78bfa);display:grid;place-items:center"><span style="width:30px;height:30px;border-radius:8px;background:#0d111a"></span></span><span style="font:800 54px system-ui;color:#eef2fa;letter-spacing:-1px">HoloRig</span></div><div style="font:600 30px system-ui;color:#c7d1e3;margin-top:14px;max-width:440px;line-height:1.25">Build your PC in 3D. Compatibility checks in plain English.</div>`;
+    t.innerHTML = `<div style="display:flex;align-items:center;gap:16px"><span style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#5eead4,#60a5fa,#a78bfa);display:grid;place-items:center"><span style="width:30px;height:30px;border-radius:8px;background:#0d111a"></span></span><span style="font:800 54px Inter,system-ui;color:#eef2fa;letter-spacing:-1px">HoloRig</span></div><div style="font:600 30px Inter,system-ui;color:#c7d1e3;margin-top:14px;max-width:440px;line-height:1.25">Build your PC in 3D. Compatibility checks in plain English.</div>`;
     t.style.cssText = "position:fixed;left:64px;top:50%;transform:translateY(-50%);z-index:99";
     document.body.appendChild(t);
-    document.querySelector(".canvas-host").style.cssText += ";left:300px";
-    window.dispatchEvent(new Event("resize"));
+    // shift the camera target instead of the canvas, so the 3D background fills the whole image
+    window.holorig?.view?.setViewOffset?.(-0.22);
   });
   await page.waitForTimeout(1200);
   await page.screenshot({ path: "public/og.png" });

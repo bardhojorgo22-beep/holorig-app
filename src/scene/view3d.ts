@@ -180,6 +180,12 @@ export class View3D {
   }
 
   /** True once the intro and any explode tween have finished (used by screenshots and tests). */
+  /** Shift the framing sideways (fraction of the width); 0 resets. */
+  setViewOffset(fx: number): void {
+    this.stage.viewShift = fx;
+    this.stage.resize();
+  }
+
   settled(): boolean {
     const a = this.rig.explodeAmount();
     return this.introT < 0 && !this.rig.popping() && (this.rig.isExploded() ? a > 0.995 : a < 0.005);

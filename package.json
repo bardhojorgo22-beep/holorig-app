@@ -5,8 +5,9 @@
   "type": "module",
   "description": "HoloRig: plan a real PC build in 3D, with plain-English compatibility checks.",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run check-data && tsc --noEmit && vite build",
+    "dev": "npm run gen-pages && vite",
+    "gen-pages": "vite-node scripts/gen-pages.ts",
+    "build": "npm run check-data && tsc --noEmit && npm run gen-pages && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "check-data": "node scripts/check-data.mjs",
@@ -25,6 +26,7 @@
     "playwright": "^1.66.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
+    "vite-node": "^3.2.4",
     "vitest": "^3.2.7"
   }
 }

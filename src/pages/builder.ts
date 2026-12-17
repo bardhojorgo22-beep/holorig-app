@@ -33,7 +33,26 @@ let selected: Category | null = null;
 let view: View3D | null = null;
 let showAllNotes = false;
 
+/** "#add=<part id>" (from a part page): put that part into the last build (or the starter build). */
+let addedOnLoad: Part | null = null;
 function initialBuild(): Build {
+  const add = /[#&]add=([a-z0-9-]+)/.exec(location.hash);
+  if (add) {
+    const p = cat.get(add[1]);
+    const base = baseBuild();
+    if (p) {
+      addedOnLoad = p;
+      if (p.category === "storage") {
+        return base.storage.includes(p.id) ? base : { ...copyBuild(base), storage: base.storage.length < MAX_STORAGE ? [...base.storage, p.id] : [p.id, ...base.storage.slice(1)] };
+      }
+      return withPart(base, p.category, p.id);
+    }
+    return base;
+  }
+  return baseBuild();
+}
+
+function baseBuild(): Build {
   const fromHash = buildFromHash(location.hash, cat);
   if (fromHash) return fromHash;
   const pm = /preset=([\w-]+)/.exec(location.hash);
@@ -658,5 +677,7 @@ async function boot3d(): Promise<void> {
 
 bindChrome();
 renderAll();
+if (/[#&](add|preset)=/.test(location.hash)) history.replaceState(null, "", `${location.pathname}${location.search}${buildHash(build)}`);
+if (addedOnLoad) setTimeout(() => toast(`Added ${partName(addedOnLoad!)} to your build`), 300);
 // let the list paint first, then fetch three.js + models
 requestAnimationFrame(() => setTimeout(boot3d, 30));

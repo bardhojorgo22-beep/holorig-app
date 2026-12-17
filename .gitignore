@@ -11,3 +11,5 @@ ThirdParty/
 test-results/
 screenshots/tmp/
 screenshots/
+/parts/
+/guides/

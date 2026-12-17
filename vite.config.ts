@@ -1,5 +1,6 @@
 import { defineConfig, Plugin } from "vite";
-import { resolve } from "node:path";
+import { resolve, join } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
 
 /**
  * Plain static multi-page build in dist/ (works on Cloudflare Pages or any static host).
@@ -13,6 +14,14 @@ const PAGES = [
   { path: "/credits/", file: "credits/index.html", priority: "0.4" },
   { path: "/privacy/", file: "privacy/index.html", priority: "0.3" },
 ];
+// Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/
+for (const [dir, priority, sub] of [["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
+  if (!existsSync(join(import.meta.dirname, dir, "index.html"))) continue;
+  PAGES.push({ path: `/${dir}/`, file: `${dir}/index.html`, priority });
+  for (const d of readdirSync(join(import.meta.dirname, dir), { withFileTypes: true })) {
+    if (d.isDirectory()) PAGES.push({ path: `/${dir}/${d.name}/`, file: `${dir}/${d.name}/index.html`, priority: sub });
+  }
+}
 
 function seo(): Plugin {
   return {
@@ -36,7 +45,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: Object.fromEntries(PAGES.map((p) => [p.file.replace(/\/?index\.html$/, "") || "home", resolve(import.meta.dirname, p.file)])),
+      input: Object.fromEntries(PAGES.map((p) => [p.file.replace(/\/?index\.html$/, "").replace(/\//g, "_") || "home", resolve(import.meta.dirname, p.file)])),
       output: {
         manualChunks: (id) => (id.includes("node_modules/three") ? "three" : id.includes("/data/parts/") || id.includes("/src/logic/") ? "catalog" : undefined),
       },
