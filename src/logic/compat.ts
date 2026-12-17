@@ -8,7 +8,7 @@
  */
 import type { Catalog, ResolvedBuild } from "./catalog";
 import { resolve, partName } from "./catalog";
-import type { Build, Category } from "./types";
+import type { Build, CaseSpecs, Category } from "./types";
 import { copyBuild } from "./types";
 import { estimatePower, HARD_MIN_FACTOR, PowerEstimate } from "./power";
 
@@ -22,7 +22,14 @@ export type IssueCode =
   | "ram-cpu"
   | "ram-slots"
   | "ram-capacity"
+  | "ram-speed"
   | "m2-slots"
+  | "sata-ports"
+  | "lane-sharing"
+  | "gpu-slots"
+  | "cooler-tdp"
+  | "psu-form"
+  | "fan-mounts"
   | "form-factor"
   | "gpu-length"
   | "cooler-height"
@@ -74,6 +81,25 @@ const REQUIRED: { cat: Category; label: string }[] = [
   { cat: "psu", label: "a power supply" },
   { cat: "case", label: "a case" },
 ];
+
+/**
+ * Where a radiator of `r` mm goes in a case: the top if it fits there (best for a tidy build and the 3D view),
+ * otherwise the front. Falls back to the single "largest radiator" figure when positions aren't on file.
+ */
+export function radiatorFit(c: CaseSpecs, r: number | null): { max: number | null; mount: "top" | "front" | "any" | null } {
+  const top = c.radiator_top_mm ?? null;
+  const front = c.radiator_front_mm ?? null;
+  if (top === null && front === null) {
+    const max = c.max_radiator_mm;
+    return { max, mount: max !== null && r !== null && r <= max ? "any" : null };
+  }
+  const max = Math.max(top ?? 0, front ?? 0, top === null || front === null ? c.max_radiator_mm ?? 0 : 0);
+  if (r === null) return { max, mount: null };
+  if (top !== null && r <= top) return { max, mount: "top" };
+  if (front !== null && r <= front) return { max, mount: "front" };
+  if ((top === null || front === null) && c.max_radiator_mm !== null && r <= c.max_radiator_mm) return { max, mount: "any" };
+  return { max, mount: null };
+}
 
 function has(b: ResolvedBuild, c: Category): boolean {
   if (c === "storage") return b.storage.length > 0;
@@ -142,6 +168,26 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
       });
     }
   }
+  // 6b RAM speed: above the board's listed max = warning; above the CPU's official speed = EXPO/XMP note
+  if (ram && ram.part.specs.speed_mts) {
+    const speed = ram.part.specs.speed_mts;
+    const type = ram.part.specs.memory_type;
+    const boardMax = mb && mb.specs.memory_type === type ? mb.specs.ram_max_mts ?? null : null;
+    const cpuMax = cpu?.specs.mem_max_mts?.[type] ?? null;
+    if (boardMax !== null && speed > boardMax) {
+      add({
+        code: "ram-speed", severity: "warning", title: "RAM is faster than the board supports",
+        message: `This kit is rated ${speed} MT/s, but the board lists up to ${boardMax} MT/s. It still works, just at a lower speed, so you'd pay for speed you can't use.`,
+        parts: ["ram", "motherboard"], fix: ["ram"],
+      });
+    } else if (cpuMax !== null && speed > cpuMax) {
+      add({
+        code: "ram-speed", severity: "info", title: `Turn on ${ram.part.specs.profile?.includes("EXPO") && !ram.part.specs.profile.includes("XMP") ? "EXPO" : ram.part.specs.profile === "XMP" ? "XMP" : "EXPO/XMP"} for full RAM speed`,
+        message: `The CPU's official memory speed is ${cpuMax} MT/s. This ${speed} MT/s kit runs at its rated speed once you enable its profile in the BIOS (a common, supported memory overclock); otherwise it runs at a safe default.`,
+        parts: ["ram"], fix: [],
+      });
+    }
+  }
   // 7 M.2 slots
   if (mb) {
     const m2 = rb.storage.filter((s) => s.specs.form_factor === "m2").length;
@@ -150,6 +196,27 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
         code: "m2-slots", severity: "error", title: "Not enough M.2 slots",
         message: `You have ${m2} M.2 drives, but the board has ${mb.specs.m2_slots} M.2 slot${mb.specs.m2_slots === 1 ? "" : "s"}. Remove a drive, use a 2.5" SATA SSD, or pick a board with more slots.`,
         parts: ["storage", "motherboard"], fix: ["motherboard"],
+      });
+    }
+  }
+  // 7b SATA ports and lane sharing
+  if (mb) {
+    const m2 = rb.storage.filter((d) => d.specs.form_factor === "m2").length;
+    const sata = rb.storage.filter((d) => d.specs.interface === "sata").length;
+    const ports = mb.specs.sata_ports ?? null;
+    if (ports !== null && sata > ports) {
+      add({
+        code: "sata-ports", severity: "error", title: "Not enough SATA ports",
+        message: ports === 0
+          ? `This board has no SATA ports, so the ${sata === 1 ? "SATA drive can't" : "SATA drives can't"} connect. Use an M.2 drive instead.`
+          : `You have ${sata} SATA drives, but the board has ${ports} SATA port${ports === 1 ? "" : "s"}.`,
+        parts: ["storage", "motherboard"], fix: ["motherboard"],
+      });
+    } else if (mb.specs.lane_sharing && m2 >= 2 && (sata > 0 || m2 >= mb.specs.m2_slots)) {
+      add({
+        code: "lane-sharing", severity: "warning", title: "Some drive slots share bandwidth",
+        message: `With this many drives, check which slots you use. From the board's specs: ${mb.specs.lane_sharing.replace(/\.?$/, ".")}`,
+        parts: ["storage", "motherboard"], fix: [],
       });
     }
   }
@@ -198,6 +265,20 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
       });
     }
   }
+  // 9b GPU thickness vs case slots
+  if (gpu && pc && gpu.specs.slots) {
+    const w = gpu.specs.slots;
+    const maxSlots = pc.specs.max_gpu_slots ?? null;
+    const exp = pc.specs.expansion_slots ?? null;
+    const limit = maxSlots ?? exp;
+    if (limit !== null && w > limit + 0.05) {
+      add({
+        code: "gpu-slots", severity: "error", title: "Graphics card is too thick for the case",
+        message: `This card is ${w} slots thick, but the case has room for ${limit}-slot cards${maxSlots === null ? ` (${exp} expansion slots)` : ""}. It would block the side panel or won't seat.`,
+        parts: ["gpu", "case"], fix: ["gpu", "case"],
+      });
+    }
+  }
   // 10-12 cooler
   if (cooler) {
     const s = cooler.specs;
@@ -215,6 +296,13 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
           parts: ["cooler", "cpu"], fix: ["cooler"],
         });
       }
+    }
+    if (cpu && s.tdp_rating_w && cpu.specs.tdp_w > s.tdp_rating_w) {
+      add({
+        code: "cooler-tdp", severity: "warning", title: "Cooler may be too weak for this CPU",
+        message: `The cooler is rated for about ${s.tdp_rating_w} W of heat, but the ${partName(cpu)} can put out ${cpu.specs.tdp_w} W. It'll run hot and slow itself down under heavy load.`,
+        parts: ["cooler", "cpu"], fix: ["cooler"],
+      });
     }
     if (pc && s.type === "air") {
       const h = cooler.dimensions.height_mm ?? null;
@@ -241,17 +329,18 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
     }
     if (pc && s.type === "aio") {
       const r = cooler.dimensions.radiator_mm ?? null;
-      const max = pc.specs.max_radiator_mm;
-      if (r === null || max === null) {
+      const fit = radiatorFit(pc.specs, r);
+      if (r === null || fit.max === null) {
         add({
           code: "unknown", severity: "info", title: "Couldn't check radiator fit",
           message: "This case's radiator support isn't on file. Check that it has a mount for a " + (r ?? "?") + " mm radiator.",
           parts: ["cooler", "case"], fix: [],
         });
-      } else if (r > max) {
+      } else if (!fit.mount) {
+        const where = [pc.specs.radiator_top_mm ? `${pc.specs.radiator_top_mm} mm at the top` : "", pc.specs.radiator_front_mm ? `${pc.specs.radiator_front_mm} mm at the front` : ""].filter(Boolean).join(", ");
         add({
           code: "radiator", severity: "error", title: "Radiator won't fit in the case",
-          message: `This is a ${r} mm liquid cooler, but the case's largest radiator mount is ${max} mm${pc.specs.radiator_note ? ` (${pc.specs.radiator_note.replace(/\.$/, "")})` : ""}.`,
+          message: `This is a ${r} mm liquid cooler, but the case's largest radiator mount is ${fit.max} mm${where ? ` (${where})` : pc.specs.radiator_note ? ` (${pc.specs.radiator_note.replace(/\.$/, "")})` : ""}.`,
           parts: ["cooler", "case"], fix: ["cooler", "case"],
         });
       }
@@ -300,6 +389,51 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
       message: "This card uses a 16-pin (12V-2x6) power plug, and this PSU has no native 16-pin cable. An adapter usually comes with the card, but a native cable is tidier and safer.",
       parts: ["psu", "gpu"], fix: ["psu"],
     });
+  }
+  if (psu && gpu && gpu.specs.power_connectors && gpu.specs.power_connectors.pin8 > 0 && psu.specs.pcie8_count != null && psu.specs.pcie8_count < gpu.specs.power_connectors.pin8) {
+    const need = gpu.specs.power_connectors.pin8, have = psu.specs.pcie8_count;
+    add({
+      code: "psu-connector", severity: "error", title: "Not enough GPU power plugs",
+      message: `The card needs ${need} separate 8-pin PCIe power plugs; this PSU has ${have}. Don't use splitters: pick a PSU with at least ${need}.`,
+      parts: ["psu", "gpu"], fix: ["psu"],
+    });
+  }
+  if (psu && pc && pc.specs.psu_form_factors?.length) {
+    const ok = pc.specs.psu_form_factors;
+    const ff = psu.specs.form_factor;
+    if (!ok.includes(ff)) {
+      if (ff !== "ATX" && ok.includes("ATX")) {
+        add({
+          code: "psu-form", severity: "info", title: "Small PSU in a big case",
+          message: `An ${ff} power supply fits an ATX case with an ${ff}-to-ATX bracket (many ${ff} units include one). Check yours does.`,
+          parts: ["psu"], fix: [],
+        });
+      } else {
+        add({
+          code: "psu-form", severity: "error", title: "Power supply doesn't fit the case",
+          message: `This case takes ${ok.join(" or ")} power supplies; an ${ff} unit is too big for its mount.`,
+          parts: ["psu", "case"], fix: ["psu", "case"],
+        });
+      }
+    }
+  }
+  if (rb.fans && pc && pc.specs.fan_mounts != null) {
+    const added = rb.fans.part.specs.pack_count * rb.fans.qty;
+    const rad = cooler?.specs.type === "aio" ? Math.round((cooler.dimensions.radiator_mm ?? 0) / 120) : 0;
+    const mounts = pc.specs.fan_mounts;
+    if (added + rad > mounts) {
+      add({
+        code: "fan-mounts", severity: "error", title: "More fans than the case has spots for",
+        message: `The case has ${mounts} fan positions, and you picked ${added} fans${rad ? ` plus ${rad} on the radiator` : ""}.`,
+        parts: ["fans", "case"], fix: ["fans", "case"],
+      });
+    } else if (pc.specs.fans_included && added + rad + pc.specs.fans_included > mounts) {
+      add({
+        code: "fan-mounts", severity: "info", title: "Some included fans will come out",
+        message: `The case comes with ${pc.specs.fans_included} fans and has ${mounts} positions, so you'll swap out some of the included ones for yours.`,
+        parts: ["fans"], fix: [],
+      });
+    }
   }
   // 16 missing parts
   if (!gpu && cpu) {

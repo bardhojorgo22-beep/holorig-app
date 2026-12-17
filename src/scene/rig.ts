@@ -7,7 +7,7 @@ import * as THREE from "three";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category } from "../logic/types";
 import { PartFactory, PartKind, PartVisual } from "./parts";
-import { computeLooks, PartLook, CASE_SIZE, caseClass } from "./visualSpec";
+import { computeLooks, PartLook, CASE_SIZE, caseClass, boardClass } from "./visualSpec";
 import { boardOffset, partLocalAt, staggerProgress } from "./layout";
 import { globalUniforms } from "./materials";
 import type { Stage } from "./stage";
@@ -104,7 +104,7 @@ export class PcRig {
   private applyLayoutInputs(rb: ResolvedBuild): void {
     const cs = CASE_SIZE[caseClass(rb)];
     this.caseScale = [cs[0] / 20, cs[1] / 20, cs[2] / 9.5];
-    this.board = boardOffset(rb.motherboard?.specs.form_factor ?? "ATX");
+    this.board = boardOffset(boardClass(rb));
   }
 
   private applyVisibility(rb: ResolvedBuild): void {

@@ -5,7 +5,8 @@ export type Category = "cpu" | "cooler" | "motherboard" | "ram" | "gpu" | "stora
 /** Part-list order in the builder. */
 export const CATEGORIES: Category[] = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fans"];
 
-export type FormFactor = "ATX" | "mATX" | "ITX";
+export type FormFactor = "E-ATX" | "ATX" | "mATX" | "ITX";
+export type PsuFormFactor = "ATX" | "SFX" | "SFX-L";
 export type MemoryType = "DDR4" | "DDR5";
 
 export interface CpuSpecs {
@@ -20,15 +21,21 @@ export interface CpuSpecs {
   perf_tier: number | null;
   igpu: boolean;
   box_cooler: boolean | null;
+  /** Intel Maximum Turbo Power (W), when published. */
+  max_turbo_w?: number | null;
+  /** Official max memory speed per type (MT/s), e.g. { DDR5: 5600 }. */
+  mem_max_mts?: Partial<Record<MemoryType, number>> | null;
 }
 export interface CoolerSpecs {
   type: "air" | "aio";
-  style?: "tower" | "dual-tower" | "low-profile";
+  style?: "tower" | "dual-tower" | "low-profile" | "aio";
   sockets: string[] | null;
   fans?: number;
+  fan_count?: number | null;
   fan_size_mm?: number;
   rgb?: boolean | null;
-  tdp_rating_w?: number;
+  /** Cooling capacity the maker publishes (W), if any. */
+  tdp_rating_w?: number | null;
 }
 export interface MotherboardSpecs {
   socket: string;
@@ -39,6 +46,12 @@ export interface MotherboardSpecs {
   ram_max_gb: number | null;
   m2_slots: number;
   pcie_gen?: string;
+  /** Highest memory speed the board lists (MT/s, incl. OC). */
+  ram_max_mts?: number | null;
+  sata_ports?: number | null;
+  /** Plain note on M.2/SATA lane sharing from the spec page or manual. */
+  lane_sharing?: string | null;
+  wifi?: boolean | null;
 }
 export interface RamSpecs {
   memory_type: MemoryType;
@@ -47,6 +60,8 @@ export interface RamSpecs {
   module_gb: number;
   speed_mts?: number;
   cas?: number;
+  rgb?: boolean | null;
+  profile?: "XMP" | "EXPO" | "XMP+EXPO" | null;
 }
 export interface GpuSpecs {
   vram_gb: number;
@@ -58,6 +73,10 @@ export interface GpuSpecs {
   pcie?: string | null;
   perf_tier: number | null;
   family_only?: boolean;
+  /** Slot width (e.g. 2.5). */
+  slots?: number | null;
+  /** Number of fans on the cooler (1-3). */
+  fans?: number | null;
 }
 export interface StorageSpecs {
   interface: "nvme" | "sata";
@@ -70,10 +89,12 @@ export interface StorageSpecs {
 export interface PsuSpecs {
   wattage_w: number;
   efficiency?: string;
-  form_factor: "ATX" | "SFX";
+  form_factor: PsuFormFactor;
   atx_version?: string;
   modular?: string;
   pcie5_16pin: number | null;
+  /** 6+2-pin PCIe connectors. */
+  pcie8_count?: number | null;
 }
 export interface CaseSpecs {
   form_factor: FormFactor;
@@ -84,6 +105,16 @@ export interface CaseSpecs {
   max_cooler_mm: number | null;
   max_radiator_mm: number | null;
   radiator_note?: string | null;
+  radiator_top_mm?: number | null;
+  radiator_front_mm?: number | null;
+  psu_form_factors?: PsuFormFactor[] | null;
+  max_psu_length_mm?: number | null;
+  expansion_slots?: number | null;
+  max_gpu_slots?: number | null;
+  /** Total 120 mm fan positions. */
+  fan_mounts?: number | null;
+  fans_included?: number | null;
+  size_class?: "ITX" | "mATX" | "Mid tower" | "Full tower" | null;
 }
 export interface FanSpecs {
   size_mm: number;
@@ -113,13 +144,18 @@ export interface Part<C extends Category = Category> {
   brand: string;
   model: string;
   specs: SpecsByCategory[C];
-  dimensions: { length_mm?: number | null; height_mm?: number | null; radiator_mm?: number | null; radiator_thickness_mm?: number | null };
+  dimensions: { length_mm?: number | null; height_mm?: number | null; thickness_mm?: number | null; depth_mm?: number | null; radiator_mm?: number | null; radiator_thickness_mm?: number | null };
   price_usd: number | null;
   price_checked: string | null;
   price_source: string | null;
   source_url: string;
   data_source: "techfuelhq" | "holorig";
   notes?: string;
+  price_url?: string | null;
+  sources?: string[];
+  /** Some specs couldn't be confirmed on a maker page. */
+  unverified?: boolean;
+  unverified_fields?: string[];
   connector_source?: string;
   radiator_source?: string;
 }

@@ -15,13 +15,17 @@ export interface PartLook {
   key: string;
 }
 
-/** Case size classes: ATX mid tower, mATX, ITX (Lens case = 20 x 20 x 9.5). */
-export const CASE_SIZE: Record<"ATX" | "mATX" | "ITX", Vec3> = {
+export type CaseClass = "Full" | "ATX" | "mATX" | "ITX";
+export type BoardClass = "ATX" | "mATX" | "ITX";
+
+/** Case size classes: full tower, ATX mid tower, mATX, ITX (Lens case = 20 x 20 x 9.5). */
+export const CASE_SIZE: Record<CaseClass, Vec3> = {
+  Full: [22, 23.5, 10.5],
   ATX: [20, 20, 9.5],
   mATX: [18.5, 17.5, 9.2],
   ITX: [16, 14.5, 8.8],
 };
-export const BOARD_SIZE: Record<"ATX" | "mATX" | "ITX", Vec3> = {
+export const BOARD_SIZE: Record<BoardClass, Vec3> = {
   ATX: [11, 13.5, 0.5],
   mATX: [11, 11.2, 0.5],
   ITX: [8.5, 8.5, 0.5],
@@ -50,13 +54,27 @@ export function caseFanCount(rb: ResolvedBuild): { count: number; rgb: boolean }
   return { count: Math.max(1, Math.min(6, n)), rgb: rb.fans.part.specs.rgb === true };
 }
 
-export function caseClass(rb: ResolvedBuild): "ATX" | "mATX" | "ITX" {
-  return rb.case?.specs.form_factor ?? "ATX";
+export function caseClass(rb: ResolvedBuild): CaseClass {
+  const s = rb.case?.specs;
+  if (!s) return "ATX";
+  switch (s.size_class) {
+    case "Full tower": return "Full";
+    case "Mid tower": return "ATX";
+    case "mATX": return "mATX";
+    case "ITX": return "ITX";
+  }
+  return s.form_factor === "E-ATX" ? "Full" : s.form_factor;
+}
+
+/** Board size class (E-ATX boards draw as ATX). */
+export function boardClass(rb: ResolvedBuild): BoardClass {
+  const f = rb.motherboard?.specs.form_factor ?? "ATX";
+  return f === "E-ATX" ? "ATX" : f;
 }
 
 export function computeLooks(rb: ResolvedBuild): Record<PartKind, PartLook> {
   const cc = caseClass(rb);
-  const bc = rb.motherboard?.specs.form_factor ?? "ATX";
+  const bc = boardClass(rb);
   const gl = gpuVisualLength(rb.gpu?.dimensions.length_mm);
   const fans = caseFanCount(rb);
   const sticks = ramSticks(rb);
@@ -66,7 +84,7 @@ export function computeLooks(rb: ResolvedBuild): Record<PartKind, PartLook> {
   const lowProfile = air && (rb.cooler?.dimensions.height_mm ?? 155) < 80;
   const radFans = cs?.type === "aio" ? Math.max(1, Math.round((rb.cooler?.dimensions.radiator_mm ?? 240) / 120)) : 0;
   const drives = rb.storage.length ? rb.storage.map((s) => s.specs.form_factor) : (["m2"] as ("m2" | "2.5")[]);
-  const psuSfx = rb.psu?.specs.form_factor === "SFX";
+  const psuSfx = rb.psu?.specs.form_factor === "SFX" || rb.psu?.specs.form_factor === "SFX-L";
   const coolerRgb = cs?.rgb === true;
   return {
     PCCase: { size: CASE_SIZE[cc], opts: { fanCount: fans.count, fanRgb: fans.rgb }, key: `${cc}|${fans.count}|${fans.rgb}` },

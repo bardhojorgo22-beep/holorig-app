@@ -2,7 +2,7 @@
 import { Catalog } from "../src/logic/catalog";
 import type { Build, Category, Part } from "../src/logic/types";
 
-function part<C extends Category>(category: C, id: string, specs: Part<C>["specs"], extra: Partial<Part<C>> = {}): Part<C> {
+export function part<C extends Category>(category: C, id: string, specs: Part<C>["specs"], extra: Partial<Part<C>> = {}): Part<C> {
   return {
     id, category, brand: "Test", model: id, specs, dimensions: {}, price_usd: 100, price_checked: "2026-12-10",
     price_source: "test", source_url: "https://example.com/" + id, data_source: "holorig", ...extra,
