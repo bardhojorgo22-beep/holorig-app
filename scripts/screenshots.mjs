@@ -85,6 +85,23 @@ console.log("screenshots:");
   await ctx.close();
 }
 {
+  const { page, ctx } = await open("/builder/#preset=1440p");
+  await page.click("text=Build for me");
+  await page.waitForSelector(".wiz-use");
+  await page.click('.wiz-use[data-use="gaming-1440"]');
+  await page.click(".dialog .go");
+  await page.waitForSelector(".wiz-result, .wiz-out .issue", { timeout: 60_000 });
+  await page.waitForTimeout(400);
+  await shot(page, "7-wizard");
+  await page.keyboard.press("Escape");
+  await page.click("#compare");
+  await page.waitForSelector(".cmp");
+  await page.selectOption(".dialog select.b", "p:budget");
+  await page.waitForTimeout(300);
+  await shot(page, "8-compare");
+  await ctx.close();
+}
+{
   const { page, ctx } = await open("/builder/#preset=1080p", { width: 390, height: 844 }, { mobile: true, dpr: 2 });
   await shot(page, "5-mobile-builder");
   await ctx.close();

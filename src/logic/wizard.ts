@@ -94,6 +94,15 @@ function fill(b: Build, cat: Catalog, c: Category, cands: Part[]): Build | null 
   return null;
 }
 
+/** When nothing fits: the smallest of a few higher budgets that works, or null. */
+export function suggestBudget(budgetUsd: number, use: UseCase, cat: Catalog): number | null {
+  for (const step of [250, 500, 1000, 1500]) {
+    const b = Math.ceil((budgetUsd + step) / 50) * 50;
+    if (buildForMe(b, use, cat)) return b;
+  }
+  return null;
+}
+
 export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): WizardResult | null {
   const strict = search(budgetUsd, use, cat, PROFILES[use]);
   if (strict || !PROFILES[use].needGpu) return strict;
@@ -106,7 +115,16 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, wa
   const cpus = (cat.list("cpu") as Part<"cpu">[]).filter((p) => p.price_usd !== null && !p.unverified);
   const gpus = (cat.list("gpu") as Part<"gpu">[]).filter((p) => p.price_usd !== null && !p.specs.family_only && p.dimensions.length_mm != null);
 
-  const cpuScore = (p: Part<"cpu">) => (p.specs.perf_tier ?? 0) * 10 + prof.cores * (p.specs.cores ?? 0) * 0.5 + (use === "office" && p.specs.igpu ? 5 : 0);
+  const gamingOnly = use.startsWith("gaming");
+  const cpuScore = (p: Part<"cpu">) => {
+    const s = p.specs;
+    // office: the cheapest CPU with graphics and at least 6 cores is the right pick, not the fastest
+    if (use === "office") return (s.cores ?? 0) >= 6 ? 1000 - cost(p) : -cost(p);
+    let score = (s.perf_tier ?? 0) * 10 + prof.cores * (s.cores ?? 0) * 0.5;
+    // games use ~8 cores; 3D V-Cache helps games a lot; more cores is money better spent on the GPU
+    if (gamingOnly) score += (/X3D/.test(p.model) ? 6 : 0) - Math.max(0, (s.cores ?? 8) - 8) * 0.6;
+    return score;
+  };
   const gpuScore = (p: Part<"gpu">) => (p.specs.perf_tier ?? 0) * 10 + Math.min(p.specs.vram_gb, 24) * 0.2;
 
   const gpuCands: (Part<"gpu"> | null)[] = prof.needGpu

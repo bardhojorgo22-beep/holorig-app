@@ -138,3 +138,27 @@ describe("short share codes", () => {
     expect(decodeShort("9.abc", cat)).toBeNull();
   });
 });
+
+describe("compare + rename", () => {
+  it("compares two presets row by row", async () => {
+    const { compareBuilds } = await import("../src/logic/compare");
+    const rows = compareBuilds(PRESETS[0].build, PRESETS[3].build, cat);
+    expect(rows.map((r) => r.label)).toEqual(["Total", "Compatibility", "Estimated draw", "CPU", "Graphics", "Memory", "Storage", "Power supply", "Case", "Cooling"]);
+    expect(rows.find((r) => r.label === "Graphics")!.better).toBe("b");
+    expect(rows.find((r) => r.label === "Estimated draw")!.better).toBe("a");
+  });
+  it("calls identical builds a tie", async () => {
+    const { compareBuilds } = await import("../src/logic/compare");
+    expect(compareBuilds(PRESETS[1].build, PRESETS[1].build, cat).every((r) => r.better === null)).toBe(true);
+  });
+  it("renames a saved build", async () => {
+    const { saveBuild, renameSaved, listSaved } = await import("../src/logic/saved");
+    const m = new Map<string, string>();
+    const kv = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };
+    const s = saveBuild("Old", PRESETS[0].build, kv)!;
+    expect(renameSaved(s.id, "  New name  ", kv)).toBe(true);
+    expect(listSaved(kv)[0].name).toBe("New name");
+    expect(renameSaved(s.id, "   ", kv)).toBe(false);
+    expect(renameSaved("nope", "x", kv)).toBe(false);
+  });
+});

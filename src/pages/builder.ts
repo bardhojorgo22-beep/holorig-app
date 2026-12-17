@@ -10,11 +10,12 @@ import { CATEGORIES, Category, Build, Part, copyBuild, emptyBuild, MAX_STORAGE, 
 import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
 import { defaultPriceProvider as prices, formatDate, formatMoney, priceBuild } from "../logic/prices";
-import { listSaved, saveBuild, deleteSaved, rememberLast, lastBuild } from "../logic/saved";
+import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
 import { CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
-import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted } from "../ui/dom";
+import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog } from "../ui/dom";
+import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import type { View3D } from "../scene/view3d";
 
 const cat = catalog();
@@ -269,6 +270,9 @@ function renderTotal(): void {
 function renderPresets(): void {
   const box = $("#presets");
   box.innerHTML = "";
+  const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
+  wiz.addEventListener("click", () => openWizard(toolCtx));
+  box.appendChild(wiz);
   for (const p of PRESETS) {
     const b = el("button", "btn small", esc(p.label));
     b.title = p.blurb;
@@ -456,22 +460,6 @@ function openPicker(c: Category, slot?: number): void {
 }
 
 // ------------------------------------------------------------------ dialogs: export, save, my builds
-function dialog(html: string): HTMLElement {
-  closeDialog();
-  const scrim = el("div", "scrim");
-  scrim.addEventListener("click", closeDialog);
-  const d = el("div", "dialog glass", html);
-  d.setAttribute("role", "dialog");
-  d.setAttribute("aria-modal", "true");
-  document.body.append(scrim, d);
-  d.querySelectorAll(".close").forEach((b) => b.addEventListener("click", closeDialog));
-  return d;
-}
-function closeDialog(): void {
-  document.querySelector(".dialog")?.remove();
-  if (!document.querySelector(".picker")) document.querySelector(".scrim")?.remove();
-}
-
 async function copy(text: string, msg: string): Promise<void> {
   try {
     await navigator.clipboard.writeText(text);
@@ -513,9 +501,10 @@ function saveDialog(): void {
 
 function myBuildsDialog(): void {
   const saved = listSaved();
-  const d = dialog(`<h2>My builds</h2><p>Builds you saved in this browser.</p>
-    ${saved.length ? `<ul class="saved">${saved.map((s) => `<li data-id="${esc(s.id)}"><div class="n"><b>${esc(s.name)}</b><div class="d">${new Date(s.savedAt).toLocaleString()}</div></div><button class="btn small open">Open</button><button class="btn small ghost del" aria-label="Delete ${esc(s.name)}">${icon("close")}</button></li>`).join("")}</ul>` : `<p class="empty-state">No saved builds yet. Use Save to keep one.</p>`}
-    <div class="row-btns"><button class="btn close">Close</button></div>`);
+  const d = dialog(`<h2>My builds</h2><p>Builds you saved in this browser. Nothing is sent anywhere.</p>
+    ${saved.length ? `<ul class="saved">${saved.map((s) => `<li data-id="${esc(s.id)}"><div class="n"><b class="nm">${esc(s.name)}</b><div class="d">${new Date(s.savedAt).toLocaleString()}</div></div><button class="btn small open">Open</button><button class="btn small ghost ren">Rename</button><button class="btn small ghost del" aria-label="Delete ${esc(s.name)}">${icon("close")}</button></li>`).join("")}</ul>` : `<p class="empty-state">No saved builds yet. Use Save to keep one.</p>`}
+    <div class="row-btns"><button class="btn close">Close</button>${saved.length ? `<button class="btn cmp">Compare…</button>` : ""}</div>`);
+  d.querySelector(".cmp")?.addEventListener("click", () => openCompare(toolCtx));
   d.querySelectorAll<HTMLElement>("li").forEach((li) => {
     const s = saved.find((x) => x.id === li.dataset.id)!;
     li.querySelector(".open")!.addEventListener("click", () => {
@@ -523,12 +512,28 @@ function myBuildsDialog(): void {
       setBuild(buildFromHash("#b=" + encodeBuild(s.build), cat) ?? emptyBuild(), CATEGORIES.slice());
       toast(`Opened “${s.name}”`);
     });
+    li.querySelector(".ren")!.addEventListener("click", () => {
+      const n = li.querySelector<HTMLElement>(".n")!;
+      n.innerHTML = `<input type="text" maxlength="60" value="${esc(s.name)}" aria-label="New name for ${esc(s.name)}">`;
+      const inp = n.querySelector("input")!;
+      inp.focus();
+      inp.select();
+      const done = (save: boolean) => { if (save) renameSaved(s.id, inp.value); myBuildsDialog(); };
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") { e.stopPropagation(); done(false); } });
+      inp.addEventListener("blur", () => done(true));
+    });
     li.querySelector(".del")!.addEventListener("click", () => {
       deleteSaved(s.id);
       myBuildsDialog();
     });
   });
 }
+
+const toolCtx: ToolCtx = {
+  cat,
+  current: () => build,
+  apply: (b, label) => { setBuild(b, CATEGORIES.slice()); toast(label); },
+};
 
 // ------------------------------------------------------------------ explode labels
 const labelEls = new Map<Category, HTMLElement>();
@@ -592,6 +597,8 @@ function bindChrome(): void {
   $("#export").addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
+  $("#compare").addEventListener("click", () => openCompare(toolCtx));
+  if (/wizard/.test(location.hash)) setTimeout(() => openWizard(toolCtx), 50);
   $("#status-pill").addEventListener("click", () => $("#issues").scrollIntoView({ behavior: "smooth", block: "start" }));
   const ex = $<HTMLButtonElement>("#explode");
   ex.addEventListener("click", () => {

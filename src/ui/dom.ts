@@ -121,3 +121,39 @@ export function installMenu(): void {
     b.setAttribute("aria-expanded", String(!!open));
   });
 }
+
+// ------------------------------------------------------------------ dialogs
+export function closeDialog(): void {
+  document.querySelector(".dialog")?.remove();
+  if (!document.querySelector(".picker")) document.querySelector(".scrim")?.remove();
+  dialogReturn?.focus();
+  dialogReturn = null;
+}
+let dialogReturn: HTMLElement | null = null;
+
+/** A modal dialog: closes on Escape (handled by the page), the scrim, or any .close button. Focus moves in and back. */
+export function dialog(html: string, cls = ""): HTMLElement {
+  const ret = (document.activeElement as HTMLElement | null) ?? null;
+  closeDialog();
+  dialogReturn = ret;
+  const scrim = el("div", "scrim");
+  scrim.addEventListener("click", closeDialog);
+  const d = el("div", `dialog glass ${cls}`.trim(), html);
+  d.setAttribute("role", "dialog");
+  d.setAttribute("aria-modal", "true");
+  const h = d.querySelector("h2");
+  if (h) { h.id ||= `dlg-${Math.random().toString(36).slice(2, 7)}`; d.setAttribute("aria-labelledby", h.id); }
+  document.body.append(scrim, d);
+  d.querySelectorAll(".close").forEach((b) => b.addEventListener("click", closeDialog));
+  // keep Tab inside the dialog
+  d.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const f = [...d.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")].filter((x) => !x.hasAttribute("disabled"));
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  setTimeout(() => (d.querySelector<HTMLElement>("[autofocus], input, select, textarea, .primary, button") ?? d).focus(), 30);
+  return d;
+}

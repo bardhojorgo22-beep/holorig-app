@@ -69,3 +69,15 @@ export function lastBuild(kv: KV | null = store()): Build | null {
     return null;
   }
 }
+
+export function renameSaved(id: string, name: string, kv: KV | null = store()): boolean {
+  if (!kv) return false;
+  const clean = name.trim().slice(0, 60);
+  if (!clean) return false;
+  const all = listSaved(kv);
+  const s = all.find((x) => x.id === id);
+  if (!s) return false;
+  s.name = clean;
+  kv.setItem(KEY, JSON.stringify(all));
+  return true;
+}

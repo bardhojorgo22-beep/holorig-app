@@ -111,3 +111,58 @@ export function formatDate(iso: string): string {
 }
 
 export const defaultPriceProvider: PriceProvider = new StaticPriceProvider();
+
+// ------------------------------------------------------------------ live prices (future hook, off in v1)
+/**
+ * A source of live prices (e.g. eBay Browse API, Amazon PA-API) that runs server-side in a Cloudflare Pages
+ * Function, so API keys never reach the browser. v1 ships only a mock function (functions/api/prices.js) and
+ * keeps LIVE_PRICES off: the site shows dated reference prices and never pretends they're live.
+ */
+export interface LivePriceSource {
+  readonly id: string;
+  fetchQuotes(partIds: string[], currency: Currency): Promise<Record<string, PriceQuote | null>>;
+}
+
+export const LIVE_PRICES = false;
+
+/** Calls the site's own /api/prices endpoint. */
+export class PagesFunctionPriceSource implements LivePriceSource {
+  readonly id = "pages-function";
+  constructor(private endpoint = "/api/prices", private fetcher: typeof fetch = (...a) => fetch(...a)) {}
+  async fetchQuotes(partIds: string[], currency: Currency): Promise<Record<string, PriceQuote | null>> {
+    if (!partIds.length) return {};
+    const url = `${this.endpoint}?currency=${currency}&ids=${partIds.map(encodeURIComponent).join(",")}`;
+    const res = await this.fetcher(url, { headers: { accept: "application/json" } });
+    if (!res.ok) throw new Error(`price API ${res.status}`);
+    const body = (await res.json()) as { quotes?: Record<string, PriceQuote | null> };
+    const out: Record<string, PriceQuote | null> = {};
+    for (const id of partIds) {
+      const qv = body.quotes?.[id] ?? null;
+      // only accept well-formed quotes; anything else counts as "no price"
+      out[id] = qv && typeof qv.amount === "number" && qv.amount > 0 && typeof qv.checked === "string" ? { ...qv, currency } : null;
+    }
+    return out;
+  }
+}
+
+/**
+ * Layers live quotes over a base provider. A live quote is used only when it's marked live and fresher than
+ * the reference price; otherwise the dated reference price stays.
+ */
+export class LayeredPriceProvider implements PriceProvider {
+  readonly id = "layered";
+  private live = new Map<string, PriceQuote>();
+  constructor(private base: PriceProvider) {}
+  setLive(quotes: Record<string, PriceQuote | null>): void {
+    for (const [id, qv] of Object.entries(quotes)) if (qv?.live) this.live.set(id, qv); else this.live.delete(id);
+  }
+  quote(part: Part, currency: Currency): PriceQuote | null {
+    const ref = this.base.quote(part, currency);
+    const lv = this.live.get(part.id);
+    if (lv && lv.currency === currency && (!ref || lv.checked >= ref.checked)) return lv;
+    return ref;
+  }
+  links(part: Part): StoreLink[] {
+    return this.base.links(part);
+  }
+}
