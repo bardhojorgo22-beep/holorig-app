@@ -103,6 +103,14 @@ describe("GPU thickness", () => {
   it("passes a 2-slot card in a 2-slot case", () => {
     expect(codes(B({ gpu: "gpu-slim", case: "case-2slot", motherboard: "mb-am5-itx" }))).not.toContain("gpu-slots:error");
   });
+  it("checks a thickness limit given in mm", () => {
+    const thinCase = part("case", "case-mm", { form_factor: "ITX", supports_form_factors: ["ITX"], max_gpu_length_mm: 335, max_cooler_mm: 70, max_radiator_mm: null, max_gpu_thickness_mm: 57 });
+    const c2 = new Catalog([...(Object.values(P) as Part[]), ...(Object.values(X) as Part[]), thinCase as Part]);
+    const thick = checkBuild(resolve(B({ gpu: "gpu-thick", case: "case-mm", motherboard: "mb-am5-itx" }), c2)).find((i) => i.code === "gpu-slots");
+    expect(thick?.message).toContain("57 mm");
+    const slim = checkBuild(resolve(B({ gpu: "gpu-slim", case: "case-mm", motherboard: "mb-am5-itx" }), c2)).find((i) => i.code === "gpu-slots");
+    expect(slim).toBeUndefined();
+  });
   it("skips when the card's thickness is unknown", () => {
     expect(codes(B({ case: "case-2slot", motherboard: "mb-am5-itx" }))).not.toContain("gpu-slots:error");
   });
@@ -140,6 +148,13 @@ describe("radiator positions", () => {
   it("uses the single max figure when positions aren't on file", () => {
     expect(radiatorFit(P.caseAtx.specs, 360).mount).toBe("any");
     expect(radiatorFit(P.caseAtx.specs, 420).mount).toBe(null);
+  });
+  it("uses a side or bottom mount when that's where the case takes radiators", () => {
+    const o11 = { ...P.caseAtx.specs, radiator_top_mm: 360, radiator_front_mm: 0, radiator_side_mm: 360, radiator_bottom_mm: 360 };
+    expect(radiatorFit(o11, 360).mount).toBe("top");
+    const sff = { ...P.caseItx.specs, radiator_top_mm: 0, radiator_front_mm: 0, radiator_side_mm: 280, radiator_bottom_mm: 240 };
+    expect(radiatorFit(sff, 280).mount).toBe("side");
+    expect(radiatorFit(sff, 360).mount).toBe(null);
   });
   it("says it couldn't check when nothing is on file", () => {
     expect(radiatorFit(P.caseRestricted.specs, 240)).toEqual({ max: null, mount: null });

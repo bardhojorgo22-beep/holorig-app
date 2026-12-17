@@ -39,7 +39,7 @@ export class View3D {
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_1k.hdr` });
+    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_512.hdr` });
     this.rig = new PcRig(this.stage);
     if (opts.showFps) {
       this.fpsEl = document.createElement("div");

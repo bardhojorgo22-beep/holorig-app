@@ -45,6 +45,7 @@ export function specLines(p: Part): SpecLine[] {
         { label: "Boost clock", value: s.boost_ghz ? `${s.boost_ghz} GHz` : "Not on file", term: "boost" },
         { label: "Power (TDP)", value: `${s.tdp_w} W`, term: "tdp" },
         { label: "Memory", value: s.memory_types.join(" or "), term: "memory_type" },
+        ...(s.mem_max_mts ? [{ label: "Official RAM speed", value: Object.entries(s.mem_max_mts).map(([t, v]) => `${t}-${v}`).join(", "), term: "speed" }] : []),
         { label: "Built-in graphics", value: yes(s.igpu), term: "igpu" },
         { label: "Cooler in the box", value: yes(s.box_cooler) },
         { label: "Chipsets", value: s.supported_chipsets.join(", "), term: "chipset" },
@@ -57,7 +58,8 @@ export function specLines(p: Part): SpecLine[] {
           ? { label: "Radiator", value: p.dimensions.radiator_mm ? `${p.dimensions.radiator_mm} mm` : "Not on file", term: "radiator" }
           : { label: "Height", value: mm(p.dimensions.height_mm), term: "height" },
         { label: "Sockets", value: s.sockets ? s.sockets.join(", ") : "Not on file", term: "socket" },
-        { label: "Fan size", value: s.fan_size_mm ? `${s.fan_size_mm} mm` : "Not on file" },
+        { label: "Fans", value: s.fan_size_mm ? `${s.fan_count ?? s.fans ?? 1} x ${s.fan_size_mm} mm` : "Not on file" },
+        { label: "Rated for", value: s.tdp_rating_w ? `${s.tdp_rating_w} W` : "Not published", term: "cooler_tdp" },
         { label: "RGB", value: yes(s.rgb), term: "rgb" },
       ];
     case "motherboard":
@@ -68,8 +70,12 @@ export function specLines(p: Part): SpecLine[] {
         { label: "Memory", value: s.memory_type, term: "memory_type" },
         { label: "RAM slots", value: String(s.ram_slots), term: "ram_slots" },
         { label: "Max RAM", value: s.ram_max_gb ? `${s.ram_max_gb} GB` : "Not on file" },
+        { label: "Max RAM speed", value: s.ram_max_mts ? `${s.ram_max_mts} MT/s` : "Not on file", term: "speed" },
         { label: "M.2 slots", value: String(s.m2_slots), term: "m2_slots" },
+        { label: "SATA ports", value: s.sata_ports ?? "Not on file", term: "sata" },
         { label: "PCIe", value: s.pcie_gen ?? "Not on file", term: "pcie" },
+        { label: "Wi-Fi", value: yes(s.wifi) },
+        ...(s.lane_sharing ? [{ label: "Lane sharing", value: s.lane_sharing, term: "lanes" }] : []),
       ];
     case "ram":
       return [
@@ -78,6 +84,9 @@ export function specLines(p: Part): SpecLine[] {
         { label: "Sticks", value: `${s.modules} x ${s.module_gb} GB`, term: "sticks" },
         { label: "Speed", value: s.speed_mts ? `${s.speed_mts} MT/s` : "Not on file", term: "speed" },
         { label: "Latency", value: s.cas ? `CL${s.cas}` : "Not on file", term: "cas" },
+        { label: "Profile", value: s.profile ?? "Not on file", term: "profile" },
+        { label: "Height", value: mm(p.dimensions.height_mm) },
+        { label: "RGB", value: yes(s.rgb), term: "rgb" },
       ];
     case "gpu": {
       const pc = s.power_connectors;
@@ -87,6 +96,8 @@ export function specLines(p: Part): SpecLine[] {
         { label: "Min. PSU", value: s.psu_min_w ? `${s.psu_min_w} W (${s.psu_min_vendor ?? "GPU maker"})` : "Not on file", term: "psu_min" },
         ...(s.board_psu_w ? [{ label: "Card maker's PSU", value: `${s.board_psu_w} W` }] : []),
         { label: "Length", value: mm(p.dimensions.length_mm), term: "length" },
+        { label: "Thickness", value: s.slots ? `${s.slots} slots` : "Not on file", term: "slots" },
+        { label: "Fans", value: s.fans ? String(s.fans) : "Not on file" },
         { label: "Power plugs", value: pc ? [pc.pin16 ? `${pc.pin16} x 16-pin` : "", pc.pin8 ? `${pc.pin8} x 8-pin` : ""].filter(Boolean).join(" + ") : "Not on file", term: "connectors" },
         { label: "PCIe", value: s.pcie ?? "Not on file", term: "pcie" },
         { label: "Performance class", value: TIER[s.perf_tier] || "Not on file", term: "tier" },
@@ -104,9 +115,10 @@ export function specLines(p: Part): SpecLine[] {
       return [
         { label: "Wattage", value: `${s.wattage_w} W`, term: "wattage" },
         { label: "Efficiency", value: s.efficiency ?? "Not on file", term: "efficiency" },
-        { label: "Size", value: s.form_factor === "SFX" ? "SFX (small)" : "ATX", term: "form_factor" },
+        { label: "Size", value: s.form_factor === "ATX" ? "ATX" : `${s.form_factor} (small)`, term: "psu_form" },
         { label: "Cables", value: s.modular ?? "Not on file", term: "modular" },
         { label: "16-pin GPU cables", value: s.pcie5_16pin === null ? "Not on file" : String(s.pcie5_16pin), term: "pin16" },
+        { label: "8-pin PCIe plugs", value: s.pcie8_count ?? "Not on file", term: "pin8" },
       ];
     case "case":
       return [
@@ -114,7 +126,12 @@ export function specLines(p: Part): SpecLine[] {
         { label: "Boards", value: s.supports_form_factors.join(", "), term: "form_factor" },
         { label: "Max GPU length", value: mm(s.max_gpu_length_mm) + (s.gpu_length_restricted_mm ? ` (${s.gpu_length_restricted_mm} mm ${s.gpu_restricted_layout ?? ""})` : ""), term: "max_gpu" },
         { label: "Max cooler height", value: mm(s.max_cooler_mm), term: "max_cooler" },
-        { label: "Largest radiator", value: s.max_radiator_mm ? `${s.max_radiator_mm} mm${s.radiator_note ? ` (${s.radiator_note.replace(/\.$/, "")})` : ""}` : "Not on file", term: "radiator" },
+        s.radiator_top_mm != null || s.radiator_front_mm != null
+          ? { label: "Radiators", value: [`top ${s.radiator_top_mm ? `${s.radiator_top_mm} mm` : s.radiator_top_mm === 0 ? "none" : "?"}`, `front ${s.radiator_front_mm ? `${s.radiator_front_mm} mm` : s.radiator_front_mm === 0 ? "none" : "?"}`].join(", "), term: "radiator" }
+          : { label: "Largest radiator", value: s.max_radiator_mm ? `${s.max_radiator_mm} mm${s.radiator_note ? ` (${s.radiator_note.replace(/\.$/, "")})` : ""}` : "Not on file", term: "radiator" },
+        { label: "Power supply", value: s.psu_form_factors?.length ? s.psu_form_factors.join(" / ") : "Not on file", term: "psu_form" },
+        { label: "GPU thickness", value: s.max_gpu_slots ? `up to ${s.max_gpu_slots} slots` : s.expansion_slots ? `${s.expansion_slots} expansion slots` : "Not on file", term: "slots" },
+        { label: "Fan positions", value: s.fan_mounts ? `${s.fan_mounts}${s.fans_included ? ` (${s.fans_included} fans included)` : ""}` : "Not on file", term: "fan_mounts" },
       ];
     case "fans":
       return [
@@ -140,9 +157,9 @@ export function specChips(p: Part): { text: string; term?: string }[] {
     ];
     case "motherboard": return [{ text: s.socket, term: "socket" }, { text: s.form_factor, term: "form_factor" }, { text: s.memory_type, term: "memory_type" }, { text: `${s.m2_slots}x M.2`, term: "m2_slots" }];
     case "ram": return [{ text: s.memory_type, term: "memory_type" }, { text: `${s.modules}x${s.module_gb} GB`, term: "sticks" }, ...(s.speed_mts ? [{ text: `${s.speed_mts} MT/s`, term: "speed" }] : [])];
-    case "gpu": return [{ text: `${s.vram_gb} GB`, term: "vram" }, { text: `${s.board_power_w} W`, term: "board_power" }, { text: p.dimensions.length_mm ? `${p.dimensions.length_mm} mm` : "length ?", term: "length" }];
+    case "gpu": return [{ text: `${s.vram_gb} GB`, term: "vram" }, { text: `${s.board_power_w} W`, term: "board_power" }, { text: p.dimensions.length_mm ? `${p.dimensions.length_mm} mm` : "length ?", term: "length" }, ...(s.slots ? [{ text: `${s.slots}-slot`, term: "slots" }] : [])];
     case "storage": return [{ text: gb(s.capacity_gb), term: "capacity" }, { text: s.interface === "nvme" ? `NVMe Gen${s.gen ?? "?"}` : 'SATA 2.5"', term: "interface" }];
-    case "psu": return [{ text: `${s.wattage_w} W`, term: "wattage" }, { text: (s.efficiency ?? "").replace("80+ ", ""), term: "efficiency" }, ...(s.form_factor === "SFX" ? [{ text: "SFX", term: "form_factor" }] : [])];
+    case "psu": return [{ text: `${s.wattage_w} W`, term: "wattage" }, { text: (s.efficiency ?? "").replace("80+ ", ""), term: "efficiency" }, ...(s.form_factor !== "ATX" ? [{ text: s.form_factor, term: "psu_form" }] : [])];
     case "case": return [{ text: s.form_factor, term: "form_factor" }, { text: `GPU ≤ ${s.max_gpu_length_mm ?? "?"} mm`, term: "max_gpu" }, { text: `Cooler ≤ ${s.max_cooler_mm ?? "?"} mm`, term: "max_cooler" }];
     case "fans": return [{ text: `${s.pack_count}x ${s.size_mm} mm` }, ...(s.airflow_cfm ? [{ text: `${s.airflow_cfm} CFM`, term: "airflow" }] : []), ...(s.rgb ? [{ text: "RGB", term: "rgb" }] : [])];
   }

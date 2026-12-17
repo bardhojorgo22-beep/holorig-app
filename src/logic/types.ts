@@ -107,6 +107,11 @@ export interface CaseSpecs {
   radiator_note?: string | null;
   radiator_top_mm?: number | null;
   radiator_front_mm?: number | null;
+  /** Some cases mount the main radiator at the side or bottom (O11-style, small cases). */
+  radiator_side_mm?: number | null;
+  radiator_bottom_mm?: number | null;
+  /** GPU thickness limit in mm, for cases that state it that way (SFF). */
+  max_gpu_thickness_mm?: number | null;
   psu_form_factors?: PsuFormFactor[] | null;
   max_psu_length_mm?: number | null;
   expansion_slots?: number | null;

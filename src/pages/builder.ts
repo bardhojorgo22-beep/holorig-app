@@ -86,7 +86,7 @@ function severityFor(c: Category): "error" | "warning" | null {
 
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
-  if (!q) return `<span class="price none">No price on file</span>`;
+  if (!q) return `<span class="price none">Check price</span>`;
   return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">checked ${formatDate(q.checked)}</span>`;
 }
 
@@ -311,11 +311,12 @@ function renderCard(c: Category): void {
     <button class="btn small ghost close" aria-label="Close">${icon("close")}</button>
     <span class="kicker">${icon(c)}${esc(info.title)}</span>
     <h3>${esc(partName(p))}</h3>
+    ${p.unverified ? `<div class="note">${icon("info")} Some specs for this part couldn't be confirmed on the maker's page${p.unverified_fields?.length ? ` (${esc(p.unverified_fields.join(", "))})` : ""}. Double-check before buying.</div>` : ""}
     <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
     <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr><th>${term(s.label, s.term)}</th><td>${esc(s.value)}</td></tr>`).join("")}</tbody></table>
     ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-    <div class="price-row"><span class="price">${q ? formatMoney(q.amount * qty) : "No price on file"}</span>
-      <span class="checked">${q ? `Reference price, checked ${formatDate(q.checked)}<br>${esc(q.source)}` : "We don't have a dated price for this part yet."}</span></div>
+    <div class="price-row"><span class="price">${q ? formatMoney(q.amount * qty) : "Check price"}</span>
+      <span class="checked">${q ? `Reference price, checked ${formatDate(q.checked)}<br>${p.price_url ? `<a href="${esc(p.price_url)}" target="_blank" rel="noopener nofollow">${esc(q.source)}</a>` : esc(q.source)}` : "No dated price on file. Use the store links below."}</span></div>
     <div class="src">Check current price:</div>
     <div class="stores">${prices.links(p).map((l) => `<a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.store)} ${icon("external")}</a>`).join("")}</div>
     <div class="src">Specs from <a href="${esc(p.source_url)}" target="_blank" rel="noopener nofollow">the maker's page</a>${p.data_source === "techfuelhq" ? ' via the <a href="/credits/#data">TechFuelHQ dataset</a>' : ""}.</div>
@@ -412,7 +413,7 @@ function openPicker(c: Category, slot?: number): void {
       const badge = chk.sev === "error" ? `<span class="chip err">Doesn't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
         <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}">${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${p.price_usd !== null ? `<div class="price">${formatMoney(p.price_usd)}</div><div class="date">checked ${formatDate(p.price_checked!)}</div>` : `<div class="price none">No price on file</div>`}
+        <div class="r">${p.price_usd !== null ? `<div class="price">${formatMoney(p.price_usd)}</div><div class="date">checked ${formatDate(p.price_checked!)}</div>` : `<div class="price none">Check price</div>`}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);

@@ -1,0 +1,832 @@
+{
+  "updates": {
+    "mb-b650-tomahawk": {
+      "specs": {
+        "ram_max_mts": 7600,
+        "sata_ports": 6,
+        "lane_sharing": "M2_3 shares bandwidth with the PCI_E2 slot: with devices in both, each runs at x2.",
+        "wifi": true
+      },
+      "sources": [
+        "https://download.msi.com/archive/mnu_exe/mb/MAGB650TOMAHAWKWIFI.pdf"
+      ]
+    },
+    "mb-x870e-hero": {
+      "specs": {
+        "ram_max_mts": 8200,
+        "sata_ports": 4,
+        "lane_sharing": "Using M.2_2 or M.2_3 drops PCIEX16_1 to x8 and disables or slows PCIEX16_2 (x4 with only M.2_3, off with M.2_2).",
+        "wifi": true
+      },
+      "sources": [
+        "https://rog.asus.com/us/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/"
+      ]
+    },
+    "mb-z890-tomahawk": {
+      "specs": {
+        "ram_max_mts": null,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://download.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf"
+      ]
+    },
+    "mb-z790-tomahawk": {
+      "specs": {
+        "ram_max_mts": 7200,
+        "sata_ports": 7,
+        "lane_sharing": "SATA_1 is unavailable when an M.2 SSD is installed in the M2_3 slot.",
+        "wifi": true
+      },
+      "sources": [
+        "https://download.msi.com/archive/mnu_exe/mb/MAGZ790TOMAHAWKWIFI.pdf"
+      ]
+    },
+    "mb-asrock-a620am-x": {
+      "specs": {
+        "ram_max_mts": 8000,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": false
+      },
+      "sources": [
+        "https://download.asrock.com/Manual/A620AM-X.pdf"
+      ]
+    },
+    "mb-asrock-b860-pro-rs": {
+      "specs": {
+        "ram_max_mts": 8666,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": false
+      },
+      "sources": [
+        "https://download.asrock.com/Manual/B860%20Pro%20RS.pdf"
+      ]
+    },
+    "mb-asrock-b860m-x-gen5-wifi": {
+      "specs": {
+        "ram_max_mts": 9066,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://download.asrock.com/Manual/B860M-X%20Gen5%20WiFi.pdf"
+      ]
+    },
+    "mb-asrock-b860i-wifi": {
+      "specs": {
+        "ram_max_mts": 8933,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://download.asrock.com/Manual/B860I%20WiFi.pdf"
+      ]
+    },
+    "mb-asus-rog-strix-b860-i-gaming-wifi": {
+      "specs": {
+        "ram_max_mts": 9066,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/"
+      ]
+    },
+    "mb-asus-prime-b860-plus-wifi-csm": {
+      "specs": {
+        "ram_max_mts": 8666,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860-plus-wifi-csm/techspec/"
+      ]
+    },
+    "mb-asus-prime-z890-p-wifi": {
+      "specs": {
+        "ram_max_mts": 8666,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/"
+      ]
+    },
+    "mb-asus-tuf-gaming-x870-plus-wifi": {
+      "specs": {
+        "ram_max_mts": 8000,
+        "sata_ports": 2,
+        "lane_sharing": "M.2_2 shares lanes with the Gen5 x16 slot (it drops to x8 when M.2_2 is used); M.2_4 shares with the PCIEX16(G4) slot (disabled when M.2_4 is used).",
+        "wifi": true
+      },
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/"
+      ]
+    },
+    "mb-asus-tuf-gaming-b850-plus-wifi": {
+      "specs": {
+        "ram_max_mts": 8000,
+        "sata_ports": 4,
+        "lane_sharing": "M.2_3 shares bandwidth with the PCIEX16(G4) slot: the slot is disabled when M.2_3 is used.",
+        "wifi": true
+      },
+      "sources": [
+        "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-plus-wifi/techspec/"
+      ]
+    },
+    "mb-asus-rog-strix-b850-i-gaming-wifi": {
+      "specs": {
+        "ram_max_mts": 8200,
+        "sata_ports": 2,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "sources": [
+        "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/"
+      ]
+    },
+    "mb-asus-rog-strix-b650-a-gaming-wifi": {
+      "specs": {
+        "ram_max_mts": 7600,
+        "sata_ports": 4,
+        "lane_sharing": "M.2_3 shares bandwidth with the chipset PCIe x16 (x4 mode) slot: that slot is disabled when M.2_3 runs in PCIe mode.",
+        "wifi": true
+      },
+      "sources": [
+        "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/"
+      ]
+    },
+    "mb-asus-prime-b760m-a-d4": {
+      "specs": {
+        "ram_max_mts": 5333,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": false
+      },
+      "sources": [
+        "https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b760m-a-d4/techspec/"
+      ]
+    }
+  },
+  "parts": [
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-msi-mag-b650m-mortar-wifi",
+      "brand": "MSI",
+      "model": "MAG B650M MORTAR WIFI",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 7600,
+        "sata_ports": 6,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGB650MMORTARWIFI.pdf",
+      "notes": "Popular micro-ATX AM5 board with four DIMM slots and Wi-Fi 6E; the M2_2 slot is unavailable with Ryzen 8500/8300 chips."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": true,
+      "id": "mb-msi-mag-b850-tomahawk-max-wifi",
+      "brand": "MSI",
+      "model": "MAG B850 TOMAHAWK MAX WIFI",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B850",
+        "form_factor": "ATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 4,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": null,
+        "sata_ports": 4,
+        "lane_sharing": "The PCI_E3 slot runs at x2 speed when a device is installed in the M2_3 slot.",
+        "wifi": true
+      },
+      "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGB850TOMAHAWKMAXWIFI_English.pdf",
+      "notes": "Full-size AM5 board with a PCIe 5.0 graphics slot, four M.2 slots and Wi-Fi 7.",
+      "unverified_fields": [
+        "ram_max_mts"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-msi-mag-b550-tomahawk",
+      "brand": "MSI",
+      "model": "MAG B550 TOMAHAWK",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "ATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 4866,
+        "sata_ports": 6,
+        "lane_sharing": "With devices in M2_2, PCI_E2 and PCI_E3 at the same time, PCI_E3 is unavailable and M2_2 runs at PCIe x2.",
+        "wifi": false
+      },
+      "source_url": "https://download.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf",
+      "notes": "Long-time favorite AM4 board for DDR4 builds; it has no Wi-Fi, so plan on wired Ethernet or an add-in card."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-msi-b550m-pro-vdh-wifi",
+      "brand": "MSI",
+      "model": "B550M PRO-VDH WIFI",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "mATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 4400,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.msi.com/archive/mnu_exe/mb/B550MPRO-VDHWIFI.pdf",
+      "notes": "Budget micro-ATX AM4 board; its Wi-Fi is the older Wi-Fi 5 (802.11ac) Intel 3168 module."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-msi-pro-b760m-a-wifi",
+      "brand": "MSI",
+      "model": "PRO B760M-A WIFI",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 192,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 6800,
+        "sata_ports": 4,
+        "lane_sharing": "SATA8 is unavailable when an M.2 SATA SSD is installed in the M2_2 slot.",
+        "wifi": true
+      },
+      "source_url": "https://download.msi.com/archive/mnu_exe/mb/PROB760M-AWIFI.pdf",
+      "notes": "Affordable DDR5 micro-ATX board for Intel 12th-14th gen with Wi-Fi 6E."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-tuf-gaming-b650m-plus-wifi",
+      "brand": "ASUS",
+      "model": "TUF GAMING B650M-PLUS WIFI",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 7600,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650m-plus-wifi/techspec/",
+      "notes": "Sturdy micro-ATX AM5 board; the first M.2 slot is PCIe 5.0 with Ryzen 7000/9000 even though the graphics slot is PCIe 4.0."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-prime-b650m-a-ax-ii",
+      "brand": "ASUS",
+      "model": "PRIME B650M-A AX II",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 192,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 7600,
+        "sata_ports": 8,
+        "lane_sharing": "SATA6G_E34 ports are disabled with some Ryzen 8000 series processors.",
+        "wifi": true
+      },
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650m-a-ax-ii/techspec/",
+      "notes": "Budget micro-ATX AM5 board with Wi-Fi 6 and an unusually high eight SATA ports for hard-drive-heavy builds."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-rog-strix-x870e-e-gaming-wifi",
+      "brand": "ASUS",
+      "model": "ROG STRIX X870E-E GAMING WIFI",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "X870E",
+        "form_factor": "ATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 5,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 8400,
+        "sata_ports": 4,
+        "lane_sharing": "M.2_2 and M.2_3 share bandwidth with the PCIe 5.0 x16 slot: using either drops the graphics slot to x8. Both are disabled with Ryzen 8000 CPUs.",
+        "wifi": true
+      },
+      "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/",
+      "notes": "High-end AM5 board with five M.2 slots; fill M.2_2/M.2_3 only if you accept the graphics slot running at x8."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-tuf-gaming-b550-plus-wifi-ii",
+      "brand": "ASUS",
+      "model": "TUF GAMING B550-PLUS WIFI II",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "ATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 4866,
+        "sata_ports": 6,
+        "lane_sharing": "M.2_2 shares bandwidth with SATA6G_5/6: those two SATA ports are disabled when M.2_2 is used.",
+        "wifi": true
+      },
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
+      "notes": "Solid full-size AM4 board with Wi-Fi 6 for Ryzen 3000/5000 DDR4 builds."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-rog-strix-b550-f-gaming-wifi-ii",
+      "brand": "ASUS",
+      "model": "ROG STRIX B550-F GAMING WIFI II",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "ATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 5100,
+        "sata_ports": 6,
+        "lane_sharing": "SATA6G_5/6 are disabled when the M.2_2 slot is populated; the PCIe 3.0 x16 (x4) slot shares bandwidth with the three PCIe x1 slots.",
+        "wifi": true
+      },
+      "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec/",
+      "notes": "Premium AM4 board with Wi-Fi 6E; DDR4-5100 (OC) is listed for Ryzen 5000 G-series, 4800 for other Ryzen 3000/5000."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-rog-strix-b550-i-gaming",
+      "brand": "ASUS",
+      "model": "ROG STRIX B550-I GAMING",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "ITX",
+        "memory_type": "DDR4",
+        "ram_slots": 2,
+        "ram_max_gb": 64,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 5100,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-i-gaming-model/spec/",
+      "notes": "Mini-ITX AM4 board for small DDR4 builds; only two DIMM slots and a 64GB memory limit."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-tuf-gaming-b760-plus-wifi",
+      "brand": "ASUS",
+      "model": "TUF GAMING B760-PLUS WIFI",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "form_factor": "ATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 192,
+        "m2_slots": 3,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 7200,
+        "sata_ports": 4,
+        "lane_sharing": "The chipset PCIe 3.0 x16 slot shares bandwidth with the two PCIe x1 slots: it drops to x2 when either x1 slot is used.",
+        "wifi": true
+      },
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b760-plus-wifi/techspec/",
+      "notes": "Full-size DDR5 board for Intel 12th-14th gen with three M.2 slots and Wi-Fi 6."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-rog-strix-b760-i-gaming-wifi",
+      "brand": "ASUS",
+      "model": "ROG STRIX B760-I GAMING WIFI",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "B760",
+        "form_factor": "ITX",
+        "memory_type": "DDR5",
+        "ram_slots": 2,
+        "ram_max_gb": 96,
+        "m2_slots": 2,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 7600,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b760-i-gaming-wifi-model/spec/",
+      "notes": "Mini-ITX LGA1700 board with Wi-Fi 6E; memory tops out at 96GB across its two slots."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-tuf-gaming-b860m-plus-wifi",
+      "brand": "ASUS",
+      "model": "TUF GAMING B860M-PLUS WIFI",
+      "specs": {
+        "socket": "LGA1851",
+        "chipset": "B860",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 3,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 8800,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860m-plus-wifi/techspec/",
+      "notes": "Micro-ATX board for Core Ultra 200S chips with a PCIe 5.0 graphics slot, three M.2 slots and Wi-Fi 7."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asus-rog-strix-z890-i-gaming-wifi",
+      "brand": "ASUS",
+      "model": "ROG STRIX Z890-I GAMING WIFI",
+      "specs": {
+        "socket": "LGA1851",
+        "chipset": "Z890",
+        "form_factor": "ITX",
+        "memory_type": "DDR5",
+        "ram_slots": 2,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 9200,
+        "sata_ports": 2,
+        "lane_sharing": "M.2_2 shares bandwidth with the PCIe 5.0 x16 slot: with an SSD in M.2_2 the graphics slot runs at x8.",
+        "wifi": true
+      },
+      "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-i-gaming-wifi/spec/",
+      "notes": "Mini-ITX Z890 board; only two SATA ports on the board itself (two more need the bundled ROG FPS card)."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": true,
+      "id": "mb-gigabyte-b850-aorus-elite-wifi7",
+      "brand": "Gigabyte",
+      "model": "B850 AORUS ELITE WIFI7",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B850",
+        "form_factor": "ATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 3,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": null,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b850-aorus-elite-wf7_1103_e.pdf",
+      "notes": "Mid-range AM5 board with a PCIe 5.0 graphics slot, a PCIe 5.0 M.2 slot and Wi-Fi 7.",
+      "unverified_fields": [
+        "ram_max_mts"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": true,
+      "id": "mb-gigabyte-b550m-ds3h",
+      "brand": "Gigabyte",
+      "model": "B550M DS3H",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "B550",
+        "form_factor": "mATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": null,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": false
+      },
+      "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b550m-ds3h_e_1503.pdf",
+      "notes": "Cheap, no-frills micro-ATX AM4 board; this version has no Wi-Fi (the DS3H AC version does).",
+      "unverified_fields": [
+        "ram_max_mts"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": true,
+      "id": "mb-gigabyte-z790-aorus-elite-ax",
+      "brand": "Gigabyte",
+      "model": "Z790 AORUS ELITE AX",
+      "specs": {
+        "socket": "LGA1700",
+        "chipset": "Z790",
+        "form_factor": "ATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 256,
+        "m2_slots": 4,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": null,
+        "sata_ports": 6,
+        "lane_sharing": "The M2M_SB M.2 slot shares bandwidth with SATA3 ports 2 and 3.",
+        "wifi": true
+      },
+      "source_url": "https://download.gigabyte.com/FileList/Manual/mb_manual_z790-ae-series_1105_e.pdf",
+      "notes": "DDR5 Z790 board for overclocking Intel K-series chips, with four M.2 slots and Wi-Fi 6E. Don't confuse it with the Z790 AORUS ELITE AX DDR4 version.",
+      "unverified_fields": [
+        "ram_max_mts"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asrock-b650m-pro-rs-wifi",
+      "brand": "ASRock",
+      "model": "B650M Pro RS WiFi",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B650",
+        "form_factor": "mATX",
+        "memory_type": "DDR5",
+        "ram_slots": 4,
+        "ram_max_gb": 192,
+        "m2_slots": 3,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 7200,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.asrock.com/Manual/B650M%20Pro%20RS%20WiFi.pdf",
+      "notes": "Value micro-ATX AM5 board with three M.2 slots (one PCIe 5.0) and Wi-Fi 6E."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asrock-b850i-lightning-wifi",
+      "brand": "ASRock",
+      "model": "B850I Lightning WiFi",
+      "specs": {
+        "socket": "AM5",
+        "chipset": "B850",
+        "form_factor": "ITX",
+        "memory_type": "DDR5",
+        "ram_slots": 2,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen5",
+        "ram_max_mts": 8200,
+        "sata_ports": 2,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.asrock.com/Manual/B850I%20Lightning%20WiFi.pdf",
+      "notes": "Mini-ITX AM5 board with a PCIe 5.0 graphics slot and two M.2 slots; only two SATA ports."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asrock-x570-steel-legend-wifi-ax",
+      "brand": "ASRock",
+      "model": "X570 Steel Legend WiFi ax",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "X570",
+        "form_factor": "ATX",
+        "memory_type": "DDR4",
+        "ram_slots": 4,
+        "ram_max_gb": 128,
+        "m2_slots": 2,
+        "pcie_gen": "Gen4",
+        "ram_max_mts": 4666,
+        "sata_ports": 8,
+        "lane_sharing": null,
+        "wifi": true
+      },
+      "source_url": "https://download.asrock.com/Manual/X570%20Steel%20Legend%20WiFi%20ax.pdf",
+      "notes": "Full-size X570 board for AM4 with eight SATA ports and Wi-Fi 6; X570 boards have a small chipset fan."
+    },
+    {
+      "category": "motherboard",
+      "dimensions": {},
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "mb-asrock-a520m-hdv",
+      "brand": "ASRock",
+      "model": "A520M-HDV",
+      "specs": {
+        "socket": "AM4",
+        "chipset": "A520",
+        "form_factor": "mATX",
+        "memory_type": "DDR4",
+        "ram_slots": 2,
+        "ram_max_gb": 64,
+        "m2_slots": 1,
+        "pcie_gen": "Gen3",
+        "ram_max_mts": 4733,
+        "sata_ports": 4,
+        "lane_sharing": null,
+        "wifi": false
+      },
+      "source_url": "https://download.asrock.com/Manual/A520M-HDV.pdf",
+      "notes": "Bare-bones AM4 board for budget or office builds: two DIMM slots, one M.2 slot, PCIe 3.0 and no CPU overclocking. The manual covers the R2.0 revision."
+    }
+  ]
+}

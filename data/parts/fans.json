@@ -22,9 +22,9 @@
     "data_source": "holorig"
   },
   {
-    "price_usd": 67.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Corsair US store (sale price; shown as out of stock)",
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
     "id": "fans-corsair-icue-link-rx120-rgb-3pack",
     "category": "fans",
     "brand": "Corsair",

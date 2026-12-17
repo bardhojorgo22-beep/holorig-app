@@ -10,15 +10,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": 123.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020285-na/rmx-series-rm750x-fully-modular-power-supply-cp-9020285-na",
     "data_source": "techfuelhq",
-    "notes": "Right-size for 9700X + 5070 Ti class builds. ATX 3.1 + 12V-2x6 connector for current GPUs."
+    "notes": "Right-size for 9700X + 5070 Ti class builds. ATX 3.1 + 12V-2x6 connector for current GPUs.",
+    "sources": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020285-na/rmx-series-rm750x-fully-modular-power-supply-cp-9020285-na"
+    ]
   },
   {
     "id": "psu-850w-gold",
@@ -31,15 +37,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": 146.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na",
     "data_source": "techfuelhq",
-    "notes": "850W gives headroom for 5080-class GPUs with transient spike margin. Default for most 2026 mid-to-high builds."
+    "notes": "850W gives headroom for 5080-class GPUs with transient spike margin. Default for most 2026 mid-to-high builds.",
+    "sources": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020270-na/rmx-series-rm850x-fully-modular-power-supply-cp-9020270-na"
+    ]
   },
   {
     "id": "psu-1000w-plat",
@@ -52,15 +64,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 2
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 180
+    },
     "price_usd": 231.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020259-na/hx1000i-fully-modular-ultra-low-noise-platinum-atx-1000-watt-pc-power-supply-cp-9020259-na",
     "data_source": "techfuelhq",
-    "notes": "1000W is appropriate for ROG Astral 5080 OC pulling 400W under stress, plus 9800X3D/9900X CPU + transient spikes. iCue power monitoring is a nice-to-have."
+    "notes": "1000W is appropriate for ROG Astral 5080 OC pulling 400W under stress, plus 9800X3D/9900X CPU + transient spikes. iCue power monitoring is a nice-to-have.",
+    "sources": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020259-na/hx1000i-fully-modular-ultra-low-noise-platinum-atx-1000-watt-pc-power-supply-cp-9020259-na"
+    ]
   },
   {
     "id": "psu-bequiet-dark-power-13-750w",
@@ -94,15 +112,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": 159.9,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.bequiet.com/en/powersupply/5762",
     "data_source": "techfuelhq",
-    "notes": "Platinum-rated single 12V rail with a 90-degree-angled native 12V-2x6 connector, which helps in cases with tight side-panel clearance over the GPU. Only three PCIe 6+2 connectors, so older multi-8-pin cards can run short on plugs."
+    "notes": "Platinum-rated single 12V rail with a 90-degree-angled native 12V-2x6 connector, which helps in cases with tight side-panel clearance over the GPU. Only three PCIe 6+2 connectors, so older multi-8-pin cards can run short on plugs.",
+    "sources": [
+      "https://www.bequiet.com/en-eu/products/power-zone-2-1000w"
+    ]
   },
   {
     "id": "psu-thermaltake-toughpower-gt-850w",
@@ -115,15 +139,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 140
+    },
     "price_usd": 89.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.newegg.com/thermaltake-atx-3-1-compatible-850-w-meet-80-plus-gold-at-115vac-input-power-supplies-black-ps-tpt-0850fnfagu-3/p/1HU-0014-006W8",
     "data_source": "techfuelhq",
-    "notes": "Cheapest verified ATX 3.1 850W here, but its single 12V-2x6 cable is rated 450W, not 600W - fine for a 4070/5070-class card, not for a 5090. Five-year warranty is shorter than most rivals at this wattage."
+    "notes": "Cheapest verified ATX 3.1 850W here, but its single 12V-2x6 cable is rated 450W, not 600W - fine for a 4070/5070-class card, not for a 5090. Five-year warranty is shorter than most rivals at this wattage.",
+    "sources": [
+      "https://thermaltake.com/products/toughpower-gt-850w-atx31"
+    ]
   },
   {
     "id": "psu-coolermaster-mwe-gold-850-v3",
@@ -136,15 +166,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": null,
     "price_checked": null,
     "price_source": null,
     "source_url": "https://www.coolermaster.com/en-global/products/mwe-gold-850-v3-atx-3-1/?tab=tech_spec",
     "data_source": "techfuelhq",
-    "notes": "Uses a 90-degree 12V-2x6 connector, which reduces cable strain where the GPU sits close to the side panel. Note there are V2 and V3 MWE Gold 850 units on shelves at similar prices - only the V3 is ATX 3.1."
+    "notes": "Uses a 90-degree 12V-2x6 connector, which reduces cable strain where the GPU sits close to the side panel. Note there are V2 and V3 MWE Gold 850 units on shelves at similar prices - only the V3 is ATX 3.1.",
+    "sources": [
+      "https://www.coolermaster.com/en-global/products/mwe-gold-850-v3-atx-3-1.html"
+    ]
   },
   {
     "id": "psu-nzxt-c1000-gold-atx31",
@@ -157,15 +193,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": null,
     "price_checked": null,
     "price_source": null,
     "source_url": "https://www.newegg.com/nzxt-pa-0g2bb-us-1000-w/p/N82E16817116052",
     "data_source": "techfuelhq",
-    "notes": "Single 600W-rated 12V-2x6 cable and a 135mm fan with zero-RPM mode; 150mm depth fits most mid-towers without cable-bay conflicts. NZXT also sells a separate C1000 Gold Core at a lower price - a different unit, not a colour variant."
+    "notes": "Single 600W-rated 12V-2x6 cable and a 135mm fan with zero-RPM mode; 150mm depth fits most mid-towers without cable-bay conflicts. NZXT also sells a separate C1000 Gold Core at a lower price - a different unit, not a colour variant.",
+    "sources": [
+      "https://nzxt.com/en-US/products/c1000-gold-atx"
+    ]
   },
   {
     "id": "psu-asus-rog-strix-1000w-platinum",
@@ -178,15 +220,21 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 1
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 160
+    },
     "price_usd": null,
     "price_checked": null,
     "price_source": null,
     "source_url": "https://rog.asus.com/power-supply-units/rog-strix/rog-strix-1000p-gaming/spec/",
     "data_source": "techfuelhq",
-    "notes": "Platinum-class efficiency with a GaN MOSFET design and a single native 16-pin (12V-2x6) plus four PCIe 6+2 outputs. Priced well above Gold 1000W units, so it only pays back on long-running, high-load systems."
+    "notes": "Platinum-class efficiency with a GaN MOSFET design and a single native 16-pin (12V-2x6) plus four PCIe 6+2 outputs. Priced well above Gold 1000W units, so it only pays back on long-running, high-load systems.",
+    "sources": [
+      "https://rog.asus.com/power-supply-units/rog-strix/rog-strix-1000p-gaming/spec/"
+    ]
   },
   {
     "id": "psu-lianli-sp750-v2-gold",
@@ -201,13 +249,18 @@
       "modular": "Fully modular",
       "pcie5_16pin": 1
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 100
+    },
     "price_usd": 124.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://lian-li.com/product/sp-v2/",
     "data_source": "techfuelhq",
-    "notes": "True SFX at 125 x 100 x 63.5mm with a native 12V-2x6 cable, so it fits SFX-only ITX cases that will not take an SFX-L unit. The 92mm fan spins up sooner than a 120mm ATX unit once load climbs past roughly half rated output."
+    "notes": "True SFX at 125 x 100 x 63.5mm with a native 12V-2x6 cable, so it fits SFX-only ITX cases that will not take an SFX-L unit. The 92mm fan spins up sooner than a 120mm ATX unit once load climbs past roughly half rated output.",
+    "sources": [
+      "https://lian-li.com/product/sp-v2/"
+    ]
   },
   {
     "id": "psu-asrock-pg-1600g",
@@ -241,14 +294,552 @@
       "form_factor": "ATX",
       "atx_version": "ATX 3.1",
       "modular": "Fully modular",
-      "pcie5_16pin": 2
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
     },
-    "dimensions": {},
+    "dimensions": {
+      "depth_mm": 150
+    },
     "price_usd": 89.99,
     "price_checked": "2026-12-10",
     "price_source": "Newegg in-stock listing (dated), via TechFuelHQ",
     "source_url": "https://www.newegg.com/msi-atx12v-850-w-up-to-90-power-supplies-black-mpg-a850gs-pcie5/p/N82E16817701031",
     "data_source": "techfuelhq",
-    "notes": "Two PSU-side 12V-2x6 sockets at 850W is unusual - useful if you want a spare 16-pin run for a future card rather than reusing an old cable. The 150mm-long body clears cable bays in most compact ATX cases."
+    "notes": "Two PSU-side 12V-2x6 sockets at 850W is unusual - useful if you want a spare 16-pin run for a future card rather than reusing an old cable. The 150mm-long body clears cable bays in most compact ATX cases.",
+    "sources": [
+      "https://storage-asset.msi.com/datasheet/power-supply/us/MPG-A850GS-PCIE5.pdf"
+    ]
+  },
+  {
+    "price_usd": 159.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair store listing",
+    "id": "psu-corsair-rm1000x-2024",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "RM1000x (2024) 1000W",
+    "specs": {
+      "wattage_w": 1000,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 160
+    },
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020271-na/rmx-series-rm1000x-fully-modular-power-supply-cp-9020271-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020271-na/rmx-series-rm1000x-fully-modular-power-supply-cp-9020271-na",
+    "notes": "1000W with four separate 8-pin PCIe cables plus a native 12V-2x6, so it handles both new and older high-end GPUs.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": 109.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair store listing",
+    "id": "psu-corsair-rm850e-2025",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "RM850e (ATX 3.1) 850W",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "Cybenetics Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
+    "notes": "Short 140 mm body is easy to fit in compact ATX cases. Two of its three 8-pin PCIe plugs come from a 12V-2x6-to-dual-8-pin cable.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.efficiency (Corsair lists Cybenetics Gold, no 80 PLUS line in the spec table)",
+      "specs.pcie8_count (2 of 3 come from a 12V-2x6 to dual 8-pin cable; may share the 12V-2x6 socket)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": 89.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair store listing",
+    "id": "psu-corsair-rm750e-2025",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "RM750e (ATX 3.1) 750W",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "Cybenetics Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
+    "notes": "Budget-friendly fully modular 750W with a native 12V-2x6 cable; fine for most mid-range builds.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.efficiency (Corsair lists Cybenetics Gold, no 80 PLUS line in the spec table)",
+      "specs.pcie8_count (2 of 3 come from a 12V-2x6 to dual 8-pin cable; may share the 12V-2x6 socket)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": 159.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair store listing",
+    "id": "psu-corsair-sf750-platinum",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "SF750 Platinum (ATX 3.1) SFX",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "80+ Platinum",
+      "form_factor": "SFX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 2
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na",
+    "sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+    ],
+    "notes": "True SFX (100 x 125 x 63.5 mm) for small ITX cases; also fits ATX cases with an SFX-to-ATX bracket.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": 224.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Corsair store listing",
+    "id": "psu-corsair-sf1000-platinum",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "SF1000 Platinum (ATX 3.1) SFX",
+    "specs": {
+      "wattage_w": 1000,
+      "efficiency": "80+ Platinum",
+      "form_factor": "SFX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020257-na/sf-series-sf1000-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020257-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020257-na/sf-series-sf1000-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020257-na",
+    "sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+    ],
+    "notes": "1000W in a standard SFX box, enough for a high-end GPU in a small-form-factor build.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-bequiet-pure-power-13-m-750w",
+    "category": "psu",
+    "brand": "be quiet!",
+    "model": "Pure Power 13 M 750W",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 160
+    },
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/en-eu/products/pure-power-13-m-750w",
+    "notes": "Successor to the Pure Power 12 M; quiet fully modular 750W with a native 12V-2x6 cable.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-bequiet-pure-power-13-m-850w",
+    "category": "psu",
+    "brand": "be quiet!",
+    "model": "Pure Power 13 M 850W",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 160
+    },
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/en-eu/products/pure-power-13-m-850w",
+    "notes": "Successor to the Pure Power 12 M; quiet fully modular 850W with a native 12V-2x6 cable.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-bequiet-sfx-l-power-600w",
+    "category": "psu",
+    "brand": "be quiet!",
+    "model": "SFX L Power 600W",
+    "specs": {
+      "wattage_w": 600,
+      "efficiency": "80+ Gold",
+      "form_factor": "SFX-L",
+      "atx_version": "SFX12V 3.3",
+      "modular": "Fully modular",
+      "pcie5_16pin": 0,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 130,
+      "width_mm": 125,
+      "height_mm": 64
+    },
+    "price_url": null,
+    "source_url": "https://www.bequiet.com/en-eu/products/sfx-l-power-600w-1",
+    "notes": "SFX-L is longer than SFX (130 mm), so check your small case supports SFX-L. No 12V-2x6 cable: GPUs needing one must use an adapter.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-coolermaster-v-sfx-gold-850-atx31",
+    "category": "psu",
+    "brand": "Cooler Master",
+    "model": "V SFX Gold 850 ATX 3.1",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "SFX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/v-sfx-gold-850-atx-3-1.html",
+    "notes": "SFX unit that ships with an SFX-to-ATX bracket, so it also fits normal ATX cases.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-coolermaster-mwe-bronze-750-v3",
+    "category": "psu",
+    "brand": "Cooler Master",
+    "model": "MWE Bronze 750 V3",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "80+ Bronze",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Non modular",
+      "pcie5_16pin": 0,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/mwe-bronze-750-v3.html",
+    "notes": "Cheap non-modular 750W: all cables are fixed, and it has no 12V-2x6 plug, so newer GPUs need their 8-pin adapter.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-lianli-sp850-v2-gold",
+    "category": "psu",
+    "brand": "Lian Li",
+    "model": "SP850 V2 Gold (SP850G)",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "SFX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": null
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": null,
+    "source_url": "https://lian-li.com/product/sp-v2/",
+    "notes": "Compact SFX unit with a native 12V-2x6 cable for small ITX builds.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.pcie8_count (Lian Li's spec table does not list PCIe 6+2 connector count)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-nzxt-c850-gold-atx31",
+    "category": "psu",
+    "brand": "NZXT",
+    "model": "C850 Gold ATX 3.1",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 160
+    },
+    "price_url": null,
+    "source_url": "https://nzxt.com/en-US/products/c850-gold-atx",
+    "notes": "Fully modular 850W with a 600W 12V-2x6 cable and a 10-year warranty.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-nzxt-c850-sfx-gold",
+    "category": "psu",
+    "brand": "NZXT",
+    "model": "C850 SFX Gold",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "SFX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": null,
+    "source_url": "https://nzxt.com/en-intl/products/c850-sfx-gold",
+    "notes": "SFX unit for small cases; two of its 8-pin plugs come from a 16-pin-to-dual-8-pin cable.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.pcie8_count (NZXT lists 1x 6+2 cable plus a 16-pin-to-dual-8-pin cable; may share the PSU's 16-pin socket)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-msi-mag-a750gl-pcie5",
+    "category": "psu",
+    "brand": "MSI",
+    "model": "MAG A750GL PCIE5",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": null,
+    "source_url": "https://storage-asset.msi.com/datasheet/power-supply/us/MAG-A750GL-PCIE5.pdf",
+    "sources": [
+      "https://www.msi.com/Power-Supply/MAG-A750GL-PCIE5/Overview"
+    ],
+    "notes": "Budget fully modular 750W. Its 16-pin cable is rated 450W, fine for mid-range cards but not the top models.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.atx_version (MSI datasheet says 'ATX 3.1 ready'; msi.com spec page blocked automated access)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-asus-tuf-gaming-850w-gold",
+    "category": "psu",
+    "brand": "ASUS",
+    "model": "TUF Gaming 850W Gold",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 150
+    },
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/techspec/",
+    "sources": [
+      "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-850g/"
+    ],
+    "notes": "Solid fully modular 850W with a native 16-pin cable and three 8-pin PCIe plugs.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-asus-rog-loki-sfx-l-850w-platinum",
+    "category": "psu",
+    "brand": "ASUS",
+    "model": "ROG Loki SFX-L 850W Platinum",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Platinum",
+      "form_factor": "SFX-L",
+      "atx_version": "ATX 3.1",
+      "modular": null,
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 125,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_url": null,
+    "source_url": "https://rog.asus.com/power-supply-units/rog-loki/rog-loki-850p-sfx-l-gaming-model/spec/",
+    "notes": "SFX-L (125 mm deep) for small cases with a bit more room than strict SFX; an ATX bracket is included.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.modular (ASUS spec page does not state modularity)",
+      "specs.pcie8_count (2 of 3 8-pin plugs come from a 16-pin-to-dual-8-pin cable)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-thermaltake-toughpower-gf-a3-750w",
+    "category": "psu",
+    "brand": "Thermaltake",
+    "model": "Toughpower GF A3 Gold 750W (ATX 3.1)",
+    "specs": {
+      "wattage_w": 750,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 4
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": null,
+    "source_url": "https://thermaltake.com/products/toughpower-gf-a3-gold-750w-tt-premium-edition",
+    "notes": "Its 16-pin 12V-2x6 cable is rated 300W, so a high-power GPU should use the 8-pin cables or a bigger PSU.",
+    "unverified": true,
+    "unverified_fields": [
+      "specs.atx_version (Thermaltake sells an older ATX 3.0 'Version B'; this record is the ATX 3.1 SKU PS-TPD-0750FNFAGT-H)"
+    ],
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-thermaltake-toughpower-gf-a3-1050w-atx31",
+    "category": "psu",
+    "brand": "Thermaltake",
+    "model": "Toughpower GF A3 Gold 1050W ATX 3.1",
+    "specs": {
+      "wattage_w": 1050,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 5
+    },
+    "dimensions": {
+      "depth_mm": 140
+    },
+    "price_url": null,
+    "source_url": "https://thermaltake.com/products/toughpower-gf-a3-gold-1050w-atx-3-1-tt-premium-edition",
+    "notes": "1050W in a short 140 mm body with five 8-pin PCIe plugs plus a native 12V-2x6 cable.",
+    "data_source": "holorig"
+  },
+  {
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "id": "psu-superflower-leadex-vii-gold-v2-850w",
+    "category": "psu",
+    "brand": "Super Flower",
+    "model": "LEADEX VII GOLD V2 850W (SF-850F14XG)",
+    "specs": {
+      "wattage_w": 850,
+      "efficiency": "80+ Gold",
+      "form_factor": "ATX",
+      "atx_version": "ATX 3.1",
+      "modular": "Fully modular",
+      "pcie5_16pin": 1,
+      "pcie8_count": 3
+    },
+    "dimensions": {
+      "depth_mm": 150
+    },
+    "price_url": null,
+    "source_url": "https://www.super-flower.com.tw/products-detail/LVII-XG-V2/",
+    "notes": "Quiet 140 mm-fan unit; its 16-pin GPU cable plugs into two 8-pin sockets on the PSU.",
+    "data_source": "holorig"
   }
 ]

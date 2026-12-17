@@ -35,6 +35,14 @@ export const GLOSSARY: Record<string, string> = {
   noise: "How loud the fan is at full speed (dBA). Under 25 dBA is very quiet.",
   rgb: "Built-in colour lighting. Purely for looks; RGB fans need a matching header or controller.",
   draw: "Our estimate: CPU power + graphics card power + 100 W for everything else.",
+  slots: "How many expansion-slot widths the graphics card covers. Small cases only fit thinner (2–3 slot) cards.",
+  sata: "Ports for 2.5-inch SATA drives (one cable each). M.2 drives don't use them.",
+  lanes: "Some slots share the same connection: using one can switch another off. Plan which slots your drives go in.",
+  profile: "A one-click setting in the BIOS (XMP for Intel, EXPO for AMD) that runs the RAM at its advertised speed.",
+  psu_form: "Power supply size. ATX is standard; SFX is a small size for compact cases.",
+  pin8: "The classic 8-pin (6+2) PCIe power plugs. Older and AMD cards often need two or three.",
+  cooler_tdp: "How much heat (W) the maker says the cooler can handle. Should be above the CPU's power.",
+  fan_mounts: "How many 120 mm fans the case can hold in total, including any on a radiator.",
   tier: "A rough performance class (entry, mid, high, flagship) used for the CPU/GPU balance note.",
 };
 

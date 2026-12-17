@@ -255,3 +255,4 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .total .actions .btn { padding: 8px 4px; font-size: 13.5px; }
   .site-header .toggle { font-size: 14px; gap: 7px; }
 }
+.spec-card .note svg { width: 16px; height: 16px; display: inline; vertical-align: -3px; margin-right: 4px; color: var(--warn); }

@@ -1,0 +1,1138 @@
+{
+  "updates": {
+    "cooler-thermalright-peerless-assassin-120-se": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "research_note": "Thermalright's page lists one fan spec block but does not state how many fans ship; fan_count left null."
+    },
+    "cooler-thermalright-phantom-spirit-120-se": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "research_note": "Page lists the TL-C12B V2 fan spec but not the fan quantity."
+    },
+    "cooler-thermalright-axp90-x47": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 1
+      }
+    },
+    "cooler-thermalright-axp90-x36": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 1
+      }
+    },
+    "cooler-thermalright-frozen-notte-360-argb-v2": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_thickness_mm": null
+      },
+      "research_note": "Radiator dimensions and fan quantity are only in a blueprint image on the maker's page, not in text."
+    },
+    "cooler-deepcool-ak620-g2": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "research_note": "DeepCool page lists one fan model and no quantity; no TDP rating on the page."
+    },
+    "cooler-deepcool-lt720": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_thickness_mm": 27
+      }
+    },
+    "cooler-deepcool-ls720": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_thickness_mm": 27
+      }
+    },
+    "cooler-nzxt-kraken-elite-240-rgb": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "radiator_thickness_mm": 27
+      },
+      "research_note": "Ships with one F240 RGB Core (a 240 x 120 mm frame with two 120 mm fans)."
+    },
+    "cooler-arctic-liquid-freezer-iii-pro-240": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": 2,
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "rgb": false
+      },
+      "dimensions": {
+        "radiator_thickness_mm": 38
+      },
+      "sources": [
+        "https://www.arctic.de/en/Liquid-Freezer-III-Pro-240/ACFRE00178A"
+      ],
+      "research_note": "Radiator 277 x 120 x 38 mm, 2x P12 Pro fans, lighting: none. ARCTIC publishes a 'Performance Index' (PI 330), not a TDP in watts, so tdp_rating_w is null."
+    },
+    "cooler-lian-li-galahad-ii-trinity-360": {
+      "specs": {
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_thickness_mm": 27
+      },
+      "research_note": "Radiator 397.5 x 119.2 x 27 mm per maker; fan count not stated in text."
+    },
+    "cooler-bequiet-pure-rock-3": {
+      "specs": {
+        "tdp_rating_w": 190,
+        "fan_count": 1,
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "rgb": false
+      },
+      "dimensions": {
+        "height_mm": 154
+      },
+      "sources": [
+        "https://www.bequiet.com/en-us/products/pure-rock-3-black"
+      ],
+      "research_note": "Overall 71 x 124 x 154 mm (L x W x H) without mounting material; lighting connector: none."
+    }
+  },
+  "parts": [
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-dark-rock-6",
+      "brand": "be quiet!",
+      "model": "Dark Rock 6",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 135,
+        "rgb": false,
+        "tdp_rating_w": 220,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 162
+      },
+      "source_url": "https://www.bequiet.com/en-us/products/dark-rock-6",
+      "notes": "Single tower with one 135 mm fan; 162 mm tall, so check your case's cooler clearance."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-dark-rock-pro-6",
+      "brand": "be quiet!",
+      "model": "Dark Rock Pro 6",
+      "specs": {
+        "type": "air",
+        "style": "dual-tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 135,
+        "rgb": false,
+        "tdp_rating_w": 300,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "height_mm": 169
+      },
+      "source_url": "https://www.bequiet.com/en-us/products/dark-rock-pro-6",
+      "notes": "Ships with one 120 mm and one 135 mm fan; at 169 mm tall it needs a roomy case."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-pure-rock-pro-3-black",
+      "brand": "be quiet!",
+      "model": "Pure Rock Pro 3 Black",
+      "specs": {
+        "type": "air",
+        "style": "dual-tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": 250,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "height_mm": 155
+      },
+      "source_url": "https://www.bequiet.com/en-us/products/pure-rock-pro-3-black"
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-light-loop-360",
+      "brand": "be quiet!",
+      "model": "Light Loop 360mm",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://www.bequiet.com/en-us/products/light-loop-360mm",
+      "notes": "Radiator is 397 x 120 x 27 mm; with fans fitted it is 52 mm thick."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-pure-loop-3-360",
+      "brand": "be quiet!",
+      "model": "Pure Loop 3 360mm",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://www.bequiet.com/en-eu/products/pure-loop-3-360mm",
+      "notes": "Radiator is 397 x 120 x 27 mm; 52 mm thick with fans."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-bequiet-pure-loop-3-240",
+      "brand": "be quiet!",
+      "model": "Pure Loop 3 240mm",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://www.bequiet.com/en-de/products/pure-loop-3-240mm",
+      "notes": "Radiator is 277 x 120 x 27 mm; 52 mm thick with fans."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-arctic-freezer-36",
+      "brand": "ARCTIC",
+      "model": "Freezer 36",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "height_mm": 159
+      },
+      "source_url": "https://www.arctic.de/en/Freezer-36/ACFRE00121A",
+      "notes": "Single tower with two 120 mm fans in push-pull; ARCTIC lists a performance index, not a watt rating."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-arctic-liquid-freezer-iii-pro-280",
+      "brand": "ARCTIC",
+      "model": "Liquid Freezer III Pro 280",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 140,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "radiator_mm": 280,
+        "radiator_thickness_mm": 38
+      },
+      "source_url": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-280/ACFRE00179A",
+      "notes": "Thick 38 mm radiator (317 x 138 mm) with two 140 mm fans; ARCTIC says it needs at least 63 mm of clearance."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-arctic-liquid-freezer-iii-pro-360",
+      "brand": "ARCTIC",
+      "model": "Liquid Freezer III Pro 360",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 38
+      },
+      "source_url": "https://www.arctic.de/en/Liquid-Freezer-III-Pro-360/ACFRE00180A",
+      "notes": "Thick 38 mm radiator (398 x 120 mm) with three 120 mm fans; check your case's radiator clearance."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-deepcool-ak400",
+      "brand": "DeepCool",
+      "model": "AK400",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": 220,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 155
+      },
+      "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml",
+      "notes": "DeepCool advertises up to 220 W of heat dissipation."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-deepcool-ak500",
+      "brand": "DeepCool",
+      "model": "AK500",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA2011",
+          "LGA2011-v3",
+          "LGA2066"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": 240,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 158
+      },
+      "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK500-High-Performance-CPU-Cooler/2022/16040.shtml",
+      "notes": "DeepCool's page for this version does not list LGA1851, so HoloRig treats it as not confirmed for Intel Core Ultra boards."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-deepcool-ag400",
+      "brand": "DeepCool",
+      "model": "AG400",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": 220,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 150
+      },
+      "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15898.shtml",
+      "notes": "Budget single tower; DeepCool advertises up to 220 W of heat dissipation."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-deepcool-le520",
+      "brand": "DeepCool",
+      "model": "LE520 240mm",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": 220,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://www.deepcool.com/products/Cooling/cpuliquidcoolers/LE520-240mm-Liquid-CPU-Cooler-1851-1700-AM5/2024/16608.shtml",
+      "unverified_fields": [
+        "fan_count"
+      ],
+      "notes": "Radiator 282 x 120 x 27 mm; DeepCool rates it at 220 W TDP."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-coolermaster-hyper-212-black",
+      "brand": "Cooler Master",
+      "model": "Hyper 212 Black (RR-S4KK-25SN-R1)",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 152
+      },
+      "source_url": "https://www.coolermaster.com/en-global/products/hyper-212-black.html",
+      "notes": "The classic budget tower: 152 mm tall, fits most mid towers."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-coolermaster-hyper-212-halo-black",
+      "brand": "Cooler Master",
+      "model": "Hyper 212 Halo Black (RR-S4KK-20PA-R1)",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1150",
+          "LGA1151",
+          "LGA1155",
+          "LGA1156",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 154
+      },
+      "source_url": "https://www.coolermaster.com/en-global/products/hyper-212-halo-black.html"
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-thermalright-assassin-x-120-refined-se",
+      "brand": "Thermalright",
+      "model": "Assassin X 120 Refined SE",
+      "specs": {
+        "type": "air",
+        "style": "tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 1
+      },
+      "dimensions": {
+        "height_mm": 148
+      },
+      "source_url": "https://www.thermalright.com/product/assassin-x-120-refined-se/",
+      "notes": "Heatsink is 148 mm tall; the fan has a 5 V ARGB connector."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-thermalright-peerless-assassin-140-black",
+      "brand": "Thermalright",
+      "model": "Peerless Assassin 140 Black",
+      "specs": {
+        "type": "air",
+        "style": "dual-tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "LGA2011",
+          "LGA2066"
+        ],
+        "fan_size_mm": 140,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "height_mm": 158
+      },
+      "source_url": "https://www.thermalright.com/product/peerless-assassin-140/",
+      "notes": "Comes with one 120 mm (TL-C12B V2) and one 140 mm (TL-D14C) fan; 140 mm wide, so check RAM clearance."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-thermalright-phantom-spirit-120-evo",
+      "brand": "Thermalright",
+      "model": "Phantom Spirit 120 EVO",
+      "specs": {
+        "type": "air",
+        "style": "dual-tower",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "LGA2011",
+          "LGA2066"
+        ],
+        "fan_size_mm": 120,
+        "rgb": false,
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "height_mm": 157
+      },
+      "source_url": "https://www.thermalright.com/product/phantom-spirit-120-evo/",
+      "unverified_fields": [
+        "fan_count"
+      ],
+      "notes": "Heatsink is 157 mm tall with seven heat pipes."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-thermalright-aqua-elite-240-argb",
+      "brand": "Thermalright",
+      "model": "Aqua Elite 240 ARGB",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "LGA2011",
+          "LGA2066",
+          "AM2",
+          "AM2+",
+          "AM3",
+          "AM3+",
+          "FM1",
+          "FM2",
+          "FM2+"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://www.thermalright.com/product/aqua-elite-240/",
+      "unverified_fields": [
+        "fan_count"
+      ],
+      "notes": "Radiator 277 x 120 x 27 mm."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-thermalright-aqua-elite-360-argb",
+      "brand": "Thermalright",
+      "model": "Aqua Elite 360 ARGB",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "LGA2011",
+          "LGA2066",
+          "AM2",
+          "AM2+",
+          "AM3",
+          "AM3+",
+          "FM1",
+          "FM2",
+          "FM2+"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": null
+      },
+      "source_url": "https://www.thermalright.com/product/aqua-elite-360/",
+      "unverified_fields": [
+        "fan_count",
+        "radiator_thickness_mm"
+      ]
+    },
+    {
+      "category": "cooler",
+      "price_usd": 99.99,
+      "price_checked": "2026-12-17",
+      "price_source": "Corsair store listing",
+      "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061047-ww/nautilus-ii-240-rs-argb-liquid-cpu-cooler-cw-9061047-ww",
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-corsair-nautilus-ii-240-rs-argb",
+      "brand": "Corsair",
+      "model": "NAUTILUS II 240 RS ARGB (CW-9061047-WW)",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": null
+      },
+      "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061047-ww/nautilus-ii-240-rs-argb-liquid-cpu-cooler-cw-9061047-ww",
+      "unverified_fields": [
+        "radiator_thickness_mm"
+      ],
+      "notes": "Two RS II ARGB fans in one unified frame; plugs straight into the motherboard."
+    },
+    {
+      "category": "cooler",
+      "price_usd": 129.99,
+      "price_checked": "2026-12-17",
+      "price_source": "Corsair store listing",
+      "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061049-ww/nautilus-ii-360-rs-argb-liquid-cpu-cooler-cw-9061049-ww",
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-corsair-nautilus-ii-360-rs-argb",
+      "brand": "Corsair",
+      "model": "NAUTILUS II 360 RS ARGB (CW-9061049-WW)",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": null
+      },
+      "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061049-ww/nautilus-ii-360-rs-argb-liquid-cpu-cooler-cw-9061049-ww",
+      "unverified_fields": [
+        "radiator_thickness_mm"
+      ],
+      "notes": "Three RS II ARGB fans in one unified frame."
+    },
+    {
+      "category": "cooler",
+      "price_usd": 179.99,
+      "price_checked": "2026-12-17",
+      "price_source": "Corsair store listing",
+      "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061037-ww/icue-link-titan-ii-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061037-ww",
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-corsair-icue-link-titan-ii-360-rx-rgb",
+      "brand": "Corsair",
+      "model": "iCUE LINK TITAN II 360 RX RGB (CW-9061037-WW)",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": null
+      },
+      "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061037-ww/icue-link-titan-ii-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061037-ww",
+      "unverified_fields": [
+        "fan_count",
+        "radiator_thickness_mm"
+      ],
+      "notes": "Uses Corsair's iCUE LINK system (digital fan control) instead of standard PWM fan headers."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-nzxt-kraken-core-360-rgb",
+      "brand": "NZXT",
+      "model": "Kraken Core 360 RGB",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://nzxt.com/en-intl/products/kraken-core-360-rgb",
+      "notes": "Radiator 397 x 120 x 27 mm; ships with an F360 RGB Core (three 120 mm fans in one frame)."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-nzxt-kraken-plus-360-rgb-2024",
+      "brand": "NZXT",
+      "model": "Kraken Plus 360 RGB (2024)",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://nzxt.com/en-intl/products/kraken-plus-360-rgb-2024",
+      "notes": "Radiator 401 x 120 x 27 mm; pump has a 1.54 in LCD screen."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [
+        "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240/Specification"
+      ],
+      "unverified": false,
+      "id": "cooler-msi-mag-coreliquid-a13-240",
+      "brand": "MSI",
+      "model": "MAG CORELIQUID A13 240",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 2
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://storage-asset.msi.com/datasheet/liquid-cooling/in/MAG-CORELIQUID-A13-240.pdf",
+      "notes": "Radiator 277 x 119.6 x 27 mm (from MSI's datasheet PDF)."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [
+        "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification"
+      ],
+      "unverified": false,
+      "id": "cooler-msi-mag-coreliquid-a13-360",
+      "brand": "MSI",
+      "model": "MAG CORELIQUID A13 360",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": 3
+      },
+      "dimensions": {
+        "radiator_mm": 360,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://storage-asset.msi.com/datasheet/liquid-cooling/in/MAG-CORELIQUID-A13-360.pdf",
+      "notes": "Radiator 394 x 119.6 x 27 mm (from MSI's datasheet PDF)."
+    },
+    {
+      "category": "cooler",
+      "price_usd": null,
+      "price_checked": null,
+      "price_source": null,
+      "price_url": null,
+      "sources": [],
+      "unverified": false,
+      "id": "cooler-lian-li-galahad-ii-trinity-240",
+      "brand": "Lian Li",
+      "model": "Galahad II Trinity 240",
+      "specs": {
+        "type": "aio",
+        "style": "aio",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "fan_size_mm": 120,
+        "rgb": true,
+        "tdp_rating_w": null,
+        "fan_count": null
+      },
+      "dimensions": {
+        "radiator_mm": 240,
+        "radiator_thickness_mm": 27
+      },
+      "source_url": "https://lian-li.com/product/galahad-ii-trinity/",
+      "unverified_fields": [
+        "fan_count"
+      ],
+      "notes": "Radiator 277.5 x 119.2 x 27 mm."
+    }
+  ]
+}

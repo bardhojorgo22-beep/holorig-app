@@ -49,7 +49,7 @@ Researchers: follow these rules exactly.
 ```
 
 ## Fields per category (existing + NEW)
-- **cpu**: socket ("AM4"|"AM5"|"LGA1700"|"LGA1851"), cores, threads, boost_ghz, tdp_w (AMD: TDP; Intel: Processor Base Power),
+- **cpu**: socket ("AM4"|"AM5"|"LGA1700"|"LGA1851"), cores, threads, boost_ghz, tdp_w (AMD: TDP; Intel: Maximum Turbo Power — the realistic draw used for PSU sizing; put Processor Base Power in base_power_w),
   max_turbo_w (Intel Maximum Turbo Power or null), memory_types (["DDR5"], ["DDR4"], ["DDR4","DDR5"]),
   **mem_max_mts** ({"DDR5": 5600, "DDR4": 3200} official max memory speed from the maker's spec page),
   supported_chipsets (list), bios_update_chipsets (older chipsets that need a BIOS update for this CPU, or []),

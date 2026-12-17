@@ -30,7 +30,7 @@ export function sfx(name: "SnapClick" | "SwapWhoosh" | "ExplodeWhoosh" | "UITap"
   try {
     let a = SFX[name];
     if (!a) {
-      a = new Audio(`${import.meta.env.BASE_URL}sfx/${name}.wav`);
+      a = new Audio(`${import.meta.env.BASE_URL}sfx/${name}.mp3`);
       a.volume = name === "UITap" ? 0.35 : 0.55;
       SFX[name] = a;
     }

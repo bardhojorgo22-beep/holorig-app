@@ -9,6 +9,7 @@
  */
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { Geo } from "./geo";
 import { PartUniforms, ThemeUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
 
@@ -134,6 +135,7 @@ export class PartFactory {
   /** Loads every GLB in parallel; resolves when all are in. */
   async load(base: string, onProgress?: (f: number) => void): Promise<void> {
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder); // models are meshopt-compressed (scripts/optimize-models.mjs)
     let done = 0;
     await Promise.all(
       MODEL_KEYS.map(async (k) => {

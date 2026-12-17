@@ -70,6 +70,8 @@ export interface Evaluation {
 /** Spare room (mm) below which a fit counts as tight. */
 export const GPU_TIGHT_MM = 10;
 export const COOLER_TIGHT_MM = 5;
+/** One expansion slot is 20.32 mm (0.8 in). */
+export const SLOT_MM = 20.32;
 /** CPU and GPU tiers this far apart (or more) get the rough bottleneck note (Lens BALANCE_TIER_GAP). */
 export const BALANCE_TIER_GAP = 2;
 
@@ -86,18 +88,24 @@ const REQUIRED: { cat: Category; label: string }[] = [
  * Where a radiator of `r` mm goes in a case: the top if it fits there (best for a tidy build and the 3D view),
  * otherwise the front. Falls back to the single "largest radiator" figure when positions aren't on file.
  */
-export function radiatorFit(c: CaseSpecs, r: number | null): { max: number | null; mount: "top" | "front" | "any" | null } {
-  const top = c.radiator_top_mm ?? null;
-  const front = c.radiator_front_mm ?? null;
-  if (top === null && front === null) {
+export type RadiatorMount = "top" | "front" | "side" | "bottom" | "any";
+
+export function radiatorFit(c: CaseSpecs, r: number | null): { max: number | null; mount: RadiatorMount | null } {
+  const pos: [Exclude<RadiatorMount, "any">, number | null][] = [
+    ["top", c.radiator_top_mm ?? null], ["front", c.radiator_front_mm ?? null],
+    ["side", c.radiator_side_mm ?? null], ["bottom", c.radiator_bottom_mm ?? null],
+  ];
+  const known = pos.filter(([, v]) => v !== null) as [Exclude<RadiatorMount, "any">, number][];
+  if (!known.length) {
     const max = c.max_radiator_mm;
     return { max, mount: max !== null && r !== null && r <= max ? "any" : null };
   }
-  const max = Math.max(top ?? 0, front ?? 0, top === null || front === null ? c.max_radiator_mm ?? 0 : 0);
+  // positions on file, plus the overall max as a fallback for positions that aren't
+  const partial = known.length < pos.length;
+  const max = Math.max(...known.map(([, v]) => v), partial ? c.max_radiator_mm ?? 0 : 0);
   if (r === null) return { max, mount: null };
-  if (top !== null && r <= top) return { max, mount: "top" };
-  if (front !== null && r <= front) return { max, mount: "front" };
-  if ((top === null || front === null) && c.max_radiator_mm !== null && r <= c.max_radiator_mm) return { max, mount: "any" };
+  for (const [name, v] of known) if (r <= v) return { max, mount: name };
+  if (partial && c.max_radiator_mm !== null && r <= c.max_radiator_mm) return { max, mount: "any" };
   return { max, mount: null };
 }
 
@@ -265,13 +273,21 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
       });
     }
   }
-  // 9b GPU thickness vs case slots
-  if (gpu && pc && gpu.specs.slots) {
-    const w = gpu.specs.slots;
+  // 9b GPU thickness vs case slots (or a limit in mm, as small cases often state it)
+  if (gpu && pc) {
+    const w = gpu.specs.slots ?? null;
+    const tmm = gpu.dimensions.thickness_mm ?? (w !== null ? Math.round(w * SLOT_MM) : null);
+    const maxMm = pc.specs.max_gpu_thickness_mm ?? null;
     const maxSlots = pc.specs.max_gpu_slots ?? null;
     const exp = pc.specs.expansion_slots ?? null;
     const limit = maxSlots ?? exp;
-    if (limit !== null && w > limit + 0.05) {
+    if (maxMm !== null && tmm !== null && tmm > maxMm) {
+      add({
+        code: "gpu-slots", severity: "error", title: "Graphics card is too thick for the case",
+        message: `This card is about ${tmm} mm thick${w ? ` (${w} slots)` : ""}, but the case fits cards up to ${maxMm} mm thick. The side panel won't close.`,
+        parts: ["gpu", "case"], fix: ["gpu", "case"],
+      });
+    } else if (maxMm === null && w !== null && limit !== null && w > limit + 0.05) {
       add({
         code: "gpu-slots", severity: "error", title: "Graphics card is too thick for the case",
         message: `This card is ${w} slots thick, but the case has room for ${limit}-slot cards${maxSlots === null ? ` (${exp} expansion slots)` : ""}. It would block the side panel or won't seat.`,
@@ -337,7 +353,8 @@ export function checkBuild(rb: ResolvedBuild): Issue[] {
           parts: ["cooler", "case"], fix: [],
         });
       } else if (!fit.mount) {
-        const where = [pc.specs.radiator_top_mm ? `${pc.specs.radiator_top_mm} mm at the top` : "", pc.specs.radiator_front_mm ? `${pc.specs.radiator_front_mm} mm at the front` : ""].filter(Boolean).join(", ");
+        const where = ([["top", pc.specs.radiator_top_mm], ["front", pc.specs.radiator_front_mm], ["side", pc.specs.radiator_side_mm], ["bottom", pc.specs.radiator_bottom_mm]] as const)
+          .filter(([, v]) => v).map(([n, v]) => `${v} mm at the ${n}`).join(", ");
         add({
           code: "radiator", severity: "error", title: "Radiator won't fit in the case",
           message: `This is a ${r} mm liquid cooler, but the case's largest radiator mount is ${fit.max} mm${where ? ` (${where})` : pc.specs.radiator_note ? ` (${pc.specs.radiator_note.replace(/\.$/, "")})` : ""}.`,

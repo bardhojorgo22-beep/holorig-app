@@ -1,7 +1,7 @@
 // Converts the TechFuelHQ PC Builder Parts Dataset (CC BY 4.0) plus HoloRig's hand-checked additions
 // into data/parts/<category>.json in HoloRig's schema (see PLAN.md). Run: npm run import-data
 // Re-running is safe: the output is fully regenerated from data/source/.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -190,6 +190,70 @@ for (const p of add.parts) {
     ...p,
     data_source: "holorig",
   });
+}
+
+// ---- research files (data/source/research/<category>.json): verified new fields + new parts
+const conflicts = [];
+const resDir = join(root, "data/source/research");
+for (const cat of Object.keys(out)) {
+  const f = join(resDir, `${cat}.json`);
+  if (!existsSync(f)) continue;
+  let r;
+  try { r = JSON.parse(readFileSync(f, "utf8")); } catch (e) { console.error(`research/${cat}.json: invalid JSON (${e.message}), skipped`); continue; }
+  const byId = new Map(out[cat].map((row) => [row.id, row]));
+  let upd = 0, added = 0, skipped = 0;
+  for (const [id, u] of Object.entries(r.updates || {})) {
+    const row = byId.get(id);
+    if (!row) { conflicts.push(`${cat}: update for unknown id ${id}`); continue; }
+    for (const key of ["specs", "dimensions"]) {
+      for (const [k, v] of Object.entries(u[key] || {})) {
+        if (v === null || v === undefined) continue;
+        const cur = row[key][k];
+        if (cur === null || cur === undefined) row[key][k] = v;
+        // a list the research shows to be incomplete (e.g. an ATX case that also takes mATX/ITX): take the fuller list
+        else if (Array.isArray(cur) && Array.isArray(v) && cur.every((x) => v.includes(x)) && v.length > cur.length) row[key][k] = v;
+        else if (JSON.stringify(cur) !== JSON.stringify(v)) {
+          // maker-page research beats the secondary dataset; hand-verified HoloRig rows are kept
+          if (row.data_source === "techfuelhq" && !(cat === "cpu" && k === "tdp_w")) { conflicts.push(`${id}.${key}.${k}: corrected ${JSON.stringify(cur)} -> ${JSON.stringify(v)} (maker page)`); row[key][k] = v; }
+          else conflicts.push(`${id}.${key}.${k}: kept ${JSON.stringify(cur)}, research says ${JSON.stringify(v)}`);
+        }
+      }
+    }
+    if (u.sources?.length) row.sources = [...new Set([...(row.sources || []), ...u.sources])];
+    if (u.unverified) { row.unverified = true; row.unverified_fields = [...new Set([...(row.unverified_fields || []), ...(u.unverified_fields || [])])]; }
+    upd++;
+  }
+  const REQUIRED = { cpu: ["socket", "tdp_w", "memory_types", "supported_chipsets"], cooler: ["type"], motherboard: ["socket", "chipset", "form_factor", "memory_type", "ram_slots", "m2_slots"],
+    ram: ["memory_type", "capacity_gb", "modules", "module_gb"], gpu: ["vram_gb", "board_power_w"], storage: ["interface", "capacity_gb", "form_factor"],
+    psu: ["wattage_w", "form_factor"], case: ["form_factor", "supports_form_factors"], fans: ["size_mm", "pack_count"] }[cat];
+  for (const p of r.parts || []) {
+    const miss = REQUIRED.filter((k) => p.specs?.[k] === null || p.specs?.[k] === undefined);
+    if (miss.length) { skipped++; conflicts.push(`${cat}: left out ${p.id}: required spec not verified (${miss.join(", ")})`); continue; }
+    if (!p.id || byId.has(p.id) || !p.source_url) { skipped++; conflicts.push(`${cat}: skipped new part ${p.id ?? "?"} (${!p.id ? "no id" : byId.has(p.id) ? "duplicate id" : "no source_url"})`); continue; }
+    const row = { price_usd: null, price_checked: null, price_source: null, ...p, category: cat, specs: p.specs || {}, dimensions: p.dimensions || {}, data_source: "holorig" };
+    if (row.price_usd === null) { row.price_checked = null; row.price_source = null; }
+    if (!row.sources?.length) delete row.sources;
+    if (row.unverified === false) delete row.unverified;
+    out[cat].push(row);
+    byId.set(p.id, row);
+    added++;
+  }
+  console.log(`research/${cat}.json: ${upd} updated, ${added} added${skipped ? `, ${skipped} skipped` : ""}`);
+}
+// Normalise: tdp_w is the power the CPU can really draw (AMD TDP; Intel Maximum Turbo Power), as the
+// TechFuelHQ rows already use. Intel's base power is kept separately as base_power_w.
+for (const row of out.cpu) {
+  const mt = row.specs.max_turbo_w;
+  if (row.brand === "Intel" && typeof mt === "number" && mt > row.specs.tdp_w) { row.specs.base_power_w = row.specs.tdp_w; row.specs.tdp_w = mt; }
+}
+for (let i = conflicts.length - 1; i >= 0; i--) if (/^cpu-.*\.specs\.tdp_w: /.test(conflicts[i])) conflicts.splice(i, 1);
+// A price shown "out of stock" isn't an offer anyone can take: drop it.
+for (const rows of Object.values(out)) for (const row of rows) {
+  if (row.price_usd !== null && /out of stock/i.test(row.price_source || "")) { row.price_usd = null; row.price_checked = null; row.price_source = null; delete row.price_url; }
+}
+if (conflicts.length) {
+  writeFileSync(join(resDir, "CONFLICTS.txt"), conflicts.join("\n") + "\n");
+  console.log(`${conflicts.length} conflict(s)/skip(s) logged to data/source/research/CONFLICTS.txt`);
 }
 
 const dir = join(root, "data/parts");
