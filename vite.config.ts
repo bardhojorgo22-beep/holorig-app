@@ -46,6 +46,8 @@ export default defineConfig({
     outDir: "dist",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
+    // the repo is public anyway; source maps make errors readable and satisfy Lighthouse best practices
+    sourcemap: true,
     rollupOptions: {
       input: Object.fromEntries([...PAGES, ...UNLISTED].map((p) => [p.file.replace(/\/?index\.html$/, "").replace(/\//g, "_") || "home", resolve(import.meta.dirname, p.file)])),
       output: {

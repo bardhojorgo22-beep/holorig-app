@@ -81,3 +81,7 @@ Each entry: what I decided and why. Change any of these freely.
     quality to cover the 3D path. Error-type coverage is generated: `npm run e2e-scenarios` finds, for every error
     the real catalog can produce with one part swap, a build that triggers it (14 types). The other rule ids need
     multi-part setups and are covered by the unit suite (≥1 test per rule id).
+33. **CSP allows `'wasm-unsafe-eval'`** (WebAssembly only, not JS `eval`): the meshopt model decoder needs it.
+    Without it the 3D never starts on the live site. Source maps are published (the repo is public).
+34. **3D starts when the browser is idle after load**, not right away: the part list, checks and prices paint
+    first. Lighthouse is reported both ways in DEVLOG (default headless = no WebGL; and with the real GPU).

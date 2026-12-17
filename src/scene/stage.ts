@@ -52,6 +52,8 @@ export class Stage {
   private contact!: THREE.Mesh;
   /** "high" = AO + bloom + SMAA at device pixel ratio; "medium" = no AO; "low" = also pixel ratio 1. */
   quality: "high" | "medium" | "low" = "high";
+  /** Resolves when the environment lighting is ready. */
+  envReady!: Promise<void>;
   private host: HTMLElement;
   private ro: ResizeObserver;
 
@@ -73,20 +75,33 @@ export class Stage {
 
     this.scene.background = new THREE.Color(BG);
     this.scene.fog = new THREE.Fog(BG, 220, 520);
-    // A cheap procedural studio first; the HDRI replaces it when it has loaded.
-    const pmrem = new THREE.PMREMGenerator(r);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.8;
-    if (opts.hdrUrl) {
-      new HDRLoader().load(opts.hdrUrl, (tex) => {
-        tex.mapping = THREE.EquirectangularReflectionMapping;
-        const env = pmrem.fromEquirectangular(tex).texture;
-        tex.dispose();
-        this.scene.environment = env;
-        this.scene.environmentIntensity = 0.9;
-        this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
-      });
-    }
+    // Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit),
+    // so there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
+    this.envReady = new Promise<void>((done) => {
+      const fallback = () => {
+        const pmrem = new THREE.PMREMGenerator(r);
+        this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        this.scene.environmentIntensity = 0.8;
+        pmrem.dispose();
+        done();
+      };
+      if (!opts.hdrUrl) return fallback();
+      new HDRLoader().load(
+        opts.hdrUrl,
+        (tex) => {
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          const pmrem = new THREE.PMREMGenerator(r);
+          this.scene.environment = pmrem.fromEquirectangular(tex).texture;
+          pmrem.dispose();
+          tex.dispose();
+          this.scene.environmentIntensity = 0.9;
+          this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
+          done();
+        },
+        undefined,
+        fallback
+      );
+    });
 
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
     this.camera.position.set(34, 12, 70);
@@ -308,6 +323,75 @@ export class Stage {
       this.scene.fog = fog;
     }
     this.composer.render();
+  }
+
+  /**
+   * Compile every shader without blocking the main thread (KHR_parallel_shader_compile through compileAsync):
+   * the scene's materials and the post-processing passes' full-screen materials. Compiling them on the first frame
+   * instead froze the page for 0.4-1.5 s on an Iris Xe (DEVLOG).
+   */
+  async warmUp(): Promise<void> {
+    const r = this.renderer;
+    // upload textures one at a time between tasks instead of all inside the first frame
+    const texs = new Set<THREE.Texture>();
+    this.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      for (const mat of Array.isArray(m) ? m : m ? [m] : [])
+        for (const v of Object.values(mat)) if (v instanceof THREE.Texture) texs.add(v);
+    });
+    for (const t of texs) {
+      r.initTexture(t);
+      await new Promise((d) => setTimeout(d, 0));
+    }
+    if (!this.composer) {
+      await r.compileAsync(this.scene, this.camera);
+      return;
+    }
+    // with post-processing the scene is drawn into half-float targets (a different program variant than the screen),
+    // once with fog (main pass) and once without (emissive-only bloom pass): warm both
+    const sceneRt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    r.setRenderTarget(sceneRt);
+    await r.compileAsync(this.scene, this.camera);
+    const fog = this.scene.fog;
+    this.scene.fog = null;
+    globalUniforms.uEmissiveOnly.value = 1;
+    await r.compileAsync(this.scene, this.camera);
+    globalUniforms.uEmissiveOnly.value = 0;
+    this.scene.fog = fog;
+    r.setRenderTarget(null);
+    sceneRt.dispose();
+    const mats = new Set<THREE.Material>();
+    const seen = new Set<unknown>();
+    const collect = (o: unknown, depth: number): void => {
+      if (!o || typeof o !== "object" || seen.has(o) || depth > 3) return;
+      seen.add(o);
+      if (o instanceof THREE.Material) { mats.add(o); return; }
+      if (o instanceof THREE.Object3D || o instanceof THREE.Texture || o instanceof THREE.WebGLRenderTarget || o instanceof THREE.BufferGeometry || o === this.scene || o === this.camera) return;
+      for (const v of Array.isArray(o) ? o : Object.values(o)) collect(v, depth + 1);
+    };
+    for (const p of [...this.composer.passes, ...(this.bloomComposer?.passes ?? [])]) collect(p, 0);
+    // FullScreenQuad keeps its material on a private mesh
+    for (const p of [...this.composer.passes, ...(this.bloomComposer?.passes ?? [])]) {
+      const q = (p as unknown as { fsQuad?: { material?: THREE.Material } }).fsQuad;
+      if (q?.material) mats.add(q.material);
+    }
+    const tmp = new THREE.Scene();
+    const geo = new THREE.PlaneGeometry(1, 1);
+    for (const m of mats) {
+      const mesh = new THREE.Mesh(geo, m);
+      mesh.frustumCulled = false;
+      tmp.add(mesh);
+    }
+    // passes render into half-float targets (linear, no tone mapping) and the last ones to the screen: both variants
+    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
+    const prev = r.getRenderTarget();
+    r.setRenderTarget(rt);
+    await r.compileAsync(tmp, this.camera);
+    r.setRenderTarget(null);
+    await r.compileAsync(tmp, this.camera);
+    r.setRenderTarget(prev);
+    rt.dispose();
+    geo.dispose();
   }
 
   /** Step quality down (called by the frame-rate watchdog). Returns false when already at the lowest step. */

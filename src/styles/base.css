@@ -9,7 +9,7 @@
   --line-strong: rgba(255, 255, 255, 0.2);
   --text: #eef2fa;
   --muted: #9aa6bd;
-  --faint: #6b7690;
+  --faint: #7d88a2; /* 4.5:1+ on every panel background (was #6b7690, 4.2:1) */
   --accent: #5eead4;
   --accent-2: #a78bfa;
   --accent-3: #60a5fa;

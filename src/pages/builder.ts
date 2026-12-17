@@ -15,7 +15,7 @@ import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
 import { CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
-import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog } from "../ui/dom";
+import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import type { View3D } from "../scene/view3d";
 
@@ -70,6 +70,7 @@ function baseBuild(): Build {
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
+  document.querySelector(".side")?.classList.add("live");
   const before = ev;
   build = next;
   ev = evaluate(build, cat, evalOpts);
@@ -144,13 +145,14 @@ function renderList(flash: Category[] = []): void {
       if (it) {
         const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fan" ? MAX_FAN_PACKS : 0;
         const slotInfo = c === "storage" ? ev.drives.find((d) => d.driveId === it.part.id) : null;
-        row.setAttribute("aria-label", `${info.label}: ${partName(it.part)}. Change`);
+        // the name comes from the visible text (plus a hidden "change" hint), so voice control and screen readers agree
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
           <div class="mid"><div class="cat">${esc(catLabel)}${sev ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${sev === "error" ? "Problem" : "Heads-up"}</span>` : ""}</div>
             <div class="name">${esc(partName(it.part))}</div><div class="specs">${unconfirmedBadge(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" aria-label="Quantity"><button data-q="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button data-q="1" aria-label="One more">+</button></span>` : ""}</div>
+          <span class="sr-only">, change</span>
           <button class="x" aria-label="Remove ${esc(info.label)}">${icon("close")}</button>`;
         row.querySelector(".x")!.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -168,7 +170,7 @@ function renderList(flash: Category[] = []): void {
           })
         );
       } else {
-        row.setAttribute("aria-label", `Choose ${info.label}`);
+
         row.innerHTML = `<div class="ico">${icon(c)}</div><div class="mid"><div class="cat">${esc(info.label)}${sevIcon}</div><div class="name">${esc(info.whatItDoes)}</div></div><div class="right"><span class="add">+ Choose</span></div>`;
       }
       const open = () => openPicker(c, it?.slot);
@@ -747,6 +749,12 @@ function bindChrome(): void {
 async function boot3d(): Promise<void> {
   const sk = $("#skeleton");
   const bar = sk.querySelector<HTMLElement>(".bar i")!;
+  if (!webglAvailable()) {
+    sk.classList.add("error");
+    sk.querySelector(".txt")!.textContent = "This browser has 3D (WebGL) turned off. The builder, checks and prices all still work.";
+    document.body.dataset.ready = "1";
+    return;
+  }
   try {
     const { View3D } = await import("../scene/view3d");
     view = new View3D({
@@ -775,7 +783,9 @@ async function boot3d(): Promise<void> {
 
 bindChrome();
 renderAll();
+document.querySelector(".side")!.classList.add("rendered"); // sidebar was hidden until its first render (no layout shift)
 if (/[#&](add|preset)=/.test(location.hash)) history.replaceState(null, "", `${location.pathname}${location.search}${buildHash(build)}`);
 if (addedOnLoad) setTimeout(() => toast(`Added ${partName(addedOnLoad!)} to your build`), 300);
 // let the list paint first, then fetch three.js + models
-requestAnimationFrame(() => setTimeout(boot3d, 30));
+// the page (list, prices, checks) paints first; three.js and the models load once the browser is idle
+startWhenIdle(boot3d);

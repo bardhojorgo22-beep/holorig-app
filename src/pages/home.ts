@@ -4,7 +4,7 @@ import "../styles/home.css";
 import { catalog, resolve } from "../logic/catalog";
 import { getPreset, PRESETS, STARTER_PRESET } from "../logic/presets";
 import { defaultPriceProvider, formatMoney, priceBuild } from "../logic/prices";
-import { installMenu, installRipple, esc } from "../ui/dom";
+import { installMenu, installRipple, esc, webglAvailable, startWhenIdle } from "../ui/dom";
 
 const cat = catalog();
 const LOW = new URLSearchParams(location.search).get("low") === "1";
@@ -30,6 +30,11 @@ for (const p of PRESETS) {
 async function hero(): Promise<void> {
   const host = document.getElementById("hero-canvas")!;
   const sk = document.getElementById("hero-skeleton")!;
+  if (!webglAvailable()) {
+    sk.remove();
+    document.body.dataset.ready = "1";
+    return;
+  }
   try {
     const { View3D } = await import("../scene/view3d");
     const view = new View3D({ host, low: LOW, hero: true, base: import.meta.env.BASE_URL, pinQuality: new URLSearchParams(location.search).get("q") === "high" });
@@ -43,4 +48,5 @@ async function hero(): Promise<void> {
     document.body.dataset.ready = "1";
   }
 }
-requestAnimationFrame(() => setTimeout(hero, 30));
+// the page (list, prices, checks) paints first; three.js and the models load once the browser is idle
+startWhenIdle(hero);

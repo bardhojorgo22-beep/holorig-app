@@ -32,3 +32,39 @@ Measured with `scripts/probe3d.mjs` (`npm run probe3d`): headless Chromium, ANGL
 - Fix: the white case no longer glows. Bloom now only comes from emitted light.
 - Fix: small-form-factor builds put the board, CPU and AIO radiator through the lid (fixed ITX offset). The board offset
   now follows the case height.
+
+## 2026-12-17 (phase 8: tests, Lighthouse, production headers)
+
+**Lighthouse 12** (`vite preview` of the production build, Playwright's Chromium, headless). Scores are
+performance / accessibility / best practices / SEO.
+
+| Page | Default run (no WebGL in headless) | With the real GPU (Iris Xe, 3D running) |
+|---|---|---|
+| Home, mobile | 100 / 100 / 100 / 100 (LCP 1.5 s, TBT 0, CLS 0) | 71 / 100 / 100 / 100 (LCP 1.5 s, TBT 2.5 s) |
+| Home, desktop | 100 / 100 / 100 / 100 (LCP 0.4 s) | 72 / 100 / 100 / 100 (LCP 0.4 s, TBT 0.8 s) |
+| Builder, mobile | 100 / 100 / 100 / 100 (LCP 1.5 s, CLS 0) | 70 / 100 / 100 / 100 (LCP 1.5 s, TBT 2.6 s) |
+| Builder, desktop | 100 / 100 / 100 / 100 (LCP 0.4 s) | 72 / 100 / 100 / 100 (LCP 0.4 s, TBT 0.8 s) |
+
+The default run is what Lighthouse and PageSpeed normally measure. With WebGL on, the 3D startup work (three.js
+evaluation, model parsing, the first frames) counts as blocking time under Lighthouse's 4x CPU slowdown. What
+was done about it, measured on the Iris Xe:
+- Shaders are compiled with `compileAsync` for the exact variants used: half-float targets, with and without fog,
+  and the post-processing materials. First composed frame: 1,454 ms → 116 ms (home), 458 ms → 80 ms (builder).
+- Textures are uploaded one per task. Models are decoded in two Web Workers. The HDRI is awaited instead of
+  building and discarding a placeholder environment.
+- The 3D starts when the browser is idle after `load`, with yields between startup steps.
+- Issue cards no longer fade in on first render, so the largest text isn't held back. With the GPU, builder
+  mobile LCP went from 15.6 s to 1.5 s.
+
+Before → after for the default run: the builder went 78 → 100 (mobile performance) and 94 → 100 (desktop), with
+CLS 0.23 → 0. The home page's 94–96 a11y/BP scores went to 100: contrast of `--faint` raised, source maps on,
+no console errors without WebGL, and part rows named by their visible text.
+
+**Found by the new checks and fixed:**
+- The production CSP blocked WebAssembly, so the meshopt model decoder failed and the 3D would not have started on
+  Cloudflare at all. `'wasm-unsafe-eval'` was added. `e2e/headers.spec.ts` now runs pages with `public/_headers`
+  applied.
+- Picker rows collapsed on pointerdown (the ripple's `overflow: hidden`), so a pick could miss.
+- An AM4 board was offered as "fits" for an LGA1851 CPU because of an unverified socket field (DECISIONS 31).
+
+**Tests:** 188 unit (Vitest) + 32 end-to-end (Playwright, desktop + Pixel 7), zero console errors.

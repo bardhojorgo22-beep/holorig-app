@@ -145,7 +145,10 @@ export class PartFactory {
   /** Loads every GLB in parallel; resolves when all are in. */
   async load(base: string, onProgress?: (f: number) => void): Promise<void> {
     const loader = new GLTFLoader();
-    loader.setMeshoptDecoder(MeshoptDecoder); // models are meshopt-compressed (scripts/optimize-models.mjs)
+    // models are meshopt-compressed (scripts/optimize-models.mjs); decode in two workers, off the main thread.
+    // WebAssembly needs 'wasm-unsafe-eval' in the CSP (public/_headers; e2e/headers.spec.ts checks it).
+    MeshoptDecoder.useWorkers?.(2);
+    loader.setMeshoptDecoder(MeshoptDecoder);
     let done = 0;
     await Promise.all(
       MODEL_KEYS.map(async (k) => {

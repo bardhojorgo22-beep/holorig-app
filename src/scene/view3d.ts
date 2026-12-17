@@ -26,6 +26,9 @@ export interface View3DOptions {
   onLabels?: (items: { cat: Category; x: number; y: number; visible: boolean }[], amount: number) => void;
 }
 
+/** Let the browser paint and handle input before the next startup step. */
+const nextTask = () => new Promise<void>((r) => setTimeout(r, 0));
+
 export class View3D {
   readonly stage: Stage;
   readonly rig: PcRig;
@@ -56,12 +59,16 @@ export class View3D {
   }
 
   async load(rb: ResolvedBuild): Promise<void> {
-    await this.rig.load(this.opts.base, this.opts.onProgress);
+    // startup runs in short steps that yield to the browser in between, so the page stays responsive
+    await Promise.all([this.rig.load(this.opts.base, this.opts.onProgress), this.stage.envReady]);
+    await nextTask();
     this.rig.init(rb);
     this.stage.frame(this.opts.hero ? 25 : 27);
-    // compile every shader before the first frame (no hitch on the intro)
+    await nextTask();
+    // compile every shader before the first frame, without blocking the page (no hitch on the intro)
     globalUniforms.uClipY.value = -1e4;
-    this.stage.renderer.compile(this.stage.scene, this.stage.camera);
+    await this.stage.warmUp();
+    await nextTask();
     this.introT = 0;
     this.stage.setBaseLevel(0);
     this.bindPointer();

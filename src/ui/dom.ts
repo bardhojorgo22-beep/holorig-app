@@ -157,3 +157,23 @@ export function dialog(html: string, cls = ""): HTMLElement {
   setTimeout(() => (d.querySelector<HTMLElement>("[autofocus], input, select, textarea, .primary, button") ?? d).focus(), 30);
   return d;
 }
+
+// ------------------------------------------------------------------ WebGL support (checked before three.js loads)
+/** True if the browser can make a WebGL 2 context. Checked first so a device without it gets the fallback quietly. */
+export function webglAvailable(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  } catch {
+    return false;
+  }
+}
+
+/** Run `fn` after the page has loaded and the browser is idle (or after 1.5 s at the latest). */
+export function startWhenIdle(fn: () => void): void {
+  const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => fn(), { timeout: 1500 }) : setTimeout(fn, 200));
+  if (document.readyState === "complete") go();
+  else addEventListener("load", go, { once: true });
+}

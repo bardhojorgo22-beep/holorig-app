@@ -11,7 +11,7 @@ export default defineConfig({
   workers: 4,
   reporter: [["list"]],
   use: { baseURL: "http://127.0.0.1:4180", launchOptions: { args: GL }, trace: "retain-on-failure" },
-  webServer: { command: "npx vite preview --host 127.0.0.1 --port 4180 --strictPort", url: "http://127.0.0.1:4180", reuseExistingServer: false, timeout: 60_000 },
+  webServer: { command: "npx vite preview --host 127.0.0.1 --port 4180 --strictPort --bypass-lock", url: "http://127.0.0.1:4180", reuseExistingServer: false, timeout: 60_000 },
   projects: [
     { name: "desktop", use: { viewport: { width: 1440, height: 900 } }, testIgnore: /mobile/ },
     { name: "mobile", use: { ...devices["Pixel 7"], launchOptions: { args: GL } }, testMatch: /mobile/ },

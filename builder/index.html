@@ -23,7 +23,6 @@
   <meta name="twitter:title" content="HoloRig PC Builder: see your PC in 3D">
   <meta name="twitter:description" content="Pick parts, watch them snap into a 3D PC, and get plain-English compatibility checks with one-click fixes.">
   <meta name="twitter:image" content="%SITE_URL%/og.png">
-  <link rel="preload" href="/models/PCCase.glb" as="fetch" crossorigin>
 </head>
 <body class="builder">
   <a class="skip" href="#part-list">Skip to the part list</a>
@@ -90,6 +89,7 @@
       </div>
     </aside>
   </main>
+  <noscript><style>.side > * { visibility: visible !important; }</style></noscript>
   <script type="module" src="/src/pages/builder.ts"></script>
 </body>
 </html>

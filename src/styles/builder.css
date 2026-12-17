@@ -246,7 +246,9 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 @media (max-width: 860px) {
   .hide-sm { display: none; }
   .total { background: #090c12; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5); display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
-  .total .head { flex-direction: column; align-items: flex-start; gap: 0; }
+  /* fixed width so the buttons don't shift when the total fills in ($0 -> $3,281.87) */
+  .total .head { flex-direction: column; align-items: flex-start; gap: 0; min-width: 8.6em; }
+  .total .sum { font-variant-numeric: tabular-nums; }
   .total .lbl { font-size: 11.5px; }
   .total .sum { font-size: 24px; }
   .total .sub, .power .txt { display: none; }
@@ -343,3 +345,8 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .picker .limits svg, .picker .sff-note svg { width: 16px; height: 16px; flex: none; }
 .linkish { background: none; border: 0; color: #5eead4; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 .presets-checked { margin: 6px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+/* The sidebar's contents stay invisible until the first render fills them, so nothing visibly shifts (CLS). */
+.side:not(.rendered) > * { visibility: hidden; }
+/* issues only animate in after a change, not on the first render (they're the page's largest text: no delayed LCP) */
+.side:not(.live) .issue { animation: none; }
