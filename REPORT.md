@@ -4,6 +4,30 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
+## eBay prices (2026-12-18)
+
+**Status: blocked on the keys, not on code.** There's no `.env` on this machine and no `EBAY_*` variable in the
+environment, so the live test (application token + one Browse search) could not run. Per the brief, Job 2 stops
+there: the Pages Function, title matcher, cache and UI are **not** built yet, because step 3 depends on production
+Browse access actually working (Vision's MONEY.md: whether production Browse needs extra approval is unclear).
+
+What's ready:
+- `.env*` is git-ignored (checked: `.env` and `.env.local` both match), so the keys can't be committed.
+- `npm run ebay-live-test` (`scripts/ebay-live-test.mjs`): reads the keys only from `EBAY_CLIENT_ID` /
+  `EBAY_CLIENT_SECRET` (environment or `.env`), never prints them, gets a client-credentials token with scope
+  `https://api.ebay.com/oauth/api_scope`, and runs one Browse search for the cheapest in-stock graphics card (by MPN
+  when on file, else brand + model) with `conditions:{NEW},buyingOptions:{FIXED_PRICE},itemLocationCountry:US`,
+  cheapest first. It prints the top 3 listings, or eBay's exact HTTP status and error body. Without keys it says so
+  and exits 2 (verified).
+- `/api/prices` stays the mock (no live prices anywhere; `LIVE_PRICES` is false), so nothing changes on the site.
+
+What Joani does: BLOCKED.md item 4 (create `.env`, run `npm run ebay-live-test`, add the two encrypted secrets on
+Cloudflare Pages → holorig-app → Settings → Variables and Secrets). Then, if the test says "✓ Browse API works",
+the next run builds: the Pages Function behind `PagesFunctionPriceSource` (GTIN/MPN lookup, strict brand + model
+title match rejecting used/refurb/parts/bundle/wrong-model listings), a ~12 h Cache API cache with batched lookups for
+viewed parts only (far below 5,000 calls/day), and "eBay: $X · as of HH:MM" next to the dated retailer price, loaded
+after the page, labelled as a marketplace listing, with no affiliate tags. Totals keep using retailer prices.
+
 ## Vision pass 3 (2026-12-18)
 
 Merged `~/Documents/holorig-vision-final.zip` with `scripts/merge-vision.mjs`, which now adds new ids only if they

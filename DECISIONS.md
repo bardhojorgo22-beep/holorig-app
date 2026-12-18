@@ -186,3 +186,8 @@ Each entry: what I decided and why. Change any of these freely.
 63. **Performance classes for Vision's new CPUs and GPUs** (`data/editorial/classes.json`), each the same class as its
     nearest existing sibling (14400 = 14400F, 245KF = 245K…); "GeForce RTX 5060 Ti 16GB/8GB" chip names map to the
     5060 Ti. A part without a class is invisible to Build for me; a test now fails if any buyable CPU or card lacks one.
+64. **eBay (Job 2) stops at the live test until the keys exist.** No `.env` and no `EBAY_*` variables on this machine,
+    so the token + Browse search couldn't run. The brief makes the Pages Function conditional on that test working,
+    and production Browse access may need extra approval, so the function, matcher, cache and UI wait for a passing
+    `npm run ebay-live-test` instead of being built against an API we can't yet call. The script and Joani's steps
+    (BLOCKED.md 4) are ready; the site keeps the mock endpoint and shows no live prices.

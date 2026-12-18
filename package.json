@@ -17,7 +17,8 @@
     "optimize-models": "node scripts/optimize-models.mjs",
     "probe3d": "node scripts/probe3d.mjs - gpu",
     "e2e": "npm run build && playwright test",
-    "e2e-scenarios": "vite-node scripts/gen-e2e-scenarios.ts"
+    "e2e-scenarios": "vite-node scripts/gen-e2e-scenarios.ts",
+    "ebay-live-test": "node scripts/ebay-live-test.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
