@@ -1,5 +1,10 @@
 # Status
 
+## Vision pass 3 (2026-12-18): **done, pushed to main**
+- 358 parts (73 new; 3 rejected by check-data), 249 priced on the site, 33 priced-but-out-of-stock (badge, never in
+  presets/wizard/fixes), 43 discontinued (hidden, noindex, not in sitemap). Seven starter builds ($818 Budget on DDR4
+  to $3,945 Creator, plus a new "Small & affordable"); wizard works from $900 (1080p) / $600 (office). See REPORT.md.
+
 ## Polish pass (2026-12-17 evening): **done, pushed to main (main auto-deploys)**
 - 3D error state (problem part glows, all solid), non-overlapping explode labels, prices hidden until priced,
   priced-only starter builds and wizard, `price_url` / `in_stock`, `npm run price-report`, picker shows every part

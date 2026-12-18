@@ -28,7 +28,11 @@
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_Datasheet_Rev.2.0.pdf",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-990-pro-2tb",
@@ -52,16 +56,20 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 379.74,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1726548-REG/samsung_mz_v9p2t0b_am_2tb_990_pro_pcie.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf",
     "extra_sources": [
       "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/990-pro-pcie-4-0-nvme-ssd-2tb-mz-v9p2t0b-am/"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "Holiday sale price (list 09.74); product page stored copy Dec 17 showed same price",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-970-evo-plus-1tb",
@@ -91,10 +99,12 @@
     "price_url": null,
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_970_EVO_Plus_Data_Sheet_Rev.3.0.pdf",
     "extra_sources": [],
-    "unverified": [
-      "specs.heatsink"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg offer for MZ-V7S1T0B/AM is a marketplace seller only ($339.99); not in B&H's current Samsung internal SSD listing (26 items, Dec 18)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "samsung-870-evo-1tb",
@@ -111,24 +121,29 @@
       "write_mbps": 530,
       "rpm": null,
       "cache": null,
-      "tbw": null,
+      "tbw": 600,
       "heatsink": false,
       "part_number": "MZ-77E1T0B/AM"
     },
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 340.24,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1606520-REG/samsung_mz_77e1t0b_am_1tb_870_evo_sata.html",
     "source_url": "https://www.samsung.com/us/computing/memory-storage/solid-state-drives/870-evo-sata-2-5-ssd-1tb-mz-77e1t0b-am/",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cache",
-      "specs.tbw"
+    "extra_sources": [
+      "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf"
     ],
-    "in_stock": null
+    "unverified": [
+      "specs.cache"
+    ],
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "kingston-fury-renegade-g5-2tb",
@@ -161,10 +176,13 @@
       "https://www.kingston.com/ssd/gaming/kingston-fury-renegade-g5-nvme-m2-ssd"
     ],
     "unverified": [
-      "specs.part_number",
       "specs.heatsink"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H product page (https://www.bhphotovideo.com/c/product/1893939-REG/kingston_sfyr2s_2t0_2tb_fury_renegade_g5.html) exists but could not be read (site error twice); Best Buy says no longer available new; Newegg brand listing only shows a lowest (likely marketplace) price of $377.50 with no product l",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "kingston-nv3-1tb",
@@ -188,17 +206,21 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 179.84,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/kingston-1tb-snv3s/p/N82E16820242902",
     "source_url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
     "extra_sources": [],
     "unverified": [
       "specs.cache",
       "specs.heatsink"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Sold and shipped by Newegg (stored copy dated Dec 16; list $215.99). B&H lists same SNV3S/1000G (labeled OEM) at $199.99 in stock on Dec 18: https://www.bhphotovideo.com/c/product/1850028-REG/kingston_snv3s_1000g_1tb_nv3_m_2_2280.html",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "kingston-nv2-1tb",
@@ -232,7 +254,11 @@
       "specs.cache",
       "specs.heatsink"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 96-item M.2 SSD listing (M.2 SSDs for the Kingston Fury Renegade, Dec 18) does not include it; B&H product page exists (https://www.bhphotovideo.com/c/product/1725388-REG/kingston_snv2s_1000g_1tb_nv2_m_2_2280.html) but NV2 appears superseded by NV3; not found first-party at Newegg; not ch",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "kingston-a400-960gb",
@@ -256,16 +282,20 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 189.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/kingston-sa400s37-960g-960gb-a400-sata3-2-5-internal-ssd.html",
     "source_url": "https://www.kingston.com/datasheets/sa400s37_en.pdf",
     "extra_sources": [],
     "unverified": [
       "specs.cache"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "SA400S37/960G; stock from page metadata. B&H lists it No Longer Available; Adorama $215.99 only in an old stored copy (Oct 25)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "sandisk-wd-black-sn850x-2tb",
@@ -289,16 +319,20 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 419.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949505-REG/sandisk_sdsp81200tan_000e0_2tb_optimus_gx_pro.html",
     "source_url": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn850x-nvme-ssd",
     "extra_sources": [],
     "unverified": [
       "specs.cache"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Kingston-Fury-Renegade/1754789-REG-104800?pn=2",
+    "price_note": "Sold as SANDISK Optimus GX PRO 850X 2TB, no heatsink, SDSP81200TAN-000E0 (renamed successor SKU of WDS200T2X0E per data notes)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-990-evo-plus-1tb",
@@ -323,14 +357,18 @@
       "height_mm": null
     },
     "price_usd": 258.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1855149-REG/samsung_mz_v9s1t0b_am_1tb_990_evo_plus.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
     "extra_sources": [],
     "unverified": [],
     "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S1T0B/AM, in stock.",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "MZ-V9S1T0B/AM",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-990-evo-plus-2tb",
@@ -355,14 +393,18 @@
       "height_mm": null
     },
     "price_usd": 379.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1855150-REG/samsung_mz_v9s2t0b_am_2tb_990_evo_plus.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_plus_datasheet_rev.1.0.pdf",
     "extra_sources": [],
     "unverified": [],
     "notes": "part_number is the datasheet model code; US retail box SKU not confirmed. Price: B&H category listing, MZ-V9S2T0B/AM, in stock (limited supply at this price; was $549.00).",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "MZ-V9S2T0B/AM",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-990-pro-1tb",
@@ -387,16 +429,20 @@
       "height_mm": null
     },
     "price_usd": 269.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1726547-REG/samsung_mz_v9p1t0b_am_1tb_990_pro_pcie.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
     "extra_sources": [
       "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_990_PRO_Datasheet_Rev.1.0.pdf"
     ],
     "unverified": [],
     "notes": "Price: B&H category listing, in stock.",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "non-heatsink MZ-V9P1T0B/AM",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-990-pro-4tb",
@@ -421,14 +467,18 @@
       "height_mm": null
     },
     "price_usd": 699.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1787633-REG/samsung_mz_v9p4t0b_am_4tb_non_hs_990.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_pro_datasheet_rev.2.0.pdf",
     "extra_sources": [],
     "unverified": [],
     "notes": "Price: B&H category listing, temporarily out of stock.",
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "non-heatsink MZ-V9P4T0B/AM; Temporarily Out of Stock",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-870-evo-500gb",
@@ -453,14 +503,18 @@
       "height_mm": null
     },
     "price_usd": 216.69,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1606519-REG/samsung_mz_77e500b_am_500gb_870_evo_sata.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
     "extra_sources": [],
     "unverified": [],
     "notes": "Write is the Intelligent TurboWrite burst figure; 300 MB/s after the TurboWrite region. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E500B/AM, in stock.",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "MZ-77E500B/AM",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "samsung-870-evo-2tb",
@@ -485,14 +539,18 @@
       "height_mm": null
     },
     "price_usd": 499.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/samsung-portable-hard-drives/ci/11475",
+    "price_url": "https://www.bhphotovideo.com/c/product/1606521-REG/samsung_mz_77e2t0b_am_2tb_870_evo_sata.html",
     "source_url": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509.pdf",
     "extra_sources": [],
     "unverified": [],
     "notes": "Write is the Intelligent TurboWrite burst figure. DRAM size not mapped reliably from the datasheet table, so only \"DRAM\" is recorded. Price: B&H category listing, MZ-77E2T0B/AM, in stock.",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Portable-Hard-Drives/ci/11475/cp/13236+9028+9053+46310+11475",
+    "price_note": "MZ-77E2T0B/AM",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "sandisk-wd-black-sn8100-2tb",
@@ -516,17 +574,21 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 459.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949513-REG/sandisk_sdsp82200tan_000e0_2tb_optimus_gx_pro.html",
     "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn8100-nvme-ssd.pdf",
     "extra_sources": [
       "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn8100-ssd?sku=wds200t1x0m-00cmt0"
     ],
     "unverified": [],
     "notes": "SanDisk renamed WD_BLACK SSDs to SANDISK Optimus in Jan 2026; this drive is sold as Optimus GX PRO 8100 (new SKU numbering SDSP822...). Specs from the WD_BLACK SN8100 datasheet. heatsink=false: this SKU is the \"Without Heatsink\" version per sandisk.com.",
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Kingston-Fury-Renegade/1754789-REG-104800?pn=4",
+    "price_note": "Sold as SANDISK Optimus GX PRO 8100 2TB without heatsink, SDSP82200TAN-000E0; Temporarily Out of Stock. Heatsink version SDSP82200TAH is $499.99 (not this SKU)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "sandisk-wd-black-sn7100-1tb",
@@ -550,17 +612,21 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 229.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949496-REG/sandisk_sdsp71100tan_000e0_1tb_optimus_gx_7100.html",
     "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf",
     "extra_sources": [
       "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd?sku=WDS100T4X0E-00CJA0"
     ],
     "unverified": [],
     "notes": "Renamed SANDISK Optimus GX 7100 in 2026. Datasheet says DRAM-less but does not name HMB; NVMe version not listed. Bare drive, 2.38 mm thick.",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Kingston-Fury-Renegade/1754789-REG-104800?pn=2",
+    "price_note": "Sold as SANDISK Optimus GX 7100 1TB, SDSP71100TAN-000E0",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "sandisk-wd-blue-sn5000-1tb",
@@ -596,7 +662,11 @@
       "specs.cache"
     ],
     "notes": "Datasheet does not state DRAM or HMB, or the NVMe version. Still listed on sandisk.com under the WD Blue name (successor WD Blue SN5100 became Optimus 5100).",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Central Computers has an exact WDS100T4B0E page (https://www.centralcomputer.com/wd-blue-sn5000-wds100t4b0e-1tb-solid-state-drive-m-2-2280-internal-pci-express-4-0-x4-maximum-read-transfer-rate-5500-mb-s.html) but it failed to load; B&H only lists retail SKU WDBS3F0010BNC-WRSN (different part number",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-mp700-pro-2tb",
@@ -633,7 +703,11 @@
       "specs.tbw"
     ],
     "notes": "Bare version (\"no included heatsink, separate cooling required\"); the air-cooler version is CSSD-F2000GBMP700PRO. Corsair pages read do not list TBW or DRAM. Corsair.com showed $339.99 (was $474.99), in stock, 2026-12-17 (maker store, not recorded as price).",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H lists CSSD-F2000GBMP700PNH as No Longer Available (stored copy Sep 24). Newegg page shows Sold and shipped by Newegg at $238.99 but only as a stored copy of unknown date, likely stale (B&H's 1TB air-cooler MP700 PRO is $329.99 today), so not recorded as the price",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "corsair-mp700-elite-2tb",
@@ -670,7 +744,11 @@
       "specs.tbw"
     ],
     "notes": "Product page lists no TBW or DRAM. Corsair comparison article gives 1,200 TBW for the ELITE line without naming a capacity, so tbw left null.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 96-item M.2 SSD listing (M.2 SSDs for the Kingston Fury Renegade, Dec 18) does not include it (only the 4TB heatsink MP700 ELITE); not searched further (budget)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "sandisk-wd-blue-sa510-1tb",
@@ -706,7 +784,11 @@
       "specs.cache"
     ],
     "notes": "Current datasheet lists the refreshed SKU WDS100T5B0A (older WDS100T3B0A also appears on sandisk.com). Still sold under the WD Blue name on sandisk.com. Datasheet gives no cache info. 7 mm thick.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Exact refreshed SKU WDS100T5B0A not found. Central Computers lists the older SKU WDS100T3B0A (https://www.centralcomputer.com/western-digital-wds100t3b0a-blue-1tb-solid-state-drive-2-5in-7mm-internal-sata-reads-560mb-s-writes-520mb-s.html) and B&H the retail SKU WDBB8H0010BNC-WRWN; different part nu",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "kingston-kc3000-2tb",
@@ -738,7 +820,11 @@
     "extra_sources": [],
     "unverified": [],
     "notes": "Datasheet (Spanish edition; the English URL errored for the earlier worker) lists endurance as 1.6 PBW = 1600 TBW. Has a low-profile graphene/aluminium heat spreader (3.5 mm thick drive), not a full heatsink, so heatsink=false.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg SKC3000D/2048G page is marketplace only (C.N.E Technology, BioStar, 3C Expert); Adorama KC3000 page shows no 2TB price; not found at B&H",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "teamgroup-mp44-2tb",
@@ -772,7 +858,11 @@
     ],
     "unverified": [],
     "notes": "Spec sheet: DRAM cache \"NO\" (HMB not named). Graphene heat-dissipating label only, 3.7 mm thick.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 96-item M.2 SSD listing (M.2 SSDs for the Kingston Fury Renegade, Dec 18) does not include it (only T-FORCE G50); not searched further Newegg N82E16820985037 now shows a marketplace seller (Hot Deals 4 Less) only.",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "sk-hynix-platinum-p41-2tb",
@@ -807,7 +897,11 @@
       "specs.part_number"
     ],
     "notes": "Page lists \"M.2 2280 Single Side\", no heatsink, no part number and no DRAM info. TBW is shown as \"up to 1,200 TBW\" for 2TB.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 96-item M.2 SSD listing (M.2 SSDs for the Kingston Fury Renegade, Dec 18) does not include it; no part number on file; not searched further (budget)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lexar-nm790-2tb",
@@ -831,17 +925,21 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 319.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1846007-REG/lexar_lnm790x002t_rnnnu_nm790_m_2_2280_pcie.html",
     "source_url": "https://resources.lexar.com/download/1048/documents/13165/lexar-productsheet-ssd-nm790-en-202410.pdf",
     "extra_sources": [
       "https://americas.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
     ],
     "unverified": [],
     "notes": "LNM790X002T-RNNNU is the North America SKU; global/Amazon SKU is LNM790X002T-RNNNG. A heatsink version exists separately.",
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Kingston-Fury-Renegade/1754789-REG-104800?pn=2",
+    "price_note": "LNM790X002T-RNNNU; sale (was $449.99); Temporarily Out of Stock (7-10 business days)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seagate-barracuda-2tb",
@@ -865,10 +963,10 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 129.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/seagate-st2000dm008-2tb-3-5in-sata-6g-7200rpm-256mb-buffer.html",
     "source_url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-1-2302-AMER-en_US.pdf",
     "extra_sources": [
       "https://www.seagate.com/support/internal-hard-drives/desktop-hard-drives/barracuda-3-5/"
@@ -877,7 +975,11 @@
       "specs.write_mbps"
     ],
     "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure, so write_mbps is null. A 5400 RPM 2TB (ST2000DM005, 190 MB/s) also exists.",
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "ST2000DM008; stock from page metadata. B&H product page shows in stock but no readable price",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seagate-barracuda-4tb",
@@ -901,17 +1003,21 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 159.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/seagate-st4000dm004-4tb-6gb-s-3-5in-256mb-5400rpm-hard-drive-oem.html",
     "source_url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5/3-5-barracudaDS2131-1-2302-AMER-en_US.pdf",
     "extra_sources": [],
     "unverified": [
       "specs.write_mbps"
     ],
     "notes": "read_mbps is Seagate max sustained transfer rate (OD); no separate write figure.",
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "ST4000DM004, listed as OEM packaging. Adorama also lists it (https://www.adorama.com/set4000dm004.html, not read)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seagate-ironwolf-4tb",
@@ -945,7 +1051,11 @@
       "specs.write_mbps"
     ],
     "notes": "NAS drive, 180 TB/year workload rating. Older ST4000VN008 (5900 RPM, 64MB, 180 MB/s) is also on the datasheet. read_mbps is max sustained transfer rate (OD). Price: Newegg main offer, sold and shipped by Newegg (was $206.99); page copy retrieved 2026-12-16.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "wd-blue-2tb-hdd",
@@ -969,10 +1079,10 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 135,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1790036-REG/wd_wd20ezbx_spayra0_wd_blue_7200rpm_2tb.html",
     "source_url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-hdd/data-sheet-western-digital-wd-blue-pc-hdd.pdf",
     "extra_sources": [
       "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd?sku=WD20EZBX"
@@ -981,7 +1091,11 @@
       "specs.write_mbps"
     ],
     "notes": "read_mbps is WD internal transfer rate (max). HDDs stayed with Western Digital (only SSDs moved to SanDisk).",
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://bhphotovideo.com/c/buy/Serial-ATA-Drives/ci/12801/N/3544590100",
+    "price_note": "WD20EZBX-SPAYRA0 (retail-pack suffix of WD20EZBX)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "wd-red-plus-4tb",
@@ -1005,10 +1119,10 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 209.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/wd-wd40efpx-red-plus-4tb-hard-drive-3-5in-internal-sata-600-5400rpm-256mb-buffer.html",
     "source_url": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-red-plus-hdd/data-sheet-western-digital-wd-red-plus-hdd.pdf",
     "extra_sources": [
       "https://www.westerndigital.com/products/internal-drives/wd-red-plus-sata-3-5-hdd?sku=WD40EFPX"
@@ -1017,6 +1131,274 @@
       "specs.write_mbps"
     ],
     "notes": "CMR NAS drive, 180 TB/year workload. read_mbps is WD internal transfer rate (\"up to\").",
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "WD40EFPX single drive; stock from page metadata",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "sandisk-optimus-5100-500gb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "Optimus 5100 500GB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 500,
+      "form_factor": "M.2 2280",
+      "read_mbps": 6600,
+      "write_mbps": 5600,
+      "rpm": null,
+      "cache": "HMB (DRAM-less)",
+      "tbw": 300,
+      "heatsink": false,
+      "part_number": "SDSP51500GAN-000E0"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 109.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949495-REG/sandisk_sdsp51500gan_000e0_500gb_optimus_5100_nvme.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "B&H listing: SDSP51500GAN-000E0, In Stock.",
+    "source_url": "https://www.sandisk.com/en-us/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
+    "extra_sources": [
+      "https://www.sandisk.com/tools/documentRequestHandler?docPath=/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus/data-sheet-sandisk-optimus-5100-internal-ssd.pdf"
+    ],
+    "unverified": [],
+    "notes": "QLC NAND (BiCS8) with HMB per SanDisk datasheet; successor to WD Blue SN5100. TBW and HMB from the SanDisk Optimus 5100 datasheet (read via a distributor-hosted copy of the same SanDisk PDF); speeds and part numbers from sandisk.com. Bare drive, 2.38 mm thick.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "sandisk-optimus-5100-1tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "Optimus 5100 1TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 1000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7100,
+      "write_mbps": 6700,
+      "rpm": null,
+      "cache": "HMB (DRAM-less)",
+      "tbw": 600,
+      "heatsink": false,
+      "part_number": "SDSP51100TAN-000E0"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 180.02,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949492-REG/sandisk_sdsp51100tan_000e0_1tb_optimus_5100_nvme.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "B&H listing: SDSP51100TAN-000E0, In Stock.",
+    "source_url": "https://www.sandisk.com/en-us/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
+    "extra_sources": [
+      "https://www.sandisk.com/tools/documentRequestHandler?docPath=/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus/data-sheet-sandisk-optimus-5100-internal-ssd.pdf"
+    ],
+    "unverified": [],
+    "notes": "QLC NAND (BiCS8) with HMB per SanDisk datasheet; successor to WD Blue SN5100. TBW and HMB from the SanDisk Optimus 5100 datasheet (read via a distributor-hosted copy of the same SanDisk PDF); speeds and part numbers from sandisk.com. Bare drive, 2.38 mm thick.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "sandisk-optimus-5100-2tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "Optimus 5100 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7100,
+      "write_mbps": 6700,
+      "rpm": null,
+      "cache": "HMB (DRAM-less)",
+      "tbw": 900,
+      "heatsink": false,
+      "part_number": "SDSP51200TAN-000E0"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 349.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949493-REG/sandisk_sdsp51200tan_000e0_2tb_optimus_5100_nvme.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800?pn=3",
+    "price_note": "B&H listing: SDSP51200TAN-000E0, In Stock.",
+    "source_url": "https://www.sandisk.com/en-us/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
+    "extra_sources": [
+      "https://www.sandisk.com/tools/documentRequestHandler?docPath=/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus/data-sheet-sandisk-optimus-5100-internal-ssd.pdf"
+    ],
+    "unverified": [],
+    "notes": "QLC NAND (BiCS8) with HMB per SanDisk datasheet; successor to WD Blue SN5100. TBW and HMB from the SanDisk Optimus 5100 datasheet (read via a distributor-hosted copy of the same SanDisk PDF); speeds and part numbers from sandisk.com. Bare drive, 2.38 mm thick.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "kingston-nv3-500gb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "NV3 500GB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 500,
+      "form_factor": "M.2 2280",
+      "read_mbps": 5000,
+      "write_mbps": 3000,
+      "rpm": null,
+      "cache": null,
+      "tbw": 160,
+      "heatsink": null,
+      "part_number": "SNV3S/500G"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 137.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1850030-REG/kingston_snv3s_500g_500gb_nv3_m_2_2280.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "B&H listing: Kingston 500GB NV3 (labeled OEM), SNV3S/500G, In Stock.",
+    "source_url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.heatsink"
+    ],
+    "notes": "Datasheet dimensions 22 x 80 x 2.3 mm (bare drive); DRAM/HMB not stated.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "kingston-nv3-2tb",
+    "category": "storage",
+    "brand": "Kingston",
+    "model": "NV3 2TB",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 6000,
+      "write_mbps": 5000,
+      "rpm": null,
+      "cache": null,
+      "tbw": 640,
+      "heatsink": null,
+      "part_number": "SNV3S/2000G"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 399,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1850029-REG/kingston_snv3s_2000g_2tb_nv3_m_2_2280.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "B&H listing: Kingston 2TB NV3 (labeled OEM), SNV3S/2000G, In Stock.",
+    "source_url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cache",
+      "specs.heatsink"
+    ],
+    "notes": "Datasheet dimensions 22 x 80 x 2.3 mm (bare drive); DRAM/HMB not stated.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "sandisk-wd-black-sn7100-500gb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD_BLACK SN7100 500GB (now Optimus GX 7100)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 500,
+      "form_factor": "M.2 2280",
+      "read_mbps": 6800,
+      "write_mbps": 5800,
+      "rpm": null,
+      "cache": "DRAM-less",
+      "tbw": 300,
+      "heatsink": false,
+      "part_number": "WDS500G4X0E-00CJA0"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 119.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949501-REG/sandisk_sdsp71500gan_000e0_500gb_optimus_gx_7100.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "Sold as SANDISK Optimus GX 7100 500GB, SDSP71500GAN-000E0, In Stock on B&H listing.",
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Renamed SANDISK Optimus GX 7100 in 2026 (same naming as existing sandisk-wd-black-sn7100-1tb); retail box SKU SDSP71500GAN-000E0. Datasheet says DRAM-less but does not name HMB. Bare drive, 80 x 22 x 2.38 mm.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "sandisk-wd-black-sn7100-2tb",
+    "category": "storage",
+    "brand": "SanDisk",
+    "model": "WD_BLACK SN7100 2TB (now Optimus GX 7100)",
+    "specs": {
+      "type": "NVMe SSD",
+      "interface": "PCIe 4.0 x4, NVMe",
+      "pcie_gen": 4,
+      "capacity_gb": 2000,
+      "form_factor": "M.2 2280",
+      "read_mbps": 7250,
+      "write_mbps": 6900,
+      "rpm": null,
+      "cache": "DRAM-less",
+      "tbw": 1200,
+      "heatsink": false,
+      "part_number": "WDS200T4X0E-00CJA0"
+    },
+    "dimensions": {
+      "height_mm": null
+    },
+    "price_usd": 369.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1949498-REG/sandisk_sdsp71200tan_000e0_2tb_optimus_gx_7100.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
+    "price_note": "Sold as SANDISK Optimus GX 7100 2TB, SDSP71200TAN-000E0, In Stock on B&H listing.",
+    "source_url": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "Renamed SANDISK Optimus GX 7100 in 2026 (same naming as existing sandisk-wd-black-sn7100-1tb); retail box SKU SDSP71200TAN-000E0. Datasheet says DRAM-less but does not name HMB. Bare drive, 80 x 22 x 2.38 mm.",
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

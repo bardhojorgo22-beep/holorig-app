@@ -52,9 +52,12 @@ test("share link round-trip restores the exact build", async ({ page, context })
 test("old #b= share links still open the same build, unpriced parts counted next to the total", async ({ page }) => {
   await openBuilder(page, `#b=${V1.code}`);
   expect(await page.locator("#part-list .row:not(.empty) .name").allInnerTexts()).toEqual(V1.names);
-  // two of its parts have no current price: "$X + 2 unpriced", and those rows say "Price coming soon"
-  await expect(page.locator("#total-unpriced")).toHaveText("+ 2 unpriced");
-  await expect(page.locator("#part-list .row .price.soon")).toHaveCount(2);
+  // some of its parts have no current price (3 since Vision pass 3): "$X + N unpriced", and exactly those rows say
+  // "Price coming soon" (or "No longer sold" / "Marketplace only" for discontinued parts)
+  await expect(page.locator("#total-unpriced")).toHaveText(/^\+ \d+ unpriced$/);
+  const n = +(/\d+/.exec(await page.locator("#total-unpriced").innerText())![0]);
+  expect(n).toBeGreaterThan(0);
+  await expect(page.locator("#part-list .row .price.soon")).toHaveCount(n);
   await expect(page.locator("#part-list")).not.toContainText(/check price/i);
 });
 
@@ -172,7 +175,7 @@ test("the picker hides unpriced parts until 'Show unpriced parts' is on", async 
   await expect(picker.locator(".price.soon")).toHaveCount(0);
   await picker.locator(".unpriced").check();
   await expect.poll(() => picker.locator(".prow").count()).toBeGreaterThan(priced);
-  await expect(picker.locator(".price.soon").first()).toHaveText("Price coming soon");
+  await expect(picker.locator(".price.soon").first()).toHaveText(/^(Price coming soon|No longer sold|Marketplace only)$/);
   await picker.locator(".close").click();
   // a search that only matches unpriced parts: the list says how to see them, and the switch shows them
   await page.locator('.row[data-cat="fan"]').click();

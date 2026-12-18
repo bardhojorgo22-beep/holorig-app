@@ -1,6 +1,6 @@
 import { defineConfig, Plugin } from "vite";
 import { resolve, join } from "node:path";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 /**
  * Plain static multi-page build in dist/ (works on Cloudflare Pages or any static host).
@@ -16,12 +16,17 @@ const PAGES = [
 ];
 /** Built but not linked and not in the sitemap (affiliate links aren't live yet). */
 const UNLISTED = [{ path: "/affiliate/", file: "affiliate/index.html" }];
-// Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/
+// Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/. Pages in parts/unlisted.json (discontinued
+// parts, which carry noindex) are built but left out of the sitemap.
+const NOINDEX = new Set<string>(existsSync(join(import.meta.dirname, "parts/unlisted.json")) ? JSON.parse(readFileSync(join(import.meta.dirname, "parts/unlisted.json"), "utf8")) : []);
 for (const [dir, priority, sub] of [["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
   if (!existsSync(join(import.meta.dirname, dir, "index.html"))) continue;
   PAGES.push({ path: `/${dir}/`, file: `${dir}/index.html`, priority });
   for (const d of readdirSync(join(import.meta.dirname, dir), { withFileTypes: true })) {
-    if (d.isDirectory()) PAGES.push({ path: `/${dir}/${d.name}/`, file: `${dir}/${d.name}/index.html`, priority: sub });
+    if (!d.isDirectory()) continue;
+    const page = { path: `/${dir}/${d.name}/`, file: `${dir}/${d.name}/index.html`, priority: sub };
+    if (NOINDEX.has(page.path)) UNLISTED.push(page);
+    else PAGES.push(page);
   }
 }
 

@@ -7,7 +7,7 @@
     "specs": {
       "wattage_w": 750,
       "form_factor": "ATX",
-      "efficiency": null,
+      "efficiency": "Cybenetics Gold",
       "cybenetics": "Gold (Noise A)",
       "modular": "full",
       "pcie_8pin_count": 3,
@@ -34,10 +34,12 @@
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
-    "unverified": [
-      "specs.efficiency"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-rm850e-2025",
@@ -47,7 +49,7 @@
     "specs": {
       "wattage_w": 850,
       "form_factor": "ATX",
-      "efficiency": null,
+      "efficiency": "Cybenetics Gold",
       "cybenetics": "Gold (Noise A)",
       "modular": "full",
       "pcie_8pin_count": 3,
@@ -67,17 +69,19 @@
       "height_mm": 86
     },
     "price_usd": 115.76,
-    "price_checked": "2026-12-15",
+    "price_checked": "2026-12-17",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/17-139-336",
+    "price_url": "https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-850-w-cybenetics-gold-power-supply-black-rm850e/p/N82E16817139336",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
-    "unverified": [
-      "specs.efficiency"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_read_on": "https://www.newegg.com/p/17-139-336",
+    "price_note": "CP-9020296-NA; sold and shipped by Newegg; $115.76 sale (was $144.99); Add to cart shown, limit 5 (stored copy 2026-12-17). Fixed URL to canonical N82E product page. Best Buy 6611986 says no longer available new",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-rm1000e-2025",
@@ -87,7 +91,7 @@
     "specs": {
       "wattage_w": 1000,
       "form_factor": "ATX",
-      "efficiency": null,
+      "efficiency": "Cybenetics Gold",
       "cybenetics": "Gold (Noise A-)",
       "modular": "full",
       "pcie_8pin_count": 4,
@@ -114,10 +118,12 @@
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
-    "unverified": [
-      "specs.efficiency"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-rm850x-shift-2025",
@@ -127,7 +133,7 @@
     "specs": {
       "wattage_w": 850,
       "form_factor": "ATX",
-      "efficiency": null,
+      "efficiency": "Cybenetics Gold",
       "cybenetics": "Gold (Noise A+)",
       "modular": "full",
       "pcie_8pin_count": 4,
@@ -152,10 +158,12 @@
     "price_url": "https://www.microcenter.com/product/705956/corsair-rm850x-shift-850-watt-cybenetics-gold-atx-fully-modular-power-supply-atx-31-compatible",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020299-na/rm850x-shift-fully-modular-atx-power-supply-cp-9020299-na",
     "extra_sources": [],
-    "unverified": [
-      "specs.efficiency"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-sf750-2024",
@@ -193,7 +201,11 @@
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-sf1000-2024",
@@ -231,7 +243,11 @@
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-cx650",
@@ -270,7 +286,11 @@
       "dimensions.width_mm",
       "dimensions.height_mm"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "CP-9020278-NA: no first-party US listing found; Newegg result 1HU-004G-00A73 is a marketplace item, N82E16817139322 only seen on newegg.ca; Best Buy result was a refurbished CX650M (different model)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "be-quiet-pure-power-13-m-750w",
@@ -308,7 +328,11 @@
       "https://www.bequiet.com/en/powersupply"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-pure-power-13-m-850w",
@@ -346,7 +370,11 @@
       "https://www.bequiet.com/en/powersupply"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-pure-power-12-650w",
@@ -384,7 +412,11 @@
       "https://www.bequiet.com/en/powersupply"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Could not refresh: fetch tool only served a stored copy dated 2026-10-06 ($79.90, was $109.90, sold and shipped by Newegg, Add to cart shown). US part BP002US (todo lists EU part BP002EU; same model, regional plug)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-power-zone-2-1000w",
@@ -424,7 +456,11 @@
     "unverified": [
       "specs.modular"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-system-power-11-450w",
@@ -465,7 +501,11 @@
       "dimensions.depth_mm",
       "dimensions.width_mm"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "BP009EU: search found only EU/UK shops, eBay and small US resellers; not stocked by any allowed shop",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "msi-mag-a750gl-pcie5",
@@ -507,7 +547,11 @@
       "specs.warranty_years",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-a850gl-pcie5",
@@ -549,7 +593,11 @@
       "specs.warranty_years",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mpg-a1000g-pcie5",
@@ -590,7 +638,11 @@
       "specs.connector_16pin_type",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Best Buy says no longer available in new condition; no live allowed-shop price.",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "asus-tuf-gaming-1000w-gold",
@@ -602,15 +654,15 @@
       "form_factor": "ATX",
       "efficiency": "80 PLUS Gold",
       "cybenetics": null,
-      "modular": null,
+      "modular": "full",
       "pcie_8pin_count": 4,
       "connector_12v2x6_count": 1,
       "connector_16pin_type": null,
       "atx_version": "ATX 3.1",
-      "pcie_version": null,
-      "fan_mm": null,
-      "warranty_years": null,
-      "part_number": null,
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 135,
+      "warranty_years": 10,
+      "part_number": "TUF-GAMING-1000G",
       "connector_16pin_watts": null,
       "pcie_8pin_cables": null
     },
@@ -624,16 +676,17 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-1000g/techspec/",
-    "extra_sources": [],
-    "unverified": [
-      "specs.connector_16pin_type",
-      "specs.pcie_version",
-      "specs.modular",
-      "specs.fan_mm",
-      "specs.warranty_years",
-      "specs.part_number"
+    "extra_sources": [
+      "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-1000g/"
     ],
-    "in_stock": null
+    "unverified": [
+      "specs.connector_16pin_type"
+    ],
+    "in_stock": null,
+    "price_note": "Newegg TUF-GAMING-1000G (N82E16817320029 and ATX 3.1 listings) only from marketplace sellers ($239.99+); Adorama says no longer available; B&H pages failed to load. Newegg sells the different TUF Gaming 1000W Gold EVO (N82E16817320074) at $174.99, not the same model",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "asus-tuf-gaming-750w-gold",
@@ -645,15 +698,15 @@
       "form_factor": "ATX",
       "efficiency": "80 PLUS Gold",
       "cybenetics": null,
-      "modular": null,
+      "modular": "full",
       "pcie_8pin_count": 3,
       "connector_12v2x6_count": 1,
       "connector_16pin_type": null,
       "atx_version": "ATX 3.1",
-      "pcie_version": null,
-      "fan_mm": null,
-      "warranty_years": null,
-      "part_number": null,
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 135,
+      "warranty_years": 10,
+      "part_number": "TUF-GAMING-750G",
       "connector_16pin_watts": null,
       "pcie_8pin_cables": null
     },
@@ -667,16 +720,17 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-750g/techspec/",
-    "extra_sources": [],
-    "unverified": [
-      "specs.connector_16pin_type",
-      "specs.pcie_version",
-      "specs.modular",
-      "specs.fan_mm",
-      "specs.warranty_years",
-      "specs.part_number"
+    "extra_sources": [
+      "https://www.asus.com/motherboards-components/power-supply-units/tuf-gaming/tuf-gaming-750g/"
     ],
-    "in_stock": null
+    "unverified": [
+      "specs.connector_16pin_type"
+    ],
+    "in_stock": null,
+    "price_note": "Only a marketplace listing on Newegg (CITY BUSINESS Official, $420.99, 2VH-0022-00178); no first-party allowed-shop listing found",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "asus-rog-loki-sfx-l-850w-platinum",
@@ -694,7 +748,7 @@
       "connector_16pin_type": null,
       "atx_version": "ATX 3.1",
       "pcie_version": "PCIe 5.1",
-      "fan_mm": null,
+      "fan_mm": 120,
       "warranty_years": 10,
       "part_number": null,
       "connector_16pin_watts": null,
@@ -710,14 +764,19 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://rog.asus.com/power-supply-units/rog-loki/rog-loki-850p-sfx-l-gaming-model/spec/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://rog.asus.com/power-supply-units/rog-loki/rog-loki-850p-sfx-l-gaming-model/"
+    ],
     "unverified": [
       "specs.connector_16pin_type",
       "specs.modular",
-      "specs.fan_mm",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not found in Newegg ASUS PSU results; B&H pages fail to load live; search budget ran out",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-c850-gold-atx-3-1",
@@ -757,7 +816,11 @@
     "unverified": [
       "specs.pcie_version"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-c1200-gold-atx-3-1",
@@ -797,7 +860,11 @@
     "unverified": [
       "specs.pcie_version"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-sp850",
@@ -835,7 +902,11 @@
     "unverified": [
       "specs.atx_version"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "SP850 BLACK (Gold): B&H 1728608 'No Longer Available'; Micro Center 652222 'No longer carried' (stored copy 2026-12-13); Newegg 1HU-01PP-00006 is a marketplace item. Micro Center 700562 is the newer SP850 Platinum ATX 3.1, a different model",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "lian-li-sp750",
@@ -873,7 +944,11 @@
     "unverified": [
       "specs.atx_version"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Only Newegg marketplace listing (1HU-01PP-00003) found; no first-party allowed-shop listing",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "seasonic-focus-sgx-750-2021",
@@ -914,7 +989,11 @@
       "specs.atx_version",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not found in Newegg Seasonic results; search budget ran out",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seasonic-vertex-gx-1000-atx-3-1",
@@ -952,7 +1031,11 @@
     "unverified": [
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg shows only marketplace sellers (new $338.33+ from SongFengQiaoMaoYiShangDian; refurb $149.99 from Computer Headquarters); no first-party allowed-shop price found",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "seasonic-vertex-gx-1200-atx-3-1",
@@ -990,7 +1073,11 @@
     "unverified": [
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not found in Newegg Seasonic results (GX-1000 there only from marketplace sellers); search budget ran out",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seasonic-focus-gx-750-atx-3",
@@ -1028,7 +1115,11 @@
     "unverified": [
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "seasonic-focus-gx-850-atx-3",
@@ -1066,7 +1157,11 @@
     "unverified": [
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-c750-bronze-atx-3-1",
@@ -1104,7 +1199,11 @@
       "https://nzxt.com/collection/power"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "PA-7B3BB-US not in Newegg's NZXT PSU listing (only older C750 PA-7B1BB-US at $147.00 and C750 Gold Core PA-7G3BB-US, different models); not on Adorama C1000 page; search budget ran out",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-dark-power-14-1000w",
@@ -1142,7 +1241,11 @@
       "https://www.bequiet.com/en/powersupply"
     ],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-c1000-gold-atx-3-1",
@@ -1171,10 +1274,10 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 179.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/nzxt-c1000-gold-1000w-fully-modular-atx-power-supply-black/p/nzpa0g2bbus",
     "source_url": "https://nzxt.com/products/c1000-gold-atx",
     "extra_sources": [
       "https://nzxt.com/collection/power"
@@ -1182,6 +1285,485 @@
     "unverified": [
       "specs.pcie_version"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_note": "PA-0G2BB-US confirmed; backorder, expected 02/2027. Newegg N82E16817116052 (sold by Newegg) showed $124.99 only in a stored copy dated 2026-10-19 and the item is missing from Newegg's current NZXT PSU listing, so not used. Micro Center 683506 hides price behind sign-in",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-pro-750g",
+    "category": "psu",
+    "brand": "ASRock",
+    "model": "PRO-750G",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": null,
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 3,
+      "part_number": "PRO-750G",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 49.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817955023",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131",
+    "source_url": "https://www.asrock.com/Power-Supply/PRO/PRO-750G/index.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.modular"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-challenger-cl-750g",
+    "category": "psu",
+    "brand": "ASRock",
+    "model": "Challenger CL-750G",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": null,
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "CL-750G",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 49.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817955015",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131",
+    "source_url": "https://www.asrock.com/Power-Supply/Challenger/CL-750G/index.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.modular"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-pro-650g",
+    "category": "psu",
+    "brand": "ASRock",
+    "model": "PRO-650G",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": null,
+      "pcie_8pin_count": 1,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": 3,
+      "part_number": "PRO-650G",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 44.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817955024",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131",
+    "source_url": "https://www.asrock.com/Power-Supply/PRO/PRO-650G/index.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.modular"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "thermaltake-toughpower-gf1-750w-2024",
+    "category": "psu",
+    "brand": "Thermaltake",
+    "model": "Toughpower GF1 750W (2024)",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": "full",
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": null,
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": 10,
+      "part_number": "PS-TPD-0750FNFAGU-P",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 69.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817153461",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=2",
+    "source_url": "https://thermaltakeusa.com/products/toughpower-gf1-2024-version-750w-tt-premium-edition-us-ps-tpd-0750fnfagu-p",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.atx_version",
+      "specs.pcie_version"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "montech-century-ii-650w",
+    "category": "psu",
+    "brand": "Montech",
+    "model": "Century II 650W",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": "full",
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 135,
+      "warranty_years": 10,
+      "part_number": null,
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 67.9,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817959020",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=2",
+    "source_url": "https://www.montechpc.com/century-ii-650w",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.pcie_version",
+      "specs.part_number"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "montech-century-ii-750w",
+    "category": "psu",
+    "brand": "Montech",
+    "model": "Century II 750W",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": "full",
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 135,
+      "warranty_years": 10,
+      "part_number": null,
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 79.9,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817959021",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=2",
+    "source_url": "https://www.montechpc.com/century-ii-750w",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics",
+      "specs.pcie_version",
+      "specs.part_number"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "phanteks-amp-gh-750w-black",
+    "category": "psu",
+    "brand": "Phanteks",
+    "model": "AMP GH 750W (Black)",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": null,
+      "modular": "full",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 8,
+      "part_number": "PH-P750GH_BK01",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 79.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817987025",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=3",
+    "source_url": "https://phanteks.com/product/amd-gh-black-750/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "be-quiet-power-zone-2-750w",
+    "category": "psu",
+    "brand": "be quiet!",
+    "model": "Power Zone 2 750W",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Platinum",
+      "cybenetics": "Platinum (Noise A++)",
+      "modular": null,
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 140,
+      "warranty_years": 10,
+      "part_number": "BP006US",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 160,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 99.9,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817222041",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=3",
+    "source_url": "https://www.bequiet.com/en/powersupply/5766",
+    "extra_sources": [
+      "https://www.bequiet.com/en-eur/products/power-zone-2-750w"
+    ],
+    "unverified": [
+      "specs.modular",
+      "specs.pcie_version"
+    ],
+    "price_note": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-cx650m-2025",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "CX650M (2025)",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "Cybenetics Bronze",
+      "cybenetics": "Bronze",
+      "modular": "semi",
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 7,
+      "part_number": "CP-9020310-NA",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 85.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817139346",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=2",
+    "source_url": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-cxm-2025/",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020310-na/cx-m-series-cx650m-atx-3-1-cybenetics-bronze-semi-modular-psu-cp-9020310-na"
+    ],
+    "unverified": [],
+    "price_note": "Newegg listing names it CP-9020310-NA (Cybenetics Bronze); Corsair's page lists part number 75-006837 / model RPS0228",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-cx750m-2025",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "CX750M (2025)",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "Cybenetics Bronze",
+      "cybenetics": "Bronze",
+      "modular": "semi",
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 7,
+      "part_number": "CP-9020311-NA",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 93.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817139345",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=3",
+    "source_url": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-cxm-2025/",
+    "extra_sources": [
+      "https://www.corsair.com/us/en/p/psu/cp-9020311-na/cx-m-series-cx750m-atx-3-1-cybenetics-bronze-semi-modular-psu-cp-9020311-na"
+    ],
+    "unverified": [],
+    "price_note": "Newegg listing names it CP-9020311-NA (Cybenetics Bronze); Corsair's page lists part number 75-006838 / model RPS0229",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "thermaltake-smart-bx3-pro-750w",
+    "category": "psu",
+    "brand": "Thermaltake",
+    "model": "Smart BX3 Pro 750W",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": "full",
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "PS-SPD-0750NNFABU-7",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": 59.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16817153491",
+    "in_stock": true,
+    "source_url": "https://www.thermaltake.com/smart-bx3-pro-750w.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.cybenetics"
+    ],
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007657+50001379+600479296",
+    "price_note": "Read on Newegg Thermaltake 700-799W listing (sold by Newegg, Add to cart). Maker P/N PS-SPD-0750NNFABx-7 (x = region; U = US).",
+    "notes": "Thermaltake's spec table does not state modularity; 'full' comes from the maker page's own 'Full Modular Layout' caption. Native 12V-2x6 rated 600W. Bronze per page text and spec table (one badge image alt text says Platinum).",
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

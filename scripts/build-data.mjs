@@ -7,6 +7,7 @@
  *      cpu: family, max_memory_gb, max_memory_speed_2dpc
  *      motherboard: lane_sharing_rules, cudimm_support, video_outputs, m2_slots[].sata/.unavailable_with/.location
  *      ram: cudimm   storage: dimensions.height_mm   psu: connector_16pin_watts, pcie_8pin_cables
+ *      all: discontinued + discontinued_reason (data/overlays/availability.json), price_note, price_read_on (null when absent)
  *      case: volume_l, max_gpu_thickness_mm, max_gpu_width_mm, max_gpu_length_with_front_rad_mm, radiator_max_thickness_mm
  * A derived field inherits "unverified" from the field it's read from. Nothing is invented.
  */
@@ -42,6 +43,8 @@ function cpuFamily(m) {
   return null;
 }
 
+// discontinued / marketplace-only parts (hand-reviewed from Vision's PRICES.md reasons): hidden, noindex, no sitemap
+const AVAILABILITY = overlay("availability");
 const report = {};
 for (const c of CATS) {
   const items = load(join(SRC, `${c}.json`));
@@ -53,6 +56,12 @@ for (const c of CATS) {
     // price listing + stock (SCHEMA.md, 2026-12-17): nullable until Vision's price pass fills them
     p.price_url ??= null;
     p.in_stock ??= null;
+    // optional price extras (SCHEMA.md, 2026-12-18)
+    p.price_note ??= null;
+    p.price_read_on ??= null;
+    const av = AVAILABILITY[p.id];
+    p.discontinued = !!av && p.price_usd === null;
+    p.discontinued_reason = p.discontinued ? av.reason : null;
     const s = p.specs;
     const o = ov[p.id] ?? {};
     if (c === "cpu") {
@@ -101,5 +110,7 @@ for (const c of CATS) {
   writeFileSync(join(OUT, `${c}.json`), JSON.stringify(items, null, 2) + "\n");
   report[c] = items.length;
 }
+const unknown = Object.keys(AVAILABILITY).filter((id) => !id.startsWith("_") && !CATS.some((c) => load(join(OUT, `${c}.json`)).some((p) => p.id === id)));
+if (unknown.length) console.warn(`! data/overlays/availability.json names parts that don't exist: ${unknown.join(", ")}`);
 const total = Object.values(report).reduce((a, b) => a + b, 0);
 console.log(`✔ data/parts written: ${Object.entries(report).map(([k, v]) => `${k} ${v}`).join(", ")} (total ${total})`);

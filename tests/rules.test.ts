@@ -3,9 +3,9 @@
  * Scenarios start from the real 1440p starter build (fully compatible) and change one thing.
  */
 import { afterAll, describe, expect, it } from "vitest";
-import { RULE_IDS, RuleId, am4Col } from "../src/logic/compat";
-import { base, cat, codes, find, mk, pick, run } from "./helpers";
-import type { M2Slot } from "../src/logic/types";
+import { RULE_IDS, RuleId, am4Col, evaluate } from "../src/logic/compat";
+import { base, cat, codes, find, mk, pick, run, RULES_BASE } from "./helpers";
+import type { M2Slot, Part } from "../src/logic/types";
 import { chipsetSocket, unconfirmedCompatFields } from "../src/logic/types";
 
 const covered = new Set<RuleId>();
@@ -48,8 +48,11 @@ describe("CPU-AM5-BIOS", () => {
   it("warns that an early B650E board may need a BIOS for Ryzen 9000", () => {
     fires("CPU-AM5-BIOS", "warning", run({ motherboard: mk("asus-rog-strix-b650e-f-gaming-wifi") }));
   });
-  it("stays quiet on an 800-series board", () => {
-    expect(find(run(), "CPU-AM5-BIOS")).toBeUndefined();
+  it("is only a note on an 800-series board, even when the maker's CPU list names a BIOS", () => {
+    const r = run();
+    const i = find(r, "CPU-AM5-BIOS");
+    if (i) expect(i.severity).toBe("info");
+    expect(find(r, "BIOS-FLASHBACK")).toBeUndefined();
   });
 });
 describe("CPU-AM5-RYZEN8000-LANES", () => {
@@ -468,7 +471,20 @@ describe("IGPU-NEEDED", () => {
 });
 describe("IGPU-BOARD-OUTPUT", () => {
   it("warns when the board has no display outputs for the CPU's graphics", () => {
-    fires("IGPU-BOARD-OUTPUT", "warning", run({ gpu: null, motherboard: mk("msi-mag-x870e-tomahawk-wifi", { specs: { video_outputs: [] } }) }));
+    const i = fires("IGPU-BOARD-OUTPUT", "warning", run({ gpu: null, motherboard: mk("msi-mag-x870e-tomahawk-wifi", { specs: { video_outputs: "none" }, unverified: [] }) }));
+    expect(i?.unconfirmed).toBeFalsy();
+  });
+  it("only warns (\"unconfirmed\"), never errors, when the board's outputs aren't on file", () => {
+    const r = run({ gpu: null, motherboard: mk("msi-mag-x870e-tomahawk-wifi", { specs: { video_outputs: null }, unverified: ["specs.video_outputs"] }) });
+    const i = fires("IGPU-BOARD-OUTPUT", "warning", r);
+    expect(i?.unconfirmed).toBe(true);
+    expect(i?.title).toMatch(/unconfirmed/i);
+    expect(r.issues.filter((x) => x.severity === "error")).toEqual([]);
+  });
+  it("is quiet when the board lists HDMI or DisplayPort, or when there's a graphics card", () => {
+    const listed = mk("msi-mag-x870e-tomahawk-wifi", { specs: { video_outputs: "1x HDMI 2.1, 1x DisplayPort 1.4" }, unverified: [] });
+    expect(find(run({ gpu: null, motherboard: listed }), "IGPU-BOARD-OUTPUT")).toBeUndefined();
+    expect(find(run({ motherboard: mk("msi-mag-x870e-tomahawk-wifi", { specs: { video_outputs: null } }) }), "IGPU-BOARD-OUTPUT")).toBeUndefined();
   });
 });
 describe("WIFI", () => {
@@ -543,5 +559,22 @@ describe("socket settled by chipset", () => {
     const i = find(run({ cpu: mk("intel-core-ultra-5-250k-plus"), motherboard: board }), "CPU-SOCKET")!;
     expect(i.severity).toBe("warning");
     expect(i.unconfirmed).toBe(true);
+  });
+});
+
+describe("one-click fixes", () => {
+  it("never suggest an out-of-stock or discontinued part, even with \"Show unpriced parts\" on", async () => {
+    const { suggestFixes } = await import("../src/logic/compat");
+    const { Catalog } = await import("../src/logic/catalog");
+    // a socket mismatch: an Intel board under an AMD CPU; the fixes are AM5 boards
+    const base = { ...RULES_BASE, motherboard: "asus-tuf-gaming-z790-plus-wifi" };
+    const issue = evaluate(base, cat).issues.find((i) => i.code === "CPU-SOCKET")!;
+    const first = suggestFixes(base, issue, cat, { limit: 3, pricedOnly: true });
+    expect(first.length).toBeGreaterThan(0);
+    // mark every suggested board out of stock: none of them may come back, priced-only or not
+    const oos = new Set(first.map((f) => f.partId));
+    const c2 = new Catalog(cat.all().map((p) => (oos.has(p.id) ? ({ ...p, in_stock: false } as Part) : p)));
+    for (const pricedOnly of [true, false]) for (const f of suggestFixes(base, issue, c2, { limit: 10, pricedOnly })) expect(oos.has(f.partId), f.partId).toBe(false);
+    for (const pricedOnly of [true, false]) for (const f of suggestFixes(base, issue, cat, { limit: 50, pricedOnly })) expect(cat.get(f.partId)!.discontinued ?? false, f.partId).toBe(false);
   });
 });

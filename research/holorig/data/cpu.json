@@ -34,7 +34,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-9-9950x",
@@ -71,7 +72,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-9-9900x3d",
@@ -100,15 +102,17 @@
       "part_number": "100-100001368WOF"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 499.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113886",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true,
+    "price_note": "Sold and shipped by Newegg, 100-100001368WOF, sale from $599; B&H also $499.99 in stock"
   },
   {
     "id": "amd-ryzen-9-9900x",
@@ -145,7 +149,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9850x3d",
@@ -182,7 +187,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9800x3d",
@@ -219,7 +225,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-9700x",
@@ -256,7 +263,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-5-9600x",
@@ -323,17 +331,20 @@
       "part_number": "100-100000718BOX"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 249.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/274-000M-00254",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814&page=2",
+    "price_note": "100-100000718BOX; product page says Sold and Shipped by Newegg (non-N82E item number 274-000M-00254, but first-party); price seen on in-stock sold-by-Newegg listing"
   },
   {
     "id": "amd-ryzen-7-7800x3d",
@@ -370,7 +381,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-7700x",
@@ -399,15 +411,18 @@
       "part_number": "100-100000591WOF"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 239,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1723470-REG/amd_100_100000591wof_ryzen_7_7700x_4_5.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/CPU-Processors-for-the-ASUS-B650E-F-GAMING-WIFI/1730805-REG-80097",
+    "price_note": "100-100000591WOF; price read on B&H compatible-CPU listing"
   },
   {
     "id": "amd-ryzen-7-7700",
@@ -431,7 +446,7 @@
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 5200,
       "cooler_included": true,
-      "cooler_name": null,
+      "cooler_name": "AMD Wraith Prism",
       "pcie_version": "PCIe 5.0",
       "part_number": "100-100000592SBX"
     },
@@ -445,9 +460,10 @@
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
     ],
     "unverified": [
-      "specs.max_power_w",
-      "specs.cooler_name"
-    ]
+      "specs.max_power_w"
+    ],
+    "in_stock": null,
+    "price_note": "Newegg first-party has only a refurbished 7700 ($178.99, ignored); not on B&H AM5 CPU listing (18 in-stock AM5 CPUs)"
   },
   {
     "id": "amd-ryzen-5-7600x",
@@ -524,7 +540,9 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Not sold by Newegg; not on B&H AM5 CPU listing"
   },
   {
     "id": "amd-ryzen-7-8700g",
@@ -563,7 +581,9 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Micro Center: sold out at shippable store, no price shown (and MC part is ...BO vs our SBX). Not sold by Newegg; not on B&H AM5 listing; Best Buy listing (SKU 12339131) seller unclear, likely marketplace - skipped"
   },
   {
     "id": "amd-ryzen-5-8600g",
@@ -640,7 +660,9 @@
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Micro Center: 0 in stock, no price shown. Not sold by Newegg; not on B&H in-stock AM4 CPU listing"
   },
   {
     "id": "amd-ryzen-7-5700x",
@@ -663,7 +685,7 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": null,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 4.0",
       "part_number": "100-100000926WOF"
@@ -678,10 +700,9 @@
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
     ],
     "unverified": [
-      "specs.max_power_w",
-      "specs.cooler_included",
-      "specs.cooler_name"
-    ]
+      "specs.max_power_w"
+    ],
+    "in_stock": null
   },
   {
     "id": "amd-ryzen-7-5700g",
@@ -720,7 +741,9 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Not sold by Newegg; not on B&H in-stock AM4 CPU listing"
   },
   {
     "id": "amd-ryzen-5-5600x",
@@ -799,7 +822,9 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Not sold by Newegg; not on B&H in-stock AM4 CPU listing"
   },
   {
     "id": "amd-ryzen-5-5600g",
@@ -838,7 +863,9 @@
     ],
     "unverified": [
       "specs.max_power_w"
-    ]
+    ],
+    "in_stock": null,
+    "price_note": "Not sold by Newegg; not on B&H in-stock AM4 CPU listing; Best Buy seller unclear"
   },
   {
     "id": "amd-ryzen-5-5500",
@@ -902,23 +929,24 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 5600,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071514900K"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 539.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-i9-14th-gen-core-i9-14900k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118462",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_note": "BX8071514900K boxed; Newegg in-stock sold-by-Newegg listing; B&H also $539.99 in stock"
   },
   {
     "id": "intel-core-i7-14700k",
@@ -942,23 +970,24 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 5600,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071514700K"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 390.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-i7-14th-gen-core-i7-14700k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118466",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_note": "BX8071514700K; B&H also $390.99 in stock"
   },
   {
     "id": "intel-core-i7-14700f",
@@ -982,23 +1011,24 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 5600,
-      "cooler_included": null,
-      "cooler_name": null,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071514700F"
     },
     "dimensions": {},
     "price_usd": 304.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487?Item=N82E16819118487",
+    "price_url": "https://www.newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487",
+    "price_note": "Sold and shipped by Newegg; BX8071514700F; list $323.49; also on Newegg in-stock sold-by-Newegg listing today. B&H $349 special order"
   },
   {
     "id": "intel-core-i5-14600k",
@@ -1022,23 +1052,24 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 5600,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071514600K"
     },
     "dimensions": {},
     "price_usd": 244.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470?Item=N82E16819118470",
+    "price_url": "https://www.newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470",
+    "price_note": "Sold and shipped by Newegg; BX8071514600K boxed; sale from $259.99; on in-stock listing today; B&H same $244.99"
   },
   {
     "id": "intel-core-i5-14400f",
@@ -1062,8 +1093,8 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 4800,
-      "cooler_included": null,
-      "cooler_name": null,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
       "pcie_version": "PCIe 5.0",
       "part_number": "BX8071514400F"
     },
@@ -1074,12 +1105,10 @@
     "price_url": "https://www.centralcomputer.com/intel-core-i5-14400f-14th-gen-processor-10-cores-16-threads-4-6-2-5ghz-base-clock-4-7ghz-turbo-65w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [
-      "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/ordering.html"
+      "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name"
-    ],
+    "unverified": [],
     "in_stock": true
   },
   {
@@ -1104,10 +1133,10 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 4800,
-      "cooler_included": null,
-      "cooler_name": null,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071514100F"
     },
     "dimensions": {},
     "price_usd": 99.99,
@@ -1115,12 +1144,10 @@
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/intel-core-i3-14100f-14th-gen-processor-4-cores-8-threads-4-0-3-5ghz-base-clock-4-7ghz-turbo-60w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
+    "unverified": [],
     "in_stock": true
   },
   {
@@ -1144,23 +1171,24 @@
       ],
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 6400,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX80768285K"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 629.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-ultra-9-285k-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118505",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_note": "BX80768285K"
   },
   {
     "id": "intel-core-ultra-7-270k-plus",
@@ -1183,10 +1211,10 @@
       ],
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 7200,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX80768270K"
     },
     "dimensions": {},
     "price_usd": 309.99,
@@ -1194,12 +1222,11 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/intel-core-ultra-7-270k-plus-core-ultra-7-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118628",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-7-265k",
@@ -1222,10 +1249,10 @@
       ],
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 6400,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX80768265K"
     },
     "dimensions": {},
     "price_usd": null,
@@ -1233,12 +1260,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "B&H: No Longer Available. Newegg N82E16819118506 marketplace only ($340+). Best Buy SKU 12833230 seller not stated - skipped"
   },
   {
     "id": "intel-core-ultra-5-250k-plus",
@@ -1261,10 +1288,10 @@
       ],
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 7200,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX80768250K"
     },
     "dimensions": {},
     "price_usd": 219.99,
@@ -1272,12 +1299,11 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/intel-core-ultra-5-250k-plus-core-ultra-5-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118629",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "intel-core-ultra-5-245k",
@@ -1300,23 +1326,24 @@
       ],
       "max_memory_speed_ddr4": null,
       "max_memory_speed_ddr5": 6400,
-      "cooler_included": null,
+      "cooler_included": false,
       "cooler_name": null,
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX80768245K"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 239.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/intel-core-ultra-5-245k-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118508",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
-    "extra_sources": [],
-    "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
-    ]
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_note": "BX80768245K (not the KF)"
   },
   {
     "id": "intel-core-i5-12400f",
@@ -1340,10 +1367,10 @@
       ],
       "max_memory_speed_ddr4": 3200,
       "max_memory_speed_ddr5": 4800,
-      "cooler_included": null,
-      "cooler_name": null,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
       "pcie_version": "PCIe 5.0",
-      "part_number": null
+      "part_number": "BX8071512400F"
     },
     "dimensions": {},
     "price_usd": null,
@@ -1351,11 +1378,417 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/134587/intel-core-i512400f-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg in-stock CPU list; not on B&H LGA1700 CPU listings"
+  },
+  {
+    "id": "amd-ryzen-5-8400f",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 8400F",
+    "specs": {
+      "socket": "AM5",
+      "series": "Ryzen 8000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 4.7,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 5200,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100001591BOX"
+    },
+    "dimensions": {},
+    "price_usd": 169,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819113826",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+    "extra_sources": [
+      "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
+    ],
+    "unverified": [
+      "specs.max_power_w"
+    ]
+  },
+  {
+    "id": "amd-ryzen-5-5500f",
+    "category": "cpu",
+    "brand": "AMD",
+    "model": "Ryzen 5 5500F",
+    "specs": {
+      "socket": "AM4",
+      "series": "Ryzen 5000 Series",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 3,
+      "boost_clock_ghz": 4.4,
+      "tdp_w": 65,
+      "max_power_w": null,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": null,
+      "cooler_included": true,
+      "cooler_name": "AMD Wraith Stealth",
+      "pcie_version": "PCIe 4.0",
+      "part_number": "100-100001905BOX"
+    },
+    "dimensions": {},
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/274-000M-002F9",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "price_note": "Read on Newegg's Sold-by-Newegg + In-Stock CPU listing (title says boxed with Wraith Stealth); the product page itself failed to load, so the listing's part number could not be cross-checked",
+    "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500f.html",
     "extra_sources": [],
     "unverified": [
-      "specs.cooler_included",
-      "specs.cooler_name",
-      "specs.part_number"
+      "specs.max_power_w"
     ]
+  },
+  {
+    "id": "intel-core-i3-14100",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i3-14100",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i3 Processors (14th gen)",
+      "cores": 4,
+      "threads": 8,
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 4.7,
+      "tdp_w": 60,
+      "max_power_w": 110,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 730",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514100"
+    },
+    "dimensions": {},
+    "price_usd": 119.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118483",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-i5-14400",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-14400",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i5 Processors (14th gen)",
+      "cores": 10,
+      "threads": 16,
+      "base_clock_ghz": 2.5,
+      "boost_clock_ghz": 4.7,
+      "tdp_w": 65,
+      "max_power_w": 148,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 730",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514400"
+    },
+    "dimensions": {},
+    "price_usd": 169.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118480",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236788/intel-core-i5-processor-14400-20m-cache-up-to-4-70-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-ultra-5-225",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 225",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 10,
+      "threads": 10,
+      "base_clock_ghz": 3.3,
+      "boost_clock_ghz": 4.9,
+      "tdp_w": 65,
+      "max_power_w": 121,
+      "integrated_graphics": true,
+      "igpu_name": "Intel Graphics",
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM2",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX80768225"
+    },
+    "dimensions": {},
+    "price_usd": 159.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118577",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.de/content/www/de/de/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000100172/processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-ultra-5-225f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 225F",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 10,
+      "threads": 10,
+      "base_clock_ghz": 3.3,
+      "boost_clock_ghz": 4.9,
+      "tdp_w": 65,
+      "max_power_w": 121,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM2",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX80768225F"
+    },
+    "dimensions": {},
+    "price_usd": 129.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118578",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241069/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000100172/processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-ultra-5-245kf",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 245KF",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 14,
+      "threads": 14,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.2,
+      "tdp_w": 125,
+      "max_power_w": 159,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 6400,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX80768245KF"
+    },
+    "dimensions": {},
+    "price_usd": 199.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118509",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": [],
+    "price_note": "Intel's ordering page marks boxed BX80768245KF as retired/discontinued, but Newegg lists it Sold by Newegg and in stock"
+  },
+  {
+    "id": "intel-core-i5-14600kf",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-14600KF",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i5 Processors (14th gen)",
+      "cores": 14,
+      "threads": 20,
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 125,
+      "max_power_w": 181,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514600KF"
+    },
+    "dimensions": {},
+    "price_usd": 232.08,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118472",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-ultra-5-250kf-plus",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core Ultra 5 250KF Plus",
+    "specs": {
+      "socket": "LGA1851",
+      "series": "Intel Core Ultra Processors (Series 2)",
+      "cores": 18,
+      "threads": 18,
+      "base_clock_ghz": 4.2,
+      "boost_clock_ghz": 5.3,
+      "tdp_w": 125,
+      "max_power_w": 159,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": null,
+      "max_memory_speed_ddr5": 7200,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX80768250KF"
+    },
+    "dimensions": {},
+    "price_usd": 199.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118630",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
+    ],
+    "unverified": []
+  },
+  {
+    "id": "intel-core-i5-14500",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-14500",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i5 Processors (14th gen)",
+      "cores": 14,
+      "threads": 20,
+      "base_clock_ghz": 2.6,
+      "boost_clock_ghz": 5,
+      "tdp_w": 65,
+      "max_power_w": 154,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 770",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514500"
+    },
+    "dimensions": {},
+    "price_usd": 247.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16819118478",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236784/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": []
   }
 ]

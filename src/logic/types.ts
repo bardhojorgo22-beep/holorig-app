@@ -113,8 +113,8 @@ export interface MotherboardSpecs {
   lane_sharing_rules: LaneRule[] | null;
   /** NEW */
   cudimm_support: boolean | null;
-  /** NEW: e.g. ["HDMI","DP"]; null = not on file. */
-  video_outputs: string[] | null;
+  /** Rear display outputs as the maker lists them, e.g. "1x HDMI 2.1, 1x DisplayPort 1.4", or "none"; null = not confirmed. */
+  video_outputs: string | null;
 }
 
 export interface RamSpecs {
@@ -274,6 +274,13 @@ export interface Part<C extends Category = Category> {
   price_url: string | null;
   /** Stock at price_source when the price was checked; null = not recorded. */
   in_stock: boolean | null;
+  /** Listing page the price was read on, when it differs from price_url (kept for the record, never a button). */
+  price_read_on?: string | null;
+  /** Caveat about the price (sale, old stored copy) or why there's none. */
+  price_note?: string | null;
+  /** No allowed shop sells it new any more, or only marketplace sellers do (data/overlays/availability.json). */
+  discontinued?: boolean;
+  discontinued_reason?: "discontinued" | "marketplace-only" | null;
   /** Manufacturer spec page (or official manual PDF). */
   source_url: string;
   extra_sources: string[];
@@ -323,12 +330,14 @@ export function isUnverified(p: Part | null | undefined, path: string): boolean 
  * unverified list: trivia such as a part number or a boxed cooler's name doesn't earn a badge (the spec table
  * still marks every unconfirmed row).
  */
+// specs.video_outputs is left out on purpose: only one board has it confirmed, and it matters only for builds without
+// a graphics card, where the IGPU-BOARD-OUTPUT check says "unconfirmed" itself (DECISIONS 56).
 export const COMPAT_FIELDS = new Set([
   "specs.socket", "specs.tdp_w", "specs.max_power_w", "specs.memory_types", "specs.max_memory_speed_ddr5", "specs.max_memory_speed_ddr4",
   "specs.integrated_graphics", "specs.cooler_included", "specs.series",
   "specs.supported_sockets", "specs.height_mm", "specs.radiator_mm", "specs.radiator_thickness_mm", "specs.ram_clearance_mm", "specs.tdp_rating_w", "specs.low_profile",
   "specs.chipset", "specs.form_factor", "specs.memory_type", "specs.dimm_slots", "specs.max_memory_gb", "specs.m2_slots", "specs.sata_ports",
-  "specs.pcie_x16_slots", "specs.lane_sharing_rules", "specs.bios_flashback", "specs.usb_c_front_header", "specs.video_outputs", "specs.wifi",
+  "specs.pcie_x16_slots", "specs.lane_sharing_rules", "specs.bios_flashback", "specs.usb_c_front_header", "specs.wifi",
   "specs.type", "specs.capacity_gb", "specs.sticks", "specs.speed_mts", "specs.profiles", "specs.cudimm",
   "specs.length_mm", "specs.slot_thickness", "specs.board_power_w", "specs.recommended_psu_w", "specs.power_connectors", "specs.connector_16pin_watts", "specs.pcie_interface",
   "specs.pcie_gen", "specs.heatsink",

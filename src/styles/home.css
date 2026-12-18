@@ -30,11 +30,12 @@
 .example { margin-top: 18px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255, 90, 106, 0.5); background: rgba(255, 60, 80, 0.08); font-size: 15.5px; }
 .example b { color: var(--err-text); display: block; margin-bottom: 2px; }
 .example .fix { display: inline-flex; margin-top: 10px; font-size: 14px; padding: 6px 11px; border-radius: 9px; border: 1px solid var(--accent); color: var(--accent-text); background: rgba(94, 234, 212, 0.12); }
-.presets-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.presets-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .preset-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 20px; text-decoration: none; color: var(--text); transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s; }
 .preset-card:hover { color: var(--text); transform: translateY(-4px); border-color: rgba(94, 234, 212, 0.6); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(94, 234, 212, 0.25); }
 .preset-card .pn { font-weight: 750; font-size: 20px; }
 .preset-card .pb { color: var(--muted); font-size: 15px; flex: 1; }
+.preset-card .pnote { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--accent-text, var(--accent)); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 999px; padding: 2px 10px; }
 .preset-card .pp { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, #5eead4, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .preset-card .pk { font-size: 13.5px; color: var(--faint); }
 .preset-card .go { color: var(--accent); font-weight: 650; font-size: 15px; margin-top: 4px; }

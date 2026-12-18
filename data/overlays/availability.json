@@ -1,0 +1,132 @@
+{
+  "_about": "Parts no allowed shop sells new any more (discontinued) or that only marketplace / third-party sellers offer (marketplace-only), from the reasons in Vision's PRICES.md (pass 3, 2026-12-18). scripts/build-data.mjs sets discontinued: true on them: they stay hidden like other unpriced parts, their part pages get noindex and they leave sitemap.xml. Reviewed by hand: notes that only say 'sold out', 'page would not load' or 'search budget ran out' are not listed. Remove an id here when a shop sells it again.",
+  "intel-core-ultra-7-265k": {
+    "reason": "discontinued"
+  },
+  "deepcool-ak400": {
+    "reason": "discontinued"
+  },
+  "deepcool-ak620": {
+    "reason": "discontinued"
+  },
+  "arctic-liquid-freezer-iii-240": {
+    "reason": "marketplace-only"
+  },
+  "deepcool-lt520": {
+    "reason": "discontinued"
+  },
+  "deepcool-ls720-se": {
+    "reason": "discontinued"
+  },
+  "lian-li-galahad-ii-trinity-360": {
+    "reason": "marketplace-only"
+  },
+  "nzxt-kraken-elite-360-rgb-2024": {
+    "reason": "discontinued"
+  },
+  "asus-tuf-gaming-x870-plus-wifi": {
+    "reason": "marketplace-only"
+  },
+  "msi-mag-b850-tomahawk-max-wifi": {
+    "reason": "marketplace-only"
+  },
+  "asrock-b850m-pro-rs-wifi": {
+    "reason": "marketplace-only"
+  },
+  "asus-rog-strix-b650e-f-gaming-wifi": {
+    "reason": "marketplace-only"
+  },
+  "msi-b550-a-pro": {
+    "reason": "marketplace-only"
+  },
+  "gigabyte-x570s-aorus-elite-ax": {
+    "reason": "discontinued"
+  },
+  "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32": {
+    "reason": "discontinued"
+  },
+  "kingston-fury-beast-ddr5-64gb-6000-cl30-kf560c30bbek2-64": {
+    "reason": "marketplace-only"
+  },
+  "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32": {
+    "reason": "marketplace-only"
+  },
+  "kingston-fury-renegade-ddr4-32gb-3600-cl16-kf436c16rb12k2-32": {
+    "reason": "marketplace-only"
+  },
+  "kingston-fury-beast-rgb-ddr4-32gb-3600-cl18-kf436c18bb2ak2-32": {
+    "reason": "marketplace-only"
+  },
+  "sapphire-pure-radeon-rx-9070-16gb": {
+    "reason": "marketplace-only"
+  },
+  "powercolor-hellhound-radeon-rx-9070-16gb": {
+    "reason": "marketplace-only"
+  },
+  "asrock-intel-arc-b580-steel-legend-12gb-oc": {
+    "reason": "discontinued"
+  },
+  "samsung-970-evo-plus-1tb": {
+    "reason": "marketplace-only"
+  },
+  "corsair-mp700-pro-2tb": {
+    "reason": "discontinued"
+  },
+  "kingston-kc3000-2tb": {
+    "reason": "marketplace-only"
+  },
+  "teamgroup-mp44-2tb": {
+    "reason": "marketplace-only"
+  },
+  "corsair-cx650": {
+    "reason": "marketplace-only"
+  },
+  "be-quiet-system-power-11-450w": {
+    "reason": "discontinued"
+  },
+  "msi-mpg-a1000g-pcie5": {
+    "reason": "discontinued"
+  },
+  "asus-tuf-gaming-1000w-gold": {
+    "reason": "discontinued"
+  },
+  "asus-tuf-gaming-750w-gold": {
+    "reason": "marketplace-only"
+  },
+  "lian-li-sp850": {
+    "reason": "discontinued"
+  },
+  "lian-li-sp750": {
+    "reason": "marketplace-only"
+  },
+  "seasonic-vertex-gx-1000-atx-3-1": {
+    "reason": "marketplace-only"
+  },
+  "hyte-revolt-3": {
+    "reason": "discontinued"
+  },
+  "corsair-2500x": {
+    "reason": "discontinued"
+  },
+  "lian-li-o11-dynamic-evo": {
+    "reason": "discontinued"
+  },
+  "fractal-design-meshify-3": {
+    "reason": "discontinued"
+  },
+  "hyte-y60": {
+    "reason": "discontinued"
+  },
+  "montech-xr": {
+    "reason": "marketplace-only"
+  },
+  "montech-hs02-pro": {
+    "reason": "marketplace-only"
+  },
+  "corsair-icue-link-rx120": {
+    "reason": "discontinued"
+  },
+  "corsair-af120-elite": {
+    "reason": "discontinued"
+  }
+}

@@ -20,7 +20,7 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides"; jsonld?: object[] }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides"; jsonld?: object[]; noindex?: boolean }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
@@ -30,7 +30,7 @@ function page(o: { path: string; title: string; description: string; body: strin
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${t}</title>
   <meta name="description" content="${d}">
-  <link rel="canonical" href="${SITE}${o.path}">
+  <link rel="canonical" href="${SITE}${o.path}">${o.noindex ? '\n  <meta name="robots" content="noindex">' : ""}
   <meta name="theme-color" content="#07090e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -94,6 +94,9 @@ const SOON = `<b>Price coming soon</b>. We're checking current prices for this p
  * rebuilt. Parts without a current price keep their page (search engines, links) and say "Price coming soon".
  */
 function priceBlock(p: Part): string {
+  if (p.discontinued) {
+    return `<p class="price-row"><b>${p.discontinued_reason === "marketplace-only" ? "Only sold by marketplace sellers" : "No longer sold new"}</b>. ${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now, so we show no price" : "The shops we use no longer sell it new, so we show no price"}. It stays here for old builds and links.</p>`;
+  }
   const v = shownPrice(p);
   if (v == null) return `<p class="price-row">${SOON}</p>`;
   const url = listingUrl(p);
@@ -180,6 +183,8 @@ function partPage(p: Part): string {
   return page({
     path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
     jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],
+    // discontinued / marketplace-only: kept for old links, but not for search engines (and not in sitemap.xml)
+    noindex: !!p.discontinued,
   });
 }
 
@@ -238,4 +243,7 @@ write("parts/index.html", partsIndex());
 for (const p of cat.all()) write(`parts/${p.id}/index.html`, partPage(p));
 write("guides/index.html", guidesIndex());
 for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
-console.log(`✔ generated ${cat.all().length} part pages + ${GUIDES.length} guides`);
+// vite.config.ts reads this: these pages are built but left out of sitemap.xml
+const noindex = cat.all().filter((p) => p.discontinued).map((p) => `/parts/${p.id}/`);
+write("parts/unlisted.json", JSON.stringify(noindex, null, 2) + "\n");
+console.log(`✔ generated ${cat.all().length} part pages (${noindex.length} noindex: discontinued) + ${GUIDES.length} guides`);

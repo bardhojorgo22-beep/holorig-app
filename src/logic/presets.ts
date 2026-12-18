@@ -11,10 +11,11 @@ import type { Catalog } from "./catalog";
 import { catalog, resolve } from "./catalog";
 import { evaluate } from "./compat";
 import { pricedVersion } from "./priced";
-import { buyable, priceToday } from "./prices";
+import { buyable, priceToday, shownPrice } from "./prices";
+import type { Part } from "./types";
 
 export interface Preset {
-  id: "budget" | "1080p" | "1440p" | "4k" | "workstation" | "sff";
+  id: "budget" | "1080p" | "1440p" | "4k" | "workstation" | "sff" | "sff-value";
   label: string;
   blurb: string;
   /** When the build and its parts were last checked against the catalog (shown as "last checked"). */
@@ -26,50 +27,50 @@ export const PRESETS: Preset[] = [
   {
     id: "budget",
     label: "Budget",
-    blurb: "A first gaming PC on AM5: 6 cores, DDR5, an Intel Arc B580 with 12 GB and a socket with upgrades ahead.",
-    checked: "2026-12-17",
+    blurb: "A first gaming PC: a 6-core Ryzen 5 5600X with its boxed cooler, 16 GB of DDR4 and a 10 GB Intel Arc B570.",
+    checked: "2026-12-18",
     build: {
-      cpu: "amd-ryzen-5-7600x",
-      cooler: "thermalright-assassin-x-120-refined-se",
-      motherboard: "gigabyte-a620m-gaming-x-ax",
-      ram: { id: "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01", qty: 1 },
-      gpu: "asrock-intel-arc-b580-challenger-12gb-oc",
-      storage: ["samsung-990-evo-plus-1tb"],
-      psu: "be-quiet-pure-power-13-m-750w",
-      case: "nzxt-h6-flow",
+      cpu: "amd-ryzen-5-5600x",
+      cooler: null,
+      motherboard: "asrock-b550m-hdv",
+      ram: { id: "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb", qty: 1 },
+      gpu: "asrock-intel-arc-b570-challenger-10gb-oc",
+      storage: ["sandisk-optimus-5100-500gb"],
+      psu: "asrock-pro-650g",
+      case: "phanteks-eclipse-g370a-black",
       fan: null,
     },
   },
   {
     id: "1080p",
     label: "1080p gaming",
-    blurb: "High settings at 1080p: a 16 GB Radeon RX 9060 XT, 32 GB of DDR5 and quiet air cooling in an airy mid-tower.",
-    checked: "2026-12-17",
+    blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD on a current Intel socket.",
+    checked: "2026-12-18",
     build: {
-      cpu: "amd-ryzen-5-7600x",
-      cooler: "thermalright-phantom-spirit-120-se",
-      motherboard: "asrock-x870-steel-legend-wifi",
-      ram: { id: "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01", qty: 1 },
-      gpu: "asrock-radeon-rx-9060-xt-challenger-16gb-oc",
-      storage: ["samsung-990-evo-plus-1tb"],
-      psu: "corsair-rm750e-2025",
-      case: "fractal-design-pop-air",
+      cpu: "intel-core-ultra-5-225f",
+      cooler: "cooler-master-hyper-212-black",
+      motherboard: "gigabyte-b860m-d3hp",
+      ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 },
+      gpu: "asrock-intel-arc-b580-challenger-12gb-oc",
+      storage: ["kingston-nv3-1tb"],
+      psu: "asrock-pro-650g",
+      case: "phanteks-eclipse-g370a-black",
       fan: null,
     },
   },
   {
     id: "1440p",
     label: "1440p gaming",
-    blurb: "A 3D V-Cache gaming CPU and a 16 GB Radeon RX 9070 XT for high-refresh 1440p.",
-    checked: "2026-12-17",
+    blurb: "A 3D V-Cache gaming CPU, an RTX 5070 Founders Edition and 32 GB of DDR5 for high-refresh 1440p.",
+    checked: "2026-12-18",
     build: {
       cpu: "amd-ryzen-7-7800x3d",
-      cooler: "thermalright-phantom-spirit-120-se",
+      cooler: "thermalright-peerless-assassin-120-se",
       motherboard: "asrock-x870-steel-legend-wifi",
-      ram: { id: "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01", qty: 1 },
-      gpu: "sapphire-pulse-radeon-rx-9070-xt-16gb",
-      storage: ["samsung-990-evo-plus-2tb"],
-      psu: "msi-mag-a850gl-pcie5",
+      ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
+      gpu: "nvidia-geforce-rtx-5070-founders-edition",
+      storage: ["sandisk-optimus-5100-2tb"],
+      psu: "corsair-rm750e-2025",
       case: "lian-li-lancool-207",
       fan: null,
     },
@@ -77,15 +78,15 @@ export const PRESETS: Preset[] = [
   {
     id: "4k",
     label: "4K gaming",
-    blurb: "The fastest gaming CPU and an RTX 5090 (the Founders Edition costs less than any RTX 5080 in stock today).",
-    checked: "2026-12-17",
+    blurb: "The fastest gaming CPU and an RTX 5090 Founders Edition with 32 GB of video memory, on a 1200 W power supply.",
+    checked: "2026-12-18",
     build: {
       cpu: "amd-ryzen-7-9800x3d",
-      cooler: "thermalright-phantom-spirit-120-se",
+      cooler: "thermalright-peerless-assassin-120-se",
       motherboard: "asrock-x870-steel-legend-wifi",
-      ram: { id: "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01", qty: 1 },
+      ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
       gpu: "nvidia-geforce-rtx-5090-founders-edition",
-      storage: ["samsung-990-evo-plus-2tb"],
+      storage: ["sandisk-optimus-5100-2tb"],
       psu: "nzxt-c1200-gold-atx-3-1",
       case: "lian-li-lancool-217",
       fan: null,
@@ -94,17 +95,17 @@ export const PRESETS: Preset[] = [
   {
     id: "workstation",
     label: "Creator",
-    blurb: "16 cores, 64 GB of DDR5, a 16 GB RTX 5070 Ti and 4 TB of fast storage for video editing and 3D work.",
-    checked: "2026-12-17",
+    blurb: "16 cores under a 360 mm liquid cooler, 64 GB of DDR5, a 16 GB RTX 5080 and 4 TB of fast storage over two drives.",
+    checked: "2026-12-18",
     build: {
       cpu: "amd-ryzen-9-9950x",
-      cooler: "be-quiet-dark-rock-pro-5",
+      cooler: "arctic-liquid-freezer-iii-360",
       motherboard: "asrock-x870-steel-legend-wifi",
       ram: { id: "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40", qty: 1 },
-      gpu: "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
-      storage: ["samsung-990-pro-4tb"],
+      gpu: "nvidia-geforce-rtx-5080-founders-edition",
+      storage: ["samsung-990-pro-2tb", "sandisk-optimus-5100-2tb"],
       psu: "corsair-rm1000e-2025",
-      case: "fractal-design-torrent",
+      case: "corsair-frame-4000d-rs-black",
       fan: null,
     },
   },
@@ -112,14 +113,31 @@ export const PRESETS: Preset[] = [
     id: "sff",
     label: "Small form factor",
     blurb: "A 16-litre Mini-ITX gaming PC: a 65 W 8-core under a 37 mm Noctua, SFX power and a Radeon RX 9070 XT.",
-    checked: "2026-12-17",
+    checked: "2026-12-18",
     build: {
       cpu: "amd-ryzen-7-9700x",
       cooler: "noctua-nh-l9a-am5",
-      motherboard: "msi-mpg-b650i-edge-wifi",
-      ram: { id: "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01", qty: 1 },
+      motherboard: "asus-rog-strix-b850-i-gaming-wifi",
+      ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
       gpu: "sapphire-pulse-radeon-rx-9070-xt-16gb",
-      storage: ["samsung-990-evo-plus-2tb"],
+      storage: ["sandisk-optimus-5100-2tb"],
+      psu: "corsair-sf750-2024",
+      case: "fractal-design-ridge",
+      fan: null,
+    },
+  },
+  {
+    id: "sff-value",
+    label: "Small & affordable",
+    blurb: "The same 16-litre case for far less: a 6-core Ryzen 5 7600X, an RTX 5060 and 16 GB of DDR5.",
+    checked: "2026-12-18",
+    build: {
+      cpu: "amd-ryzen-5-7600x",
+      cooler: "noctua-nh-l9a-am5",
+      motherboard: "asus-rog-strix-b850-i-gaming-wifi",
+      ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 },
+      gpu: "gigabyte-geforce-rtx-5060-windforce-oc-8g",
+      storage: ["sandisk-optimus-5100-1tb"],
       psu: "corsair-sf750-2024",
       case: "fractal-design-ridge",
       fan: null,
@@ -168,4 +186,27 @@ export function availablePresets(cat: Catalog = catalog(), today = priceToday())
 /** The starter build: the 1440p preset, else the first preset that can be offered, else its parts as written. */
 export function starterBuild(cat: Catalog = catalog(), today = priceToday()): Build {
   return presetBuild(getPreset(STARTER_PRESET)!, cat, today) ?? availablePresets(cat, today)[0]?.build ?? copyBuild(getPreset(STARTER_PRESET)!.build);
+}
+
+/**
+ * What a DDR4 kit in a build saves over the cheapest buyable DDR5 kit of the same size and stick count, rounded to
+ * $10, from today's data (never hard-coded). Null when the build has no DDR4 kit or there's no DDR5 kit to compare.
+ */
+export function ddr4Saving(b: Build, cat: Catalog = catalog(), today = priceToday()): number | null {
+  const kit = b.ram ? (cat.get(b.ram.id, "ram") as Part<"ram"> | null) : null;
+  if (!kit || kit.specs.type !== "DDR4") return null;
+  const own = shownPrice(kit, today);
+  if (own === null) return null;
+  const ddr5 = (cat.list("ram") as Part<"ram">[])
+    .filter((r) => r.specs.type === "DDR5" && r.specs.capacity_gb === kit.specs.capacity_gb && r.specs.sticks === kit.specs.sticks && buyable(r, today))
+    .map((r) => shownPrice(r, today)!);
+  if (!ddr5.length) return null;
+  const save = Math.round((Math.min(...ddr5) - own) * b.ram!.qty / 10) * 10;
+  return save > 0 ? save : null;
+}
+
+/** Short note shown with a preset: "DDR4 saves ~$150 right now" for DDR4 builds, else null. */
+export function presetNote(b: Build, cat: Catalog = catalog(), today = priceToday()): string | null {
+  const s = ddr4Saving(b, cat, today);
+  return s ? `DDR4 saves ~$${s.toLocaleString("en-US")} right now` : null;
 }

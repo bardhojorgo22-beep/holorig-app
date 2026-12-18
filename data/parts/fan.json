@@ -34,7 +34,11 @@
       "specs.noise_dba"
     ],
     "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. Part number is the black single-fan version.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it; Central Computers search found only the P12 Max, not the P12 PWM PST",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "arctic-p12-pro",
@@ -65,7 +69,11 @@
       "specs.noise_dba"
     ],
     "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM.",
-    "in_stock": true
+    "in_stock": true,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "noctua-nf-a12x25-g2-pwm",
@@ -100,7 +108,11 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number.",
-    "in_stock": true
+    "in_stock": true,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "arctic-p14-pwm-pst",
@@ -135,7 +147,11 @@
       "specs.noise_dba"
     ],
     "notes": "ARCTIC rates noise as 0.3 sone only, no dB(A) figure. 0 rpm below 5% PWM. ARCTIC US shop showed this black single SKU as currently not available (MSRP $12.99).",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it; Central Computers search found no P14 PWM PST page",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "noctua-nf-p12-redux-1700-pwm",
@@ -170,7 +186,11 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed.",
-    "in_stock": true
+    "in_stock": true,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "noctua-nf-a14-pwm",
@@ -205,7 +225,11 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed.",
-    "in_stock": true
+    "in_stock": true,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-silent-wings-4-120mm-pwm",
@@ -235,7 +259,11 @@
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": true
+    "in_stock": true,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "be-quiet-pure-wings-3-120mm-pwm",
@@ -257,15 +285,19 @@
     },
     "dimensions": {},
     "price_usd": 11.9,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/1YF-001D-000R4",
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1939770-REG/be_quiet_bl105_pure_wings_3_120mm.html",
     "source_url": "https://www.bequiet.com/en/casefans/4606",
     "extra_sources": [],
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": true
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
+    "price_note": "BL105 (PWM)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-uni-fan-sl-inf-120",
@@ -291,14 +323,18 @@
       "thickness_mm": 25
     },
     "price_usd": 20.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
+    "price_url": "https://www.bhphotovideo.com/c/product/1720520-REG/lian_li_uf_slin120_1b_uni_fan_sl_infinity_120.html",
     "source_url": "https://lian-li.com/product/uni-fan-sl-infinity/",
     "extra_sources": [],
     "unverified": [],
     "notes": "Single pack has no controller; triple pack UF-SLIN120-3B includes a controller. 0 rpm stop supported. Frame is 120 x 122.1 x 25 mm.",
-    "in_stock": false
+    "in_stock": false,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678?pn=3",
+    "price_note": "Single fan, black, UF-SLIN120-1B; Temporarily Out of Stock on Dec 18 listing (a Dec 11 stored B&H listing showed In Stock)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-uni-fan-tl-120-3-pack",
@@ -333,7 +369,11 @@
       "specs.pwm"
     ],
     "notes": "Fans connect to the included UNI FAN controller, not straight to a motherboard header; the page does not call the fan itself PWM. Single pack 12TL1B has no controller. Frame 124 x 120 x 28 mm.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it (B&H carries SL-INF/SL Wireless/CL, not TL); not searched further (budget)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-icue-link-rx120",
@@ -362,7 +402,11 @@
     "extra_sources": [],
     "unverified": [],
     "notes": "Non-RGB RX120 (LED color: No). Needs an iCUE LINK System Hub (sold separately or in the triple starter kit CO-9051010-WW). Corsair page showed out of stock, $29.99 on Corsair.com, 2026-12-17.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H lists CO-9051009-WW as No Longer Available; Newegg link from search now shows the RX140 (different part) with no price. Not to be confused with the RX120 RGB (priced separately)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "corsair-af120-elite",
@@ -393,7 +437,11 @@
       "specs.connector"
     ],
     "notes": "Corsair page (stored copy 2026-10-27) lists no connector or lighting field; no lighting is mentioned anywhere on the page. Marketing text says 31.5 dBA, spec table says 28.9 dBA max (table used). Both colors showed out of stock on Corsair.com.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it; not searched further Best Buy page for CO-9050140-WW says no longer available in new condition.",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "thermalright-tl-c12c",
@@ -429,7 +477,11 @@
       "specs.part_number"
     ],
     "notes": "rgb=false is from Thermalright listing it under \"Non-LED 120mm\"; spec table lists no lighting connector. Thermalright gives no part number beyond the model name.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it; Thermalright is mainly sold via Amazon/Micro Center (Micro Center hides prices behind sign-in); not searched further",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "phanteks-t30-120",
@@ -464,7 +516,11 @@
       "specs.rpm_min"
     ],
     "notes": "30 mm thick. Speed range listed as 0-3000 rpm. Built-in profile switch: 3000 / 2000 / 1200 rpm. Triple pack is PH-F120T30_BG_3P. No D-RGB.",
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "B&H's full 87-item fan listing (Computer Fans for the HYTE Y60, Dec 18) does not include it; not searched further (budget)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-icue-link-rx120-rgb",
@@ -486,13 +542,17 @@
     },
     "dimensions": {},
     "price_usd": 23.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/buy/corsair-fan/ci/61004",
+    "price_url": "https://www.bhphotovideo.com/c/product/1874682-REG/corsair_co_9051017_ww_icue_link_rx120_rgb.html",
     "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051017-ww/icue-link-rx120-rgb-120mm-pwm-single-fan-expansion-co-9051017-ww",
     "extra_sources": [],
     "unverified": [],
     "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17.",
-    "in_stock": true
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
+    "price_note": "Single fan, black, CO-9051017-WW",
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

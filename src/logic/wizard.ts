@@ -84,6 +84,17 @@ function buildTotal(b: Build, cat: Catalog): { total: number; unpriced: number }
   return { total: Math.round(total * 100) / 100, unpriced };
 }
 
+/**
+ * Errors that count while a build is half-filled. "This CPU doesn't come with a cooler" is ignored until the cooler
+ * step: since Vision pass 3 most unlocked CPUs say cooler_included: false, which would otherwise reject every board.
+ * complete() still checks the finished build with every error.
+ */
+function fillErrors(b: Build, cat: Catalog): number {
+  const ev = evaluate(b, cat);
+  if (b.cooler) return ev.errorCount;
+  return ev.issues.filter((i) => i.severity === "error" && i.code !== "COOL-STOCK").length;
+}
+
 /** First part from `cands` that keeps the build free of errors, cheapest first. */
 function fill(b: Build, cat: Catalog, c: Category, cands: Part[]): Build | null {
   for (const p of cands.slice().sort(byCost)) {
@@ -92,9 +103,22 @@ function fill(b: Build, cat: Catalog, c: Category, cands: Part[]): Build | null 
     else if (c === "storage") next.storage = [p.id];
     else if (c === "fan") next.fan = { id: p.id, qty: 1 };
     else (next as unknown as Record<string, string | null>)[c] = p.id;
-    if (evaluate(next, cat).errorCount === 0) return next;
+    if (fillErrors(next, cat) === 0) return next;
   }
   return null;
+}
+
+/** CPU model names ("Ryzen 5 5500F") that any board's bios_update_notes say need "the latest beta BIOS". */
+export function betaBiosModels(cat: Catalog): string[] {
+  const out = new Set<string>();
+  for (const b of cat.list("motherboard") as Part<"motherboard">[]) {
+    const n = b.specs.bios_update_notes ?? "";
+    for (const sentence of n.split(/[.;]/)) {
+      if (!/beta BIOS/i.test(sentence)) continue;
+      for (const m of sentence.matchAll(/(Ryzen [3579] \d{4}[A-Z0-9]*|Core (?:Ultra [3579] |i[3579]-)\d{3,5}[A-Z]*)/g)) out.add(m[1]);
+    }
+  }
+  return [...out];
 }
 
 /** When nothing fits: the smallest of a few higher budgets that works, or null. */
@@ -123,7 +147,10 @@ export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): Wizar
 
 function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ramFloor: number, wanted: Profile = prof): WizardResult | null {
   const priced = <C extends Category>(c: C) => (cat.list(c) as Part<C>[]).filter((p) => buyable(p));
-  const cpus = priced("cpu").filter((p) => classOf(p) != null);
+  // CPUs that a board maker's CPU list says need "the latest beta BIOS" (e.g. MSI's B550 lists for the Ryzen 5 5500F)
+  // are left out: a first build shouldn't depend on a beta BIOS on a board that may not have Flashback
+  const beta = betaBiosModels(cat);
+  const cpus = priced("cpu").filter((p) => classOf(p) != null && !beta.some((m) => p.model.endsWith(m)));
   const gpus = priced("gpu").filter((p) => classOf(p) != null && p.specs.length_mm != null);
   const tier = (p: Part) => classOf(p) ?? 0;
 
@@ -180,15 +207,22 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
   }
 
   let tries = 0;
+  for (const strictBalance of [true, false])
   for (const gpu of gpuCands.slice(0, 20)) {
-    const fits = cpuCands.filter((c) => floorFor.get(c)! + (gpu ? cost(gpu) : 0) <= budgetUsd);
+    // balance: in games, a CPU more than one class below the card holds it back (the "rough guide" pairing hint), so
+    // such pairs are tried only after every balanced one (a 5600X with an RTX 5080 is a $2,000 build to avoid)
+    const balanced = (c: Part<"cpu">) => !gpu || use === "editing" || tier(c) >= tier(gpu) - 1;
+    const fits = cpuCands.filter((c) => floorFor.get(c)! + (gpu ? cost(gpu) : 0) <= budgetUsd && (!strictBalance || balanced(c)));
     for (const cpu of fits.slice(0, 12)) {
       if (++tries > 240) break;
       if (cost(cpu) + (gpu ? cost(gpu) : 0) > budgetUsd * 0.8) continue;
       const start: Build = { ...emptyBuild(), cpu: cpu.id, gpu: gpu?.id ?? null };
       // board: same socket, supported chipset; prefer ATX/mATX (the 3D and most cases)
       const boards = priced("motherboard").filter((m) => m.specs.socket === cpu.specs.socket && m.specs.form_factor !== "Mini-ITX");
-      const withBoard = fill(start, cat, "motherboard", boards);
+      // the board is picked before the drive, and nothing backtracks: prefer boards with an M.2 slot for ordinary
+      // 2280 drives (the Gigabyte A620M S2H lists only 2580, which would sink every build it's picked for)
+      const m2ok = boards.filter((m) => m.specs.m2_slots.some((s) => /\b2280\b/.test(s.sizes ?? "")));
+      const withBoard = fill(start, cat, "motherboard", m2ok) ?? fill(start, cat, "motherboard", boards);
       if (!withBoard) continue;
       const mb = cat.get(withBoard.motherboard!, "motherboard") as Part<"motherboard">;
       for (const rams of ramOptions(mb.specs.memory_type)) {

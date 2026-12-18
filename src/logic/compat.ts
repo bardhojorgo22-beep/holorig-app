@@ -228,6 +228,16 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
         why: "With an older BIOS the PC won't start with this CPU.", howTo: "Update the BIOS before installing the CPU, or pick an 800-series board (B850, X870).",
         parts: ["motherboard", "cpu"], fix: ["motherboard"],
       }, [[mb, "specs.chipset"]]));
+    } else if (notesMention && /^(X870E?|B850|B840)$/.test(chip)) {
+      // 800-series boards launched with Ryzen 7000/9000 support; the makers' CPU lists (Vision pass 3) name the first
+      // BIOS for every CPU, so a mention is a "check the version" note, not a warning (DECISIONS 58)
+      out.add({
+        code: "CPU-AM5-BIOS", severity: "info", title: "Check the BIOS version for this CPU",
+        message: `The board maker's CPU list names a minimum BIOS for this CPU. Boards sold today almost always ship with it.${biosNote}`,
+        why: "With an older BIOS the PC won't start with this CPU.",
+        howTo: `If the PC doesn't start, update the BIOS.${ms.bios_flashback ? " This board has BIOS Flashback, so you can do it from a USB stick without a working CPU." : ""}`,
+        parts: ["motherboard", "cpu"], fix: [],
+      }, [[mb, "specs.bios_update_notes"]]);
     } else if (notesMention) {
       biosWarnings.push(out.add({
         code: "CPU-AM5-BIOS", severity: "warning", title: "This board may need a BIOS update",
@@ -1048,6 +1058,13 @@ function describeRads(pc: Part<"case">): string {
   return RAD_ORDER.filter((p) => (rs[p] ?? []).length).map((p) => `${p} ${(rs[p] ?? []).join("/")} mm`).join(", ");
 }
 
+/** "none" when the board's back panel has no display output, "unknown" when not confirmed, else "some". */
+export function boardOutputs(mb: Part<"motherboard">): "none" | "unknown" | "some" {
+  const v = mb.specs.video_outputs;
+  if (v == null || !v.trim() || mb.unverified.includes("specs.video_outputs")) return "unknown";
+  return /^(none|no(ne)?\b|n\/a|-)/i.test(v.trim()) ? "none" : "some";
+}
+
 function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
   const { cpu, gpu, motherboard: mb } = rb;
   if (cpu && !gpu) {
@@ -1058,12 +1075,22 @@ function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
         why: "Without either, the screen stays black.", howTo: "Add a graphics card, or pick a CPU with integrated graphics.",
         parts: ["cpu", "gpu"], fix: ["gpu", "cpu"],
       }, [[cpu, "specs.integrated_graphics"]]);
-    } else if (mb && mb.specs.video_outputs && mb.specs.video_outputs.length === 0) {
+    } else if (mb && boardOutputs(mb) === "none") {
       out.add({
         code: "IGPU-BOARD-OUTPUT", severity: "warning", title: "Board has no display outputs",
         message: "The CPU has graphics, but this board has no HDMI or DisplayPort on the back.",
         why: "There's nowhere to plug in the monitor.", howTo: "Add a graphics card, or pick a board with video outputs.",
         parts: ["motherboard", "gpu"], fix: ["gpu", "motherboard"],
+      });
+    } else if (mb && boardOutputs(mb) === "unknown") {
+      // most boards with an iGPU-capable socket have HDMI/DP, but the maker's page wasn't read for it yet: a
+      // warning, never an error (a missing fact isn't a fault)
+      out.add({
+        code: "IGPU-BOARD-OUTPUT", severity: "warning", title: "Display outputs unconfirmed",
+        message: `The CPU has graphics and there's no graphics card, but we haven't confirmed that the ${name(mb)} has HDMI or DisplayPort on the back.`,
+        why: "Without a video output on the board, the CPU's graphics can't reach a monitor.",
+        howTo: "Check the board's back panel on the maker's page, or add a graphics card.",
+        parts: ["motherboard", "gpu"], fix: ["gpu", "motherboard"], unconfirmed: true,
       });
     }
   }
@@ -1195,6 +1222,8 @@ export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { l
     const found: FixSuggestion[] = [];
     for (const p of cat.list(c)) {
       // the builder only suggests parts with a current price unless "Show unpriced parts" is on
+      // out-of-stock and discontinued parts are never offered as a fix (DECISIONS 42, 57), whatever the switch says
+      if (p.in_stock === false || p.discontinued) continue;
       if (opts.pricedOnly && shownPrice(p) === null) continue;
       const slot = c === "storage" ? Math.max(0, build.storage.length - 1) : 0;
       const next = withPart(build, c, p.id, slot);

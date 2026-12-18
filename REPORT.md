@@ -1,8 +1,74 @@
-# HoloRig: master plan report (2026-12-17)
+# HoloRig: master plan report (2026-12-17, updated 2026-12-18)
 
 Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
+
+## Vision pass 3 (2026-12-18)
+
+Merged `~/Documents/holorig-vision-final.zip` with `scripts/merge-vision.mjs`, which now adds new ids only if they
+pass check-data and writes a before/after table to DEVLOG.md.
+
+| Category | Parts | Priced (on file) | Priced but out of stock | New | Rejected |
+|---|---|---|---|---|---|
+| cpu | 35 → 45 | 19 → 36 | 1 → 1 | 10 | 0 |
+| cooler | 30 → 30 | 13 → 14 | 0 → 0 | 0 | 0 |
+| motherboard | 40 → 54 | 15 → 34 | 0 → 1 | 14 | 0 |
+| ram | 30 → 39 | 15 → 25 | 1 → 4 | 9 | 0 |
+| gpu | 40 → 50 | 22 → 44 | 9 → 12 | 10 | 1 |
+| storage | 30 → 37 | 8 → 27 | 0 → 3 | 7 | 0 |
+| psu | 30 → 41 | 17 → 29 | 0 → 1 | 11 | 1 |
+| case | 35 → 47 | 8 → 35 | 0 → 10 | 12 | 1 |
+| fan | 15 → 15 | 8 → 8 | 1 → 1 | 0 | 0 |
+| **total** | **285 → 358** | **125 → 252** | **12 → 33** | **73** | **3** |
+
+- **Shown on the site today: 249 priced** (3 stale prices are hidden). 43 unpriced parts are flagged discontinued /
+  marketplace-only: hidden, `noindex`, not in `sitemap.xml` (328 URLs). The other 63 unpriced parts are still sold,
+  just not priced yet.
+- **Rejected (failed check-data, a required spec is null):** `asus-dual-geforce-rtx-3050-oc-6gb` (board_power_w),
+  `thermaltake-toughpower-gt-snow-750w` (form_factor), `montech-tg3` (case type). For Vision's next pass.
+- **New fields:** `price_note`, `price_read_on` (all parts) and `specs.video_outputs` (boards, text) are in SCHEMA.md,
+  the types and check-data. Adorama is an allowed store. With no graphics card, an unconfirmed `video_outputs` (53 of
+  54 boards) is a warning, "Display outputs unconfirmed", never an error.
+
+**Starter builds** (all error-free, all parts priced and in stock on 2026-12-18):
+
+| Preset | Total | Key parts | On first open |
+|---|---|---|---|
+| Budget | **$817.94** | Ryzen 5 5600X (boxed cooler), B550M, 16 GB DDR4, Arc B570, 500 GB | 1 warning: Ryzen 5000 on B550 may need a BIOS; "DDR4 saves ~$150 right now" |
+| 1080p gaming | **$1,194.77** | Core Ultra 5 225F, B860M, 16 GB DDR5, Arc B580 12 GB, 1 TB | only the Windows TPM note |
+| 1440p gaming | **$2,261.93** | Ryzen 7 7800X3D, X870, 32 GB DDR5, RTX 5070 FE, 2 TB | notes only (EXPO, 16-pin) |
+| 4K gaming | **$3,846.93** | Ryzen 7 9800X3D, X870, 32 GB, RTX 5090 FE, 1200 W | notes only |
+| Creator | **$3,944.67** | Ryzen 9 9950X, 360 mm AIO, 64 GB, RTX 5080 FE, 2 × 2 TB | notes only |
+| Small form factor | **$2,931.93** | Ryzen 7 9700X, NH-L9a, B850-I, 32 GB, RX 9070 XT, Ridge | notes only |
+| Small & affordable (new) | **$1,851.96** | Ryzen 5 7600X, NH-L9a, B850-I, 16 GB, RTX 5060, Ridge | notes only |
+
+Budget is $18 over the $800 target on purpose: the $90 Ryzen 5 5500F would make it $730, but MSI's own CPU lists say
+it needs the newest *beta* BIOS on B550 boards, and the cheap boards have no Flashback (DECISIONS 60). The 1440p build
+dropped to $2,262 (RTX 5070 instead of a $1,050 RX 9070 XT); the RTX 5080 FE ($1,000) is now cheaper than any RX
+9070 XT, so Creator uses it.
+
+**Build for me, first working budget** (every $100 from $600 to $6,000, pinned exactly in `tests/wizard.test.ts`):
+
+| Use | Before | Now |
+|---|---|---|
+| Gaming 1080p | $1,200 | **$900** |
+| Gaming 1440p | $1,300 | **$1,100** |
+| Gaming 4K | $1,300 | **$1,100** |
+| Streaming | $1,300 | **$1,100** |
+| Editing | $1,400 | **$1,200** |
+| Office | $1,100 | **$600** |
+
+Wizard fixes the sweep found: it rejected every unlocked CPU once Vision filled in `cooler_included: false` (gaming
+found nothing from $2,700 up); it could pick a board whose only M.2 slot takes 2580 drives; it paired a Ryzen 5 5600X
+with an RTX 5080. Now: the CPU is at most one class below the card in games, big budgets get X3D + DDR5, and CPUs
+needing a beta BIOS are skipped (DECISIONS 59).
+
+Also: performance classes for the new CPUs and cards, the 800-series BIOS mention is a note (DECISIONS 58), one-click
+fixes skip out-of-stock and discontinued parts, the about/credits part counts say 358.
+
+Tests: 228 unit, 44 e2e (1 skipped, as before), check-data OK, price-report clean, 44 screenshots regenerated with no
+console errors.
 
 ## Prices update (2026-12-17, late)
 

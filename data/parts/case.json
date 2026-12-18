@@ -26,7 +26,7 @@
       ],
       "max_psu_length_mm": 130,
       "expansion_slots": 3,
-      "included_fans": null,
+      "included_fans": "none",
       "fan_mounts": 1,
       "drive_bays": {
         "3.5": 0,
@@ -46,17 +46,18 @@
       "width_mm": 153,
       "height_mm": 218
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 212.5,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fractal-design-terra-mini-itx-small-form-factor-computer-case/p/fdcter1n02",
     "source_url": "https://fractal-design.com/terra/",
     "extra_sources": [],
-    "unverified": [
-      "specs.included_fans",
-      "specs.side_panel"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
+    "price_note": "Silver variant FD-C-TER1N-02 (one of the listed colors); listing showed no stock notice",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-ridge",
@@ -112,7 +113,11 @@
     "source_url": "https://www.fractal-design.com/products/cases/ridge/ridge/white/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "cooler-master-masterbox-nr200p-v2",
@@ -164,14 +169,18 @@
       "width_mm": 185,
       "height_mm": 292
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 119.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/coolermaster-masterbox-nr200p-v2-tempered-glass-mini-itx-case-black/p/cmnr200pv2kc",
     "source_url": "https://www.coolermaster.com/en-us/products/masterbox-nr200p-v2/?tab=tech_spec",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_note": "NR200PV2-KCNN-S00 Black; backorder, expected 02/2027. Newegg N82E16811119450 (sold by Newegg) showed $114.99 but only as an undated stored copy, so not used",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-a4-h2o",
@@ -220,10 +229,10 @@
       "width_mm": 140,
       "height_mm": 244
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 159.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/lian-li-a4-h2o-mini-itx-computer-case/p/lia4h2ox5",
     "source_url": "https://lian-li.com/product/a4h2o/",
     "extra_sources": [],
     "unverified": [
@@ -231,7 +240,11 @@
       "specs.included_fans",
       "specs.side_panel"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_read_on": "https://www.adorama.com/l/Computers/Lian-hyphen-Li~Computer-Tower-Cases",
+    "price_note": "Black A4-H2O X5 (SKU LIA4H2OX5); listing 'starting at $159.99', product page (stored copy 2026-10-10) shows Black selected at $159.99; Silver price not shown",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-q58",
@@ -293,7 +306,11 @@
     "unverified": [
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Adorama's Lian Li case listing (19 items); not checked elsewhere due to shared search budget",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "hyte-revolt-3",
@@ -353,7 +370,11 @@
       "specs.fan_mounts",
       "specs.side_panel"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Case-only Revolt 3 (CS-HYTE-REVOLT3-B/-W): Adorama says no longer available; Newegg N82E16811736011 ($99.99) is sold by Adorama as marketplace seller, not first-party; Best Buy 6524250 is the -BP bundle with 700W PSU (different SKU)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "lian-li-a3-matx",
@@ -412,16 +433,20 @@
       "width_mm": 194,
       "height_mm": 321.5
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 79.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
     "source_url": "https://lian-li.com/product/a3-matx/",
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_note": "A3-mATX BLACK; backorder, expected 02/2027 (page also shows a 'Limited Quantity' banner). Wood/Black $99.99, Wood/White $99.00 on same page",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "jonsbo-d31-mesh",
@@ -489,7 +514,11 @@
       "specs.included_fans",
       "specs.side_panel"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not checked: shared search budget ran out (Jonsbo is mostly sold via marketplace sellers in the US)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "montech-air-100-argb",
@@ -547,14 +576,18 @@
       "width_mm": 210,
       "height_mm": 425
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 69.9,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/montech-micro-atx-mini-itx-cases-black-air-100/p/2AM-00CN-00033",
     "source_url": "https://www.montechpc.com/air-100-ARGB",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.newegg.com/Montech/BrandStore/ID-207410?page=2",
+    "price_note": "Black AIR 100 ARGB; brand store listing shows $69.90 (was $79.99), Back order. Product page (stored copy 2026-10-12) shows 'Sold by Newegg / Shipped by Newegg'. White 2AM-00CN-00032 $69.99 back order",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-pop-mini-air",
@@ -609,14 +642,18 @@
       "width_mm": 215,
       "height_mm": 393
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 99.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/fractal-design-micro-atx-tower-pop-mini-air-rgb-steel-tempered-glass-computer-case-black-fd-c-por1m-06/p/N82E16811352164",
     "source_url": "https://www.fractal-design.com/products/cases/pop/pop-mini-air/rgb-black-tg-clear/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "FD-C-POR1M-06; sold and shipped by Newegg; Add to cart shown, no explicit stock text. Adorama says no longer available",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-2500x",
@@ -685,7 +722,11 @@
       "specs.included_fans",
       "specs.drive_bays"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "CC-9011265-WW appears discontinued: Best Buy 6578155 'no longer available in new condition', B&H 1832549 'No Longer Available' (stored copy 2026-09-20). Best Buy J39Q… listing is a different part (CC-9011287-WW, marketplace)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "cooler-master-q300l-v2",
@@ -737,14 +778,18 @@
       "width_mm": 230,
       "height_mm": 383
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 94.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/coolermaster-qube-q300l-v2-tempered-glass-micro-atx-mini-tower-case-black/p/cmq300lv2kgn",
     "source_url": "https://www.coolermaster.com/ja-jp/products/q300l-v2/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.adorama.com/cmq300lv2kgn.html",
+    "price_note": "Q300LV2-KGNN-S00 Black confirmed; backorder, expected 02/2027. Newegg white V2 item now redirects to the old V1 Q300L (out of stock)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-prime-ap201",
@@ -809,7 +854,11 @@
       "specs.side_panel",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not checked: shared search budget ran out",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-lancool-207",
@@ -868,7 +917,11 @@
     "source_url": "https://lian-li.com/product/lancool-207/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-lancool-217",
@@ -906,7 +959,7 @@
       "fan_mounts": 12,
       "drive_bays": {
         "3.5": 2,
-        "2.5": null
+        "2.5": 7
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -928,10 +981,12 @@
     "price_url": "https://www.microcenter.com/product/691917/lian-li-lancool-217-tempered-glass-atx-mid-tower-computer-case-black",
     "source_url": "https://lian-li.com/product/lancool-217/",
     "extra_sources": [],
-    "unverified": [
-      "specs.drive_bays.2.5"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-o11-dynamic-evo",
@@ -996,7 +1051,11 @@
       "specs.psu_form_factor",
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "O11DEX: Adorama page says no longer available; Newegg 2AM-000Z-00093 shown as out of stock in search and page failed to load; B&H page 1690347 failed to load. No current allowed-shop price",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "lian-li-o11-dynamic-evo-xl",
@@ -1060,16 +1119,20 @@
       "width_mm": 304,
       "height_mm": 531.9
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 270.99,
+    "price_checked": "2026-12-13",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1787171-REG/lian_li_o11dexl_x_o11_dynamic_evo_xl.html",
     "source_url": "https://lian-li.com/product/o11-dynamic-evo-xl/",
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "O11DEXL-X Black; B&H stored copy of 2026-12-13. Adorama lists White O11DEXL-W at $249.99 but backordered (https://www.adorama.com/lian-li-o11-dynamic-evo-xl-atx-full-tower-gaming-case/p/lio11dexlw)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-north",
@@ -1131,14 +1194,18 @@
       "width_mm": 215,
       "height_mm": 469
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 154.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fractal-design-north-atx-mid-tower-mesh-computer-case/p/fdcnor1c03",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
+    "price_note": "FD-C-NOR1C-03 Chalk White mesh; sale $154.99 (was $184.99); backorder, expected 02/2027",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-meshify-3",
@@ -1206,7 +1273,11 @@
     "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3/meshify-3-ambience-pro-rgb-black-tg-light-tint/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "FD-C-MES3A-03: Adorama page says no longer available; Newegg N82E16811352226 is a marketplace listing (BeachAudio, $248.29), not first-party; B&H only shows other variants (-04/-05/-06)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "fractal-design-pop-air",
@@ -1270,7 +1341,11 @@
     "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-orange-core-tg-clear-tint/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-torrent",
@@ -1338,14 +1413,18 @@
       "width_mm": 242,
       "height_mm": 530
     },
-    "price_usd": 127.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Micro Center",
-    "price_url": "https://www.microcenter.com/product/646359/fractal-design-torrent-rgb-tempered-glass-atx-mid-tower-computer-case---black_hatchfeed?bvstate=pg:2/ct:r&storeid=055",
+    "price_usd": 249.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fdctor1a04.html",
     "source_url": "https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-black-tg-light-tint/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_note": "FD-C-TOR1A-04 confirmed on page; backorder, expected 02/2027. Old Micro Center URL not rechecked (live Newegg page failed to load)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-define-7-xl",
@@ -1427,7 +1506,11 @@
     "source_url": "https://www.fractal-design.com/products/cases/define-series/define-7-xl/define-7-xl-black-light-tg/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "FD-C-DEF7X-02 (Light TG) not found at an allowed shop: Newegg item 352119 now resolves to the Dark TG FD-C-DEF7X-03 ($254.99, sold by Newegg); Adorama lists only -01 ($269.99) and -03 ($254.99). Different variant, left unpriced",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-h5",
@@ -1481,18 +1564,20 @@
       "width_mm": 233,
       "height_mm": 468.5
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/nzxt-compact-mid-tower-atx-steel-plastic-tempered-glass-case-black-cc-h53fb-01/p/N82E16811146385",
     "source_url": "https://nzxt.com/products/h5",
     "extra_sources": [
       "https://nzxt.com/product/h5-flow-2024"
     ],
-    "unverified": [
-      "specs.radiator_support"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "NZXT H5 (2026) Black CC-H53FB-01; sold and shipped by Newegg; Add to cart shown, limit 20 (BeachAudio marketplace offer $114.55 ignored)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-h6-flow",
@@ -1552,10 +1637,12 @@
     "extra_sources": [
       "https://nzxt.com/product/h5-flow-2024"
     ],
-    "unverified": [
-      "specs.radiator_support"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "nzxt-h7",
@@ -1619,10 +1706,12 @@
     "extra_sources": [
       "https://nzxt.com/product/h5-flow-2024"
     ],
-    "unverified": [
-      "specs.radiator_support.top"
-    ],
-    "in_stock": null
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg has the H7 (2026) CM-H73FB-01 at N82E16811146389 but the page failed to load and Newegg's NZXT case listing only showed 2024 H7 Flow models; ran out of search budget for other shops",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "lian-li-o11-vision-compact",
@@ -1681,16 +1770,20 @@
       "width_mm": 287.5,
       "height_mm": 446.4
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 124.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/lian-li-o11-vision-compact-tempered-glass-atx-mid-tower-case/p/lio11vpx",
     "source_url": "https://lian-li.com/product/o11-vision-compact/",
     "extra_sources": [],
     "unverified": [
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.adorama.com/l/Computers/Lian-hyphen-Li~Computer-Tower-Cases",
+    "price_note": "O11VPX Black; backorder, expected 02/2027. White O11VPW $143.99 (Add to Cart) at https://www.adorama.com/lian-li-o11-vision-compact-atx-mid-tower-case/p/lio11vpw",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "hyte-y70",
@@ -1740,7 +1833,7 @@
       },
       "front_usb_c": true,
       "side_panel": "glass (3-piece panoramic)",
-      "part_number": null,
+      "part_number": "CS-HYTE-Y70TTI-WW / CS-HYTE-Y70TTI-WB / CS-HYTE-Y70TTI-BB / CS-HYTE-Y70TTI-RB",
       "volume_l": 70.7,
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
@@ -1760,11 +1853,13 @@
     "extra_sources": [],
     "unverified": [
       "specs.psu_form_factor",
-      "specs.included_fans",
-      "specs.part_number",
-      "dimensions"
+      "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "hyte-y60",
@@ -1831,7 +1926,11 @@
     "source_url": "https://hyte.com/store/y60/cs-hyte-y60-bw",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Best Buy says no longer available in new condition; no live allowed-shop price.",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "montech-king-95-pro",
@@ -1898,7 +1997,11 @@
     "source_url": "https://www.montechpc.com/king-95-pro",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "montech-air-903-max",
@@ -1959,17 +2062,20 @@
       "width_mm": 230,
       "height_mm": 493
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 79.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/montech-e-atx-mid-tower-chassis-air-903-max-cases-black/p/2AM-00CN-00059",
     "source_url": "https://www.montechpc.com/air-903-max",
     "extra_sources": [],
     "unverified": [
-      "specs.side_panel",
-      "specs.radiator_support.rear"
+      "specs.side_panel"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_read_on": "https://www.newegg.com/Montech/BrandStore/ID-207410?page=2",
+    "price_note": "Black; 'Sold by Newegg / Shipped by Newegg' on product page (stored copy 2026-12-17), $79.99 sale (was $89.99), Add to cart shown, limit 3. Brand store listing showed same price. White 2AM-00CN-00060 $89.99 back order",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-pop-xl-air",
@@ -2031,16 +2137,20 @@
       "width_mm": 230,
       "height_mm": 520
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 119.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fractal-design-pop-xl-air-rgb-eatx-full-tower-case/p/fdcpor1x06",
     "source_url": "https://www.fractal-design.com/products/cases/pop-series/pop-xl-air/pop-xl-air-rgb-black-tg-clear-tint/",
     "extra_sources": [],
     "unverified": [
       "specs.type"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
+    "price_note": "FD-C-POR1X-06 RGB Black TG Clear; sale $119.99 (was $134.99); backorder, expected 02/2027",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-meshify-3-xl",
@@ -2110,16 +2220,20 @@
       "width_mm": 245,
       "height_mm": 515
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 205.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fractal-design-meshify-3-xl-ambience-pro-rgb-full-tower-case/p/fdcmes3x03",
     "source_url": "https://www.fractal-design.com/products/cases/meshify-series/meshify-3-xl/meshify-3-xl-ambience-pro-rgb-black-tg-light-tint/",
     "extra_sources": [],
     "unverified": [
       "specs.type"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_note": "FD-C-MES3X-03 Black selected; backorder, expected 02/2027. Best Buy J36X listing (likely marketplace) shows $296.99, ignored",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "fractal-design-north-xl",
@@ -2183,14 +2297,18 @@
       "width_mm": 240,
       "height_mm": 509
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 194.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Adorama",
+    "price_url": "https://www.adorama.com/fractal-design-north-xl-mesh-e-atx-full-tower-case/p/fdcnor1x03",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-chalk-white-mesh/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
+    "price_note": "FD-C-NOR1X-03 Chalk White mesh; sale $194.99 (was $204.99); backorder, expected 02/2027",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "montech-xr",
@@ -2255,7 +2373,11 @@
     "unverified": [
       "specs.side_panel"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg XR listings (2AM-00CN-00061/62, $69.90) are sold by FlashDeal (marketplace), not Newegg; Best Buy Montech listings are marketplace (C34K… URLs). No first-party allowed-shop listing found",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "montech-hs02-pro",
@@ -2318,6 +2440,865 @@
     "source_url": "https://www.montechpc.com/hs02-pro",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "No first-party listing found: Newegg N82E16811970025/26 now show the HS01 (different model); Best Buy HS02 PRO listing is marketplace (C34K… URL)",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
+  },
+  {
+    "id": "phanteks-xt-pro",
+    "category": "case",
+    "brand": "Phanteks",
+    "model": "XT Pro",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "max_cooler_height_mm": 184,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [
+          120,
+          240,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 270,
+      "expansion_slots": 7,
+      "included_fans": "1x 120mm M25-120 (position not stated by Phanteks)",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "PH-XT523P1_BK01 (Black)",
+      "volume_l": 51.8,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 450,
+      "width_mm": 230,
+      "height_mm": 500
+    },
+    "price_usd": 59.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/phanteks-mid-tower-steel-chassis-tempered-glass-window-abs-plastic-computer-case-black-ph-xt523p1-bk01/p/N82E16811854132",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007583+600545969&Submit=ENE",
+    "price_note": "Newegg listing: sold by Newegg, Add to cart; $49.99 after $10 mail-in rebate (rebate not used in price).",
+    "source_url": "https://phanteks.com/product/xt-pro-black/",
+    "extra_sources": [
+      "https://phanteks.com/manuals/XT_Pro_Manual_1.2.pdf"
+    ],
+    "unverified": [
+      "specs.psu_form_factor"
+    ],
+    "notes": "Phanteks lists 450 x 230 x 500 mm unlabelled; read as L x W x H. E-ATX up to 280 mm wide. Fan mounts: 10x 120mm (or 6x 140mm) incl. 3x midplate. Drive bays are configurable: 2x 2.5in + 1x 3.5in, or 2x 3.5in. PSU form factor not stated by Phanteks (only max length 270 mm). Mesh front for airflow.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "phanteks-xt-pro-ultra",
+    "category": "case",
+    "brand": "Phanteks",
+    "model": "XT Pro Ultra",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "max_cooler_height_mm": 184,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [
+          120,
+          240,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 270,
+      "expansion_slots": 7,
+      "included_fans": "4x 140mm M25-140 D-RGB (positions not stated by Phanteks)",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 5
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "PH-XT523P1_DBK01 (Black)",
+      "volume_l": 51.8,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 450,
+      "width_mm": 230,
+      "height_mm": 500
+    },
+    "price_usd": 79.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/phanteks-mid-tower-steel-chassis-tempered-glass-window-abs-plastic-computer-case-black-ph-xt523p1-dbk01/p/N82E16811854133",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007583+600545969&Submit=ENE",
+    "price_note": "Newegg listing: sold by Newegg, Add to cart; $69.99 after $10 mail-in rebate (rebate not used in price).",
+    "source_url": "https://phanteks.com/product/xt-pro-ultra-black/",
+    "extra_sources": [
+      "https://phanteks.com/manuals/XT_Pro_Manual_1.2.pdf"
+    ],
+    "unverified": [
+      "specs.psu_form_factor"
+    ],
+    "notes": "Same chassis as XT Pro but ships with 4x 140mm D-RGB fans and USB-C 3.2 Gen2. Phanteks lists 450 x 230 x 500 mm unlabelled; read as L x W x H. Drive configs: 5x 2.5in + 1x 3.5in, or 3x 2.5in + 2x 3.5in. PSU form factor not stated (max length 270 mm).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "phanteks-xt-pro-silent",
+    "category": "case",
+    "brand": "Phanteks",
+    "model": "XT Pro Silent",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "max_cooler_height_mm": 184,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          120,
+          240,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 270,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm M25-120 (positions not stated by Phanteks)",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "solid sound-dampening panels (no window)",
+      "part_number": "PH-XT523PSC_BK01 (Black)",
+      "volume_l": 51.8,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 450,
+      "width_mm": 230,
+      "height_mm": 500
+    },
+    "price_usd": 54.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/phanteks-e-atx-mid-tower-chassis-steel-chassis-abs-plastic-case-black-xt-pro-silent/p/N82E16811854139",
+    "in_stock": true,
+    "price_note": "Newegg product page (stored copy Dec 17): sold and shipped by Newegg, Add to cart; $44.99 after $10 mail-in rebate (not used).",
+    "source_url": "https://phanteks.com/product/xt-silent-black/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.psu_form_factor"
+    ],
+    "notes": "Closed, sound-dampened panels and no side window; NOT an airflow case (no front fan or radiator positions listed). Phanteks per-position list gives 7x 120mm (top 3, midplate 3, rear 1) but its totals row says 10x; 7 used. Dimensions unlabelled, read as L x W x H.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-q300l-v3",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "Q300L V3",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 366,
+      "max_cooler_height_mm": 178,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [
+          120,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 4,
+      "included_fans": "1x 140mm rear",
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "Q300LV3-KGNN-S00 (Black)",
+      "volume_l": 34.5,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 386.1,
+      "width_mm": 230,
+      "height_mm": 388.5
+    },
+    "price_usd": 52.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/cooler-master-atx-cases-sgcc-tg-mesh-computer-case-black-q300lv3-kgnn-s00/p/N82E16811119485",
+    "in_stock": true,
+    "price_read_on": "https://newegg.com/p/pl?N=100007583+50001333&Submit=ENE",
+    "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart.",
+    "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel"
+    ],
+    "notes": "Successor to the Q300L V2 (already in the database). Max GPU 366 mm without front fan. PSU max 200 mm, 140 mm with a bottom fan. Drive bays: 1x 3.5in + 1x 3.5/2.5in combo (counted in both) + 2x 2.5in (up to 4). Dimensions incl. protrusions (374 x 230 x 374 mm without). Materials listed as SGCC, TG and mesh; side panel type not stated. USB 3.2 Gen 2x2 Type-C.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-qube-340",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "QUBE 340",
+    "specs": {
+      "type": "Micro-ATX",
+      "motherboard_support": [
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 366,
+      "max_cooler_height_mm": 178,
+      "radiator_support": {
+        "front": [
+          120,
+          240
+        ],
+        "top": [
+          120,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 4,
+      "included_fans": "1x 140mm rear",
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "Q340-KGNN-S00 (Black)",
+      "volume_l": 38.1,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 386.1,
+      "width_mm": 230,
+      "height_mm": 429.4
+    },
+    "price_usd": 58.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/cooler-master-micro-atx-mini-itx-qube-series-computer-case-black-q340-kgnn-s00/p/N82E16811119481",
+    "in_stock": true,
+    "price_read_on": "https://newegg.com/p/pl?N=100007583+50001333&Submit=ENE",
+    "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart.",
+    "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel"
+    ],
+    "notes": "Same internals as Q300L V3 plus carry handles and QUBE accessory support (taller: 429.4 mm incl. protrusions). Max GPU 366 mm without front fan; PSU max 200 mm (140 mm with bottom fan). Drive bays: 1x 3.5in + 1 combo (counted in both) + 2x 2.5in (up to 4). Side panel type not stated.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-qube-540",
+    "category": "case",
+    "brand": "Cooler Master",
+    "model": "QUBE 540",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 415,
+      "max_cooler_height_mm": 172,
+      "radiator_support": {
+        "front": [
+          140,
+          280,
+          360
+        ],
+        "top": [
+          140,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": [
+          140,
+          280,
+          360
+        ]
+      },
+      "psu_form_factor": [
+        "ATX",
+        "SFX"
+      ],
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "1x 120mm rear",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "Q540-LGNN-S00 (Moonstone)",
+      "volume_l": 48.6,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 438.5,
+      "width_mm": 225,
+      "height_mm": 492.1
+    },
+    "price_usd": 77.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/cooler-master-atx-mid-tower-steel-tempered-glass-computer-case-moonston-q540-lgnn-s00/p/N82E16811119472",
+    "in_stock": true,
+    "price_read_on": "https://newegg.com/p/pl?N=100007583+50001333&Submit=ENE",
+    "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart (Moonstone color).",
+    "source_url": "https://www.coolermaster.com/en-global/products/qube-540.html",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "E-ATX up to 280 mm. Front/top 360 radiators need the I/O panel moved (per Cooler Master 'without I/O panel'). Max GPU 415 mm without front fan. Drive bays: 1x 3.5in sharing a bracket with 2.5in mounting (counted in both) + 2x 2.5in (up to 5). Left glass, right steel. Dimensions incl. protrusions (425 x 225 x 425 mm without). Stardust Iron variant is Q540-MGNN-S00.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "montech-air-903-base",
+    "category": "case",
+    "brand": "Montech",
+    "model": "AIR 903 BASE",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "E-ATX",
+        "ATX",
+        "Micro-ATX",
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 180,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 240,
+      "expansion_slots": 7,
+      "included_fans": "2x 140mm PWM front, 1x 140mm PWM rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 5
+      },
+      "front_usb_c": true,
+      "side_panel": null,
+      "part_number": "AIR 903 BASE Black (Newegg model AIR903BASEB; Montech EANs 4710562743784 / 4710562744347)",
+      "volume_l": 54.2,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 478,
+      "width_mm": 230,
+      "height_mm": 493
+    },
+    "price_usd": 65,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/montech-e-atx-mid-tower-chassis-cases-black/p/2AM-00CN-00057",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/Montech-Computer-Cases/BrandSubCat/ID-207410-7?cm_sp=lvk-_-redirect-_-montech+pc+case&Tpk=montech+pc+case",
+    "price_note": "Montech listing on Newegg shows $65.00 with Add to cart; the product page (stored copy Dec 16) says sold and shipped by Newegg.",
+    "source_url": "https://www.montechpc.com/air-903-base",
+    "extra_sources": [],
+    "unverified": [
+      "specs.side_panel"
+    ],
+    "notes": "High-airflow mesh front with 3x 140mm PWM fans included. Fan mounts: top 3, front 3, PSU shroud 2, rear 1. Montech lists no rear radiator. Side panel material not stated on the Montech page. Black/White EANs not tied to colors on the page.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-3200d-rs-black",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "3200D RS Mid-Tower, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          240,
+          280,
+          360
+        ],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 180,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm RS120 PWM (location not stated by Corsair)",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": null,
+        "2.5": null
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-9011334-WW",
+      "volume_l": 49.6,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 458,
+      "width_mm": 219,
+      "height_mm": 495
+    },
+    "price_usd": 69,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/corsair-atx-mid-tower-steel-plastic-tempered-glass-computer-case-3200d-rs-black/p/N82E16811139268",
+    "in_stock": true,
+    "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.drive_bays"
+    ],
+    "price_note": "Sold by Newegg, Add to cart shown on product page.",
+    "notes": "Max GPU 400mm, 375mm with front fans installed. fan_mounts counts 120mm positions (top 3, front 3, bottom 2, rear 1). Corsair spec table lists no drive bay counts.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-3500x-rs-r-argb-black",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "3500X RS-R ARGB Mid-Tower, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 425,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120
+        ],
+        "side": [
+          240,
+          280,
+          360
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 180,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm RS120-R ARGB (location not stated by Corsair)",
+      "fan_mounts": 10,
+      "drive_bays": {
+        "3.5": null,
+        "2.5": null
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-9011322-WW",
+      "volume_l": 55.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 460,
+      "width_mm": 240,
+      "height_mm": 506
+    },
+    "price_usd": 119,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16811139244",
+    "in_stock": true,
+    "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.drive_bays"
+    ],
+    "price_read_on": "https://www.newegg.com/p/pl?d=corsair+mid+tower+case",
+    "price_note": "Price read on Newegg search listing (sold by Newegg, Add to cart); part number taken from the listing's product URL.",
+    "notes": "E-ATX up to 305x277mm. fan_mounts counts 120mm positions (top 3, side 3, bottom 3, rear 1). Dimensions listed by Corsair without units (mm). Corsair spec table lists no drive bay counts.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-frame-4000d-rs-black",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "FRAME 4000D RS Modular Mid-Tower, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 430,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [
+          240,
+          280,
+          360
+        ],
+        "top": [
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [
+          240,
+          280,
+          360
+        ],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 220,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm RS120 PWM (location not stated by Corsair)",
+      "fan_mounts": 12,
+      "drive_bays": {
+        "3.5": null,
+        "2.5": null
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "CC-9011312-WW",
+      "volume_l": 56.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 490,
+      "width_mm": 239,
+      "height_mm": 486
+    },
+    "price_usd": 110.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16811139230",
+    "in_stock": true,
+    "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.drive_bays"
+    ],
+    "price_read_on": "https://www.newegg.com/p/pl?d=corsair+mid+tower+case",
+    "price_note": "Price read on Newegg search listing (sold by Newegg, Add to cart, was $114.99). Newegg product page title matches 'FRAME 4000D RS Black ... 3X CORSAIR RS Fans' but did not show the CC part number.",
+    "notes": "E-ATX up to 305x277mm; 7 horizontal or 3 vertical slots. fan_mounts counts 120mm positions (top 3, front 3, side 3, rear 1, bottom 2). Dimensions listed without units (mm). Corsair spec table lists no drive bay counts.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "phanteks-eclipse-g370a-black",
+    "category": "case",
+    "brand": "Phanteks",
+    "model": "Eclipse G370A, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX",
+        "SSI-EEB"
+      ],
+      "max_gpu_length_mm": 375,
+      "max_cooler_height_mm": 170,
+      "radiator_support": {
+        "front": [
+          240
+        ],
+        "top": [
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": null,
+      "max_psu_length_mm": 200,
+      "expansion_slots": 7,
+      "included_fans": "M25 D-RGB fans pre-installed (count not stated on Phanteks spec page)",
+      "fan_mounts": 7,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "PH-EC370A_DBK01",
+      "volume_l": 48.7,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 465,
+      "width_mm": 220,
+      "height_mm": 476
+    },
+    "price_usd": 49.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/phanteks-micro-atx-cases-steel-chassis-tempered-glass-window-abs-plastic-window-abs-plastic-black-ph-ec370a-dbk01/p/N82E16811854145",
+    "in_stock": true,
+    "source_url": "https://phanteks.com/product/eclipse-g370a-black/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.psu_form_factor",
+      "specs.included_fans",
+      "specs.drive_bays",
+      "dimensions.width_mm",
+      "dimensions.height_mm"
+    ],
+    "price_read_on": "https://www.newegg.com/p/pl?N=50060115+100007583+8000",
+    "price_note": "Read on Newegg listing filtered to sold-by-Newegg (Add to cart). $39.99 after $10 mail-in rebate; listing showed $4.99 shipping. Newegg PH-EC370A-DBK01 = Phanteks PH-EC370A_DBK01.",
+    "notes": "Max GPU 375mm with front fans installed (max width 170mm). Front 240 radiator cannot be used together with the top 360. Phanteks lists 465 x 476 x 220 mm as 'L x W x H'; stored as L 465, W 220, H 476 (476 mm cannot be the width of a mid tower). Storage entries on the page are combo: 1x 3.5 (or 2x 2.5) + 2x 2.5 (or 1x 3.5).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "phanteks-xt-v5-black",
+    "category": "case",
+    "brand": "Phanteks",
+    "model": "XT V5, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 430,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [],
+        "top": [
+          360
+        ],
+        "rear": [],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 159,
+      "expansion_slots": 7,
+      "included_fans": "1x S25-360 D-RGB + 1x S25-120 D-RGB, pre-installed",
+      "fan_mounts": 7,
+      "drive_bays": {
+        "3.5": 1,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "PH-XT525V_DBK01",
+      "volume_l": 45.7,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 452,
+      "width_mm": 235,
+      "height_mm": 430
+    },
+    "price_usd": 59.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16811854155",
+    "in_stock": true,
+    "source_url": "https://phanteks.com/product/xt-v5-black/",
+    "extra_sources": [],
+    "unverified": [],
+    "price_read_on": "https://www.newegg.com/p/pl?N=50060115+100007583+8000",
+    "price_note": "Read on Newegg listing filtered to sold-by-Newegg (Add to cart). $49.99 after $10 mail-in rebate. Newegg PH-XT525V-DBK01 = Phanteks PH-XT525V_DBK01.",
+    "notes": "Glass front and side panel; fans: top 3x120, bottom 3x120, rear 1x120 (no front/side mounts). Top radiator up to 410 x 130 x 38 mm. Storage is combo: 1x 3.5 (or 2x 2.5 via bracket) + 2x 2.5 (or 1x 3.5).",
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

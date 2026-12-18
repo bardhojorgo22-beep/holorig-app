@@ -103,6 +103,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -125,8 +126,7 @@
           "effect": "x4"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -142,9 +142,14 @@
       "specs.bios_update_notes",
       "specs.lane_sharing_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-x870e-tomahawk-wifi",
@@ -241,9 +246,10 @@
         "Ryzen 8000",
         "Ryzen 7000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: Ryzen 9000/8000/7000 are listed from BIOS 7E59v2A0; Ryzen 7 7800X3D and 9800X3D from 7E59v2A1; Ryzen 9 9900X3D/9950X3D from 7E59v2A3; Ryzen 7 9850X3D, Ryzen 9 9950X3D2 and Ryzen 5 7500X3D need 7E59v2A9. Update with the Flash BIOS Button before installing a newer CPU on an older BIOS.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -251,8 +257,7 @@
           "effect": "half_bandwidth"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -264,13 +269,18 @@
     "price_url": "https://www.newegg.com/msi-mag-x870e-tomahawk-wifi-atx-motherboards-amd-amd-x870e-am5/p/N82E16813144699",
     "source_url": "https://www.msi.com/Motherboard/MAG-X870e-TOMAHAWK-WIFI/Specification",
     "extra_sources": [
-      "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_English.pdf"
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_English.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=MAG-X870E-TOMAHAWK-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-x870e-aorus-elite-wifi7",
@@ -370,6 +380,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": "X870E A ELITE WIFI7",
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M2B_CPU",
@@ -382,8 +393,7 @@
           "effect": "x8"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -398,9 +408,14 @@
       "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-elite-wifi7-ice_1302_e.pdf?v=242bba384a262f58314aa32b988f9dcb"
     ],
     "unverified": [
-      "specs.bios_update_notes"
+      "specs.bios_update_notes",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-tuf-gaming-x870-plus-wifi",
@@ -492,6 +507,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -504,8 +520,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -521,9 +536,14 @@
       "specs.bios_update_notes",
       "specs.lane_sharing_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg page (stored copy Dec 14) shows only marketplace sellers (antonline $269.29 etc.); not on B&H ASUS listing (only X870E-PLUS); B&H sells it only in a CPU kit",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "asrock-x870-steel-legend-wifi",
@@ -600,9 +620,10 @@
         "Ryzen 8000",
         "Ryzen 7000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): most Ryzen 9000/8000/7000 from 3.06; Ryzen 7 9800X3D 3.10; Ryzen 9 9900X3D/9950X3D and Ryzen 5 9600 3.16; Ryzen 5 9500F / Ryzen 7 9700F 3.30; Ryzen 7 9850X3D 3.50; Ryzen 9 9950X3D2 4.03; Ryzen 7 7700X3D 4.41; Ryzen 5 7500 4.43; Ryzen 8000 G/F models such as 8695G/8395F 4.70. Board has BIOS Flashback.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": "1x HDMI 2.1 (up to 4K 120Hz), 2x USB4 Type-C with display output from the CPU's integrated graphics",
       "lane_sharing_rules": [
         {
           "when_used": "M2_3",
@@ -610,8 +631,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -623,13 +643,17 @@
     "price_url": "https://www.newegg.com/asrock-x870-steel-legend-wifi-atx-motherboard-amd-x870-am5/p/N82E16813162165",
     "source_url": "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp",
     "extra_sources": [
-      "https://download.asrock.com/Manual/X870%20Steel%20Legend%20WiFi.pdf"
+      "https://download.asrock.com/Manual/X870%20Steel%20Legend%20WiFi.pdf",
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=X870%20Steel%20Legend%20WiFi"
     ],
     "unverified": [
-      "specs.bios_update_notes",
       "specs.part_number"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-x870-aorus-elite-wifi7",
@@ -726,9 +750,10 @@
         "Ryzen 8000",
         "Ryzen 7000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Gigabyte's support page has no CPU list; per its BIOS release notes, F7 (2025-07-18) says 'add Ryzen 9000 series CPU support' and F11 (2026-02-05) adds Ryzen 9 9950X3D2 support, so a 9950X3D2 needs F11 or newer.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M2B_CPU",
@@ -746,26 +771,31 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 249.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-x870-aorus-elite-wifi7-atx-motherboard-amd-x870-am5/p/N82E16813145519",
     "source_url": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/support"
+    ],
     "unverified": [
-      "specs.bios_update_notes",
       "specs.lane_sharing_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+8000+4131",
+    "price_note": "Non-ICE black version; Newegg in-stock sold-by-Newegg listing (rev not stated on listing)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-rog-strix-b850-i-gaming-wifi",
@@ -827,9 +857,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -846,9 +876,14 @@
       "specs.lane_sharing_notes",
       "specs.m2_slots.source",
       "specs.pcie_x16_slots.source",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-b850-tomahawk-max-wifi",
@@ -941,9 +976,10 @@
         "Ryzen 8000",
         "Ryzen 7000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: Ryzen 9000 (incl. 9800X3D, 9900X3D/9950X3D), Ryzen 8000 and Ryzen 7000 are listed from BIOS 7E62v2A1; Ryzen 7 9850X3D and Ryzen 9 9950X3D2 need 7E62v2A5; Ryzen 7 7700X3D, Ryzen 5 7500 and Ryzen 5 PRO 8495G/8495GE need 7E62v2A6.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -951,8 +987,7 @@
           "effect": "x2"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -964,13 +999,18 @@
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/MAG-B850-TOMAHAWK-MAX-WIFI/Specification",
     "extra_sources": [
-      "https://download-2.msi.com/archive/mnu_exe/mb/MAGB850TOMAHAWKMAXWIFI_English.pdf"
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGB850TOMAHAWKMAXWIFI_English.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=MAG-B850-TOMAHAWK-MAX-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg page (stored copy Dec 17) shows only marketplace sellers ($409.99+ from China/HK); not in Newegg in-stock sold-by-Newegg AMD board list",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "asrock-b850m-pro-rs-wifi",
@@ -1047,9 +1087,10 @@
         "Ryzen 8000",
         "Ryzen 7000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): most Ryzen 9000/8000/7000 incl. 9800X3D and 7800X3D from 3.12; Ryzen 9 9900X3D/9950X3D, Ryzen 5 9600 and 7400F 3.15; 9700F/9500F/7400 3.30; Ryzen 5 7500X3D 3.40; Ryzen 7 9850X3D 3.50; Ryzen 9 9950X3D2 4.03; Ryzen PRO 9965/9955/9755X3D 4.20; Ryzen 7 7700X3D 4.41; Ryzen 5 7500 4.43; Ryzen 8000 G/F models such as 8495G/8695G/8395F 4.70.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M2_3",
@@ -1057,8 +1098,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -1070,13 +1110,18 @@
     "price_url": null,
     "source_url": "https://www.asrock.com/mb/AMD/B850M%20Pro%20RS%20WiFi/index.asp",
     "extra_sources": [
-      "https://download.asrock.com/Manual/B850M%20Pro%20RS%20WiFi.pdf"
+      "https://download.asrock.com/Manual/B850M%20Pro%20RS%20WiFi.pdf",
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B850M%20Pro%20RS%20WiFi"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg N82E16813162196 only via marketplace (ZIAPOLUS TECH $299.99) and open box $118.99 (ignored). Newegg sells the WHITE variant first-party at $129.99 (N82E16813162230) - different color, not priced",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "asus-rog-strix-b650e-f-gaming-wifi",
@@ -1155,6 +1200,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -1162,8 +1208,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1179,9 +1224,14 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Newegg page shows only marketplace offers ($313.33+ship, $419.99+ship); not on B&H ASUS motherboard listing",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "msi-pro-b650m-a-wifi",
@@ -1253,9 +1303,9 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D77v12 (7800X3D 7D77v16), Ryzen 8000G needs 7D77v1F, Ryzen 9000 needs 7D77v1I, Ryzen 7 9800X3D needs 7D77v1N, Ryzen 9 9900X3D/9950X3D need 7D77v1O. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 243.84,
@@ -1271,9 +1321,14 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; Newegg search shows only a refurbished listing",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mpg-b650i-edge-wifi",
@@ -1335,9 +1390,9 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D73v10 (7800X3D 7D73v11), Ryzen 8000G needs 7D73v1B, Ryzen 9000 needs 7D73v1C, Ryzen 7 9800X3D needs 7D73v1G, Ryzen 9 9900X3D/9950X3D need 7D73v1H. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -1353,9 +1408,14 @@
       "https://www.msi.com/api/v1/product/support/panel?product=MPG-B650I-EDGE-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-a620m-gaming-x-ax",
@@ -1407,9 +1467,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -1424,9 +1484,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-b550-tomahawk-wifi",
@@ -1497,9 +1562,9 @@
       "bios_update_notes": "MSI's CPU support list gives the first BIOS (7C91vM0) for all listed Ryzen 3000, 4000G, 5000, 5000G and 5000X3D CPUs; the Ryzen 5 5500F is listed as needing the latest beta BIOS.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -1515,9 +1580,14 @@
       "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWKWIFI_English.pdf"
     ],
     "unverified": [
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-b550-a-pro",
@@ -1588,6 +1658,7 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C56vA4 (B2-stepping chips 7C56vA7); Ryzen 5000G needs 7C56vA7; Ryzen 7 5800X3D needs 7C56vA9; Ryzen 7 5700X3D and Ryzen 5 5600X3D need 7C56vAD. Not compatible with Ryzen 5 3400G / Ryzen 3 3200G.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -1595,8 +1666,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1612,9 +1682,14 @@
       "https://www.msi.com/api/v1/product/support/panel?product=B550-A-PRO&type=cpu"
     ],
     "unverified": [
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; older AM4 board, likely marketplace-only now",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "marketplace-only"
   },
   {
     "id": "gigabyte-b550-aorus-elite-ax-v2",
@@ -1685,9 +1760,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1702,9 +1777,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-tuf-gaming-b550-plus-wifi-ii",
@@ -1775,6 +1855,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -1782,8 +1863,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1800,9 +1880,14 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asrock-b550m-pro4",
@@ -1871,9 +1956,10 @@
         "Ryzen 3000",
         "Ryzen 3000G"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Ryzen 3000 and 4000G from the first BIOS; Ryzen 5000 P1.20; Ryzen 5000G P1.80; Ryzen 3000G P2.10; Ryzen 7 5800X3D, 5700X, 5600, 5700, 5500, 4500/4100 P2.30; Ryzen 5 5600X3D P2.71; Ryzen 7 5700X3D and 5600GT/5500GT P3.20; 5900XT/5800XT/5600XT/5600T P3.41; Ryzen 5 5500X3D and 5600F P3.61; Ryzen 5 5500F P3.90. No BIOS Flashback, so a supported older CPU is needed to update.",
       "usb_c_front_header": false,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M2_2",
@@ -1881,8 +1967,7 @@
           "effect": "disabled"
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -1894,15 +1979,20 @@
     "price_url": "https://www.newegg.com/asrock-b550m-pro4-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813157939",
     "source_url": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp",
     "extra_sources": [
-      "https://download.asrock.com/Manual/B550M%20Pro4.pdf"
+      "https://download.asrock.com/Manual/B550M%20Pro4.pdf",
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B550M%20Pro4"
     ],
     "unverified": [
       "specs.m2_slots.source",
       "specs.pcie_x16_slots.source",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-a520m-a-pro",
@@ -1957,9 +2047,9 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C96v12 (B2-stepping chips 7C96v17); Ryzen 5000G needs 7C96v17 (5500GT/5600GT 7C96v1G); Ryzen 7 5800X3D needs 7C96v19, Ryzen 5 5600X3D 7C96v1D, Ryzen 7 5700X3D 7C96v1G. Ryzen 3000G APUs are listed as needing the latest beta BIOS. No Flash BIOS button is listed, so a supported CPU is needed to update.",
       "usb_c_front_header": false,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 236,
@@ -1975,9 +2065,14 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-x570s-aorus-elite-ax",
@@ -2067,9 +2162,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -2084,9 +2179,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; X570S is old, likely discontinued at retail",
+    "price_read_on": null,
+    "discontinued": true,
+    "discontinued_reason": "discontinued"
   },
   {
     "id": "asus-rog-strix-z890-e-gaming-wifi",
@@ -2203,6 +2303,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -2215,8 +2316,7 @@
           "effect": "x8"
         }
       ],
-      "cudimm_support": true,
-      "video_outputs": null
+      "cudimm_support": true
     },
     "dimensions": {
       "width_mm": 244,
@@ -2232,9 +2332,14 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-z890-tomahawk-wifi",
@@ -2324,12 +2429,12 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "MSI's CPU support list names BIOS 7E32v1A3 for Core Ultra 200S (285K/265K/245K and non-K such as 225), 7E32v1A0 for Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K Plus) and 7E32v1A4 for Ultra 5 230F. Use the newest BIOS (Flash BIOS Button) before fitting a newer CPU.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2341,13 +2446,18 @@
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/MAG-Z890-TOMAHAWK-WIFI/Specification",
     "extra_sources": [
-      "https://download-2.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf"
+      "https://download-2.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=MAG-Z890-TOMAHAWK-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Shops now list MAG Z890 TOMAHAWK WIFI II (B&H $229.99, out of stock) - different variant, not priced",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-z890-aorus-elite-wifi7",
@@ -2440,9 +2550,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2457,9 +2567,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Newegg first-party has only Z890 AORUS ELITE WIFI7 ICE ($169.99) and Z890M ICE - different variants",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asrock-z890-steel-legend-wifi",
@@ -2544,30 +2659,35 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S K/KF and Ultra 9 285 / Ultra 7 265 from 1.39; Ultra 5 245/225 (non-K, F, T) 2.21; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 3.10. Update with BIOS Flashback before installing a Plus CPU.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": 274.99,
-    "price_checked": "2026-10-04",
+    "price_usd": 276.99,
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/asrock-z890-steel-legend-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813162174",
     "source_url": "https://asrock.com/mb/Intel/Z890 Steel Legend WiFi",
     "extra_sources": [
-      "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi_German.pdf"
+      "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi_German.pdf",
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Steel%20Legend%20WiFi"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131&page=2",
+    "price_note": "Sold by Newegg, in-stock filter; was $274.99 in older copy",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asrock-z890-pro-rs-wifi",
@@ -2646,29 +2766,35 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S K/KF and Ultra 9 285 / Ultra 7 265 from 1.39; Ultra 5 245/225 (non-K, F, T) 2.21; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 3.11.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 179.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-z890-pro-rs-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813162177",
     "source_url": "https://asrock.com/MB/Intel/Z890 Pro RS WiFi/index.anz.asp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Pro%20RS%20WiFi"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": false,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000&page=3",
+    "price_note": "Sold by Newegg listing, OUT OF STOCK; $179.99 is the listing's last 'sold price'. Non-WiFi Z890 Pro RS is $216.99 in stock (different board)",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-pro-b860m-a-wifi",
@@ -2753,12 +2879,12 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: Core Ultra 200S/200 (285K, 245K, 225-285 non-K) from BIOS 7E42v1A0 (Ultra 7 265K 7E42v1A1); Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 7E42v1A6. No Flash BIOS button, so update with a supported CPU before swapping in a Plus chip.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2769,13 +2895,19 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/PRO-B860M-A-WIFI/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-B860M-A-WIFI&type=cpu"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-rog-strix-b860-i-gaming-wifi",
@@ -2834,26 +2966,31 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 170,
       "depth_mm": 170
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 229.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1870454-REG/asus_rog_strix_b860_i_gaming_wifi_republic_of_gamers_strix.html",
     "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec",
     "extra_sources": [],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/buy/Motherboards/ci/14337/pn/2",
+    "price_note": "B&H ASUS motherboards listing; not on Newegg first-party in-stock list",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-tuf-gaming-b860-plus-wifi",
@@ -2928,9 +3065,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2945,9 +3082,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-b860m-ds3h-wifi6e",
@@ -3024,9 +3166,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3041,9 +3183,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18) (Newegg sells B860M D3HP instead)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asrock-b860m-pro-rs-wifi",
@@ -3110,12 +3257,12 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S/200 from 1.11; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 1.22.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3126,13 +3273,19 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://asrock.com/MB/Intel/B860M Pro RS WiFi/index.nl.asp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860M%20Pro%20RS%20WiFi"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-pro-h810m-b",
@@ -3180,12 +3333,12 @@
       "cpu_support": [
         "Core Ultra 200S (Series 2)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: Core Ultra 200S/200 from BIOS 7E64v1A0; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 7E64v1A4. No Flash BIOS button, so update with a supported CPU first.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 220,
@@ -3197,14 +3350,19 @@
     "price_url": null,
     "source_url": "https://in.msi.com/Motherboard/PRO-H810M-B/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/mb/uk/PRO-H810M-B.pdf"
+      "https://storage-asset.msi.com/datasheet/mb/uk/PRO-H810M-B.pdf",
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H810M-B&type=cpu"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-pro-b760m-a-ddr4-ii",
@@ -3271,9 +3429,10 @@
         "Core 12th Gen",
         "Pentium Gold / Celeron (12th Gen)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: 12th Gen and most 13th Gen from BIOS 7D99v10 (i7-13790F/i5-13490F 7D99v12); 14th Gen non-K needs 7D99v16, 14th Gen K/KF (14900K, 14700K, 14600K) 7D99v17, i9-14900KS 7D99v19. No Flash BIOS button, so a board on an older BIOS needs a 12th/13th Gen CPU to update.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -3282,8 +3441,7 @@
           "only_sata_drive": true
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3294,14 +3452,20 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/PRO-B760M-A-DDR4-II/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-B760M-A-DDR4-II&type=cpu"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
       "specs.part_number",
+      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-pro-z790-p-wifi-ddr4",
@@ -3388,12 +3552,12 @@
         "Core 12th Gen",
         "Pentium Gold / Celeron (12th Gen)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: 12th Gen and 13th Gen from BIOS 7E06v10 (i9-13900KS 7E06v13; i7-13790F/i5-13490F 7E06v14); 14th Gen non-K needs 7E06v17, 14th Gen K/KF 7E06v18, i9-14900KS 7E06v1A.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3404,13 +3568,19 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/PRO-Z790-P-WIFI-DDR4/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-Z790-P-WIFI-DDR4&type=cpu"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Only the DDR5 PRO Z790-P WIFI is sold first-party (Newegg $198.99, B&H $192.99) - different board",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-prime-b760m-a-d4",
@@ -3484,9 +3654,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3501,9 +3671,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Shops list PRIME B760M-A AX (DDR5, B&H $129.99) and AX D4 (Newegg open box only) - different variants",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-mag-b760-tomahawk-wifi",
@@ -3580,12 +3755,12 @@
         "Core 12th Gen",
         "Pentium Gold / Celeron (12th Gen)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: 12th Gen and 13th Gen from BIOS 7D96vA0 (i7-13790F/i5-13490F 7D96vA1); 14th Gen non-K needs 7D96vA4, 14th Gen K/KF 7D96vA5, i9-14900KS 7D96vA7.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3596,14 +3771,20 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/MAG-B760-TOMAHAWK-WIFI/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=MAG-B760-TOMAHAWK-WIFI&type=cpu"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asus-tuf-gaming-z790-plus-wifi",
@@ -3694,27 +3875,32 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 242.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-tuf-gaming-z790-plus-wifi-atx-motherboards-intel-intel-z790-lga-1700/p/N82E16813119618",
     "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
     "extra_sources": [],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
+    "price_note": "DDR5 version (not D4); Sold by Newegg, in-stock filter",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-z790-aorus-elite-ax",
@@ -3809,9 +3995,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3826,9 +4012,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18) (Newegg sells Z790 EAGLE AX instead)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "gigabyte-b760m-ds3h-ddr4",
@@ -3891,9 +4082,9 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3910,9 +4101,14 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": null,
+    "price_note": "Micro Center product page: 0 in stock at shippable store, no price shown. Newegg first-party has only B760M DS3H AX DDR4 ($139.99) - different variant",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "asrock-b760m-pro-rs-wifi",
@@ -3987,30 +4183,36 @@
         "Core 12th Gen",
         "Pentium Gold / Celeron (12th Gen)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per ASRock's CPU support list, every listed 12th, 13th and 14th Gen CPU (incl. 13900KS, 14900K) is supported since BIOS 1.00, so no update is needed; the i9-14900KS is not on the list.",
       "usb_c_front_header": true,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 244,
       "depth_mm": 244
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 139.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-b760m-pro-rs-wifi-micro-atx-motherboard-intel-b760-lga-1700/p/N82E16813162228",
     "source_url": "https://asrock.com/MB/Intel/B760M Pro RS WiFi/index.us.asp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B760M%20Pro%20RS%20WiFi"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
-      "specs.bios_update_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
+    "price_note": "DDR5; Sold by Newegg, in-stock filter",
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "msi-pro-h610m-b-ddr4",
@@ -4061,9 +4263,10 @@
         "Core 12th Gen",
         "Pentium Gold / Celeron (12th Gen)"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "Per MSI's CPU support list: 12th Gen from BIOS 7D46v10 (i9-12900KS 7D46v12); 13th Gen needs 7D46v17 or v18 depending on model (i7-13790F/i5-13490F 7D46v1A); 14th Gen needs 7D46v1D or v1E (i9-14900KS 7D46v1G). No Flash BIOS button, so an early board needs a 12th Gen CPU to update before a 13th/14th Gen chip will run.",
       "usb_c_front_header": false,
       "part_number": null,
+      "video_outputs": null,
       "lane_sharing_rules": [
         {
           "when_used": "M2_1",
@@ -4072,8 +4275,7 @@
           "only_sata_drive": true
         }
       ],
-      "cudimm_support": null,
-      "video_outputs": null
+      "cudimm_support": null
     },
     "dimensions": {
       "width_mm": 211,
@@ -4084,13 +4286,1291 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/PRO-H610M-B-DDR4/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H610M-B-DDR4&type=cpu"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.part_number",
+      "specs.video_outputs",
+      "specs.lane_sharing_rules"
+    ],
+    "in_stock": null,
+    "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18) (Newegg/B&H sell PRO H610M-G WIFI DDR4 instead)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "gigabyte-b650m-k",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B650M K",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8000,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/2580",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2B_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/2580/22110/25110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no M.2/SATA sharing footnotes.",
+        "PCIEX16 runs PCIe 4.0 x16 with Ryzen 9000/7000, x8 with Ryzen 8000 Phoenix 1 and x4 with Ryzen 8000 Phoenix 2; it supports only a graphics card or an NVMe SSD.",
+        "M2B_CPU runs PCIe 4.0 x2 only with Ryzen 8000 Phoenix 2.",
+        "One extra PCIe 3.0 x1 slot (PCIEX1) from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 109.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-b650m-k-micro-atx-amd-b650-am5/p/N82E16813145439",
+    "in_stock": true,
+    "price_note": "Sale price (was $129.99). Sold and shipped by Newegg; page shows Add to cart (no explicit stock label). Newegg does not say rev 1.0 or 1.1.",
+    "source_url": "https://www.gigabyte.com/Motherboard/B650M-K-rev-10/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "bios_flashback = Gigabyte Q-Flash Plus (BIOS update without CPU/RAM/GPU).",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-b650m-pro-rs",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B650M Pro RS",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 2,
+          "source": "Chipset",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 3,
+          "electrical_lanes": 4,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "Spec page and manual list no lane sharing and no SATA ports disabled by M.2 use.",
+        "ASRock notes that the availability of expansion slots may vary by CPU (see its PCIe/M.2 bandwidth table).",
+        "M.2 Key E slot for an optional Wi-Fi/BT module (module not included)."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): most Ryzen 7000 from 1.18 (7800X3D/7900X3D/7950X3D 1.21; 7500F and PRO 7x45 1.24); Ryzen 8000G 2.02; Ryzen 9000 (9600X-9950X) 3.01; Ryzen 5 7600X3D 3.08; Ryzen 7 9800X3D 3.10; Ryzen 9 9900X3D/9950X3D and 7400F 3.16; 7400 3.30; Ryzen 5 7500X3D 3.40; Ryzen 7 9850X3D 3.50; Ryzen 9 9950X3D2 4.03; Ryzen 7 7700X3D 4.41; Ryzen 5 7500 4.43; Ryzen 8000 G models such as 8495G/8695G 4.70. A board on BIOS older than 3.01 needs an update (BIOS Flashback) before a Ryzen 9000 CPU.",
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 139.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-b650m-pro-rs-micro-atx-motherboard-amd-b650-am5/p/N82E16813162130",
+    "in_stock": true,
+    "price_note": "Newegg stored copy 2026-12-17; sold and shipped by Newegg, Add to cart shown (no explicit stock label). Limit 2.",
+    "source_url": "https://www.asrock.com/mb/AMD/B650M%20Pro%20RS/index.asp",
+    "extra_sources": [
+      "https://download.asrock.com/Manual/B650M%20Pro%20RS.pdf",
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B650M%20Pro%20RS"
+    ],
+    "unverified": [
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "msi-b650-gaming-plus-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "B650 GAMING PLUS WIFI",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M.2_2 drops to PCIe 4.0 x2 with Ryzen 8500/8300 processors.",
+        "The spec page lists no SATA ports disabled by M.2 use and no other lane sharing.",
+        "PCI_E2 is a PCIe 3.0 x1 slot from the chipset. Wi-Fi card sits in a separate M.2 Key-E slot."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": "Per MSI's CPU support list: Ryzen 7000 from BIOS 7E26v10 (7500F/PRO 7x45 7E26v11; 7600X3D/7400F 7E26v1F); Ryzen 8000G 7E26v19 (8700F/8400F 7E26v1B); Ryzen 9000 9600X-9950X 7E26v1C; Ryzen 7 9800X3D and Ryzen 5 9600 7E26v1H; Ryzen 9 9900X3D/9950X3D 7E26v1J; 9700F/9500F/7400 7E26v1L; Ryzen 7 9850X3D, Ryzen 9 9950X3D2 and Ryzen 5 7500X3D 7E26v1M; Ryzen 7 7700X3D and Ryzen 5 7500 need the latest beta BIOS. Update with the Flash BIOS Button before installing a newer CPU.",
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 129.99,
+    "price_checked": "2026-12-17",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-b650-gaming-plus-wifi-atx-motherboard-amd-b650-am5/p/N82E16813144628",
+    "in_stock": true,
+    "price_note": "Newegg stored copy 2026-12-17; sale price (was $139.99), sold and shipped by Newegg, Add to cart shown. Limit 2.",
+    "source_url": "https://www.msi.com/Motherboard/B650-GAMING-PLUS-WIFI/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=B650-GAMING-PLUS-WIFI&type=cpu"
+    ],
+    "unverified": [
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "usb_c_front_header from the spec page's '1x 10Gbps Type-C (front)' USB line; bios_flashback = MSI Flash BIOS button.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "gigabyte-a620m-s2h",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "A620M S2H",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": null,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2580",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing footnotes (single M.2 slot from the CPU).",
+        "PCIEX16 runs PCIe 4.0 x16 with Ryzen 9000/7000, x8 with Ryzen 8000 Phoenix 1 and x4 with Ryzen 8000 Phoenix 2; it supports only a graphics card or an NVMe SSD.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 230,
+      "depth_mm": 225
+    },
+    "price_usd": 90.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-a620m-s2h-micro-atx-motherboard-amd-a620-am5/p/N82E16813145458",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?d=a620+am5",
+    "price_note": "Price and 'Sold by Newegg' read on the Newegg search listing (not marked out of stock there); the product page copy showed no price block. Newegg does not state the board revision.",
+    "source_url": "https://www.gigabyte.com/Motherboard/A620M-S2H-rev-10/sp",
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/A620M-S2H-rev-20/sp"
+    ],
+    "unverified": [
+      "specs.max_memory_speed_mts",
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "Max memory OC speed differs by revision: rev 1.0 lists DDR5 6400 (OC), rev 2.0 lists 7600 (OC); Newegg doesn't say which revision ships, so left null. Other specs match across rev 1.0 and 2.0. The M.2 slot label is not named on the spec page (M2A_CPU is Gigabyte's usual name). bios_flashback = Q-Flash Plus.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "msi-b550m-pro-vdh",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "B550M PRO-VDH",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 4400,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": null,
+          "source": null
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing and no SATA ports disabled by M.2 use.",
+        "PCI_E1 (PCIe 4.0/3.0 x16) and M2_1 (PCIe 4.0/3.0 x4 or SATA) speeds depend on the installed processor.",
+        "Two extra PCIe 3.0 x1 slots."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 4000G",
+        "Ryzen 3000"
+      ],
+      "bios_update_notes": "Per MSI's CPU support list: Ryzen 3000 from BIOS 7C95v20; Ryzen 4000G 7C95v21; Ryzen 5000 (B0) 7C95v24; Ryzen 5000 B2 and 5000G 7C95v28; Ryzen 7 5800X3D, 5700X, 5500 7C95v2A; Ryzen 5 5600X3D 7C95v2F; Ryzen 7 5700X3D, 5600GT/5500GT 7C95v2I; 5900XT/5800XT/5600XT/5600T 7C95v2K; Ryzen 5 5500X3D and 5600F 7C95v2M; Ryzen 5 5500F needs the latest beta BIOS.",
+      "usb_c_front_header": true,
+      "part_number": "7C95-017R",
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-pro-micro-atx-22-motherboards-amd-amd-b550-am4/p/N82E16813144752",
+    "in_stock": true,
+    "price_note": "Sale price (was $99.99); sold and shipped by Newegg, Add to cart shown. Newegg's title says 2.5G LAN, but MSI's spec page lists Realtek RTL8111HN 1GbE; lan follows MSI.",
+    "source_url": "https://www.msi.com/Motherboard/B550M-PRO-VDH/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=B550M-PRO-VDH&type=cpu"
+    ],
+    "unverified": [
+      "specs.pcie_x16_slots.0.electrical_lanes",
+      "specs.pcie_x16_slots.0.source",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "Not compatible with Ryzen 5 3400G / Ryzen 3 3200G (MSI spec page). part_number 7C95-017R is MSI's model number as shown on Newegg. bios_flashback = MSI Flash BIOS button.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-b550m-hdv",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B550M-HDV",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 4733,
+      "m2_slots": [
+        {
+          "name": "M2_1 (Hyper M.2)",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": null,
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": null
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no SATA ports disabled by M.2 use and no other lane sharing.",
+        "PCIE1 runs PCIe 4.0 x16 with Ryzen 5000/3000 (Vermeer/Matisse), PCIe 3.0 x16 with Ryzen 5000G/4000G APUs and PCIe 3.0 x8 with Ryzen 3000G (Picasso).",
+        "The M.2 slot takes PCIe x4 or SATA SSDs: Gen4 x4 with Ryzen 5000/3000, Gen3 x4 with APUs; not supported with the Athlon 3000G.",
+        "One extra PCIe 3.0 x1 slot."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": "ASRock: Ryzen 5000 G-Series needs a BIOS update first, done with a Matisse, Renoir or Vermeer CPU installed. No BIOS Flashback button is listed (Instant Flash only).",
+      "usb_c_front_header": false,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 230,
+      "depth_mm": 201
+    },
+    "price_usd": 73.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-b550m-hdv-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813157953",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
+    "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg, free shipping.",
+    "source_url": "https://www.asrock.com/mb/AMD/B550M-HDV/index.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.m2_slots.0.source",
+      "specs.pcie_x16_slots.0.source",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "max_memory_speed_mts 4733 is the OC limit for Ryzen APUs (Cezanne/Renoir); with Ryzen 5000/3000 CPUs ASRock lists 4600+. ASRock names the single M.2 slot 'Hyper M.2'.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "gigabyte-b550-eagle-wifi6",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B550 EAGLE WIFI6",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 3200,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280/22110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2B_SB",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280/22110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no SATA ports disabled by M.2 use and no other lane sharing.",
+        "PCIEX16 runs PCIe 4.0 x16 with Ryzen 5000/3000 and PCIe 3.0 x16 with Ryzen 5000G/4000G/3000G APUs; it supports only a graphics card or an NVMe SSD.",
+        "M2A_CPU runs PCIe 4.0 x4 (or SATA) with Ryzen 5000/3000 and PCIe 3.0 x4 (or SATA) with APUs; M2B_SB is PCIe 3.0 x4 only.",
+        "Four PCIe 3.0 x1 slots (PCIEX1_1 to PCIEX1_4) from the chipset."
+      ],
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "1GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 109.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-b550-eagle-wifi6-atx-motherboards-amd-amd-b550-am4/p/N82E16813145567",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
+    "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg; $5.99 shipping.",
+    "source_url": "https://www.gigabyte.com/Motherboard/B550-EAGLE-WIFI6/sp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "Gigabyte lists DDR4 up to 3200 MT/s with XMP and no higher OC speeds. Wi-Fi is Realtek RTL8851BE (1T1R). bios_flashback = Q-Flash Plus button.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asus-prime-b550m-k-wifi",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME B550M-K WIFI",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "B550",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5100,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280/22110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no SATA ports disabled by M.2 use.",
+        "PCIe x16 slot runs PCIe 4.0 x16 with Ryzen 5000/3000 and PCIe 3.0 x16 with Ryzen 5000G/4000G.",
+        "M.2_1 runs PCIe 4.0 x4 (or SATA) with Ryzen 5000/3000 and PCIe 3.0 x4 (or SATA) with Ryzen 5000G/4000G; M.2_2 is PCIe 3.0 x4 or SATA from the chipset.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "Bluetooth (version not stated)",
+      "lan": "1GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": "90MB1R80-M0VAY0",
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 221
+    },
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-micro-atx-22-motherboards-amd-amd-b550-am4/p/N82E16813119787",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
+    "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg; $3.99 shipping.",
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k-wifi/techspec/",
+    "extra_sources": [
+      "https://eshop.asus.com/us/90mb1r80-m0vay0-prime-b550m-k-wifi.html"
+    ],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.bluetooth",
+      "specs.video_outputs"
+    ],
+    "notes": "PCIe x16 slot name is not given on the tech spec page (PCIEX16 used as a label). part_number from the ASUS US eShop URL. No BIOS FlashBack listed (EZ Flash 3 / CrashFree BIOS 3 only).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "gigabyte-b760m-ds3h-wifi6e-gen5",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B760M DS3H WIFI6E GEN5",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 7600,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2P_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no SATA ports disabled by M.2 use and no other lane sharing (the manual was not checked).",
+        "PCIEX16 supports only a graphics card or an NVMe SSD.",
+        "Two extra PCIe 3.0 x1 slots from the chipset."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-b760m-ds3h-wifi6e-gen5-micro-atx-motherboard-intel-b760-lga-1700/p/N82E16813145591",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
+    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock.",
+    "source_url": "https://www.gigabyte.com/Motherboard/B760M-DS3H-WIFI6E-GEN5/sp",
     "extra_sources": [],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
-      "specs.lane_sharing_rules"
+      "specs.video_outputs"
     ],
-    "in_stock": null
+    "notes": "DDR5 OC speeds up to 7600 are listed for 14th/13th Gen Core i9/i7 only; 13th Gen i5/i3, 12th Gen, Pentium Gold and Celeron are listed at 4800 MT/s. Also supports Pentium Gold and Celeron. bios_flashback = Q-Flash Plus button (internal).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-b760m-pro-a-d4",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B760M Pro-A/D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 4,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing and no SATA ports disabled by M.2 use (the manual was not checked).",
+        "PCIE2 is a PCIe 4.0 x1 slot from the chipset; an M.2 Key E 2230 slot takes an optional Wi-Fi/BT module (not included)."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 89.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/p/N82E16813162259",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
+    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock. The product page (stored copy 2026-12-13) showed $79.99, sold and shipped by Newegg, and confirms the base Pro-A/D4 (not WiFi or Gen5).",
+    "source_url": "https://www.asrock.com/MB/Intel/B760M%20Pro-AD4/index.anz.asp",
+    "extra_sources": [],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "DDR4 OC up to 5333+ with 1 DIMM per channel single-rank; 2 DIMMs per channel dual-rank up to 4000+. No BIOS Flashback is listed on the spec page.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asus-b760m-ayw-wifi-d4-ii",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "B760M-AYW WIFI D4 II",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing and no SATA ports disabled by M.2 use.",
+        "Two extra PCIe 4.0 x1 slots from the chipset."
+      ],
+      "wifi": "Wi-Fi 6",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": false,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 211
+    },
+    "price_usd": 99.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-b760m-ayw-wifi-d4-ii-micro-atx-motherboard-intel-b760-lga-1700/p/N82E16813119744",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
+    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock.",
+    "source_url": "https://www.asus.com/us/motherboards-components/motherboards/others/b760m-ayw-wifi-d4-ii/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "Only 2 DIMM slots (64GB max). x16 slot name not given on the tech spec page (PCIEX16 used as a label). Also supports Pentium Gold and Celeron. No BIOS FlashBack listed (EZ Flash 3 / CrashFree BIOS 3 only).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "msi-b760-gaming-plus-wifi",
+    "category": "motherboard",
+    "brand": "MSI",
+    "model": "B760 GAMING PLUS WIFI",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 6800,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280/22110",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCI_E1",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCI_E3",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "SATA8 is unavailable when an M.2 SATA SSD is installed in M.2_2 (M.2_2 takes PCIe 4.0 x4 or SATA).",
+        "PCI_E2, PCI_E4 and PCI_E5 are PCIe 3.0 x1 slots from the chipset. Wi-Fi card sits in a separate M.2 Key-E slot."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": "Bluetooth 5.3",
+      "lan": "2.5GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": "Per MSI's CPU support list: 12th and 13th Gen from BIOS 7D98vH0; 14th Gen needs 7D98vH4; Core i9-14900KS needs 7D98vH6.",
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 179.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-b760-gaming-plus-wifi-atx-motherboards-intel-intel-b760-lga-1700/p/N82E16813144600",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
+    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock.",
+    "source_url": "https://www.msi.com/Motherboard/B760-GAMING-PLUS-WIFI/Specification",
+    "extra_sources": [
+      "https://www.msi.com/api/v1/product/support/panel?product=B760-GAMING-PLUS-WIFI&type=cpu"
+    ],
+    "unverified": [
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "DDR5 version (MSI also sells a separate B760 GAMING PLUS WIFI DDR4). usb_c_front_header from the spec page's '1x USB 5Gbps Type-C (front)' line. No Flash BIOS button is listed. Also supports Pentium Gold and Celeron.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "gigabyte-b860m-d3hp",
+    "category": "motherboard",
+    "brand": "Gigabyte",
+    "model": "B860M D3HP",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 9066,
+      "m2_slots": [
+        {
+          "name": "M2A_CPU",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2Q_SB",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing and no SATA ports disabled by M.2 use (the manual was not checked).",
+        "PCIEX16 supports only a graphics card or an NVMe SSD.",
+        "Two extra PCIe 3.0 x1 slots from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE",
+      "bios_flashback": false,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 244
+    },
+    "price_usd": 129.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/gigabyte-b860m-d3hp-micro-atx-motherboard-intel-b860-lga-1851/p/N82E16813145562",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
+    "price_note": "Price read on Newegg's In Stock + Sold-by-Newegg Intel motherboard listing. Newegg does not state the board revision (spec page used is rev 1.0).",
+    "source_url": "https://www.gigabyte.com/Motherboard/B860M-D3HP-rev-10/sp",
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/B860M-D3HP/sp"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.bios_update_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "Gigabyte's spec page lists Q-Flash and Smart Backup but not Q-Flash Plus, so bios_flashback = false. Wired LAN only (Realtek GbE), no Wi-Fi.",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asrock-b860-challenger-wifi",
+    "category": "motherboard",
+    "brand": "ASRock",
+    "model": "B860 Challenger WiFi",
+    "specs": {
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 4,
+      "max_memory_gb": 256,
+      "max_memory_speed_mts": 8666,
+      "m2_slots": [
+        {
+          "name": "M2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2230/2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M2_3",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIE1",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        },
+        {
+          "name": "PCIE2",
+          "pcie_gen": 4,
+          "electrical_lanes": 4,
+          "source": "Chipset"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page lists no lane sharing and no SATA ports disabled by M.2 use (the manual was not checked).",
+        "Wi-Fi card sits in a separate M.2 Key-E 2230 slot."
+      ],
+      "wifi": "Wi-Fi 7",
+      "bluetooth": "Bluetooth 5.4",
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Core Ultra 200S (Series 2)"
+      ],
+      "bios_update_notes": "Per ASRock's CPU support list, every listed CPU, including Core Ultra 200S Plus (270K Plus, 250K/250KF Plus), is supported since BIOS 1.10, so no update is needed for current Core Ultra 200S chips.",
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": null,
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 305,
+      "depth_mm": 244
+    },
+    "price_usd": 149.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-b860-challenger-wifi-atx-motherboard-intel-b860-lga-1851/p/N82E16813162245",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
+    "price_note": "Price read on Newegg's In Stock + Sold-by-Newegg Intel motherboard listing.",
+    "source_url": "https://www.asrock.com/mb/Intel/B860%20Challenger%20WiFi/index.asp",
+    "extra_sources": [
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860%20Challenger%20WiFi"
+    ],
+    "unverified": [
+      "specs.lane_sharing_notes",
+      "specs.part_number",
+      "specs.video_outputs"
+    ],
+    "notes": "DDR5 OC 8666+ only with 1 DIMM per channel single-rank; 2 DIMMs per channel dual-rank up to 5600+. Supports CUDIMM. Wi-Fi 7 needs Windows 11. ASRock's FAQ CPU list also names Core Ultra 200S Plus chips (e.g. 270K PLUS, 250K PLUS).",
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

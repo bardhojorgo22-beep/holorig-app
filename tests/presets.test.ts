@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { resolve, Catalog } from "../src/logic/catalog";
 import { evaluate } from "../src/logic/compat";
 import { classOf } from "../src/logic/classes";
-import { availablePresets, fullyPriced, PRESETS, presetBuild, starterBuild, STARTER_PRESET } from "../src/logic/presets";
+import { availablePresets, ddr4Saving, fullyPriced, presetNote, PRESETS, presetBuild, starterBuild, STARTER_PRESET } from "../src/logic/presets";
 import { pricedVersion } from "../src/logic/priced";
 import { buyable, priceBuild, defaultPriceProvider } from "../src/logic/prices";
 import type { Build, Part } from "../src/logic/types";
@@ -41,22 +41,51 @@ describe("presets today", () => {
       expect(presetBuild(p, cat, TODAY)).toEqual(p.build);
     });
   }
-  it("all six presets are offered (Small form factor is back since the 2026-12-17 price pass)", () => {
-    expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation", "sff"]);
+  it("all seven presets are offered (Small & affordable added in Vision pass 3)", () => {
+    expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"]);
   });
   it("Small form factor is really small: Mini-ITX, SFX, a low-profile cooler and a case under 20 litres", () => {
-    const rb = resolve(presetBuild(PRESETS.find((p) => p.id === "sff")!, cat, TODAY)!, cat);
-    expect(rb.motherboard!.specs.form_factor).toBe("Mini-ITX");
-    expect(rb.psu!.specs.form_factor).toBe("SFX");
-    expect(rb.cooler!.specs.low_profile).toBe(true);
-    expect(rb.case!.specs.volume_l).toBeLessThan(20);
+    for (const id of ["sff", "sff-value"]) {
+      const rb = resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat);
+      expect(rb.motherboard!.specs.form_factor, id).toBe("Mini-ITX");
+      expect(rb.psu!.specs.form_factor, id).toBe("SFX");
+      expect(rb.cooler!.specs.low_profile, id).toBe(true);
+      expect(rb.case!.specs.volume_l, id).toBeLessThan(20);
+    }
   });
-  it("Budget is AM5 with DDR5 (it fits under $1,500 since DDR5 16 GB kits are priced)", () => {
+  it("Small & affordable costs well under the Small form factor build", () => {
+    const t = (id: string) => priceBuild(resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat), defaultPriceProvider).total;
+    expect(t("sff-value")).toBeLessThan(t("sff") * 0.75);
+  });
+  it("price targets (Joani, 2026-12-18): Budget about $700-800, 1080p $1,000-1,200", () => {
+    const t = (id: string) => priceBuild(resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat), defaultPriceProvider).total;
+    // Budget: $818 on 2026-12-18. The $90 Ryzen 5 5500F would make it $730, but MSI's CPU lists say it needs the
+    // newest beta BIOS on B550 boards, and the cheap boards have no Flashback (DECISIONS 60)
+    expect(t("budget")).toBeGreaterThanOrEqual(700);
+    expect(t("budget")).toBeLessThanOrEqual(850);
+    expect(t("1080p")).toBeGreaterThanOrEqual(1000);
+    expect(t("1080p")).toBeLessThanOrEqual(1200);
+  });
+  it("Budget uses DDR4 and says what that saves, computed from the data", () => {
     const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
-    const rb = resolve(b, cat);
-    expect(rb.cpu!.specs.socket).toBe("AM5");
-    expect(rb.ram!.part.specs.type).toBe("DDR5");
-    expect(priceBuild(rb, defaultPriceProvider).total).toBeLessThan(1500);
+    expect(resolve(b, cat).ram!.part.specs.type).toBe("DDR4");
+    const kit = cat.get(b.ram!.id, "ram")!;
+    const ddr5 = cat.list("ram").filter((r) => r.specs.type === "DDR5" && r.specs.capacity_gb === kit.specs.capacity_gb && r.specs.sticks === kit.specs.sticks && buyable(r, TODAY));
+    const expected = Math.round((Math.min(...ddr5.map((r) => r.price_usd!)) - kit.price_usd!) / 10) * 10;
+    expect(ddr4Saving(b, cat, TODAY)).toBe(expected);
+    expect(presetNote(b, cat, TODAY)).toBe(`DDR4 saves ~$${expected} right now`);
+    // not hard-coded: a cheaper DDR5 kit shrinks the saving
+    const cheapest = ddr5.sort((x, y) => x.price_usd! - y.price_usd!)[0];
+    const c2 = new Catalog(cat.all().map((x) => (x.id === cheapest.id ? ({ ...x, price_usd: kit.price_usd! + 40 } as Part) : x)));
+    expect(ddr4Saving(b, c2, TODAY)).toBe(40);
+    // DDR5 builds get no note
+    expect(presetNote(presetBuild(PRESETS.find((p) => p.id === "1440p")!, cat, TODAY)!, cat, TODAY)).toBeNull();
+  });
+  it("only Budget keeps a heads-up (Ryzen 5000 on B550 may need a BIOS); every other preset opens with no warning", () => {
+    for (const { preset, build } of availablePresets(cat, TODAY)) {
+      const w = evaluate(build, cat).issues.filter((i) => i.severity === "warning").map((i) => i.code);
+      expect(w, preset.id).toEqual(preset.id === "budget" ? ["CPU-AM4-5000-BIOS"] : []);
+    }
   });
   it("every offered preset is good, and the starter build is the 1440p one", () => {
     for (const { preset, build } of availablePresets(cat, TODAY)) expectGood(build, preset.label);

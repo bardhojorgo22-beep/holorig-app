@@ -13,7 +13,7 @@
       "cas_latency": 30,
       "timings": null,
       "voltage_v": 1.4,
-      "height_mm": null,
+      "height_mm": 44,
       "rgb": true,
       "profiles": [
         "XMP 3.0"
@@ -22,16 +22,19 @@
     },
     "dimensions": {},
     "price_usd": 657.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance&cm_sp=CAT_Memory_10-_-VisNav-_-CORSAIR-Vengeance-RGB-DDR5-Memory_2",
+    "price_url": "https://www.newegg.com/corsair-vengeance-rgb-32gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820982008",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000c30/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmh32gx5m2b6000c30",
-    "extra_sources": [],
-    "unverified": [
-      "specs.timings",
-      "specs.height_mm"
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
     ],
-    "in_stock": true
+    "unverified": [
+      "specs.timings"
+    ],
+    "in_stock": null,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance",
+    "price_note": "Read on Newegg listing filtered to 'Shipped by Newegg' (Corsair DDR5 RGB Vengeance), Add to cart shown; product page itself would not load. read_on URL shortened (cm_sp tracking param dropped)."
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k",
@@ -47,7 +50,7 @@
       "cas_latency": 30,
       "timings": null,
       "voltage_v": 1.4,
-      "height_mm": null,
+      "height_mm": 44,
       "rgb": true,
       "profiles": [
         "EXPO",
@@ -61,10 +64,11 @@
     "price_source": "Best Buy",
     "price_url": "https://www.bestbuy.com/product/corsair-vengeance-rgb-32gb-2x16gb-ddr5-6000mhz-c30-amd-expo-intel-xmp-udimm-desktop-memory-gray/J39QHH5PXG",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6000z30k/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-cmh32gx5m2b6000z30k",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
-      "specs.timings",
-      "specs.height_mm"
+      "specs.timings"
     ],
     "in_stock": null
   },
@@ -82,7 +86,7 @@
       "cas_latency": 30,
       "timings": null,
       "voltage_v": 1.4,
-      "height_mm": null,
+      "height_mm": 35,
       "rgb": null,
       "profiles": [
         "XMP 3.0"
@@ -95,10 +99,11 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/corsair-32gb/p/N82E16820982007",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmk32gx5m2b6000c30/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-c30-memory-kit-black-cmk32gx5m2b6000c30",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
       "specs.timings",
-      "specs.height_mm",
       "specs.rgb"
     ],
     "in_stock": true
@@ -117,7 +122,7 @@
       "cas_latency": 32,
       "timings": null,
       "voltage_v": 1.4,
-      "height_mm": null,
+      "height_mm": 44,
       "rgb": true,
       "profiles": [
         "XMP 3.0"
@@ -130,11 +135,14 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh32gx5m2b6400c32/vengeance-rgb-32gb-2x16gb-ddr5-dram-6400mhz-c32-memory-kit-black",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
-      "specs.timings",
-      "specs.height_mm"
-    ]
+      "specs.timings"
+    ],
+    "in_stock": null,
+    "price_note": "Not on Newegg 'Shipped by Newegg' Corsair listing p1; Newegg product page N82E16820236945 would not load (other Newegg hit is marketplace 3C6-...); Micro Center 665473 sold out, no price shown (stored copy Oct 2026)."
   },
   {
     "id": "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40",
@@ -150,7 +158,7 @@
       "cas_latency": 40,
       "timings": null,
       "voltage_v": 1.35,
-      "height_mm": null,
+      "height_mm": 44,
       "rgb": true,
       "profiles": [
         "EXPO",
@@ -160,16 +168,19 @@
     },
     "dimensions": {},
     "price_usd": 1079.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance&cm_sp=CAT_Memory_10-_-VisNav-_-CORSAIR-Vengeance-RGB-DDR5-Memory_2",
+    "price_url": "https://www.newegg.com/p/N82E16820982287",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmh64gx5m2d6000z40/vengeance-rgb-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmh64gx5m2d6000z40",
-    "extra_sources": [],
-    "unverified": [
-      "specs.timings",
-      "specs.height_mm"
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
     ],
-    "in_stock": true
+    "unverified": [
+      "specs.timings"
+    ],
+    "in_stock": null,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007611+50001459+601410157+601295940+4841&SrchInDesc=Vengeance",
+    "price_note": "Read on Newegg listing filtered to 'Shipped by Newegg', Add to cart shown; listing gave only the short /p/N82E link (product page not opened)."
   },
   {
     "id": "kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16",
@@ -186,7 +197,7 @@
       "timings": "40-40-40",
       "voltage_v": 1.25,
       "height_mm": 34.9,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "XMP 3.0"
       ],
@@ -198,10 +209,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF556C40BBK2-16.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Not found at any allowed shop in searches (Newegg Kingston listing shows no first-party entry for it; B&H Kingston brand pages list no FURY memory)."
   },
   {
     "id": "kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32",
@@ -218,7 +231,7 @@
       "timings": "30-36-36",
       "voltage_v": 1.4,
       "height_mm": 34.9,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "EXPO",
         "XMP 3.0"
@@ -231,10 +244,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF560C30BBEK2-32.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820242860 sold by marketplace seller BTE Outlet; Best Buy listing (SKU 12360042, $649.99) says no longer available new and shows no seller; no first-party price found."
   },
   {
     "id": "kingston-fury-beast-rgb-ddr5-32gb-6000-cl30-kf560c30bbeak2-32",
@@ -285,7 +300,7 @@
       "timings": "32-39-39",
       "voltage_v": 1.4,
       "height_mm": 39.2,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "XMP 3.0"
       ],
@@ -297,10 +312,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF564C32RSK2-32.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Not found at an allowed shop; B&H only lists the RGB variant KF564C32RSAK2-32 (different SKU)."
   },
   {
     "id": "kingston-fury-beast-ddr5-64gb-6000-cl30-kf560c30bbek2-64",
@@ -317,7 +334,7 @@
       "timings": "30-36-36",
       "voltage_v": 1.4,
       "height_mm": 34.9,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "EXPO",
         "XMP 3.0"
@@ -330,10 +347,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF560C30BBEK2-64.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820242864 is sold by marketplace seller Amigos (shipped by Newegg) with no readable price; Central Computers page would not load."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
@@ -359,13 +378,14 @@
     },
     "dimensions": {},
     "price_usd": 279.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=FF3D516G6000HC38ADC01",
+    "price_url": "https://www.newegg.com/team-group-16gb-ddr5-6000-cas-latency-cl38-memory-black/p/N82E16820985307",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true
+    "in_stock": true,
+    "price_note": "Sold and shipped by Newegg; sale (was $296.99); Add to cart shown, limit 2."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-5600-cl36-ff3d532g5600hc36bdc01",
@@ -396,7 +416,9 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820331836 exists but the page would not load and it is not on Newegg Team Group listing p1/p2; not at B&H."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
@@ -422,15 +444,17 @@
     },
     "dimensions": {},
     "price_usd": 569.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1903020-REG/team_group_ff3d532g6000hc30dc01_t_force_delta_rgb_32gb.html",
     "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-black/delta-rgb-ddr5-black-FF3D532G6000HC30DC01/",
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
     "unverified": [],
-    "in_stock": true
+    "in_stock": false,
+    "price_read_on": "https://www.bhphotovideo.com/c/buy/Shop-by-Brand-TEAMGROUP/ci/4/phd/8231/N/4294255798/pn/2",
+    "price_note": "B&H brand listing: Special Order, 2-4 weeks; sale (was $671.99). Product page itself (stored copy Oct) said No Longer Available; listing is newer."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-white-ff4d532g6000hc30dc01",
@@ -456,15 +480,17 @@
     },
     "dimensions": {},
     "price_usd": 569.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1903024-REG/team_group_ff4d532g6000hc30dc01_t_force_delta_rgb_32gb.html",
     "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr5-white/delta-rgb-ddr5-white-FF4D532G6000HC30DC01/",
     "extra_sources": [
       "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf"
     ],
     "unverified": [],
-    "in_stock": false
+    "in_stock": false,
+    "price_read_on": "https://www.bhphotovideo.com/c/buy/Shop-by-Brand-TEAMGROUP/ci/4/phd/8231/N/4294255798",
+    "price_note": "B&H brand listing: Special Order. Product page itself (stored copy Sept) said No Longer Available; listing is newer."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl28-white-ff4d532g6000hc28adc01",
@@ -490,13 +516,15 @@
     },
     "dimensions": {},
     "price_usd": 669.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-6000-cas-latency-cl28-desktop-memory-white/p/N82E16820985265",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true
+    "in_stock": null,
+    "price_read_on": "https://www.newegg.com/Team-Group-Desktop-Memory/BrandSubCat/ID-11857-147/Page-1",
+    "price_note": "Price read on Newegg Team Group desktop memory listing p1 (was $710.49); product page (stored copy Oct) shows sold & shipped by Newegg with Add to cart but no readable price."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6400-cl32-ff3d532g6400hc32adc01",
@@ -522,13 +550,14 @@
     },
     "dimensions": {},
     "price_usd": 659.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1903021-REG/team_group_ff3d532g6400hc32adc01_t_force_delta_rgb_32gb.html",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true
+    "in_stock": false,
+    "price_note": "Temporarily out of stock, 7-14 business days; holiday sale price (was $692.99). Read on product page and brand listing p2."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01",
@@ -554,13 +583,14 @@
     },
     "dimensions": {},
     "price_usd": 679.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-18",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/pl?d=t-force+delta+rgb+ddr5",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-32gb-ddr5-7200-cas-latency-cl34-desktop-memory-white/p/N82E16820331924",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true
+    "in_stock": true,
+    "price_note": "Sold and shipped by Newegg; Add to cart, limit 5; same price on Newegg listing p1. B&H marks this kit No Longer Available."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-64gb-6000-cl30-ff3d564g6000hc30cdc01",
@@ -591,7 +621,9 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Not found at any allowed shop; searches only return the 6400 CL30 (FF3D564G6400HC30CDC01) and 6000 CL38 64GB kits, which are different SKUs."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
@@ -622,7 +654,9 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Not found at any allowed shop in searches."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6400-cl32-ff3d596g6400hc32adc01",
@@ -653,7 +687,9 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr5/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820985362 is sold by Newegg but out of stock with no price shown ('may or may not be restocked', stored copy Oct 2026). No other allowed-shop listing found."
   },
   {
     "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
@@ -669,7 +705,7 @@
       "cas_latency": 16,
       "timings": null,
       "voltage_v": 1.35,
-      "height_mm": null,
+      "height_mm": 33.53,
       "rgb": null,
       "profiles": [
         "XMP 2.0"
@@ -682,12 +718,14 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/corsair-vengeance-lpx-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236540",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmk16gx4m2e3200c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk16gx4m2e3200c16",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
       "specs.timings",
-      "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-lpx-ddr4-32gb-3200-cl16-cmk32gx4m2e3200c16",
@@ -703,7 +741,7 @@
       "cas_latency": 16,
       "timings": null,
       "voltage_v": 1.35,
-      "height_mm": null,
+      "height_mm": 33.53,
       "rgb": null,
       "profiles": [
         "XMP 2.0"
@@ -716,12 +754,14 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/corsair-vengeance-lpx-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236541",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
       "specs.timings",
-      "specs.height_mm",
       "specs.rgb"
-    ]
+    ],
+    "in_stock": null
   },
   {
     "id": "corsair-vengeance-rgb-pro-ddr4-32gb-3200-cl16-cmw32gx4m2e3200c16",
@@ -737,7 +777,7 @@
       "cas_latency": 16,
       "timings": null,
       "voltage_v": 1.35,
-      "height_mm": null,
+      "height_mm": 51,
       "rgb": true,
       "profiles": [
         "XMP 2.0"
@@ -750,11 +790,13 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/corsair-vengeance-rgb-pro-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236570",
     "source_url": "https://www.corsair.com/ww/en/p/memory/cmw32gx4m2e3200c16/vengeance-rgb-pro-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmw32gx4m2e3200c16",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
     "unverified": [
-      "specs.timings",
-      "specs.height_mm"
-    ]
+      "specs.timings"
+    ],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr4-16gb-3200-cl16-kf432c16bbk2-16",
@@ -771,7 +813,7 @@
       "timings": "16-18-18",
       "voltage_v": 1.35,
       "height_mm": 34,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "XMP"
       ],
@@ -783,10 +825,11 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/kingston-technology-corp-fury-beast-16gb-ddr4-3200-cas-latency-cl16-memory-black/p/N82E16820242832",
     "source_url": "https://www.kingston.com/datasheets/KF432C16BBK2_16.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null
   },
   {
     "id": "kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32",
@@ -803,7 +846,7 @@
       "timings": "16-20-20",
       "voltage_v": 1.35,
       "height_mm": 34,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "XMP"
       ],
@@ -815,10 +858,12 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF432C16BBK2_32.pdf",
-    "extra_sources": [],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "extra_sources": [
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Only Newegg marketplace listing (0RN-001J-01055) and a Newegg brand listing with no seller/URL ($219.99, stored copy, date unknown) found; no first-party price."
   },
   {
     "id": "kingston-fury-beast-ddr4-32gb-3600-cl18-kf436c18bbk2-32",
@@ -850,7 +895,9 @@
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF436C18BBK2/32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820242632 is sold by Newegg but out of stock with no price shown ('may or may not be restocked')."
   },
   {
     "id": "kingston-fury-renegade-ddr4-32gb-3600-cl16-kf436c16rb12k2-32",
@@ -867,7 +914,7 @@
       "timings": "16-20-20",
       "voltage_v": 1.35,
       "height_mm": 41.98,
-      "rgb": null,
+      "rgb": false,
       "profiles": [
         "XMP"
       ],
@@ -880,11 +927,12 @@
     "price_url": null,
     "source_url": "https://www.kingston.com/datasheets/KF436C16RB12K2_32.pdf",
     "extra_sources": [
-      "https://www.kingston.com/en/memory/search?partid=KF436C16RB1K2/32"
+      "https://www.kingston.com/en/memory/search?partid=KF436C16RB1K2/32",
+      "https://www.kingston.com/en/memory/memory-part-number-decoder"
     ],
-    "unverified": [
-      "specs.rgb"
-    ]
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Only a Newegg marketplace listing (0RN-001J-014R9) found; no allowed-shop price."
   },
   {
     "id": "kingston-fury-beast-rgb-ddr4-32gb-3600-cl18-kf436c18bb2ak2-32",
@@ -916,7 +964,9 @@
     "extra_sources": [
       "https://www.kingston.com/en/memory/search?partid=KF436C18BB2AK2/32"
     ],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Only a Newegg marketplace listing (0RN-001J-014S6) found; no allowed-shop price."
   },
   {
     "id": "teamgroup-t-force-vulcan-z-ddr4-32gb-3200-cl16-tlzgd432g3200hc16fdc01",
@@ -940,15 +990,18 @@
       "part_number": "TLZGD432G3200HC16FDC01"
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 239.99,
+    "price_checked": "2026-12-12",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-vulcan-z-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-gray/p/N82E16820331618",
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/vulcan-z/spec-sheet/vulcan-z-en.pdf",
     "extra_sources": [],
     "unverified": [
       "specs.rgb"
-    ]
+    ],
+    "in_stock": false,
+    "price_read_on": "https://www.newegg.com/Team-Group-Desktop-Memory/BrandSubCat/ID-11857-147/Page-2",
+    "price_note": "Read on Newegg Team Group desktop memory listing p2 (stored copy 2026-12-12): $239.99 (was $254.49), out of stock. Seller not shown on listing (N82E Newegg catalog item); product page not opened."
   },
   {
     "id": "teamgroup-t-force-delta-rgb-ddr4-32gb-3600-cl18-tf3d432g3600hc18jdc01",
@@ -978,6 +1031,340 @@
     "price_url": null,
     "source_url": "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/delta-rgb/spec-sheet/delta-rgb-en.pdf",
     "extra_sources": [],
-    "unverified": []
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Newegg N82E16820331514 exists but would not load and is not on Newegg Team Group listing p1/p2 (only the White TF4D version is, a different SKU); other hits are marketplace/Best Buy marketplace-style listings."
+  },
+  {
+    "id": "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5 16GB (2x8GB) DDR5-6000 CL36 Gray",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 6000,
+      "cas_latency": 36,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": 35,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "CMK16GX5M2E6000Z36"
+    },
+    "dimensions": {},
+    "price_usd": 259.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1953175-REG/corsair_cmk16gx5m2e6000z36_vengeance_ddr5_16gb_2x8gb.html",
+    "in_stock": true,
+    "price_note": "B&H In Stock, $259.99 (Holiday Savings from $310.99). Newegg (sold by Newegg) also $259.99 on 2026-12-17 stored copy.",
+    "source_url": "https://www.corsair.com/us/en/p/memory/cmk16gx5m2e6000z36/vengeance-16gb-2x8gb-ddr5-dram-6000mts-cl36-amd-expo-intel-xmp-memory-kit-cmk16gx5m2e6000z36",
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "teamgroup-t-force-vulcan-z-ddr4-16gb-3200-cl16-tlzgd416g3200hc16cdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Vulcan Z DDR4 16GB (2x8GB) DDR4-3200 CL16 Gray",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": "16-18-18-38",
+      "voltage_v": 1.35,
+      "height_mm": 32,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TLZGD416G3200HC16CDC01"
+    },
+    "dimensions": {},
+    "price_usd": 149.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-vulcan-z-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-gray/p/N82E16820331354",
+    "in_stock": true,
+    "price_note": "Sold and shipped by Newegg, Add to cart shown (was $158.99).",
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/vulcan-z-ddr4-gray/vulcan-z-ddr4-gray-TLZGD416G3200HC16CDC01/",
+    "extra_sources": [
+      "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/vulcan-z/spec-sheet/vulcan-z-en.pdf"
+    ],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5 32GB (2x16GB) DDR5-6000 CL38 Gray",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 38,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": 35,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "CMK32GX5M2D6000Z38"
+    },
+    "dimensions": {},
+    "price_usd": 489.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/2006545-REG/corsair_cmk32gx5m2d6000z38_vengeance_ddr5_32gb.html",
+    "in_stock": true,
+    "price_note": "B&H In Stock; holiday savings price (was $577.99).",
+    "source_url": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2d6000z38/vengeance-32gb-2-x-16gb-ddr5-dram-up-to-6000mt-s-cl38-amd-expo-intel-xmp-memory-kit-gray-cmk32gx5m2d6000z38",
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ],
+    "notes": "Corsair page lists profiles as 'AMD EXPO & Intel XMP' (XMP 3.0 version per B&H spec table)."
+  },
+  {
+    "id": "corsair-vengeance-rgb-ddr5-32gb-6000-cl38-white-cmh32gx5m2d6000c38w",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance RGB DDR5 32GB (2x16GB) DDR5-6000 CL38 White",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 6000,
+      "cas_latency": 38,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": 44,
+      "rgb": true,
+      "profiles": [
+        "XMP 3.0"
+      ],
+      "part_number": "CMH32GX5M2D6000C38W"
+    },
+    "dimensions": {},
+    "price_usd": 499.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1994882-REG/corsair_cmh32gx5m2d6000c38w_vengeance_rgb_ddr5_32gb.html",
+    "in_stock": true,
+    "price_note": "B&H In Stock; holiday savings price (was $588.99).",
+    "source_url": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2d6000c38w/vengeance-rgb-32gb-2-x-16gb-ddr5-dram-up-to-6000mt-s-cl38-intel-xmp-memory-kit-white-cmh32gx5m2d6000c38w",
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
+    "unverified": [
+      "specs.timings"
+    ],
+    "notes": "Corsair lists Intel XMP only for this kit (no AMD EXPO profile)."
+  },
+  {
+    "id": "teamgroup-t-force-vulcan-z-ddr4-16gb-3600-cl18-tlzgd416g3600hc18jdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Vulcan Z DDR4 16GB (2x8GB) DDR4-3600 CL18 Gray",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3600,
+      "cas_latency": 18,
+      "timings": "18-22-22-42",
+      "voltage_v": 1.35,
+      "height_mm": 32,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TLZGD416G3600HC18JDC01"
+    },
+    "dimensions": {},
+    "price_usd": 159.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-vulcan-z-16gb-ddr4-3600-cas-latency-cl18-desktop-memory-gray/p/N82E16820331542",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007611+600568010&n=100007611+600568010",
+    "price_note": "Read on Newegg DDR4-3600 desktop memory listing: $159.99, Sold by Newegg, Add to cart. Product page copy did not tie a price to this item clearly.",
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/vulcan-z-ddr4-gray/vulcan-z-ddr4-gray-TLZGD416G3600HC18JDC01/",
+    "extra_sources": [
+      "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/vulcan-z/spec-sheet/vulcan-z-en.pdf"
+    ],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "teamgroup-t-force-vulcan-z-ddr4-32gb-3600-cl18-tlzgd432g3600hc18jdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Vulcan Z DDR4 32GB (2x16GB) DDR4-3600 CL18 Gray",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3600,
+      "cas_latency": 18,
+      "timings": "18-22-22-42",
+      "voltage_v": 1.35,
+      "height_mm": 32,
+      "rgb": null,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TLZGD432G3600HC18JDC01"
+    },
+    "dimensions": {},
+    "price_usd": 269.99,
+    "price_checked": "2026-12-18",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-vulcan-z-32gb-ddr4-3600-cas-latency-cl18-desktop-memory-gray/p/N82E16820331544",
+    "in_stock": true,
+    "price_read_on": "https://www.newegg.com/p/pl?N=100007611+600568010&n=100007611+600568010",
+    "price_note": "Read on Newegg DDR4-3600 listing ($269.99, was $286.49, Sold by Newegg, Add to cart); product page stored copy of 2026-12-17 shows the same price, sold and shipped by Newegg.",
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/vulcan-z-ddr4-gray/vulcan-z-ddr4-gray-TLZGD432G3600HC18JDC01/",
+    "extra_sources": [
+      "https://images.teamgroupinc.com/products/memory/u-dimm/ddr4/vulcan-z/spec-sheet/vulcan-z-en.pdf"
+    ],
+    "unverified": [
+      "specs.rgb"
+    ]
+  },
+  {
+    "id": "teamgroup-t-force-delta-rgb-ddr4-16gb-3200-cl16-tf3d416g3200hc16fdc01",
+    "category": "ram",
+    "brand": "TeamGroup",
+    "model": "T-Force Delta RGB DDR4 16GB (2x8GB) DDR4-3200 CL16 Black",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3200,
+      "cas_latency": 16,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": 49,
+      "rgb": true,
+      "profiles": [
+        "XMP 2.0"
+      ],
+      "part_number": "TF3D416G3200HC16FDC01"
+    },
+    "dimensions": {},
+    "price_usd": 129.99,
+    "price_checked": "2026-12-16",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/team-group-t-force-delta-rgb-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820331858",
+    "in_stock": true,
+    "price_note": "Sold and shipped by Newegg, Add to cart (was $179.99); fetch tool served a stored copy from 2026-12-16. Page layout put a sponsored 32GB kit near the buy box, so recheck the price live.",
+    "source_url": "https://www.teamgroupinc.com/en/product-detail/memory/T-FORCE/delta-rgb-ddr4-black/delta-rgb-ddr4-black-TF3D416G3200HC16CDC01/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.timings"
+    ],
+    "notes": "TeamGroup's Delta RGB DDR4 black page lists the FDC01 variant (16GB 2x8GB, 3200 CL16, 1.35V); height 49 mm is the page's dimension for this kit family."
+  },
+  {
+    "id": "pny-performance-ddr4-32gb-3200-cl22-md32gk2d43200-tb",
+    "category": "ram",
+    "brand": "PNY",
+    "model": "Performance DDR4 32GB (2x16GB) DDR4-3200 CL22",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 32,
+      "sticks": 2,
+      "capacity_per_stick_gb": 16,
+      "speed_mts": 3200,
+      "cas_latency": 22,
+      "timings": null,
+      "voltage_v": 1.2,
+      "height_mm": 32,
+      "rgb": null,
+      "profiles": [],
+      "part_number": "MD32GK2D43200-TB"
+    },
+    "dimensions": {},
+    "price_usd": 199.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1975132-REG/pny_md32gk2d43200_tb_performance_32gb_ddr4_ram.html",
+    "in_stock": true,
+    "price_note": "B&H In Stock; holiday savings price (was $299.99).",
+    "source_url": "https://www.pny.com/performance-ddr4-3200mhz-desktop-memory",
+    "extra_sources": [
+      "https://www.pny.com/file%20library/company/support/product%20brochures/memory/pny-performance-ddr4-3200mhz-cl22-sell-sheet.pdf"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ],
+    "notes": "JEDEC-only module: PNY sell sheet says JEDEC 3200 (PC4-25600), XMP & EXPO: No, so it runs 3200 CL22 at stock settings with no BIOS profile needed. Module 133.35 x 32 mm per sell sheet."
+  },
+  {
+    "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
+    "category": "ram",
+    "brand": "PNY",
+    "model": "Performance DDR4 16GB (2x8GB) DDR4-3200 CL22",
+    "specs": {
+      "type": "DDR4",
+      "capacity_gb": 16,
+      "sticks": 2,
+      "capacity_per_stick_gb": 8,
+      "speed_mts": 3200,
+      "cas_latency": 22,
+      "timings": null,
+      "voltage_v": 1.2,
+      "height_mm": 32,
+      "rgb": null,
+      "profiles": [],
+      "part_number": "MD16GK2D43200-TB"
+    },
+    "dimensions": {},
+    "price_usd": 109.99,
+    "price_checked": "2026-12-18",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1975129-REG/pny_md16gk2d43200_tb_performance_16gb_ddr4_ram.html",
+    "in_stock": true,
+    "price_read_on": "https://www.bhphotovideo.com/c/product/1953174-REG/corsair_cmh16gx5m2e6000z36_vengeance_rgb_ddr5_16gb.html",
+    "price_note": "Read on a B&H memory listing (served at the read_on address) showing $109.99 (was $149.99), In Stock; the PNY product page itself would not load.",
+    "source_url": "https://www.pny.com/performance-ddr4-3200mhz-desktop-memory?sku=MD16GK2D43200-TB",
+    "extra_sources": [
+      "https://www.pny.com/file%20library/company/support/product%20brochures/memory/pny-performance-ddr4-3200mhz-cl22-sell-sheet.pdf"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ],
+    "notes": "JEDEC-only module: PNY sell sheet says JEDEC 3200 (PC4-25600), XMP & EXPO: No. Module 133.35 x 32 mm per sell sheet."
   }
 ]

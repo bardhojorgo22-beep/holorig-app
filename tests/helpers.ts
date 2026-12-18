@@ -7,7 +7,7 @@ import { checkBuild, EvalOptions, Issue, RuleId } from "../src/logic/compat";
 import { setPriceToday } from "../src/logic/prices";
 import type { Build, Category, Part } from "../src/logic/types";
 
-export const TODAY = "2026-12-17";
+export const TODAY = "2026-12-18";
 setPriceToday(TODAY);
 
 export const cat = catalog();

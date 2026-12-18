@@ -5,16 +5,17 @@ import { cat } from "./helpers";
 import { classOf } from "../src/logic/classes";
 import { buyable, shownPrice } from "../src/logic/prices";
 import { evaluate } from "../src/logic/compat";
-import { buildForMe, suggestBudget, USE_CASES, UseCase } from "../src/logic/wizard";
+import { betaBiosModels, buildForMe, suggestBudget, USE_CASES, UseCase } from "../src/logic/wizard";
 
 const BUDGETS = [700, 1000, 1500, 2000, 3000, 4500];
 /** Every $100 from $600 to $6,000 (the wizard's slider range). */
 const SWEEP = Array.from({ length: 55 }, (_, i) => 600 + i * 100);
 
 describe("build for me: budget sweep", () => {
-  // lowest $100 step that gives a full, compatible, priced build with the 2026-12-17 prices (exact: $1,120 / $1,240 /
-  // $1,240 / $1,240 / $1,360 / $1,060). If one goes up, a price change or a wizard change made the wizard worse.
-  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 1200, "gaming-1440": 1300, "gaming-4k": 1300, streaming: 1300, editing: 1400, office: 1100 };
+  // lowest $100 step that gives a full, compatible, priced build with the 2026-12-18 prices (Vision pass 3 budget
+  // parts: DDR4, Arc B570). Exact, not just a ceiling: a higher one means a price or wizard change made it worse, a
+  // lower one means re-pin it (and say so in REPORT.md).
+  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 1100, "gaming-4k": 1100, streaming: 1100, editing: 1200, office: 600 };
   for (const u of USE_CASES) {
     it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
       let first: number | null = null;
@@ -38,7 +39,7 @@ describe("build for me: budget sweep", () => {
         if (budget >= MINIMUM[u.id] + 300) expect(rb.ram!.part.specs.capacity_gb, `${where}: RAM`).toBeGreaterThanOrEqual(u.id === "office" ? 16 : 32);
       }
       expect(first, `${u.id}: some budget up to $6,000 works`).not.toBeNull();
-      expect(first!, `${u.id}: works from $${MINIMUM[u.id]}`).toBeLessThanOrEqual(MINIMUM[u.id]);
+      expect(first!, `${u.id}: first working budget`).toBe(MINIMUM[u.id]);
       // below the first working budget, the wizard points to one that works
       if (first! > SWEEP[0]) {
         const s = suggestBudget(first! - 100, u.id, cat);
@@ -112,6 +113,37 @@ describe("build for me", () => {
     const b = suggestBudget(1000, "gaming-1440", cat);
     expect(b).not.toBeNull();
     expect(buildForMe(b!, "gaming-1440", cat)).not.toBeNull();
+  });
+  it("never picks a CPU a board maker says needs a beta BIOS (Ryzen 5 5500F on MSI B550 boards)", () => {
+    const beta = betaBiosModels(cat);
+    expect(beta).toContain("Ryzen 5 5500F");
+    for (const u of USE_CASES) for (const b of [700, 900, 1200, 2000]) {
+      const r = buildForMe(b, u.id, cat);
+      if (r) expect(beta.some((m) => resolve(r.build, cat).cpu!.model.endsWith(m)), `${u.id} @ ${b}`).toBe(false);
+    }
+  });
+  it("big gaming budgets get a 3D V-Cache CPU and DDR5, not an old platform", () => {
+    for (const u of ["gaming-1440", "gaming-4k"] as UseCase[]) {
+      const rb = resolve(buildForMe(4500, u, cat)!.build, cat);
+      expect(rb.cpu!.model, u).toMatch(/X3D/);
+      expect(rb.ram!.part.specs.type, u).toBe("DDR5");
+    }
+  });
+  it("gaming builds pair the CPU and card sensibly: the CPU is at most one class below the card", () => {
+    for (const u of ["gaming-1080", "gaming-1440", "gaming-4k", "streaming"] as UseCase[]) for (let b = 1500; b <= 6000; b += 500) {
+      const r = buildForMe(b, u, cat);
+      if (!r) continue;
+      const rb = resolve(r.build, cat);
+      expect(classOf(rb.cpu!)!, `${u} @ ${b}: ${rb.cpu!.id} + ${rb.gpu!.id}`).toBeGreaterThanOrEqual(classOf(rb.gpu!)! - 1);
+    }
+  });
+  it("never picks an out-of-stock part", () => {
+    for (const u of USE_CASES) for (const b of [800, 1500, 3000]) {
+      const r = buildForMe(b, u.id, cat);
+      if (!r) continue;
+      const rb = resolve(r.build, cat);
+      for (const p of [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case]) if (p) expect(p.in_stock, p.id).not.toBe(false);
+    }
   });
   it("returns null for an impossible budget", () => {
     expect(buildForMe(150, "gaming-4k", cat)).toBeNull();

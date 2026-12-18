@@ -2,7 +2,7 @@
 import "../styles/base.css";
 import "../styles/home.css";
 import { catalog, resolve } from "../logic/catalog";
-import { availablePresets, starterBuild } from "../logic/presets";
+import { availablePresets, presetNote, starterBuild } from "../logic/presets";
 import { defaultPriceProvider, priceBuild, totalText } from "../logic/prices";
 import { installMenu, installRipple, esc, webglAvailable, startWhenIdle } from "../ui/dom";
 
@@ -21,7 +21,8 @@ for (const { preset: p, build } of availablePresets(cat)) {
   const a = document.createElement("a");
   a.className = "preset-card glass";
   a.href = `/builder/#preset=${p.id}`;
-  a.innerHTML = `<span class="pn">${esc(p.label)}</span><span class="pb">${esc(p.blurb)}</span>
+  const note = presetNote(build, cat);
+  a.innerHTML = `<span class="pn">${esc(p.label)}</span><span class="pb">${esc(p.blurb)}</span>${note ? `<span class="pnote">${esc(note)}</span>` : ""}
     <span class="pk">${esc([rb.cpu?.model, rb.gpu?.model].filter(Boolean).join(" · "))}</span>
     <span class="pp">${esc(totalText(sum.total, sum.unpricedCount))}</span>
     <span class="go">Open in builder →</span>`;

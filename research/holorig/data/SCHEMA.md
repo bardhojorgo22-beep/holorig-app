@@ -16,9 +16,11 @@ Unknown / not stated by the manufacturer = `null` (and the field name goes in `u
   "dimensions": { },                    // mm, only where relevant
   "price_usd": 299.0,                   // number or null
   "price_checked": "2026-12-17",        // date the retailer page was read, or null
-  "price_source": "Newegg",             // Amazon | Newegg | Best Buy | B&H | Micro Center | Central Computers | null (write "B&H", not "B&H Photo")
+  "price_source": "Newegg",             // Newegg | B&H | Micro Center | Best Buy | Adorama | Central Computers | null (write "B&H", not "B&H Photo")
   "price_url": "https://...",           // the exact retailer listing actually read (no affiliate/tracking tags), or null
-  "in_stock": true,                     // stock at price_source on price_checked: true | false | null (not recorded)
+  "in_stock": true,                     // stock at price_source on price_checked: true | false (out of stock / backorder; price is still the listed one) | null (not recorded)
+  "price_read_on": "https://...",       // OPTIONAL: listing page where the price was read, when it differs from price_url
+  "price_note": "...",                  // OPTIONAL: caveat (sale, old stored copy) or why price is null
   "source_url": "https://...",          // manufacturer spec page (or official manual PDF)
   "extra_sources": ["https://..."],     // other official pages used (manual PDF, support/CPU list), may be []
   "unverified": ["specs.height_mm"],    // dotted paths of fields not confirmed on an official source
@@ -26,9 +28,13 @@ Unknown / not stated by the manufacturer = `null` (and the field name goes in `u
 }
 ```
 
-Price rules: only a listing actually opened, sold by the retailer itself (not a marketplace/third-party seller) where possible, new condition. If only a marketplace price exists, `price_usd` = null. `price_checked` = the date the page copy was retrieved (if the fetch tool reports an older stored copy, use that date).
+Price rules (since Dec 18 2026): allowed shops only — Newegg (sold by Newegg), B&H, Micro Center, Best Buy, Adorama, Central Computers; never Amazon, Walmart, marketplace sellers or PCPartPicker. Only a listing actually opened, sold by the retailer itself (not a marketplace/third-party seller) where possible, new condition. If only a marketplace price exists, `price_usd` = null. `price_checked` = the date the page copy was retrieved (if the fetch tool reports an older stored copy, use that date).
 
 `price_url` and `in_stock` (added 2026-12-17, both nullable): HoloRig shows `price_url` as the "View at <store>" button, so it must be the exact product listing, not a search or category page (those keep their price but get no button; check-data lists them), with no affiliate or tracking parameters (`tag=`, `affid=`, `utm_*`, …; `npm run check-data` rejects them). `in_stock: false` shows "Out of stock" next to the price, and the part is skipped by starter builds and "Build for me". A part counts as priced only when `price_usd` is set and `price_checked` is at most 14 days old; track progress with `npm run price-report`.
+
+`price_read_on` and `price_note` (added 2026-12-18, optional, null when absent): `price_read_on` must be an https link with no tracking parameters (check-data); it is kept for the record and never shown as a button. `price_note` is free text.
+
+HoloRig-only fields (written by `scripts/build-data.mjs`, not by research): `discontinued` (bool) and `discontinued_reason` ("discontinued" | "marketplace-only" | null), from the hand-reviewed list in `data/overlays/availability.json`. A discontinued part has no price; it stays hidden like other unpriced parts, its part page gets `noindex` and it is left out of `sitemap.xml`.
 
 ## Category `specs` fields
 
@@ -39,7 +45,7 @@ Price rules: only a listing actually opened, sold by the retailer itself (not a 
 `type` ("air"|"aio"), `low_profile` (bool), `supported_sockets` (array, e.g. ["AM5","AM4","LGA1700","LGA1851"]), `height_mm` (air, incl. fan; null for aio), `radiator_mm` (120|240|280|360|420; null for air), `radiator_thickness_mm` (aio), `tdp_rating_w` (only if the maker states one), `fan_count`, `fan_size_mm`, `rgb` (bool — true for ARGB/RGB lighting), `ram_clearance_mm` (air, if stated).
 
 ### motherboard
-`socket`, `chipset`, `form_factor` ("ATX"|"Micro-ATX"|"Mini-ITX"|"E-ATX"), `memory_type` ("DDR4"|"DDR5"), `dimm_slots`, `max_memory_gb`, `max_memory_speed_mts` (highest speed listed, usually OC), `m2_slots` (array of `{ "name": "M.2_1", "pcie_gen": 5, "lanes": 4, "source": "CPU"|"Chipset", "sizes": "2242/2260/2280" }`), `sata_ports`, `pcie_x16_slots` (array of `{ "name": "PCIEX16_1", "pcie_gen": 5, "electrical_lanes": 16, "source": "CPU"|"Chipset" }`), `lane_sharing_notes` (array of plain strings copied in meaning from the manual/spec page, e.g. "M.2_3 shares bandwidth with SATA6G_5-6; SATA 5-6 disabled when M.2_3 is populated"), `wifi` (e.g. "Wi-Fi 7"|"Wi-Fi 6E"|null), `bluetooth` (string|null), `lan` (e.g. "2.5GbE"), `bios_flashback` (bool), `cpu_support` (array of generation names, e.g. ["Ryzen 9000","Ryzen 8000","Ryzen 7000"]), `bios_update_notes` (string|null — e.g. "Boards made before X need BIOS Y for Ryzen 9000"), `usb_c_front_header` (bool|null), `part_number`.
+`socket`, `chipset`, `form_factor` ("ATX"|"Micro-ATX"|"Mini-ITX"|"E-ATX"), `memory_type` ("DDR4"|"DDR5"), `dimm_slots`, `max_memory_gb`, `max_memory_speed_mts` (highest speed listed, usually OC), `m2_slots` (array of `{ "name": "M.2_1", "pcie_gen": 5, "lanes": 4, "source": "CPU"|"Chipset", "sizes": "2242/2260/2280" }`), `sata_ports`, `pcie_x16_slots` (array of `{ "name": "PCIEX16_1", "pcie_gen": 5, "electrical_lanes": 16, "source": "CPU"|"Chipset" }`), `lane_sharing_notes` (array of plain strings copied in meaning from the manual/spec page, e.g. "M.2_3 shares bandwidth with SATA6G_5-6; SATA 5-6 disabled when M.2_3 is populated"), `wifi` (e.g. "Wi-Fi 7"|"Wi-Fi 6E"|null), `bluetooth` (string|null), `lan` (e.g. "2.5GbE"), `bios_flashback` (bool), `cpu_support` (array of generation names, e.g. ["Ryzen 9000","Ryzen 8000","Ryzen 7000"]), `bios_update_notes` (string|null — e.g. "Boards made before X need BIOS Y for Ryzen 9000"), `usb_c_front_header` (bool|null), `video_outputs` (string|null, rear I/O display outputs, e.g. "1x HDMI 2.1, 1x DisplayPort 1.4" or "none"; added Dec 18 2026; null = not confirmed, and the iGPU check then warns "unconfirmed"), `part_number`.
 `dimensions`: `width_mm`, `depth_mm` (board size).
 
 ### ram

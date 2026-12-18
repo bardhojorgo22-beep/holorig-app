@@ -155,3 +155,34 @@ Each entry: what I decided and why. Change any of these freely.
 54. **The HQ textures are procedural (generated at load), not downloaded.** That adds no bytes and no licensing
     questions, and they only load on desktops with a real GPU.
 55. **RGB defaults to Subtle (one soft colour).** Full rainbow is one click away and is remembered.
+56. **Motherboard `video_outputs` is Vision's text** (e.g. "1x HDMI 2.1, 2x USB4 Type-C", or "none"), not a list. With
+    no graphics card and a CPU with graphics, "none" warns "Board has no display outputs"; null (53 of 54 boards today)
+    warns "Display outputs unconfirmed", never an error. It is not in `COMPAT_FIELDS`, so a board doesn't get the
+    "Unconfirmed" badge for it: the check only matters for builds without a card, and it says so itself.
+57. **Out of stock and discontinued parts** (Joani, via Jarvis, 2026-12-18): out-of-stock parts stay in the picker with
+    the "Out of stock" badge but are never used by presets, Build for me or one-click fixes (`suggestFixes` now skips
+    them whatever "Show unpriced parts" says). Unpriced parts that no allowed shop sells new any more, or that only
+    marketplace sellers offer, get `discontinued: true` from a hand-reviewed list (`data/overlays/availability.json`,
+    43 parts, from the reasons in Vision's PRICES.md). They stay hidden like every unpriced part, say "No longer sold" /
+    "Marketplace only" where they do show, and their part pages get `noindex` and leave `sitemap.xml`. Notes that only
+    say "sold out", "page wouldn't load" or "search budget ran out" are not on the list: those parts are still sold.
+58. **800-series boards: a BIOS mention is a note, not a warning.** Vision pass 3 filled in each board's CPU-list BIOS
+    ("Ryzen 9000 from BIOS 7E59v2A0"), which named the launch BIOS for every AM5 CPU and turned every X870/B850 build
+    amber. On X870E/X870/B850/B840 a mention is now an info note ("Check the BIOS version for this CPU"); the
+    600-series warning for Ryzen 8000/9000 is unchanged.
+59. **Build for me fills a build in steps, so it ignores "this CPU has no cooler" until the cooler step**, prefers
+    boards whose M.2 slot takes ordinary 2280 drives (the Gigabyte A620M S2H lists only 2580), keeps the CPU at most one
+    class below the card in games (tried first; unbalanced pairs only when nothing else fits), and skips any CPU a
+    board maker's CPU list says needs "the latest beta BIOS" (today: Ryzen 5 5500F, 7500, 7700X3D).
+60. **Budget uses a Ryzen 5 5600X, not the $90 5500F** ($818 instead of $730). MSI's B550 CPU lists say the 5500F needs
+    the newest beta BIOS, and the cheap B550 boards have no BIOS Flashback: a first build that may not start. The 5600X
+    has been supported since 2020. Budget keeps one heads-up (Ryzen 5000 on B550, unavoidable on AM4).
+61. **Budget presets may use DDR4** (Joani). A DDR4 preset shows "DDR4 saves ~$X right now", computed from the data
+    (`ddr4Saving`): the cheapest in-stock DDR5 kit of the same size and stick count minus the preset's kit, rounded
+    to $10. Only Budget is DDR4 today; 1080p is DDR5 on a Core Ultra 5 225F because that build has no heads-up at all.
+62. **A seventh starter build, "Small & affordable"**: the same Fractal Ridge as Small form factor, with a Ryzen 5
+    7600X, an RTX 5060 and 16 GB. It uses the 37 mm Noctua NH-L9a, not Intel's boxed cooler: our data has no height
+    for the Laminar RM2, so a Core Ultra build in the Ridge's 70 mm couldn't be confirmed to fit. Home cards are 4 per row.
+63. **Performance classes for Vision's new CPUs and GPUs** (`data/editorial/classes.json`), each the same class as its
+    nearest existing sibling (14400 = 14400F, 245KF = 245K…); "GeForce RTX 5060 Ti 16GB/8GB" chip names map to the
+    5060 Ti. A part without a class is invisible to Build for me; a test now fails if any buyable CPU or card lacks one.

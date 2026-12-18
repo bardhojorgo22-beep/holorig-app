@@ -311,3 +311,34 @@ The explode labels re-measured the five on-stage controls (getComputedStyle + ge
 forcing a style and layout pass per frame while the exploded PC turned: about 6 fps on the Iris Xe. They are now
 measured at most every 250 ms (and again after a resize), and the labels get their own compositor layer
 (`will-change`), so moving them doesn't repaint their shadows. No visual change. Tests: 214 unit, 41 e2e passed.
+
+## 2026-12-18 (Vision pass 3: final data pass)
+
+Merged `~/Documents/holorig-vision-final.zip` (data/*.json + SCHEMA.md) with `scripts/merge-vision.mjs`, which now adds
+new ids only when they pass check-data and logs the table below.
+
+### 2026-12-18: merge-vision vision3/data
+
+Before → after, research/holorig/data (priced = price on file, any age).
+
+| Category | Parts | Priced | Priced but out of stock | New | Rejected |
+|---|---|---|---|---|---|
+| cpu | 35 → 45 | 19 → 36 | 1 → 1 | 10 | 0 |
+| cooler | 30 → 30 | 13 → 14 | 0 → 0 | 0 | 0 |
+| motherboard | 40 → 54 | 15 → 34 | 0 → 1 | 14 | 0 |
+| ram | 30 → 39 | 15 → 25 | 1 → 4 | 9 | 0 |
+| gpu | 40 → 50 | 22 → 44 | 9 → 12 | 10 | 1 |
+| storage | 30 → 37 | 8 → 27 | 0 → 3 | 7 | 0 |
+| psu | 30 → 41 | 17 → 29 | 0 → 1 | 11 | 1 |
+| case | 35 → 47 | 8 → 35 | 0 → 10 | 12 | 1 |
+| fan | 15 → 15 | 8 → 8 | 1 → 1 | 0 | 0 |
+| **total** | 285 → 358 | 125 → 252 | 12 → 33 | 73 | 3 |
+
+After the merge (same day):
+- check-data: `--json`, Adorama, `price_note` / `price_read_on`, `video_outputs` as text, `discontinued(_reason)`.
+- build-data: `data/overlays/availability.json` → `discontinued` (43). gen-pages: `noindex` + `parts/unlisted.json`,
+  which vite.config.ts keeps out of sitemap.xml.
+- compat: unconfirmed display outputs = warning; 800-series BIOS mention = info; fixes skip out-of-stock/discontinued.
+- Presets re-picked with scratch scripts that price a build and sweep one slot at a time for the fewest heads-ups;
+  wizard swept every $100 from $600 to $6,000 per use case (REPORT.md, "Vision pass 3").
+- Gigabyte's spec page (A620M S2H M.2 sizes) answered 403 to our fetcher; the "2580" size was left as Vision recorded it.

@@ -7,7 +7,7 @@ import "../styles/builder.css";
 import { catalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
-import { availablePresets, getPreset, presetBuild, PRESETS, starterBuild } from "../logic/presets";
+import { availablePresets, getPreset, presetBuild, presetNote, PRESETS, starterBuild } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
 import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
 import { reportSpecUrl } from "../ui/report";
@@ -120,10 +120,13 @@ function severityFor(c: Category): "error" | "warning" | null {
 /** Only reached for an unpriced part that is in the build anyway (old share link, or "Show unpriced parts"). */
 const SOON = `<span class="price soon">Price coming soon</span>`;
 const OOS = `<span class="chip oos">Out of stock</span>`;
+/** Discontinued / marketplace-only parts (no price on purpose): "No longer sold" instead of "Price coming soon". */
+const goneText = (p: Part) => (p.discontinued_reason === "marketplace-only" ? "Marketplace only" : "No longer sold");
+const soonOrGone = (p: Part, tag = "span") => (p.discontinued ? `<${tag} class="price soon gone">${goneText(p)}</${tag}>` : tag === "span" ? SOON : `<${tag} class="price soon">Price coming soon</${tag}>`);
 
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
-  if (!q) return SOON;
+  if (!q) return soonOrGone(p);
   return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
 }
 
@@ -381,10 +384,11 @@ function renderPresets(): void {
   for (const { preset: p, build: pb } of offered) {
     const b = el("button", "btn small", esc(p.label));
     b.dataset.preset = p.id;
-    b.title = `${p.blurb} Parts and prices last checked ${formatDate(p.checked)}.`;
+    const pnote = presetNote(pb, cat);
+    b.title = `${p.blurb}${pnote ? ` ${pnote}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => {
       setBuild(copyBuild(pb), CATEGORIES.slice());
-      toast(`${p.label} build loaded`);
+      toast(`${p.label} build loaded${pnote ? ` · ${pnote}` : ""}`);
     });
     box.appendChild(b);
   }
@@ -431,7 +435,9 @@ function renderCard(c: Category): void {
     ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
     <div class="price-row">${q ? `<span class="price">${formatMoney(q.amount * qty)}</span>${inStock(p) ? "" : OOS}
       <span class="checked">Checked on ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}. Not a live price.</span>`
-      : `${SOON}<span class="checked">We're checking current prices for this part.</span>`}</div>
+      : p.discontinued
+        ? `${soonOrGone(p)}<span class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</span>`
+        : `${SOON}<span class="checked">We're checking current prices for this part.</span>`}</div>
     <div class="stores">${prices.links(p).map((l) => `<a class="btn small${l.exact ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${l.exact ? `View at ${esc(l.store)}` : esc(l.store)} ${icon("external")}</a>`).join("")}</div>
     <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
     <div class="issues-in-card"></div>
@@ -585,7 +591,7 @@ function openPicker(c: Category, slot?: number): void {
       const badge = chk.sev === "error" ? `<span class="chip err">${icon("error").replace("<svg", '<svg width="13" height="13"')} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${icon("warning").replace("<svg", '<svg width="13" height="13"')} Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
         <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${unconfirmedBadge(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : `<div class="price soon">Price coming soon</div>`}
+        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : soonOrGone(p, "div")}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);

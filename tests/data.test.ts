@@ -7,7 +7,8 @@ import { defaultPriceProvider, priceBuild, storeSearchLinks } from "../src/logic
 import { listSaved, saveBuild, deleteSaved, KV } from "../src/logic/saved";
 import { CATEGORIES, Build } from "../src/logic/types";
 import { cat, TODAY } from "./helpers";
-import { priceHiddenReason, shownPrice, STALE_DAYS } from "../src/logic/prices";
+import { buyable, priceHiddenReason, shownPrice, STALE_DAYS } from "../src/logic/prices";
+import { classOf } from "../src/logic/classes";
 
 const goodBuild = (): Build => structuredClone(PRESETS.find((p) => p.id === "1440p")!.build);
 
@@ -19,11 +20,31 @@ describe("real catalog", () => {
     expect(cat.list("motherboard").some((m) => m.specs.memory_type === "DDR4")).toBe(true);
     expect(cat.list("ram").some((r) => r.specs.type === "DDR4")).toBe(true);
   });
-  it("has Vision's 285 parts, each with a source link and an unverified list", () => {
-    expect(cat.all().length).toBe(285);
+  it("has 358 parts after Vision pass 3 (285 + 73 new; 3 new ones failed check-data), each with a source link and an unverified list", () => {
+    expect(cat.all().length).toBe(358);
     for (const p of cat.all()) {
       expect(p.source_url, p.id).toMatch(/^https:\/\//);
       expect(Array.isArray(p.unverified), p.id).toBe(true);
+    }
+  });
+  it("every buyable CPU and graphics card has a performance class (else Build for me can't use it)", () => {
+    for (const p of [...cat.list("cpu"), ...cat.list("gpu")]) if (buyable(p, TODAY)) expect(classOf(p), p.id).not.toBeNull();
+  });
+  it("discontinued / marketplace-only parts have no price, a reason, and stay out of Build for me and presets", () => {
+    const gone = cat.all().filter((p) => p.discontinued);
+    expect(gone.length).toBeGreaterThan(30);
+    for (const p of gone) {
+      expect(p.price_usd, p.id).toBeNull();
+      expect(["discontinued", "marketplace-only"], p.id).toContain(p.discontinued_reason);
+      expect(buyable(p, TODAY), p.id).toBe(false);
+    }
+    for (const p of cat.all().filter((x) => !x.discontinued)) expect(p.discontinued_reason ?? null, p.id).toBeNull();
+  });
+  it("motherboard video_outputs is text or null (SCHEMA, 2026-12-18), and null is listed as unverified", () => {
+    for (const b of cat.list("motherboard")) {
+      const v = b.specs.video_outputs;
+      expect(v === null || typeof v === "string", b.id).toBe(true);
+      if (v === null) expect(b.unverified, b.id).toContain("specs.video_outputs");
     }
   });
   it("never uses PCPartPicker as a source", () => {
@@ -80,8 +101,8 @@ describe("prices", () => {
   it(`hides prices older than ${STALE_DAYS} days, and parts with no price`, () => {
     const p = { ...cat.list("gpu").find((g) => g.price_usd !== null)! };
     expect(priceHiddenReason({ ...p, price_checked: TODAY })).toBeNull();
-    expect(priceHiddenReason({ ...p, price_checked: "2026-12-03" }, TODAY)).toBeNull(); // exactly 14 days
-    expect(priceHiddenReason({ ...p, price_checked: "2026-12-02" }, TODAY)).toBe("stale");
+    expect(priceHiddenReason({ ...p, price_checked: "2026-12-04" }, TODAY)).toBeNull(); // exactly 14 days
+    expect(priceHiddenReason({ ...p, price_checked: "2026-12-03" }, TODAY)).toBe("stale");
     expect(priceHiddenReason({ ...p, price_usd: null })).toBe("none");
     expect(shownPrice({ ...p, price_checked: "2026-10-01" }, TODAY)).toBeNull();
   });

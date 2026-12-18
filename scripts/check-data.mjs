@@ -11,16 +11,19 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = join(root, "data/parts");
 const arg = (k, d) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1] ?? d;
 const VERBOSE = process.argv.includes("--verbose");
+// --json: print { errors: [{ id, category, message }] } only (scripts/merge-vision.mjs uses it to drop new parts that fail)
+const JSON_OUT = process.argv.includes("--json");
 const today = Date.parse(arg("today", new Date().toISOString().slice(0, 10)) + "T00:00:00Z");
 const MAX_AGE_DAYS = +arg("max-age", 30);
 
 const CATEGORIES = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Central Computers", "Walmart"];
+const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Central Computers", "Adorama", "Walmart"];
 // keep in step with NOT_A_LISTING in src/logic/prices.ts
 const NOT_A_LISTING = /\/c\/(buy|search|accessories)\/|\/p\/pl\?|\/s\?|\/search\/|\/sch\/|[?&](q|k|d|N|_nkw|query|keyword)=/i;
 const API_ONLY = ["Amazon", "Walmart"];
+const TRACKING = /[?&](tag|affid|aff_id|affiliate|ref|ascsubtag|campid|mkcid|mkevt|utm_[a-z]+|cjevent|irclickid|clickid)=/i;
 
 const num = (v) => typeof v === "number" && Number.isFinite(v);
 const numOrNull = (v) => v === null || num(v);
@@ -54,7 +57,7 @@ const SPEC_RULES = {
     ["m2_slots", (v) => arr(v) && v.every(m2Slot), true], ["pcie_x16_slots", arr, true], ["sata_ports", numOrNull],
     ["bios_flashback", boolOrNull], ["lane_sharing_notes", arr, true], ["usb_c_front_header", boolOrNull],
     // NEW FIELDS
-    ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", (v) => v === null || arr(v)]],
+    ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", strOrNull]],
   ram: [["type", oneOf("DDR4", "DDR5"), true], ["capacity_gb", num, true], ["sticks", num, true], ["capacity_per_stick_gb", num, true],
     ["speed_mts", num, true], ["cas_latency", numOrNull], ["height_mm", inRange(25, 70)], ["rgb", boolOrNull], ["profiles", arr, true],
     ["cudimm", boolOrNull]],
@@ -78,13 +81,14 @@ const SPEC_RULES = {
 };
 
 /** NEW FIELDS from compatibility-rules.md: null = not researched yet (the engine then says "couldn't check"), not "unverified". */
-const NEW_FIELDS = new Set(["family", "max_memory_gb", "max_memory_speed_2dpc", "lane_sharing_rules", "cudimm_support", "video_outputs", "cudimm",
+const NEW_FIELDS = new Set(["family", "max_memory_gb", "max_memory_speed_2dpc", "lane_sharing_rules", "cudimm_support", "cudimm",
   "pcie_8pin_needed", "pcie_6pin_needed", "connector_16pin_needed", "connector_16pin_watts", "pcie_8pin_cables",
   "volume_l", "max_gpu_thickness_mm", "max_gpu_width_mm", "max_gpu_length_with_front_rad_mm"]);
 
 const DIM_RANGE = { length_mm: [10, 700], width_mm: [10, 400], height_mm: [5, 700], depth_mm: [10, 700], thickness_mm: [10, 120] };
 
 const errors = [];
+const errorRows = [];
 const warnings = { stale: [], unlisted: [], apiOnly: [], notListing: [], noPrice: 0 };
 const ids = new Map();
 let total = 0;
@@ -102,6 +106,7 @@ for (const c of CATEGORIES) {
   for (const p of rows) {
     total++;
     const at = `${c}/${p.id ?? "?"}`;
+    const before = errors.length;
     if (!str(p.id) || !ID.test(p.id)) errors.push(`${at}: id must be kebab-case`);
     if (ids.has(p.id)) errors.push(`${at}: duplicate id (also in ${ids.get(p.id)})`);
     ids.set(p.id, c);
@@ -111,7 +116,11 @@ for (const c of CATEGORIES) {
     if (!arr(p.extra_sources)) errors.push(`${at}: extra_sources must be an array`);
     if (!arr(p.unverified) || !p.unverified.every(str)) errors.push(`${at}: unverified must be an array of dotted paths`);
     for (const u of [p.source_url, p.price_url, ...(p.extra_sources ?? [])]) if (typeof u === "string" && /pcpartpicker/i.test(u)) errors.push(`${at}: PCPartPicker link (not allowed): ${u}`);
-    if (typeof p.specs !== "object" || !p.specs) { errors.push(`${at}: specs missing`); continue; }
+    if (typeof p.specs !== "object" || !p.specs) {
+      errors.push(`${at}: specs missing`);
+      for (const e of errors.slice(before)) errorRows.push({ id: p.id ?? null, category: c, message: e });
+      continue;
+    }
     if (typeof p.dimensions !== "object" || !p.dimensions) errors.push(`${at}: dimensions must be an object`);
 
     // prices
@@ -129,10 +138,20 @@ for (const c of CATEGORIES) {
     // exact listing + stock (nullable): the listing is linked as "View at <store>", so no tracking or affiliate tags
     if (p.price_url !== undefined && p.price_url !== null) {
       if (!/^https:\/\//.test(p.price_url)) errors.push(`${at}: price_url must be an https link or null`);
-      else if (/[?&](tag|affid|aff_id|affiliate|ref|ascsubtag|campid|mkcid|mkevt|utm_[a-z]+|cjevent|irclickid|clickid)=/i.test(p.price_url)) errors.push(`${at}: price_url has a tracking/affiliate parameter: ${p.price_url}`);
+      else if (TRACKING.test(p.price_url)) errors.push(`${at}: price_url has a tracking/affiliate parameter: ${p.price_url}`);
       else if (NOT_A_LISTING.test(p.price_url)) warnings.notListing.push(`${at}: ${p.price_url}`);
     }
     if (p.in_stock !== undefined && p.in_stock !== null && typeof p.in_stock !== "boolean") errors.push(`${at}: in_stock must be true, false or null`);
+    // optional price extras (SCHEMA.md, 2026-12-18): where the price was read, and a caveat / why there's no price
+    if (p.price_read_on !== undefined && p.price_read_on !== null) {
+      if (!/^https:\/\//.test(p.price_read_on)) errors.push(`${at}: price_read_on must be an https link or null`);
+      else if (TRACKING.test(p.price_read_on)) errors.push(`${at}: price_read_on has a tracking/affiliate parameter`);
+    }
+    if (p.price_note !== undefined && !strOrNull(p.price_note)) errors.push(`${at}: price_note must be text or null`);
+    // HoloRig field: discontinued / marketplace-only (data/overlays/availability.json). Such a part has no price.
+    if (p.discontinued !== undefined && !bool(p.discontinued)) errors.push(`${at}: discontinued must be true or false`);
+    if (p.discontinued_reason !== undefined && ![null, "discontinued", "marketplace-only"].includes(p.discontinued_reason)) errors.push(`${at}: discontinued_reason must be "discontinued", "marketplace-only" or null`);
+    if (p.discontinued === true && p.price_usd !== null) errors.push(`${at}: marked discontinued but has a price`);
 
     // specs
     for (const [field, test, required] of SPEC_RULES[c]) {
@@ -150,10 +169,18 @@ for (const c of CATEGORIES) {
     if (c === "cpu" && p.specs.threads < p.specs.cores) errors.push(`${at}: fewer threads than cores`);
 
     // null fields should be listed as unverified (SCHEMA: "Unknown = null and the field name goes in unverified")
+    for (const e of errors.slice(before)) errorRows.push({ id: p.id ?? null, category: c, message: e });
     for (const [field] of SPEC_RULES[c]) if (!NEW_FIELDS.has(field) && isNullAt(p, `specs.${field}`) && !p.unverified?.includes(`specs.${field}`)) warnings.unlisted.push(`${at}: specs.${field}`);
   }
 }
 
+if (JSON_OUT) {
+  // file-level errors have no part id
+  const known = new Set(errorRows.map((r) => r.message));
+  for (const e of errors) if (!known.has(e)) errorRows.push({ id: null, category: null, message: e });
+  console.log(JSON.stringify({ total, errors: errorRows }));
+  process.exit(errors.length ? 1 : 0);
+}
 const head = `check-data: ${total} parts in ${CATEGORIES.length} categories`;
 if (errors.length) {
   console.error(`${head}: ${errors.length} error(s)`);

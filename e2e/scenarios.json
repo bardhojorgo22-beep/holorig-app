@@ -1,23 +1,23 @@
 [
   {
     "code": "AIO-FIT",
-    "preset": "1080p",
+    "preset": "budget",
     "category": "cooler",
-    "partId": "arctic-liquid-freezer-iii-360",
+    "partId": "arctic-liquid-freezer-iii-280",
     "build": {
-      "cpu": "amd-ryzen-5-7600x",
-      "cooler": "arctic-liquid-freezer-iii-360",
-      "motherboard": "asrock-x870-steel-legend-wifi",
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": "arctic-liquid-freezer-iii-280",
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-radeon-rx-9060-xt-challenger-16gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "corsair-rm750e-2025",
-      "case": "fractal-design-pop-air",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
@@ -30,9 +30,9 @@
     "build": {
       "cpu": "amd-ryzen-7-9700x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "msi-mpg-b650i-edge-wifi",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
       "gpu": "sapphire-pulse-radeon-rx-9070-xt-16gb",
@@ -53,14 +53,14 @@
     "build": {
       "cpu": "amd-ryzen-7-9700x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "msi-mpg-b650i-edge-wifi",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
       "gpu": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-sf750-2024",
       "case": "fractal-design-ridge",
@@ -76,14 +76,14 @@
     "build": {
       "cpu": "amd-ryzen-7-9700x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "msi-mpg-b650i-edge-wifi",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
       "gpu": "asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-sf750-2024",
       "case": "fractal-design-ridge",
@@ -93,23 +93,23 @@
   },
   {
     "code": "CASE-MB",
-    "preset": "1080p",
+    "preset": "budget",
     "category": "case",
-    "partId": "lian-li-a3-matx",
+    "partId": "lian-li-q58",
     "build": {
-      "cpu": "amd-ryzen-5-7600x",
-      "cooler": "thermalright-phantom-spirit-120-se",
-      "motherboard": "asrock-x870-steel-legend-wifi",
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": null,
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-radeon-rx-9060-xt-challenger-16gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "corsair-rm750e-2025",
-      "case": "lian-li-a3-matx",
+      "psu": "asrock-pro-650g",
+      "case": "lian-li-q58",
       "fan": null
     },
     "fixable": true
@@ -122,14 +122,14 @@
     "build": {
       "cpu": "amd-ryzen-7-9700x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "msi-mpg-b650i-edge-wifi",
+      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
       "gpu": "sapphire-pulse-radeon-rx-9070-xt-16gb",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-cx650",
       "case": "fractal-design-ridge",
@@ -139,46 +139,46 @@
   },
   {
     "code": "CASE-PSU-LEN",
-    "preset": "budget",
-    "category": "case",
-    "partId": "fractal-design-pop-mini-air",
+    "preset": "1440p",
+    "category": "psu",
+    "partId": "be-quiet-dark-power-14-1000w",
     "build": {
-      "cpu": "amd-ryzen-5-7600x",
-      "cooler": "thermalright-assassin-x-120-refined-se",
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "amd-ryzen-7-7800x3d",
+      "cooler": "thermalright-peerless-assassin-120-se",
+      "motherboard": "asrock-x870-steel-legend-wifi",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-2tb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "fractal-design-pop-mini-air",
+      "psu": "be-quiet-dark-power-14-1000w",
+      "case": "lian-li-lancool-207",
       "fan": null
     },
     "fixable": true
   },
   {
     "code": "COOL-HEIGHT",
-    "preset": "budget",
-    "category": "cooler",
-    "partId": "noctua-nh-d15-g2",
+    "preset": "1080p",
+    "category": "case",
+    "partId": "fractal-design-north",
     "build": {
-      "cpu": "amd-ryzen-5-7600x",
-      "cooler": "noctua-nh-d15-g2",
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": "cooler-master-hyper-212-black",
+      "motherboard": "gigabyte-b860m-d3hp",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
+        "id": "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36",
         "qty": 1
       },
       "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "kingston-nv3-1tb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "nzxt-h6-flow",
+      "psu": "asrock-pro-650g",
+      "case": "fractal-design-north",
       "fan": null
     },
     "fixable": true
@@ -191,17 +191,17 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "nzxt-h6-flow",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
@@ -214,17 +214,17 @@
     "build": {
       "cpu": "amd-ryzen-7-5700x3d",
       "cooler": null,
-      "motherboard": "asus-tuf-gaming-b550-plus-wifi-ii",
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "nzxt-h6-flow",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
@@ -233,90 +233,113 @@
     "code": "CPU-SOCKET",
     "preset": "budget",
     "category": "cpu",
-    "partId": "intel-core-i9-14900k",
+    "partId": "intel-core-i7-14700f",
     "build": {
-      "cpu": "intel-core-i9-14900k",
-      "cooler": "thermalright-assassin-x-120-refined-se",
-      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "cpu": "intel-core-i7-14700f",
+      "cooler": null,
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "nzxt-h6-flow",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
   },
   {
     "code": "PSU-WATT-ERROR",
-    "preset": "4k",
-    "category": "psu",
-    "partId": "be-quiet-system-power-11-450w",
+    "preset": "1080p",
+    "category": "gpu",
+    "partId": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
     "build": {
-      "cpu": "amd-ryzen-7-9800x3d",
-      "cooler": "thermalright-phantom-spirit-120-se",
-      "motherboard": "asrock-x870-steel-legend-wifi",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": "cooler-master-hyper-212-black",
+      "motherboard": "gigabyte-b860m-d3hp",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36",
         "qty": 1
       },
-      "gpu": "nvidia-geforce-rtx-5090-founders-edition",
+      "gpu": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "kingston-nv3-1tb"
       ],
-      "psu": "be-quiet-system-power-11-450w",
-      "case": "lian-li-lancool-217",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
   },
   {
     "code": "PWR-GPU-16PIN",
-    "preset": "4k",
-    "category": "psu",
-    "partId": "corsair-cx650",
+    "preset": "budget",
+    "category": "gpu",
+    "partId": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
     "build": {
-      "cpu": "amd-ryzen-7-9800x3d",
-      "cooler": "thermalright-phantom-spirit-120-se",
-      "motherboard": "asrock-x870-steel-legend-wifi",
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": null,
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "nvidia-geforce-rtx-5090-founders-edition",
+      "gpu": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "corsair-cx650",
-      "case": "lian-li-lancool-217",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
   },
   {
     "code": "PWR-GPU-8PIN",
-    "preset": "sff",
+    "preset": "budget",
     "category": "gpu",
-    "partId": "gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
+    "partId": "sapphire-pulse-radeon-rx-9070-xt-16gb",
     "build": {
-      "cpu": "amd-ryzen-7-9700x",
-      "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "msi-mpg-b650i-edge-wifi",
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": null,
+      "motherboard": "asrock-b550m-hdv",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "gigabyte-radeon-rx-9070-xt-gaming-oc-16g",
+      "gpu": "sapphire-pulse-radeon-rx-9070-xt-16gb",
       "storage": [
-        "samsung-990-evo-plus-2tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "corsair-sf750-2024",
-      "case": "fractal-design-ridge",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
+    "code": "RAM-CAPACITY",
+    "preset": "budget",
+    "category": "ram",
+    "partId": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
+    "build": {
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": null,
+      "motherboard": "asrock-b550m-hdv",
+      "ram": {
+        "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
+        "qty": 1
+      },
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
+      "storage": [
+        "sandisk-optimus-5100-500gb"
+      ],
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
       "fan": null
     },
     "fixable": true
@@ -325,21 +348,68 @@
     "code": "RAM-TYPE",
     "preset": "budget",
     "category": "motherboard",
-    "partId": "msi-mag-b550-tomahawk-wifi",
+    "partId": "asus-rog-crosshair-x870e-hero",
     "build": {
-      "cpu": "amd-ryzen-5-7600x",
-      "cooler": "thermalright-assassin-x-120-refined-se",
-      "motherboard": "msi-mag-b550-tomahawk-wifi",
+      "cpu": "amd-ryzen-5-5600x",
+      "cooler": null,
+      "motherboard": "asus-rog-crosshair-x870e-hero",
       "ram": {
-        "id": "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01",
+        "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "asrock-intel-arc-b570-challenger-10gb-oc",
       "storage": [
-        "samsung-990-evo-plus-1tb"
+        "sandisk-optimus-5100-500gb"
       ],
-      "psu": "be-quiet-pure-power-13-m-750w",
-      "case": "nzxt-h6-flow",
+      "psu": "asrock-pro-650g",
+      "case": "phanteks-eclipse-g370a-black",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
+    "code": "STO-M2-COUNT",
+    "preset": "workstation",
+    "category": "motherboard",
+    "partId": "gigabyte-a620m-gaming-x-ax",
+    "build": {
+      "cpu": "amd-ryzen-9-9950x",
+      "cooler": "arctic-liquid-freezer-iii-360",
+      "motherboard": "gigabyte-a620m-gaming-x-ax",
+      "ram": {
+        "id": "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40",
+        "qty": 1
+      },
+      "gpu": "nvidia-geforce-rtx-5080-founders-edition",
+      "storage": [
+        "samsung-990-pro-2tb",
+        "sandisk-optimus-5100-2tb"
+      ],
+      "psu": "corsair-rm1000e-2025",
+      "case": "corsair-frame-4000d-rs-black",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
+    "code": "STO-M2-SIZE",
+    "preset": "1440p",
+    "category": "motherboard",
+    "partId": "gigabyte-a620m-s2h",
+    "build": {
+      "cpu": "amd-ryzen-7-7800x3d",
+      "cooler": "thermalright-peerless-assassin-120-se",
+      "motherboard": "gigabyte-a620m-s2h",
+      "ram": {
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
+        "qty": 1
+      },
+      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
+      "storage": [
+        "sandisk-optimus-5100-2tb"
+      ],
+      "psu": "corsair-rm750e-2025",
+      "case": "lian-li-lancool-207",
       "fan": null
     },
     "fixable": true
