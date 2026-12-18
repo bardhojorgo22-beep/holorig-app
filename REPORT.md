@@ -4,10 +4,11 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
-## eBay prices (2026-12-18, live)
+## eBay prices (2026-12-18)
 
-**Status: working in production.** Production Browse access works with the "HoloRig" keyset (token + search OK; no
-licence error). `/api/prices` (Cloudflare Pages Function) looks parts up server-side; the builder's part card and every
+**Status: code deployed; production is still on the mock answer because the Pages function doesn't see the two
+secrets** (BLOCKED.md 4 has the check-list). Locally, with the same keys, everything works: production Browse access
+with the "HoloRig" keyset is fine (token + search OK; no licence error). `/api/prices` (Cloudflare Pages Function) looks parts up server-side; the builder's part card and every
 part page show "eBay: $X · as of HH:MM" in a separate "Marketplace listing" box under our dated retailer price, linking
 the plain eBay item page. Totals and builds use retailer prices only. No affiliate links (Partner Network declined).
 
