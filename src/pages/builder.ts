@@ -9,6 +9,7 @@ import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
 import { availablePresets, getPreset, presetBuild, presetNote, PRESETS, starterBuild } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
+import { hydrateEbay } from "../logic/ebay";
 import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
 import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
@@ -438,10 +439,12 @@ function renderCard(c: Category): void {
       : p.discontinued
         ? `${soonOrGone(p)}<span class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</span>`
         : `${SOON}<span class="checked">We're checking current prices for this part.</span>`}</div>
+    ${q ? `<div data-ebay="${esc(p.id)}"></div>` : ""}
     <div class="stores">${prices.links(p).map((l) => `<a class="btn small${l.exact ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${l.exact ? `View at ${esc(l.store)}` : esc(l.store)} ${icon("external")}</a>`).join("")}</div>
     <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
     <div class="issues-in-card"></div>
     <div class="actions"><button class="btn primary change">${icon("swap")} Change</button><button class="btn danger remove">Remove</button></div>`;
+  hydrateEbay(card);
   const box = card.querySelector(".issues-in-card")!;
   for (const i of issues) box.appendChild(issueEl(i, false)).classList.add("issue");
   card.querySelector(".close")!.addEventListener("click", closeCard);

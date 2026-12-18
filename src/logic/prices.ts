@@ -205,6 +205,7 @@ export interface LivePriceSource {
   fetchQuotes(partIds: string[], currency: Currency): Promise<Record<string, PriceQuote | null>>;
 }
 
+/** Stays false: eBay listing prices (src/logic/ebay.ts) are shown beside the reference price, never in totals. */
 export const LIVE_PRICES = false;
 
 /** Calls the site's own /api/prices endpoint. */

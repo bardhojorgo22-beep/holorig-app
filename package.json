@@ -18,7 +18,8 @@
     "probe3d": "node scripts/probe3d.mjs - gpu",
     "e2e": "npm run build && playwright test",
     "e2e-scenarios": "vite-node scripts/gen-e2e-scenarios.ts",
-    "ebay-live-test": "node scripts/ebay-live-test.mjs"
+    "ebay-live-test": "node scripts/ebay-live-test.mjs",
+    "ebay-match-report": "node scripts/ebay-match-report.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"

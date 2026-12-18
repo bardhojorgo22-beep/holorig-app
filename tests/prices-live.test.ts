@@ -1,9 +1,11 @@
 /** The live-price hook: off by default, mock-safe, never overrides a newer reference price with a stale one. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LayeredPriceProvider, LIVE_PRICES, PagesFunctionPriceSource, StaticPriceProvider } from "../src/logic/prices";
 import { mk } from "./helpers";
 // @ts-expect-error plain JS Pages Function
 import { onRequestGet } from "../functions/api/prices.js";
+// @ts-expect-error plain JS
+import { _resetForTests } from "../functions/_lib/ebay-browse.js";
 
 describe("live prices hook", () => {
   it("is off in v1", () => expect(LIVE_PRICES).toBe(false));
@@ -12,13 +14,21 @@ describe("live prices hook", () => {
     const body = await res.json();
     expect(body).toMatchObject({ source: "mock", live: false, quotes: { a: null, b: null } });
   });
-  it("tries eBay only with keys, and falls back to the mock (the stub never returns a price)", async () => {
-    const env = { EBAY_CLIENT_ID: "x", EBAY_CLIENT_SECRET: "y" };
-    const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=a"), env });
-    expect(await res.json()).toMatchObject({ source: "mock", live: false, quotes: { a: null } });
+  it("with keys but eBay unreachable, every quote is null (never a guess)", async () => {
+    _resetForTests();
+    vi.stubGlobal("fetch", async () => new Response("nope", { status: 503 }));
+    try {
+      const env = { EBAY_CLIENT_ID: "x", EBAY_CLIENT_SECRET: "y" };
+      const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=amd-ryzen-7-7800x3d,a"), env });
+      const body = await res.json();
+      expect(body.quotes).toEqual({ "amd-ryzen-7-7800x3d": null, a: null });
+      expect(JSON.stringify(body)).not.toMatch(/x:y|eBay token|HTTP/);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
   it("ignores ids that aren't part ids", async () => {
-    const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=a,<script>,b") });
+    const res: Response = await onRequestGet({ request: new Request("https://x.test/api/prices?ids=a,<script>,b,a") });
     expect(Object.keys((await res.json()).quotes)).toEqual(["a", "b"]);
   });
   it("the client drops malformed quotes", async () => {

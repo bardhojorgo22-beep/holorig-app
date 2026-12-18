@@ -4,29 +4,80 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
-## eBay prices (2026-12-18)
+## eBay prices (2026-12-18, live)
 
-**Status: blocked on the keys, not on code.** There's no `.env` on this machine and no `EBAY_*` variable in the
-environment, so the live test (application token + one Browse search) could not run. Per the brief, Job 2 stops
-there: the Pages Function, title matcher, cache and UI are **not** built yet, because step 3 depends on production
-Browse access actually working (Vision's MONEY.md: whether production Browse needs extra approval is unclear).
+**Status: working in production.** Production Browse access works with the "HoloRig" keyset (token + search OK; no
+licence error). `/api/prices` (Cloudflare Pages Function) looks parts up server-side; the builder's part card and every
+part page show "eBay: $X · as of HH:MM" in a separate "Marketplace listing" box under our dated retailer price, linking
+the plain eBay item page. Totals and builds use retailer prices only. No affiliate links (Partner Network declined).
 
-What's ready:
-- `.env*` is git-ignored (checked: `.env` and `.env.local` both match), so the keys can't be committed.
-- `npm run ebay-live-test` (`scripts/ebay-live-test.mjs`): reads the keys only from `EBAY_CLIENT_ID` /
-  `EBAY_CLIENT_SECRET` (environment or `.env`), never prints them, gets a client-credentials token with scope
-  `https://api.ebay.com/oauth/api_scope`, and runs one Browse search for the cheapest in-stock graphics card (by MPN
-  when on file, else brand + model) with `conditions:{NEW},buyingOptions:{FIXED_PRICE},itemLocationCountry:US`,
-  cheapest first. It prints the top 3 listings, or eBay's exact HTTP status and error body. Without keys it says so
-  and exits 2 (verified).
-- `/api/prices` stays the mock (no live prices anywhere; `LIVE_PRICES` is false), so nothing changes on the site.
+How it decides (DECISIONS 65–67):
+- MPN search first; if nothing valid, brand + model words + key spec ("ASRock b570 challenger 10GB"), always in the
+  part's eBay category, `conditionIds:{1000}` (new), Buy It Now, located in the US, cheapest first.
+- Strict title matcher (`functions/_lib/ebay-match.js`, 70 test titles incl. B570/B580, 8/16 GB, 7800X/7800X3D,
+  14600K/KF, B860/B860M, 240/360 mm, Pop Air/Pop 2 Vision). Lowest valid **total** (item + shipping) wins; unknown
+  shipping, new sellers (< 20 feedback or < 97 %) and totals outside 50–200 % of our retailer price are dropped.
+- No confident match → the box doesn't appear. Errors → the box doesn't appear.
 
-What Joani does: BLOCKED.md item 4 (create `.env`, run `npm run ebay-live-test`, add the two encrypted secrets on
-Cloudflare Pages → holorig-app → Settings → Variables and Secrets). Then, if the test says "✓ Browse API works",
-the next run builds: the Pages Function behind `PagesFunctionPriceSource` (GTIN/MPN lookup, strict brand + model
-title match rejecting used/refurb/parts/bundle/wrong-model listings), a ~12 h Cache API cache with batched lookups for
-viewed parts only (far below 5,000 calls/day), and "eBay: $X · as of HH:MM" next to the dated retailer price, loaded
-after the page, labelled as a marketplace listing, with no affiliate tags. Totals keep using retailer prices.
+**Match report** (`npm run ebay-match-report`, all priced parts, 2026-12-18 22:xx):
+
+Parts checked: 252 (every part with a retailer price), 312 Browse calls.
+
+- **Confident match, shown: 207** (82%), of them 141 by MPN and 66 by keywords
+- Matched but hidden (eBay total under 50% or over 200% of the retailer price): 5
+- No confident match: 40
+- Listings rejected by the matcher along the way: 1902
+
+| Category | Parts | Shown | Hidden (price band) | No match |
+|---|---|---|---|---|
+| cpu | 36 | 36 | 0 | 0 |
+| cooler | 14 | 9 | 1 | 4 |
+| motherboard | 34 | 32 | 0 | 2 |
+| ram | 25 | 23 | 0 | 2 |
+| gpu | 44 | 27 | 3 | 14 |
+| storage | 27 | 23 | 0 | 4 |
+| psu | 29 | 20 | 1 | 8 |
+| case | 35 | 29 | 0 | 6 |
+| fan | 8 | 8 | 0 | 0 |
+
+The 20 most suspicious matches (furthest from our retailer price; ratio = eBay ÷ retailer):
+
+| # | Part | Retailer | eBay | Ratio | Shown? | eBay title |
+|---|---|---|---|---|---|---|
+| 1 | `nvidia-geforce-rtx-5080-founders-edition` | $999.99 | [$3993.81](https://www.ebay.com/itm/800853171137) | 3.99 | no | NVIDIA GeForce RTX 5080 Founders Edition |
+| 2 | `nvidia-geforce-rtx-5090-founders-edition` | $1999.99 | [$7299.99](https://www.ebay.com/itm/960281491425) | 3.65 | no | NVIDIA GeForce RTX 5090 Founders Edition 32GB GDDR7 Graphics Card FE GPU New |
+| 3 | `cooler-master-hyper-212-black` | $19.99 | [$47.94](https://www.ebay.com/itm/177288363853) | 2.40 | no | Cooler Master Hyper 212 Black CPU Air Cooler, SickleFlow 120 Edge PWM Fan, Al... |
+| 4 | `nvidia-geforce-rtx-5070-founders-edition` | $549.99 | [$1138.90](https://www.ebay.com/itm/940174030543) | 2.07 | no | NVIDIA GeForce RTX 5070 Founders Edition 12GB GDDR7 GPU Video Card New Sealed |
+| 5 | `thermaltake-smart-bx3-pro-750w` | $59.99 | [$121.99](https://www.ebay.com/itm/128090332676) | 2.03 | no | Thermaltake Smart BX3 Pro SPD-0750AH2NLB-3 750W Power Supply |
+| 6 | `asus-prime-geforce-rtx-5070-12gb-oc` | $949.00 | [$1869.99](https://www.ebay.com/itm/307177423537) | 1.97 | yes | ASUS Prime NVIDIA GeForce RTX 5070 OC 12GB Graphics Card |
+| 7 | `asrock-b760m-pro-a-d4` | $89.99 | [$169.99](https://www.ebay.com/itm/920197364179) | 1.89 | yes | ASRock B760M Pro-A D4 Micro ATX Motherboard Intel 14th/13th/12th Gen PCIe 4.0 |
+| 8 | `pny-performance-ddr4-32gb-3200-cl22-md32gk2d43200-tb` | $199.99 | [$375.95](https://www.ebay.com/itm/318806215375) | 1.88 | yes | PNY 32GB (2x16GB) DDR4 3200MHz CL22 Performance Desktop Memory RAM Kit |
+| 9 | `asrock-intel-arc-b580-challenger-12gb-oc` | $379.99 | [$704.94](https://www.ebay.com/itm/287772675375) | 1.86 | yes | 🔥 ASRock Intel Arc B580 Challenger OC Dual Fan 12GB GDDR6 PCIe Graphics Card |
+| 10 | `samsung-870-evo-1tb` | $340.24 | [$185.00](https://www.ebay.com/itm/138013017604) | 0.54 | yes | Brand New in sealed box Samsung 870 EVO 1TB, 2.5 inch Internal SSD, MZ-77E1T0 |
+| 11 | `msi-b550m-pro-vdh` | $89.99 | [$161.05](https://www.ebay.com/itm/126998738071) | 1.79 | yes | NEW! NIB MSI B550M PRO-VDH AMD B550 Socket AM4 Micro ATX DDR4-SDRAM Motherboard |
+| 12 | `sandisk-wd-black-sn8100-2tb` | $459.99 | [$798.77](https://www.ebay.com/itm/168877567348) | 1.74 | yes | WD_BLACK 2TB SN8100 NVMe Internal SSD - PCIe 5.0 x4, M.2 2280, Seq. Read Speeds |
+| 13 | `sandisk-wd-black-sn7100-500gb` | $119.99 | [$206.42](https://www.ebay.com/itm/236570375120) | 1.72 | yes | WD_BLACK 500GB SN7100 Nvme SSD, Internal Solid State Drive - WDS500G4X0E-00CJA0 |
+| 14 | `seasonic-focus-gx-750-atx-3` | $136.99 | [$232.16](https://www.ebay.com/itm/206769609045) | 1.69 | yes | Seasonic Focus GX-750 750W Power Supply ATX 3.1 & PCIe 5.1 Ready |
+| 15 | `corsair-rm1000e-2025` | $151.99 | [$252.99](https://www.ebay.com/itm/407435959584) | 1.66 | yes | CORSAIR RM1000e (2025) ATX 3.1 PCIe 5.1 Ready 1000W Power Supply – Black |
+| 16 | `msi-b760-gaming-plus-wifi` | $179.99 | [$109.00](https://www.ebay.com/itm/327505194775) | 0.61 | yes | MSI B760 Gaming Plus WiFi Intel Motherboard LGA 1700 DDR5 ATX WiFi 6E NIB |
+| 17 | `gigabyte-a620m-s2h` | $90.99 | [$149.50](https://www.ebay.com/itm/397958055554) | 1.64 | yes | GIGABYTE MicroATX Motherboard AMD Socket AM5 DDR5 NVMe PCIe 4.0 HDMI A620M S2H |
+| 18 | `msi-geforce-rtx-5060-ti-8g-ventus-2x-oc-plus` | $489.99 | [$799.99](https://www.ebay.com/itm/128255115729) | 1.63 | yes | NEW MSI Gaming RTX 5060 Ti 8GB Ventus 2X OC Plus Graphics Card |
+| 19 | `asus-tuf-gaming-z790-plus-wifi` | $242.99 | [$148.98](https://www.ebay.com/itm/278445552804) | 0.61 | yes | NEW ASUS Z790-Plus TUF Gaming WiFi D5 Intel LGA 1700 ATX Motherboard NEW &SEALED |
+| 20 | `powercolor-reaper-radeon-rx-9070-xt-16gb` | $1249.99 | [$1975.99](https://www.ebay.com/itm/307177431247) | 1.58 | yes | PowerColor Reaper AMD Radeon RX 9070 XT 16GB GDDR6 |
+
+Rows 1–5 are hidden on the site (outside the 50–200 % band): Founders Editions are scalped on eBay, the Hyper 212
+and BX3 Pro have no cheap new listings. Worth a look by Vision: the retailer prices of `asus-prime-geforce-rtx-5070-12gb-oc`
+($949, the other 5070s are ~$550) and `samsung-870-evo-1tb` ($340, eBay $185) look off on our side.
+
+**Calls per day:** a lookup costs 1.24 Browse calls on average (312 calls for 252 parts) and is cached 6 h (eBay's
+limit), so each part costs at most ~5 calls/day **per cache**. Only parts someone opens are looked up (one id per
+card or part page; at most 12 ids and 10 fresh lookups per request; a 1,500-calls/day guard per isolate). Even if
+every priced part were viewed in every 6-hour window, that's ~1,250 calls/day per Cloudflare cache location; real
+traffic today is far below that. eBay allows 5,000/day. If traffic grows across many regions, bind a KV namespace
+(BLOCKED.md 4) to share one cache worldwide. The match reports today used ~1,000 calls.
+
+Tests: 70 matcher cases, 8 provider tests with mocked eBay (token reuse, MPN→keyword fallback, price band, 6 h cache,
+KV, per-request cap, no key leaks), 3 e2e (box with time and plain link; no box without a match; part page).
 
 ## Vision pass 3 (2026-12-18)
 

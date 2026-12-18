@@ -5,6 +5,7 @@
  * The output folders are generated (git-ignored); vite.config.ts picks every page up as a build input
  * and lists it in sitemap.xml.
  */
+import { hydrateEbay } from "../src/logic/ebay";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
@@ -102,8 +103,10 @@ function priceBlock(p: Part): string {
   const url = listingUrl(p);
   const src = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
   const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
-  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>`;
+  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}"></div>${EBAY_SCRIPT}`;
 }
+/** Fills the eBay box after the page has painted (src/logic/ebay.ts, inlined: part pages load no bundle). */
+const EBAY_SCRIPT = `<script>(${hydrateEbay.toString()})(document)</script>`;
 /** Once a price is over 14 days old: the part page says "Price coming soon"; in the parts list the part becomes unpriced. */
 const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){if(e.tagName==="SPAN"){e.parentNode.classList.add("unpriced");e.remove()}else{e.innerHTML=${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
 

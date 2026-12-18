@@ -114,3 +114,16 @@ const unknown = Object.keys(AVAILABILITY).filter((id) => !id.startsWith("_") && 
 if (unknown.length) console.warn(`! data/overlays/availability.json names parts that don't exist: ${unknown.join(", ")}`);
 const total = Object.values(report).reduce((a, b) => a + b, 0);
 console.log(`✔ data/parts written: ${Object.entries(report).map(([k, v]) => `${k} ${v}`).join(", ")} (total ${total})`);
+
+// The eBay price function's part index: just what the matcher needs, for parts with a retailer price (eBay is shown
+// only next to one). Kept small so the Pages Function bundle stays light.
+const EBAY_SPECS = ["vram_gb", "type", "capacity_gb", "sticks", "capacity_per_stick_gb", "cas_latency", "wattage_w", "part_number"];
+const ebayIndex = {};
+for (const c of CATS) {
+  for (const p of load(join(OUT, `${c}.json`))) {
+    if (p.price_usd === null || p.discontinued) continue;
+    ebayIndex[p.id] = { id: p.id, category: c, brand: p.brand, model: p.model, price_usd: p.price_usd, specs: Object.fromEntries(EBAY_SPECS.filter((k) => p.specs[k] != null).map((k) => [k, p.specs[k]])) };
+  }
+}
+writeFileSync(join(ROOT, "functions/_lib/parts-index.json"), JSON.stringify(ebayIndex) + "\n");
+console.log(`✔ functions/_lib/parts-index.json: ${Object.keys(ebayIndex).length} priced parts for the eBay lookup`);

@@ -251,3 +251,10 @@ body:not(.show-unpriced) .part-index li.unpriced, body:not(.show-unpriced) .n-al
 .chip.unconf, .badge-unconf { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 650; color: var(--warn-text); background: rgba(251, 191, 36, 0.12); border: 1px dashed rgba(251, 191, 36, 0.55); white-space: nowrap; }
 /* in-page jumps and scrollIntoView stop below the sticky header */
 [id], .row, .issue { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+/* eBay listing price: its own box, apart from our retailer price (eBay API License: eBay content visually isolated) */
+.ebay-box { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 8px 0 4px; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
+.ebay-box .ebay-k { font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+.ebay-box .ebay-p { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.ebay-box .ebay-at { white-space: nowrap; }
+.ebay-box .ebay-fine { flex-basis: 100%; font-size: 12px; color: var(--faint); }

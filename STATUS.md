@@ -1,5 +1,9 @@
 # Status
 
+## eBay listing prices (2026-12-18): **live**
+- `/api/prices` Pages Function (Browse API, strict matcher, 6 h cache); "eBay: $X · as of HH:MM" box on the builder
+  part card and part pages. 207 of 252 priced parts get a confident match. See REPORT.md "eBay prices".
+
 ## Vision pass 3 (2026-12-18): **done, pushed to main**
 - 358 parts (73 new; 3 rejected by check-data), 249 priced on the site, 33 priced-but-out-of-stock (badge, never in
   presets/wizard/fixes), 43 discontinued (hidden, noindex, not in sitemap). Seven starter builds ($818 Budget on DDR4

@@ -191,3 +191,29 @@ Each entry: what I decided and why. Change any of these freely.
     and production Browse access may need extra approval, so the function, matcher, cache and UI wait for a passing
     `npm run ebay-live-test` instead of being built against an API we can't yet call. The script and Joani's steps
     (BLOCKED.md 4) are ready; the site keeps the mock endpoint and shows no live prices.
+65. **eBay prices: a wrong price is worse than none.** The matcher (`functions/_lib/ebay-match.js`) accepts a listing
+    only if its title has the brand, every model word (chip, line, Ti/XT/X3D, board suffix), no variant word our model
+    lacks (Ti, Super, X3D, Plus, WiFi, RGB, RS, SE, XL, Flow, "Gaming X"…), matching sizes (VRAM, kit layout, CL,
+    capacity, watts, radiator), no other CPU/GPU code, and no used/parts/bundle/lot/tray/laptop/PC/accessory words.
+    Also: condition 1000 (New) only, Buy It Now, located in the US, known shipping (total = item + cheapest shipping),
+    seller with ≥ 20 feedback at ≥ 97 %, and a total within 50–200 % of our retailer price. The first full run
+    showed 11 false matches (a heatsink *cover*, a 240 mm AIO for our 360 mm, B860M for B860, "Pop 2 Vision" for
+    "Pop Air", "Gaming X Trio" for "Gaming Trio"…); each is now a test case. Lookup: MPN first, then brand + model
+    words + key spec, in the part's eBay category: at most 2 calls per part.
+66. **eBay API License Agreement** (read from eBay's own PDF, `developer.ebay.com/cms/files/api_license_2018-10-26.pdf`,
+    dated June 13, 2018; the live license page and the Browse docs refuse automated fetches, so Joani should skim the
+    current version once). What it asks and what we do:
+    - s. 2.b(c) "Displayed item listing information may not be more than six (6) hours older than information displayed
+      on the eBay Site": the cache is **6 hours, not the 12 the brief suggested**, and the box says "as of HH:MM".
+    - s. 2.b(b)(2) "all eBay Content in a Public Display must be visually isolated from third-party listings or other
+      non-eBay information": the eBay price sits in its own dashed box labelled "Marketplace listing", apart from the
+      retailer price, and is never added into totals.
+    - s. 2.b(d) / 9.6: no derived statistics (average prices, price history) and no "suggesting prices": we show one
+      listing's price and store nothing beyond the 6-hour cache.
+    - No eBay User IDs collected or stored: seller feedback is read to filter, never kept or shown.
+    - Logos are optional (s. 3.4 licenses them, nothing requires them); the box says "Data from eBay" in words.
+    - Links are the plain item page (`https://www.ebay.com/itm/<id>`): no tracking parameters, no affiliate tags (the
+      Partner Network declined Albania).
+67. **Where the eBay box shows:** the builder's part card and the static part pages, i.e. one part someone is looking at,
+    after the page has painted. Not in the build list or picker rows (that would look up every part in view). Local
+    previews never call it (no Pages Functions there); `localStorage["holorig-ebay"]="1"` forces it on for tests.

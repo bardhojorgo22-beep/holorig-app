@@ -342,3 +342,11 @@ After the merge (same day):
 - Presets re-picked with scratch scripts that price a build and sweep one slot at a time for the fewest heads-ups;
   wizard swept every $100 from $600 to $6,000 per use case (REPORT.md, "Vision pass 3").
 - Gigabyte's spec page (A620M S2H M.2 sizes) answered 403 to our fetcher; the "2580" size was left as Vision recorded it.
+
+## 2026-12-18 (late): eBay listing prices
+- Live test passed (token + Browse). MPN search alone found 0 for the Arc B570 ("B570 CL 10GO"): added a keyword fallback.
+- Matcher built against real titles: first full run 211 shown / 84 %; eyeballing every accepted title found 11 wrong
+  ones (accessories, sibling SKUs, generations); fixed, now 207 shown / 82 %, all 70 fixture titles pass.
+- eBay's license PDF says listing data at most 6 h old → cache 6 h (brief said ~12 h); eBay content visually isolated.
+- Fetching developer.ebay.com pages gets 403 for our fetcher; the 2018 license PDF was readable.
+- Wrangler needs Node 22 (we have 20), so the function bundle was checked with esbuild (75 KB with the part index).
