@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (copied to dist/ by Vite)
+# The affiliate disclosure draft was retired (eBay Partner Network declined; no affiliate links anywhere): DECISIONS 68.
+/affiliate /about/#links 301
+/affiliate/ /about/#links 301

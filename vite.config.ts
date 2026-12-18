@@ -14,8 +14,8 @@ const PAGES = [
   { path: "/credits/", file: "credits/index.html", priority: "0.4" },
   { path: "/privacy/", file: "privacy/index.html", priority: "0.3" },
 ];
-/** Built but not linked and not in the sitemap (affiliate links aren't live yet). */
-const UNLISTED = [{ path: "/affiliate/", file: "affiliate/index.html" }];
+/** Built but not in the sitemap (noindex part pages are added below). /affiliate/ is gone: public/_redirects sends it to /about/#links. */
+const UNLISTED: { path: string; file: string }[] = [];
 // Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/. Pages in parts/unlisted.json (discontinued
 // parts, which carry noindex) are built but left out of the sitemap.
 const NOINDEX = new Set<string>(existsSync(join(import.meta.dirname, "parts/unlisted.json")) ? JSON.parse(readFileSync(join(import.meta.dirname, "parts/unlisted.json"), "utf8")) : []);

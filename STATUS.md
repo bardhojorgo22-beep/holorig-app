@@ -1,6 +1,6 @@
 # Status
 
-## eBay listing prices (2026-12-18): **deployed, waiting on the Cloudflare secrets** (BLOCKED.md 4)
+## eBay listing prices (2026-12-18): **live in production** (verified on holorig-app.pages.dev)
 - `/api/prices` Pages Function (Browse API, strict matcher, 6 h cache); "eBay: $X · as of HH:MM" box on the builder
   part card and part pages. 207 of 252 priced parts get a confident match. See REPORT.md "eBay prices".
 

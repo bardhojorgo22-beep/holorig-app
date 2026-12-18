@@ -70,7 +70,6 @@ const PAGES = [
   ["about", "/about/"],
   ["credits", "/credits/"],
   ["privacy", "/privacy/"],
-  ["affiliate-unlisted", "/affiliate/"],
   ["parts", "/parts/"],
   ["part-page", "/parts/amd-ryzen-7-9800x3d/"],
   ["guides", "/guides/"],

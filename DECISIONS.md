@@ -217,3 +217,9 @@ Each entry: what I decided and why. Change any of these freely.
 67. **Where the eBay box shows:** the builder's part card and the static part pages, i.e. one part someone is looking at,
     after the page has painted. Not in the build list or picker rows (that would look up every part in view). Local
     previews never call it (no Pages Functions there); `localStorage["holorig-ebay"]="1"` forces it on for tests.
+68. **No affiliate income anywhere** (eBay Partner Network declined: Albania not supported; 2026-12-18). The unlisted
+    `/affiliate/` draft ("As an Amazon Associate, HoloRig earns from qualifying purchases…") was reachable by URL and
+    claimed commissions we don't earn, so it is **deleted**, and `/affiliate` 301-redirects to the about page's new
+    "Links and money" section (`public/_redirects`): HoloRig earns nothing from links, every link is plain. The privacy
+    page says the same. Redirect, not a rewritten page: one honest paragraph doesn't need its own URL, and the draft
+    is in git history if a program ever approves.

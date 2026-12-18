@@ -1,14 +1,77 @@
 # HoloRig: master plan report (2026-12-17, updated 2026-12-18)
 
+Also see **Next Vision pass** (open data issues) and **Dependencies (npm audit)** below.
+
 Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
+## Next Vision pass (open data issues, 2026-12-18)
+
+Nothing here was guessed or filled in by us; each item needs a source from the maker or an allowed store.
+
+1. **Failed check-data (not merged):** `asus-dual-geforce-rtx-3050-oc-6gb` (board_power_w null),
+   `thermaltake-toughpower-gt-snow-750w` (form_factor null), `montech-tg3` (case type null). Fill the spec from the
+   maker's page and they merge on the next run.
+2. **Suspicious retailer prices** (eBay listing far away; ours may be wrong): `asus-prime-geforce-rtx-5070-12gb-oc`
+   $949.00 (other RTX 5070s ≈ $550; eBay $1,869.99 is no help either), `samsung-870-evo-1tb` $340.24 (eBay $185).
+   Also the gigabyte `a620m-s2h` M.2 size: Vision recorded only "2580", which Build for me now avoids (DECISIONS 59).
+3. **Stale prices (older than 14 days, hidden on the site):** `be-quiet-dark-rock-pro-5` ($84.99, Newegg, 2026-10-20),
+   `corsair-icue-link-titan-360-rx-rgb` ($199.99, Micro Center, 2026-10-07), `be-quiet-pure-power-12-650w`
+   ($79.90, Newegg, 2026-10-06). Re-check them.
+4. **No confident eBay match (40).** Not data errors; often only open-box/new-seller/unknown-shipping listings, or none.
+   Helpful if Vision confirms the exact MPN for each (we search by it first):
+  - cooler (4): `corsair-nautilus-240-rs-argb`, `arctic-liquid-freezer-iii-360`, `be-quiet-light-loop-360`, `corsair-icue-link-titan-360-rx-rgb`
+  - motherboard (2): `asrock-z890-pro-rs-wifi`, `asus-rog-strix-b860-i-gaming-wifi`
+  - ram (2): `corsair-vengeance-rgb-pro-ddr4-32gb-3200-cl16-cmw32gx4m2e3200c16`, `pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb`
+  - gpu (14): `msi-geforce-rtx-5080-16g-gaming-trio-oc`, `msi-geforce-rtx-5050-8g-ventus-2x-oc`, `asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc`, `gigabyte-geforce-rtx-5070-ti-windforce-oc-sff-16g`, `gigabyte-geforce-rtx-5060-ti-gaming-oc-16g`, `pny-geforce-rtx-5070-ti-argb-epic-x-rgb-oc-triple-fan`, `pny-geforce-rtx-5080-argb-epic-x-oc-triple-fan`, `powercolor-red-devil-radeon-rx-9070-xt-16gb`, `asus-tuf-gaming-radeon-rx-9070-xt-oc-edition`, `asrock-intel-arc-b570-challenger-10gb-oc`, `asus-dual-radeon-rx-9060-xt-16gb`, `asus-prime-radeon-rx-9060-xt-oc-16gb`, `msi-geforce-rtx-5060-ti-16g-ventus-3x-oc`, `pny-geforce-rtx-5060-ti-16gb-oc-dual-fan`
+  - storage (4): `seagate-barracuda-2tb`, `seagate-barracuda-4tb`, `seagate-ironwolf-4tb`, `wd-red-plus-4tb`
+  - psu (8): `corsair-rm850x-shift-2025`, `be-quiet-pure-power-13-m-850w`, `be-quiet-pure-power-12-650w`, `be-quiet-dark-power-14-1000w`, `asrock-challenger-cl-750g`, `montech-century-ii-650w`, `montech-century-ii-750w`, `be-quiet-power-zone-2-750w`
+  - case (6): `cooler-master-masterbox-nr200p-v2`, `fractal-design-pop-mini-air`, `cooler-master-q300l-v2`, `fractal-design-pop-xl-air`, `montech-air-903-base`, `phanteks-xt-v5-black`
+5. **Unpriced parts (106).**
+   - Still sold, need a dated price from an allowed store (63):
+     - cpu (8): `amd-ryzen-7-7700`, `amd-ryzen-5-7600`, `amd-ryzen-7-8700g`, `amd-ryzen-7-5700x3d`, `amd-ryzen-7-5700g`, `amd-ryzen-5-5600`, `amd-ryzen-5-5600g`, `intel-core-i5-12400f`
+     - cooler (9): `thermalright-phantom-spirit-120-se`, `thermalright-assassin-x-120-refined-se`, `id-cooling-se-224-xts`, `thermalright-axp90-x47`, `id-cooling-is-55-argb`, `cooler-master-masterliquid-240l-core-argb`, `be-quiet-silent-loop-3-240`, `arctic-liquid-freezer-iii-280`, `nzxt-kraken-elite-280-rgb-2024`
+     - motherboard (14): `msi-pro-b650m-a-wifi`, `msi-mag-z890-tomahawk-wifi`, `gigabyte-z890-aorus-elite-wifi7`, `msi-pro-b860m-a-wifi`, `gigabyte-b860m-ds3h-wifi6e`, `asrock-b860m-pro-rs-wifi`, `msi-pro-h810m-b`, `msi-pro-b760m-a-ddr4-ii`, `msi-pro-z790-p-wifi-ddr4`, `asus-prime-b760m-a-d4`, `msi-mag-b760-tomahawk-wifi`, `gigabyte-z790-aorus-elite-ax`, `gigabyte-b760m-ds3h-ddr4`, `msi-pro-h610m-b-ddr4`
+     - ram (9): `corsair-vengeance-rgb-ddr5-32gb-6400-cl32-cmh32gx5m2b6400c32`, `kingston-fury-beast-ddr5-16gb-5600-cl40-kf556c40bbk2-16`, `kingston-fury-renegade-ddr5-32gb-6400-cl32-kf564c32rsk2-32`, `teamgroup-t-force-delta-rgb-ddr5-32gb-5600-cl36-ff3d532g5600hc36bdc01`, `teamgroup-t-force-delta-rgb-ddr5-64gb-6000-cl30-ff3d564g6000hc30cdc01`, `teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01`, `teamgroup-t-force-delta-rgb-ddr5-96gb-6400-cl32-ff3d596g6400hc32adc01`, `kingston-fury-beast-ddr4-32gb-3600-cl18-kf436c18bbk2-32`, `teamgroup-t-force-delta-rgb-ddr4-32gb-3600-cl18-tf3d432g3600hc18jdc01`
+     - gpu (3): `xfx-swift-radeon-rx-9060-xt-oc-gaming-edition-8gb`, `intel-arc-b580-limited-edition`, `sparkle-intel-arc-b580-titan-oc`
+     - storage (6): `kingston-fury-renegade-g5-2tb`, `kingston-nv2-1tb`, `sandisk-wd-blue-sn5000-1tb`, `corsair-mp700-elite-2tb`, `sandisk-wd-blue-sa510-1tb`, `sk-hynix-platinum-p41-2tb`
+     - psu (4): `asus-rog-loki-sfx-l-850w-platinum`, `seasonic-focus-sgx-750-2021`, `seasonic-vertex-gx-1200-atx-3-1`, `nzxt-c750-bronze-atx-3-1`
+     - case (5): `lian-li-q58`, `jonsbo-d31-mesh`, `asus-prime-ap201`, `fractal-design-define-7-xl`, `nzxt-h7`
+     - fan (5): `arctic-p12-pwm-pst`, `arctic-p14-pwm-pst`, `lian-li-uni-fan-tl-120-3-pack`, `thermalright-tl-c12c`, `phanteks-t30-120`
+   - Flagged discontinued / marketplace-only, hidden on purpose; only re-price if a store sells them new again (43):
+     - cpu (1): `intel-core-ultra-7-265k`
+     - cooler (7): `deepcool-ak400`, `deepcool-ak620`, `arctic-liquid-freezer-iii-240`, `deepcool-lt520`, `deepcool-ls720-se`, `lian-li-galahad-ii-trinity-360`, `nzxt-kraken-elite-360-rgb-2024`
+     - motherboard (6): `asus-tuf-gaming-x870-plus-wifi`, `msi-mag-b850-tomahawk-max-wifi`, `asrock-b850m-pro-rs-wifi`, `asus-rog-strix-b650e-f-gaming-wifi`, `msi-b550-a-pro`, `gigabyte-x570s-aorus-elite-ax`
+     - ram (5): `kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32`, `kingston-fury-beast-ddr5-64gb-6000-cl30-kf560c30bbek2-64`, `kingston-fury-beast-ddr4-32gb-3200-cl16-kf432c16bbk2-32`, `kingston-fury-renegade-ddr4-32gb-3600-cl16-kf436c16rb12k2-32`, `kingston-fury-beast-rgb-ddr4-32gb-3600-cl18-kf436c18bb2ak2-32`
+     - gpu (3): `sapphire-pure-radeon-rx-9070-16gb`, `powercolor-hellhound-radeon-rx-9070-16gb`, `asrock-intel-arc-b580-steel-legend-12gb-oc`
+     - storage (4): `samsung-970-evo-plus-1tb`, `corsair-mp700-pro-2tb`, `kingston-kc3000-2tb`, `teamgroup-mp44-2tb`
+     - psu (8): `corsair-cx650`, `be-quiet-system-power-11-450w`, `msi-mpg-a1000g-pcie5`, `asus-tuf-gaming-1000w-gold`, `asus-tuf-gaming-750w-gold`, `lian-li-sp850`, `lian-li-sp750`, `seasonic-vertex-gx-1000-atx-3-1`
+     - case (7): `hyte-revolt-3`, `corsair-2500x`, `lian-li-o11-dynamic-evo`, `fractal-design-meshify-3`, `hyte-y60`, `montech-xr`, `montech-hs02-pro`
+     - fan (2): `corsair-icue-link-rx120`, `corsair-af120-elite`
+
+## Dependencies (npm audit, 2026-12-18)
+
+`npm audit`: 7 (5 moderate, 2 critical), **all in dev tools; nothing ships to users** (`npm audit --omit=dev`: 0;
+the only runtime dependency is three.js). Not fixed: every fix npm offers is a breaking change.
+- **tinypool ≤ 2.1.1 (critical ×2, prototype pollution → RCE)** and **@vitest/mocker (moderate ×2)**, via vitest
+  3.2.7 (already the newest 3.x). Fix = vitest 5 (major upgrade; also vite-node 6). Exposure: only while running
+  unit tests locally/CI with untrusted input, which we don't.
+- **glob ≤ 14.0.5, minimatch 7–11.0.7 (moderate)** via `@gltf-transform/cli` 4.5.1 → `@donmccurdy/caporal`; npm's
+  "fix" is a *downgrade* to cli 3.5.1. Used only by `scripts/optimize-models.mjs` on our own model files.
+- Worth doing later as its own change: vitest 5 + vite-node 6 upgrade, with the full suite.
+
 ## eBay prices (2026-12-18)
 
-**Status: code deployed; production is still on the mock answer because the Pages function doesn't see the two
-secrets** (BLOCKED.md 4 has the check-list). Locally, with the same keys, everything works: production Browse access
-with the "HoloRig" keyset is fine (token + search OK; no licence error). `/api/prices` (Cloudflare Pages Function) looks parts up server-side; the builder's part card and every
+**Status: live in production** since deployment `ecdd3523` (Joani added the two Production secrets on Cloudflare
+Pages). Checked on the live site the same night:
+- `/api/prices`: `"source":"ebay-browse"`, real listings; asking again for the same parts returns `calls: 0,
+  cached: 2` with the same "as of" time (the 6-hour cache works).
+- Part pages (CPU 7800X3D $305.99, RAM Vengeance 32GB CL38 $595.49, SSD NV3 1TB $150, PSU RM750e $137.67) and the
+  builder part card (RM750e, 1440p starter build) show "eBay: $X · as of HH:MM" in its own box, linking a plain
+  `https://www.ebay.com/itm/<id>`. No box where there's no confident match: Arc B570 (only listing from a seller
+  with too little feedback), RTX 5070 / 5090 Founders Edition (scalped at 2–3.7× retail, outside the price band).
+  Build total unchanged ($2,261.93), no console errors. `/api/prices` (Cloudflare Pages Function) looks parts up server-side; the builder's part card and every
 part page show "eBay: $X · as of HH:MM" in a separate "Marketplace listing" box under our dated retailer price, linking
 the plain eBay item page. Totals and builds use retailer prices only. No affiliate links (Partner Network declined).
 
@@ -276,7 +339,7 @@ critique are in DEVLOG.
    no analytics at all.
 3. Optional: a public (not personal) e-mail for "Report wrong spec". It uses GitHub issues until then.
 4. eBay developer keys + eBay Partner Network + W-8BEN, for real live prices.
-5. Amazon Associates. Then link `/affiliate/` from the footer and Privacy page.
+5. Affiliate links: on hold (eBay Partner Network declined; `/affiliate/` retired, DECISIONS 68).
 
 ## Decisions for Joani to confirm (all in DECISIONS.md)
 
