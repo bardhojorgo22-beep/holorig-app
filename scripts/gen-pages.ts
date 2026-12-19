@@ -103,7 +103,7 @@ function priceBlock(p: Part): string {
   const url = listingUrl(p);
   const src = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
   const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
-  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}"></div>${EBAY_SCRIPT}`;
+  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>${EBAY_SCRIPT}`;
 }
 /** Fills the eBay box after the page has painted (src/logic/ebay.ts, inlined: part pages load no bundle). */
 const EBAY_SCRIPT = `<script>(${hydrateEbay.toString()})(document)</script>`;
@@ -162,7 +162,7 @@ function partPage(p: Part): string {
   const dimRows = Object.entries(dims).filter(([, v]) => v != null).map(([k, v]) => `<tr><th>${esc(k.replace(/_mm$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</th><td>${v} mm</td></tr>`).join("");
   const unvSpecs = p.unverified.filter((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
   const unv = unvSpecs.length
-    ? `<p class="note warn"><span class="badge-unconf">Unconfirmed</span> The maker's page didn't confirm ${unvSpecs.length === 1 ? "one value" : `${unvSpecs.length} values`} (marked below). Check them before you buy.</p>` : "";
+    ? `<p class="note warn"><span class="badge-unconf" title="The maker&#39;s own page didn&#39;t confirm some specs our compatibility check uses. Double-check those before you buy.">Some specs unverified</span> The maker's page didn't confirm ${unvSpecs.length === 1 ? "one value" : `${unvSpecs.length} values`} (marked below). Check them before you buy.</p>` : "";
   const sources = [p.source_url, ...p.extra_sources].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
   const report = reportSpecUrl(p);
   const desc = `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
@@ -174,7 +174,7 @@ function partPage(p: Part): string {
     <p><a class="btn primary" href="/builder/#add=${p.id}">Add to my build</a> <a class="btn" href="/builder/#add=${p.id}">See it in 3D</a></p>
     ${unv}
     <h2>Specs</h2>
-    <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}${l.unverified ? ' <span class="badge-unconf">unconfirmed</span>' : ""}</td></tr>`).join("")}${dimRows}</tbody></table>
+    <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}${l.unverified ? ' <span class="badge-unconf" title="Not confirmed on the maker&#39;s own page">unverified</span>' : ""}</td></tr>`).join("")}${dimRows}</tbody></table>
     ${worksWith(p)}
     <h2>Sources</h2>
     <p>Specs come from the maker's own pages only:</p>
@@ -182,7 +182,7 @@ function partPage(p: Part): string {
     <p>Spotted a wrong value? <a href="${esc(report)}" rel="noopener">Report wrong spec</a>.</p>
     <h2>Check current prices</h2>
     ${listingUrl(p) ? `<p><a class="btn" href="${esc(listingUrl(p)!)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}
-    <p>${listingUrl(p) ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener">${esc(l.store)}</a>`).join(" · ")}</p>`;
+    <p>${listingUrl(p) ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener"${l.store === "eBay" ? ` data-ebay-dup="${esc(p.id)}"` : ""}>${esc(l.store)}</a>`).join(" · ")}</p>`;
   return page({
     path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
     jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],

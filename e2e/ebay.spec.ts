@@ -3,7 +3,7 @@ import { test, expect, openBuilder } from "./fixtures";
 
 /** The part card opens from a 3D label (rows open the picker). */
 async function openCard(page: import("@playwright/test").Page, label: string) {
-  await page.locator("#explode").click();
+  if ((await page.locator("#explode").getAttribute("aria-pressed")) !== "true") await page.locator("#explode").click();
   await page.waitForFunction(() => (window as unknown as { holorig: { view: { settled(): boolean } } }).holorig.view.settled(), null, { timeout: 60_000 });
   await page.locator("#labels .label3d[data-shown]", { hasText: label }).first().click();
 }
@@ -20,16 +20,17 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("builder part card: retailer price first, eBay listing in its own box with time and plain link", async ({ page }) => {
+test("builder part panel: retailer price first, then one compact eBay line with time and a plain link", async ({ page }) => {
   await openBuilder(page, "#preset=1440p");
   await openCard(page, "Graphics card");
   const card = page.locator("#spec-card");
-  await expect(card.locator(".price-row .price")).toBeVisible();
-  const box = card.locator(".ebay-box");
-  await expect(box).toContainText(/eBay: \$559\.99/);
-  await expect(box).toContainText(/as of \d{1,2}:\d{2}/);
-  await expect(box).toContainText(/Marketplace listing/i);
+  await expect(card.locator(".pd-price .price")).toBeVisible();
+  const box = card.locator(".ebay-box.line");
+  await expect(box).toContainText(/Also on eBay: \$559\.99 \(new, incl\. shipping\) · as of \d{1,2}:\d{2}/);
+  await expect(box).toContainText(/Not used in the build total/i);
   await expect(box.locator("a")).toHaveAttribute("href", "https://www.ebay.com/itm/123456789012");
+  // one eBay link, not two: the eBay store search is gone once the listing shows
+  await expect(card.locator('a[href*="ebay.com"]')).toHaveCount(1);
   // the build total still uses the retailer price
   await expect(page.locator("#total-sum")).toContainText("$2,261.93");
 });
@@ -37,7 +38,7 @@ test("builder part card: retailer price first, eBay listing in its own box with 
 test("no confident match: no eBay box at all", async ({ page }) => {
   await openBuilder(page, "#preset=1440p");
   await openCard(page, "CPU");
-  await expect(page.locator("#spec-card .price-row .price")).toBeVisible();
+  await expect(page.locator("#spec-card .pd-price .price")).toBeVisible();
   await page.waitForTimeout(300);
   await expect(page.locator("#spec-card .ebay-box")).toHaveCount(0);
 });
@@ -45,5 +46,6 @@ test("no confident match: no eBay box at all", async ({ page }) => {
 test("part page: eBay box after the dated price", async ({ page }) => {
   await page.goto("/parts/nvidia-geforce-rtx-5070-founders-edition/");
   await expect(page.locator(".price-row")).toContainText(/checked on/);
-  await expect(page.locator(".ebay-box")).toContainText(/eBay: \$559\.99/);
+  await expect(page.locator(".ebay-box")).toContainText(/Also on eBay: \$559\.99/);
+  await expect(page.locator('a[href*="ebay.com"]')).toHaveCount(1);
 });

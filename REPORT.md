@@ -6,6 +6,17 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
+## UX fixes (2026-12-19)
+
+- **Small & affordable** rebuilt as a cheap compact Micro-ATX PC: **$1,067.77** (was $1,851.96 on Mini-ITX). The old
+  build was dropped; Small form factor still covers Mini-ITX (DECISIONS 69). Every preset name now matches its
+  price (tested).
+- **Part panel** redesigned as a sidebar drawer / phone bottom sheet with a clear order (header → price → one eBay
+  line → other stores → "In this build" fit bars → specs collapsed). Checked at 1920×1080, 1366×768 and Pixel 7;
+  e2e tests cover placement, structure, Esc/Back/✕, the bottom sheet and the single eBay link (DECISIONS 70).
+- Wording: "Some specs unverified" (with tooltip) instead of "Unconfirmed"; the total says "Prices from retailers,
+  checked Dec 17+. eBay shown separately."
+
 ## Next Vision pass (open data issues, 2026-12-18)
 
 Nothing here was guessed or filled in by us; each item needs a source from the maker or an allowed store.
@@ -180,7 +191,7 @@ pass check-data and writes a before/after table to DEVLOG.md.
 | 4K gaming | **$3,846.93** | Ryzen 7 9800X3D, X870, 32 GB, RTX 5090 FE, 1200 W | notes only |
 | Creator | **$3,944.67** | Ryzen 9 9950X, 360 mm AIO, 64 GB, RTX 5080 FE, 2 × 2 TB | notes only |
 | Small form factor | **$2,931.93** | Ryzen 7 9700X, NH-L9a, B850-I, 32 GB, RX 9070 XT, Ridge | notes only |
-| Small & affordable (new) | **$1,851.96** | Ryzen 5 7600X, NH-L9a, B850-I, 16 GB, RTX 5060, Ridge | notes only |
+| Small & affordable (redone 2026-12-19) | **$1,067.77** | Core Ultra 5 225F, Hyper 212, B860M, 16 GB DDR5, Arc B570, 1 TB, Q300L V3 (Micro-ATX, 34.5 L) | only the Windows TPM note |
 
 Budget is $18 over the $800 target on purpose: the $90 Ryzen 5 5500F would make it $730, but MSI's own CPU lists say
 it needs the newest *beta* BIOS on B550 boards, and the cheap boards have no Flashback (DECISIONS 60). The 1440p build

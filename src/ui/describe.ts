@@ -202,3 +202,21 @@ export function specChips(p: Part): { text: string; term?: string }[] {
     case "fan": { const s = (p as Part<"fan">).specs; return [{ text: `${s.pack_count}x ${s.size_mm} mm` }, ...(s.airflow_cfm ? [{ text: `${s.airflow_cfm} CFM`, term: "airflow" }] : []), ...(s.rgb ? [{ text: "RGB", term: "rgb" }] : [])]; }
   }
 }
+
+/** One plain-English line for the part panel header ("Small Mini-ITX case, 16 L"). */
+export function summaryLine(p: Part): string {
+  const s = p.specs as Record<string, any>;
+  const gbtxt = (n: number) => (n >= 1000 ? `${n / 1000} TB` : `${n} GB`);
+  switch (p.category) {
+    case "cpu": return `${s.cores}-core, ${s.threads}-thread ${s.socket} processor${s.cooler_included ? ", cooler in the box" : ", no cooler in the box"}${s.integrated_graphics ? ", with graphics" : ""}`;
+    case "cooler": return s.type === "aio" ? `${s.radiator_mm ?? "?"} mm liquid cooler (AIO)` : `${s.low_profile ? "Low-profile" : "Tower"} air cooler, ${s.height_mm ?? "?"} mm tall`;
+    case "motherboard": return `${s.form_factor} ${s.chipset} board for ${s.socket}, ${s.memory_type}${s.wifi ? ", Wi-Fi" : ""}`;
+    case "ram": return `${s.capacity_gb} GB ${s.type} kit (${s.sticks} × ${s.capacity_per_stick_gb} GB), ${s.speed_mts} MT/s${s.cas_latency ? ` CL${s.cas_latency}` : ""}`;
+    case "gpu": return `${s.chip} with ${s.vram_gb} GB, ${s.length_mm ? `${s.length_mm} mm long` : "length not stated"}, ${s.board_power_w} W`;
+    case "storage": return `${gbtxt(s.capacity_gb)} ${s.type === "NVMe SSD" ? `NVMe SSD${s.pcie_gen ? ` (PCIe ${s.pcie_gen}.0)` : ""}` : s.type === "HDD" ? "hard drive" : "SATA SSD"}`;
+    case "psu": return `${s.wattage_w} W ${s.form_factor} power supply${s.efficiency ? `, ${s.efficiency}` : ""}`;
+    case "case": return `${s.volume_l && s.volume_l < 25 ? "Small " : ""}${s.type} case${s.volume_l ? `, ${s.volume_l} L` : ""}`;
+    case "fan": return `${s.pack_count > 1 ? `${s.pack_count} × ` : ""}${s.size_mm} mm case fan${s.pwm ? ", PWM" : ""}`;
+  }
+  return "";
+}

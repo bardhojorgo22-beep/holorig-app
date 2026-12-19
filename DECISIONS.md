@@ -223,3 +223,21 @@ Each entry: what I decided and why. Change any of these freely.
     "Links and money" section (`public/_redirects`): HoloRig earns nothing from links, every link is plain. The privacy
     page says the same. Redirect, not a rewritten page: one honest paragraph doesn't need its own URL, and the draft
     is in git history if a program ever approves.
+69. **"Small & affordable" is now actually affordable: $1,067.77** (was $1,851.96). A 34.5-litre Micro-ATX case
+    (Cooler Master Q300L V3) instead of Mini-ITX + SFX: Core Ultra 5 225F, Hyper 212 Black, Gigabyte B860M D3HP,
+    16 GB DDR5-6000, Arc B570 10 GB, Kingston NV3 1 TB, ASRock PRO-650G. Error- and warning-free (only the Windows TPM
+    note). Why not the parts the brief suggested, with prices of 2026-12-18: the same build with an Arc B580 is
+    $1,197.77 (over the $1,150 cap); 32 GB of DDR5 costs $490; the Lian Li A3-mATX and Montech Air 100 are out of
+    stock and the Jonsbo D31 is discontinued; an i5-14400F + 32 GB DDR4 + B580 build fits ($1,127.77) but opens with
+    two LGA1700 BIOS warnings (the 0x12B stability microcode). **The old $1,852 Mini-ITX build is dropped**: the
+    "Small form factor" preset already covers Mini-ITX (Ridge, SFX), and a second ITX build under a cheap-sounding
+    name was the problem. The id stays `sff-value` so old share links open the new build. A test now checks that any
+    preset whose name or blurb says budget / affordable / cheap / value is under $1,150 and among the 3 cheapest.
+70. **Part panel: a drawer over the right sidebar, a bottom sheet on phones** (Joani, 2026-12-18). It no longer floats
+    over the 3D view. Order: header (category, name, one-line summary), price block (big price, "Checked … at Store",
+    one "View at Store" button, then one eBay line "Also on eBay: $X (new, incl. shipping) · as of HH:MM →"), other
+    stores, "In this build" (this part's issues and fit bars, the PSU's load bar), then "Show all specs" collapsed.
+    One eBay link only: the plain eBay store search disappears once a listing shows (also on part pages). Back, ✕ and
+    Esc close it; on phones opening it no longer scrolls the page, so the 3D view stays above the sheet (≤ 48 % of
+    the screen). "Unconfirmed" is now "Some specs unverified" with a tooltip; the total says "Prices from
+    retailers, checked Dec 17+. eBay shown separately." instead of "Not live prices".

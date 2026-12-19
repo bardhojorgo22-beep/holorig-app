@@ -19,8 +19,9 @@ test("build a PC from scratch through the pickers", async ({ page }) => {
   }
   await expect(page.locator("#issues .issue.error")).toHaveCount(0);
   await expect(statusPill(page)).toContainText(/Compatible|heads-up/i);
-  // the total never presents a price as live
-  await expect(page.locator("#total-sub")).toContainText(/Not live prices/i);
+  // the total says where its prices come from (retailers, with a date); eBay is separate
+  await expect(page.locator("#total-sub")).toContainText(/Prices from retailers, checked \w{3} \d{1,2}\+/);
+  await expect(page.locator("#total-sub")).toContainText(/eBay shown separately/);
 });
 
 test("remove and re-add a part; quantity buttons", async ({ page }) => {

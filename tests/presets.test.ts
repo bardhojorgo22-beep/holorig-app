@@ -45,7 +45,7 @@ describe("presets today", () => {
     expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"]);
   });
   it("Small form factor is really small: Mini-ITX, SFX, a low-profile cooler and a case under 20 litres", () => {
-    for (const id of ["sff", "sff-value"]) {
+    for (const id of ["sff"]) {
       const rb = resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat);
       expect(rb.motherboard!.specs.form_factor, id).toBe("Mini-ITX");
       expect(rb.psu!.specs.form_factor, id).toBe("SFX");
@@ -53,9 +53,24 @@ describe("presets today", () => {
       expect(rb.case!.specs.volume_l, id).toBeLessThan(20);
     }
   });
-  it("Small & affordable costs well under the Small form factor build", () => {
-    const t = (id: string) => priceBuild(resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat), defaultPriceProvider).total;
-    expect(t("sff-value")).toBeLessThan(t("sff") * 0.75);
+  it("Small & affordable (Joani, 2026-12-18): a compact Micro-ATX build of about $900-1,100, never over $1,150", () => {
+    const rb = resolve(presetBuild(PRESETS.find((p) => p.id === "sff-value")!, cat, TODAY)!, cat);
+    const total = priceBuild(rb, defaultPriceProvider).total;
+    expect(total).toBeGreaterThanOrEqual(900);
+    expect(total).toBeLessThanOrEqual(1150);
+    expect(rb.motherboard!.specs.form_factor).toBe("Micro-ATX");
+    expect(rb.case!.specs.motherboard_support).not.toContain("ATX"); // a Micro-ATX case, not a mid-tower
+    expect(rb.case!.specs.volume_l).toBeLessThan(40);
+    expect(rb.psu!.specs.form_factor).toBe("ATX"); // a standard PSU: no SFX premium
+    expect(rb.storage[0].specs.capacity_gb).toBeGreaterThanOrEqual(1000);
+  });
+  it("names keep their promise: a preset called budget / affordable / cheap / value is one of the cheapest and under $1,150", () => {
+    const totals = PRESETS.map((p) => ({ p, t: priceBuild(resolve(presetBuild(p, cat, TODAY)!, cat), defaultPriceProvider).total }));
+    const cheapest3 = [...totals].sort((a, b) => a.t - b.t).slice(0, 3).map((x) => x.p.id);
+    for (const { p, t } of totals.filter((x) => /budget|afford|cheap|value|entry/i.test(x.p.label + " " + x.p.blurb))) {
+      expect(t, `${p.label}: $${t}`).toBeLessThanOrEqual(1150);
+      expect(cheapest3, p.label).toContain(p.id);
+    }
   });
   it("price targets (Joani, 2026-12-18): Budget about $700-800, 1080p $1,000-1,200", () => {
     const t = (id: string) => priceBuild(resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat), defaultPriceProvider).total;

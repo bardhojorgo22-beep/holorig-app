@@ -36,6 +36,15 @@ export function hydrateEbay(root: ParentNode = document): void {
       if (!/^https:\/\/www\.ebay\.com\/itm\/\d+$/.test(q.url) || !(q.amount > 0) || isNaN(at.getTime()) || Date.now() - at.getTime() > 6 * 36e5) return;
       const time = at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       el.dataset.ebayShown = q.at;
+      // one eBay link, not two: the plain "eBay" store-search link goes once a listing shows
+      document.querySelectorAll(`[data-ebay-dup="${el.dataset.ebay}"]`).forEach((d) => d.remove());
+      if (el.dataset.ebayStyle === "line") {
+        el.className = "ebay-box line";
+        el.innerHTML =
+          `<a class="ebay-p" href="${esc(q.url)}" target="_blank" rel="noopener nofollow"${q.title ? ` title="${esc(q.title)}"` : ""}>Also on eBay: <b>${money(q.amount)}</b> <span class="ebay-at">(new, incl. shipping) · as of ${esc(time)}</span> →</a>` +
+          `<span class="ebay-fine">Marketplace listing, data from eBay. Not used in the build total.</span>`;
+        return;
+      }
       el.className = "ebay-box";
       el.innerHTML =
         `<span class="ebay-k">Marketplace listing</span>` +

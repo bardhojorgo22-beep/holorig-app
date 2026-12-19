@@ -14,7 +14,7 @@ import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPri
 import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
-import { CATEGORY_INFO, specChips, specLines } from "../ui/describe";
+import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
@@ -131,10 +131,12 @@ function priceHtml(p: Part, qty = 1): string {
   return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
 }
 
+const UNVERIFIED_TIP = "The maker's own page didn't confirm some of the specs our compatibility check uses (for example a size or a power figure). The check uses the best value we found; double-check those before you buy.";
+
 /** Small "unconfirmed" badge for parts with specs the maker's page didn't confirm. */
 function unconfirmedBadge(p: Part): string {
   const n = unconfirmedCompatFields(p).length;
-  return n ? `<span class="chip unconf">${term("Unconfirmed", "unconfirmed")}</span>` : "";
+  return n ? `<span class="chip unconf" title="${esc(UNVERIFIED_TIP)}" tabindex="0">Some specs unverified</span>` : "";
 }
 
 function chipsHtml(p: Part): string {
@@ -337,9 +339,8 @@ function renderTotal(): void {
     setTimeout(() => sumEl.classList.remove("bump"), 220);
   }
   lastTotal = sum.total;
-  const parts: string[] = [];
-  if (sum.oldestChecked) parts.push(`prices checked ${formatDate(sum.oldestChecked)} or later`);
-  $("#total-sub").innerHTML = `${parts.length ? `${esc(parts.join(" · "))}. ` : ""}<a href="/about/#prices">Not live prices</a>.`;
+  const since = sum.oldestChecked ? `, checked ${formatDate(sum.oldestChecked).replace(/, \d{4}$/, "")}+` : "";
+  $("#total-sub").innerHTML = `<a href="/about/#prices">Prices from retailers</a>${esc(since)}. <a href="/about/#ebay">eBay shown separately</a>.`;
   const psuW = rb.psu?.specs.wattage_w ?? 0;
   const draw = ev.power.loadW;
   const bar = $("#power-bar");
@@ -363,12 +364,22 @@ function renderClearances(): void {
   const box = $("#clearances");
   if (!ev.clearances.length) { box.innerHTML = ""; box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = `<h3>${term("Fit", "clearance")} <small>(mm)</small></h3><ul>${ev.clearances.map((c) => {
-    const cls = c.spare < 0 ? "bad" : (c.unit === "mm" && c.spare < 10) ? "tight" : "ok";
-    const txt = c.spare < 0 ? `too big by ${Math.round(-c.spare * 10) / 10} ${c.unit}` : `${Math.round(c.spare * 10) / 10} ${c.unit} spare`;
-    const pct = Math.max(4, Math.min(100, (c.value / c.limit) * 100));
-    return `<li class="${cls}"><div class="l"><span>${esc(c.label)}</span><b>${txt}</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="d">${c.value} / ${c.limit} ${c.unit} max${c.note ? ` · ${esc(c.note)}` : ""}</div></li>`;
-  }).join("")}</ul>`;
+  box.innerHTML = `<h3>${term("Fit", "clearance")} <small>(mm)</small></h3><ul>${ev.clearances.map(clearanceLi).join("")}</ul>`;
+}
+
+/** One fit bar ("Graphics card length · 135 mm spare", 199 / 335 mm): the sidebar and the part panel share it. */
+function clearanceLi(c: Evaluation["clearances"][number]): string {
+  const cls = c.spare < 0 ? "bad" : (c.unit === "mm" && c.spare < 10) ? "tight" : "ok";
+  const txt = c.spare < 0 ? `too big by ${Math.round(-c.spare * 10) / 10} ${c.unit}` : `${Math.round(c.spare * 10) / 10} ${c.unit} spare`;
+  const pct = Math.max(4, Math.min(100, (c.value / c.limit) * 100));
+  return `<li class="${cls}"><div class="l"><span>${esc(c.label)}</span><b>${txt}</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="d">${c.value} / ${c.limit} ${c.unit} max${c.note ? ` · ${esc(c.note)}` : ""}</div></li>`;
+}
+
+/** The power supply's load bar in the part panel. */
+function powerLi(psuW: number): string {
+  const draw = ev.power.loadW;
+  const cls = draw > psuW ? "bad" : ev.power.recommendedW > psuW ? "tight" : "ok";
+  return `<ul class="fit-list"><li class="${cls}"><div class="l"><span>${term("Estimated load", "draw")}</span><b>${psuW - draw >= 0 ? `${psuW - draw} W spare` : `over by ${draw - psuW} W`}</b></div><div class="bar"><i style="width:${Math.max(4, Math.min(100, (draw / psuW) * 100))}%"></i></div><div class="d">~${draw} / ${psuW} W · recommended ${ev.power.recommendedW} W+</div></li></ul>`;
 }
 
 function renderPresets(): void {
@@ -408,11 +419,22 @@ function closeCard(): void {
   const had = selected !== null;
   selected = null;
   $("#spec-card").classList.add("hidden");
+  $("#spec-card").setAttribute("aria-hidden", "true");
   view?.select(null);
   if (had) view?.focus(null);
   document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
 }
 
+/** Which fit bars belong to which part ("In this build" in the part panel). */
+const FIT_FOR: Partial<Record<Category, string[]>> = {
+  gpu: ["gpu-length", "gpu-slots", "gpu-thickness", "gpu-width"],
+  cooler: ["cooler-height", "ram-cooler"],
+  ram: ["ram-cooler"],
+  psu: ["psu-length"],
+  case: ["gpu-length", "cooler-height", "psu-length", "gpu-slots", "gpu-thickness", "gpu-width"],
+};
+
+/** The part panel: a drawer over the right sidebar (a bottom sheet on phones), never over the 3D view. */
 function renderCard(c: Category): void {
   const card = $("#spec-card");
   const items = partsIn(c);
@@ -426,31 +448,61 @@ function renderCard(c: Category): void {
   const issues = ev.issues.filter((i) => i.parts.includes(c) && i.code !== "MISSING" && i.code !== "OS-TPM");
   const sources = [p.source_url, ...p.extra_sources].filter((u, k, a) => u && a.indexOf(u) === k);
   const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const links = prices.links(p);
+  const exact = links.find((l) => l.exact);
+  const others = links.filter((l) => !l.exact);
+  const fits = ev.clearances.filter((x) => (FIT_FOR[c] ?? []).includes(x.id));
+  const psuW = c === "psu" ? (p as Part<"psu">).specs.wattage_w : 0;
+  const unv = p.unverified.some((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
+  const priceBlock = q
+    ? `<div class="pd-amount"><span class="price">${formatMoney(q.amount * qty)}</span>${qty > 1 ? `<span class="qty">${qty} × ${formatMoney(q.amount)}</span>` : ""}${inStock(p) ? "" : OOS}</div>
+       <div class="checked">Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}</div>
+       ${exact ? `<a class="btn primary pd-buy" href="${esc(exact.url)}" target="_blank" rel="noopener nofollow">View at ${esc(exact.store)} ${icon("external")}</a>` : ""}
+       <div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`
+    : p.discontinued
+      ? `<div class="pd-amount">${soonOrGone(p)}</div><div class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</div>`
+      : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>`;
   card.innerHTML = `
-    <button class="btn small ghost close" aria-label="Close">${icon("close")}</button>
-    <span class="kicker">${icon(c)}${esc(info.title)}</span>
-    <h3>${esc(partName(p))}</h3>
-    ${p.unverified.some((x) => x.startsWith("specs.") || x.startsWith("dimensions.")) ? `<div class="note">${icon("info")} Values marked “unconfirmed” weren't confirmed on the maker's page${unconfirmedCompatFields(p).length ? ", including some the compatibility check uses" : ""}. Double-check them before buying.</div>` : ""}
-    <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
-    <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf">unconfirmed</span>` : ""}</td></tr>`).join("")}</tbody></table>
-    ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-    <div class="price-row">${q ? `<span class="price">${formatMoney(q.amount * qty)}</span>${inStock(p) ? "" : OOS}
-      <span class="checked">Checked on ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}. Not a live price.</span>`
-      : p.discontinued
-        ? `${soonOrGone(p)}<span class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</span>`
-        : `${SOON}<span class="checked">We're checking current prices for this part.</span>`}</div>
-    ${q ? `<div data-ebay="${esc(p.id)}"></div>` : ""}
-    <div class="stores">${prices.links(p).map((l) => `<a class="btn small${l.exact ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${l.exact ? `View at ${esc(l.store)}` : esc(l.store)} ${icon("external")}</a>`).join("")}</div>
-    <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
-    <div class="issues-in-card"></div>
-    <div class="actions"><button class="btn primary change">${icon("swap")} Change</button><button class="btn danger remove">Remove</button></div>`;
+    <div class="pd-head">
+      <button class="btn small ghost back" type="button">${icon("back")} Back to build</button>
+      <button class="btn small ghost close" type="button" aria-label="Close">${icon("close")}</button>
+    </div>
+    <div class="pd-body">
+      <span class="kicker">${icon(c)}${esc(info.title)}</span>
+      <h3>${esc(partName(p))}</h3>
+      <p class="pd-sum">${esc(summaryLine(p))}${unconfirmedBadge(p)}</p>
+      <section class="pd-price" aria-label="Price">
+        ${priceBlock}
+        ${others.length ? `<div class="pd-other"><span>Other stores:</span> <span class="pd-links">${others.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow"${l.store === "eBay" ? ` data-ebay-dup="${esc(p.id)}"` : ""}>${esc(l.store)}</a>`).join("")}</span></div>` : ""}
+      </section>
+      <section class="pd-fit" aria-label="In this build">
+        <h4>In this build</h4>
+        <div class="issues-in-card"></div>
+        ${fits.length ? `<ul class="fit-list">${fits.map(clearanceLi).join("")}</ul>` : ""}
+        ${psuW ? powerLi(psuW) : ""}
+        ${!issues.some((i) => i.severity !== "info") && !fits.length && !psuW ? `<p class="pd-ok">${icon("check")}Fits the rest of this build: no problems found.</p>` : ""}
+      </section>
+      <details class="pd-specs">
+        <summary>Show all specs</summary>
+        ${unv ? `<div class="note">${icon("info")} Values marked “unverified” weren't confirmed on the maker's page${unconfirmedCompatFields(p).length ? ", including some the compatibility check uses" : ""}. Double-check them before buying.</div>` : ""}
+        <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
+        <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf" title="${esc(UNVERIFIED_TIP)}">unverified</span>` : ""}</td></tr>`).join("")}</tbody></table>
+        ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
+        <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
+      </details>
+    </div>
+    <div class="pd-foot actions"><button class="btn primary change" type="button">${icon("swap")} Change</button><button class="btn danger remove" type="button">Remove</button></div>`;
   hydrateEbay(card);
   const box = card.querySelector(".issues-in-card")!;
   for (const i of issues) box.appendChild(issueEl(i, false)).classList.add("issue");
   card.querySelector(".close")!.addEventListener("click", closeCard);
+  card.querySelector(".back")!.addEventListener("click", closeCard);
   card.querySelector(".change")!.addEventListener("click", () => openPicker(c, items[0].slot));
   card.querySelector(".remove")!.addEventListener("click", () => removePart(c, items[0].slot));
+  const wasHidden = card.classList.contains("hidden");
   card.classList.remove("hidden");
+  card.setAttribute("aria-hidden", "false");
+  if (wasHidden) (card.querySelector(".pd-body") as HTMLElement).scrollTop = 0;
 }
 
 function showCard(c: Category | null): void {
@@ -464,7 +516,8 @@ function showCard(c: Category | null): void {
   view?.focus(c);
   renderCard(c);
   document.querySelectorAll<HTMLElement>(".row").forEach((r) => r.classList.toggle("sel", r.dataset.cat === c));
-  document.querySelector<HTMLElement>(`.row[data-cat="${c}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  // on phones the panel is a bottom sheet: scrolling the list would push the 3D view out of sight
+  if (!matchMedia("(max-width: 860px)").matches) document.querySelector<HTMLElement>(`.row[data-cat="${c}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   sfx("UITap");
 }
 
