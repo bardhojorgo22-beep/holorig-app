@@ -13,6 +13,7 @@ import { slowNet, wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 import { FLOOR_Y } from "./stage";
 import type { Photo, PhotoStage } from "./photo";
+import { moodOf, type MoodId } from "./moods";
 
 export interface View3DOptions {
   host: HTMLElement;
@@ -90,6 +91,10 @@ export class View3D {
     // the home page fades in over a still picture of the same PC (home.ts), so there it has to start out whole
     const whole = this.reducedMotion || !!this.opts.hero;
     this.introT = whole ? -1 : 0;
+    if (!whole) {
+      const c = this.stage.controls, off = this.stage.camera.position.clone().sub(c.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP, 0.55);
+      this.stage.camera.position.copy(c.target).add(off);
+    }
     if (whole) globalUniforms.uClipY.value = 1e4;
     this.stage.setBaseLevel(whole ? 1 : 0);
     if (this.opts.hero && !this.reducedMotion) this.act = 1.2;
@@ -120,6 +125,17 @@ export class View3D {
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+
+  /** Intro: the camera swings in from the front while the PC appears. Stops as soon as someone takes hold of it. */
+  private glided = 0;
+  private glide(e: number): void {
+    if (this.down) this.glided = 1;
+    const step = (e - this.glided) * -0.55;
+    if (step >= 0) return;
+    this.glided = e;
+    const c = this.stage.controls, off = this.stage.camera.position.clone().sub(c.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP, step);
+    this.stage.camera.position.copy(c.target).add(off);
   }
 
   private drawn = 0;
@@ -157,6 +173,7 @@ export class View3D {
       const s = Math.max(0, (this.introT - 0.3) / 1.3);
       const e = s >= 1 ? 1 : 1 - Math.pow(1 - s, 3);
       globalUniforms.uClipY.value = -11 + e * 26;
+      this.glide(1 - Math.pow(1 - Math.min(1, this.introT / 1.6), 3));
       if (s >= 1) {
         globalUniforms.uClipY.value = 1e4;
         this.introT = -1;
@@ -353,9 +370,16 @@ export class View3D {
     this.closePhoto();
     this.rgb = mode;
     setRgbMode(mode);
+    this.stage.setLampMode(mode);
     this.stage.setRgbFull(mode === "full");
   }
   rgb: RgbMode = "subtle";
+
+  /** The light the PC is shown in (moods.ts). */
+  setMood(id: MoodId, instant = false): void {
+    this.closePhoto();
+    this.stage.setMood(moodOf(id), instant || this.reducedMotion);
+  }
 
   /** Step-by-step build: which categories are in the PC so far (null = all of them). */
   setStaged(cats: Category[] | null, animate = true): void {
@@ -420,7 +444,7 @@ export class View3D {
       const ratio = Math.min(1440 / Math.min(w, ht), Math.sqrt(3.2e6 / (w * ht)));
       const photo = new Photo({
         root: this.stage.pcRoot, camera: this.stage.camera, floorY: FLOOR_Y, width: w, height: ht, pixelRatio: ratio,
-        hdrUrl: this.stage.hdrUrl!, focus: this.stage.controls.target.clone(), samples: o.samples, clean: o.clean,
+        hdrUrl: this.stage.hdrUrl!, focus: this.stage.controls.target.clone(), samples: o.samples, clean: o.clean, light: this.stage.lightNow(),
         onProgress: o.onProgress, onError: fail,
       });
       this.photo = photo;

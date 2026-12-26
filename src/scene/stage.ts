@@ -23,7 +23,8 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
 import { SilhouetteOutlinePass } from "./outline";
-import { globalUniforms } from "./materials";
+import { globalUniforms, type RgbMode } from "./materials";
+import { moodOf, type Mood } from "./moods";
 
 export const PC_HALF_HEIGHT_CM = 10;
 /** Default view: mostly from the glass side, so you look into the PC rather than at its front panel. */
@@ -65,6 +66,9 @@ export class Stage {
   private floorMat!: THREE.ShaderMaterial;
   private contact!: THREE.Mesh;
   private floorShadow!: THREE.Mesh;
+  private ring!: THREE.Mesh;
+  private lamps!: Lamps;
+  private wall = wallTexture();
   private mirror: THREE.WebGLRenderTarget | null = null;
   private mirrorCam = new THREE.PerspectiveCamera();
   /** The floor and what lies on it: never in its own reflection. */
@@ -97,14 +101,13 @@ export class Stage {
     host.appendChild(r.domElement);
     this.renderer = r;
 
-    this.scene.background = backdrop();
+    this.scene.background = this.wall.tex;
     // Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit),
     // so there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
     this.envReady = new Promise<void>((done) => {
       const fallback = () => {
         const pmrem = new THREE.PMREMGenerator(r);
         this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        this.scene.environmentIntensity = 0.8;
         pmrem.dispose();
         done();
       };
@@ -118,7 +121,6 @@ export class Stage {
           pmrem.dispose();
           tex.dispose();
           // reflections and soft ambient only; the studio lights below do the shaping
-          this.scene.environmentIntensity = 0.26;
           this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
           done();
         },
@@ -150,8 +152,14 @@ export class Stage {
     // product-shot studio lighting: a warm-white key from high front-left (the only shadow caster, soft; the shadow
     // falls to the right on the floor), a weak cool fill from the right so that side falls off and shows the form,
     // and two rim lights from behind that draw the edges against the dark backdrop
-    const key = new THREE.DirectionalLight(0xfff3e6, 2.7);
-    key.position.set(-30, 44, 30);
+    // (colours and strengths come from the mood, moods.ts)
+    const sun = (x: number, y: number, z: number) => {
+      const l = new THREE.DirectionalLight();
+      l.position.set(x, y, z);
+      this.scene.add(l);
+      return l;
+    };
+    const key = sun(-30, 44, 30);
     key.castShadow = !opts.low;
     key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera;
@@ -159,26 +167,22 @@ export class Stage {
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.04;
     this.key = key;
-    this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdbe6ff, 0.55);
-    fill.position.set(40, 8, 22);
-    this.scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xe4eeff, 1.3);
-    rim.position.set(-14, 28, -44);
-    this.scene.add(rim);
-    const rim2 = new THREE.DirectionalLight(0xffffff, 1.0);
-    rim2.position.set(40, 22, -26);
-    this.scene.add(rim2);
-    // a soft light inside the case, up by the front corner: the dark parts read against the board (no shadow: tried, barely visible, 4 fps)
-    const inside = new THREE.PointLight(0xfff1e0, 85, 34, 1.5);
-    inside.position.set(6.5, 6, 6);
-    this.pcRoot.add(inside);
+    // two lamps inside the case, up by the front and low at the back: the PC glows from within (no shadows: tried,
+    // barely visible, 4 fps)
+    const bulb = (x: number, y: number, z: number) => {
+      const l = new THREE.PointLight(0xffffff, 0, 34, 1.5);
+      l.position.set(x, y, z);
+      this.pcRoot.add(l);
+      return l;
+    };
+    this.lamps = { key, fill: sun(40, 8, 22), rim: sun(-14, 28, -44), rim2: sun(40, 22, -26), lamp: bulb(5, 6.5, 3.5), glow: bulb(-5.5, -3, 3.2) };
 
     this.makeFloor();
     this.scene.add(this.pcRoot);
     this.base.position.y = FLOOR_Y + 0.06;
     this.scene.add(this.base);
     this.makeBase();
+    this.setMood(moodOf(null), true);
 
     if (!opts.low) {
       // emitted light only, half resolution: the bloom source
@@ -194,6 +198,7 @@ export class Stage {
       this.mirror = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
       this.floorMat.uniforms.uMirror.value = this.mirror.texture;
       this.floorMat.uniforms.uMirrorOn.value = 1;
+      this.ring.visible = false;
       this.floorShadow.visible = false; // a polished floor shows the reflection, not a hard-edged shadow
       this.composer.addPass(new RenderPass(this.scene, this.camera));
       if (!opts.hero) {
@@ -215,7 +220,11 @@ export class Stage {
           bloomTexture: { value: this.bloom.renderTargetsHorizontal[0].texture } },
           vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
           fragmentShader: `uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv;
-            void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(bloomTexture, vUv).rgb, 0.0); }`,
+            void main(){
+              vec3 c = texture2D(baseTexture, vUv).rgb + texture2D(bloomTexture, vUv).rgb;
+              // tone mapping washes colour out; put some back
+              c = max(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.28), 0.0);
+              gl_FragColor = vec4(c, 1.0); }`,
         }),
         "baseTexture"
       );
@@ -235,12 +244,13 @@ export class Stage {
     const mat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { uBase: { value: new THREE.Color(0x12151b) }, uMirror: { value: null }, uMirrorM: { value: new THREE.Matrix4() }, uMirrorOn: { value: 0 }, uFoot: { value: new THREE.Vector2(11, 6) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
+      uniforms: { uBase: { value: new THREE.Color(0x12151b) }, uSheen: { value: new THREE.Color(0) }, uMirror: { value: null }, uMirrorM: { value: new THREE.Matrix4() }, uMirrorOn: { value: 0 }, uFoot: { value: new THREE.Vector2(11, 6) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
       vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform sampler2D uMirror; uniform mat4 uMirrorM; uniform float uMirrorOn; uniform vec2 uFoot; uniform float uEmissiveOnly;
+      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uSheen; uniform sampler2D uMirror; uniform mat4 uMirrorM; uniform float uMirrorOn; uniform vec2 uFoot; uniform float uEmissiveOnly;
         void main(){
           float d = length(vW.xz);
-          vec3 c = uBase;
+          // the far floor catches the light of the wall
+          vec3 c = uBase + uSheen * (1.0 - smoothstep(-90.0, 30.0, dot(vW.xz, normalize(cameraPosition.xz)))) * 0.3;
           float a = 1.0 - smoothstep(60.0, 190.0, d);
           if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, a); return; }
           if (uMirrorOn > 0.5) {
@@ -325,6 +335,7 @@ export class Stage {
     ring.userData.noPick = true;
     ring.renderOrder = 1;
     this.base.add(ring);
+    this.ring = ring;
     // Full RGB only: a soft, dim coloured pool on the floor under the PC, turning with the strips' rainbow. Faint
     // and additive, never in the bloom pass; discarded in Subtle/Off (uRgbRainbow is 1 only in Full).
     const pg = new THREE.CircleGeometry(20, 96);
@@ -372,7 +383,54 @@ export class Stage {
     this.bloom.compositeMaterial.uniforms.bloomFactors.value = full ? FULL_BLOOM.factors : [1.0, 0.8, 0.6, 0.4, 0.2];
   }
 
+  private look: Look | null = null;
+  private fade: { from: Look; to: Look; t: number } | null = null;
+  private mode: RgbMode = "subtle";
+
+  /** Change the light. Fades over unless `instant`. */
+  setMood(m: Mood, instant = false): void {
+    const to = lookOf(m);
+    if (instant || !this.look) { this.fade = null; this.look = to; this.applyLook(to); } else this.fade = { from: this.look, to, t: 0 };
+  }
+
+  /** The lamps in the case belong to the RGB lighting: plain light when it's off, the rainbow in Full. */
+  setLampMode(mode: RgbMode): void {
+    this.mode = mode;
+    if (this.look) this.applyLook(this.look);
+  }
+
+  /** What the lamps are doing right now (photo mode lights its set with it). */
+  lightNow(): { [k in keyof Lamps]: { color: THREE.Color; power: number } } & { wall: THREE.Color[]; floor: THREE.Color } {
+    const l = this.lamps, of = (x: THREE.Light) => ({ color: x.color.clone(), power: x.intensity });
+    return { key: of(l.key), fill: of(l.fill), rim: of(l.rim), rim2: of(l.rim2), lamp: of(l.lamp), glow: of(l.glow), wall: this.look!.wall.map((c) => c.clone()), floor: this.look!.floor.clone() };
+  }
+
+  private applyLook(k: Look): void {
+    for (const n of LAMP_KEYS) { this.lamps[n].color.copy(k.lamps[n].color); this.lamps[n].intensity = k.lamps[n].power; }
+    if (this.mode === "off") { this.lamps.lamp.color.set(0xfff1e0); this.lamps.lamp.intensity = 60; this.lamps.glow.intensity = 0; }
+    globalUniforms.uRgbColor.value.copy(k.leds[0]);
+    globalUniforms.uRgbColor2.value.copy(k.leds[1]);
+    this.floorMat.uniforms.uBase.value.copy(k.floor);
+    this.floorMat.uniforms.uSheen.value.copy(k.wall[1]);
+    this.scene.environmentIntensity = k.env;
+    this.wall.draw(k);
+  }
+
   update(dt: number): void {
+    const f = this.fade;
+    if (f) {
+      f.t = Math.min(1, f.t + dt / 0.7);
+      this.look = mixLook(f.from, f.to, f.t * f.t * (3 - 2 * f.t));
+      this.applyLook(this.look);
+      if (f.t >= 1) this.fade = null;
+    }
+    if (this.mode === "full") {
+      const h = globalUniforms.uTime.value * 0.05;
+      this.lamps.lamp.color.setHSL((h + 0.55) % 1, 1, 0.5);
+      this.lamps.glow.color.setHSL((h + 0.85) % 1, 1, 0.5);
+      this.lamps.lamp.intensity = 120;
+      this.lamps.glow.intensity = 100;
+    }
     this.controls.update(dt);
   }
 
@@ -648,19 +706,37 @@ export class Stage {
   }
 }
 
-/** Studio paper lit from the right, dark towards the floor: the same set photo mode uses. */
-function backdrop(): THREE.Texture {
-  const c = document.createElement("canvas");
-  c.width = 256;
-  c.height = 256;
+interface Lamps { key: THREE.DirectionalLight; fill: THREE.DirectionalLight; rim: THREE.DirectionalLight; rim2: THREE.DirectionalLight; lamp: THREE.PointLight; glow: THREE.PointLight }
+const LAMP_KEYS = ["key", "fill", "rim", "rim2", "lamp", "glow"] as const;
+
+/** A mood with its colours unpacked, so two of them can be mixed. */
+interface Look { lamps: { [k in keyof Lamps]: { color: THREE.Color; power: number } }; wall: THREE.Color[]; at: [number, number]; leds: THREE.Color[]; floor: THREE.Color; env: number }
+function lookOf(m: Mood): Look {
+  const lamps = Object.fromEntries(LAMP_KEYS.map((k) => [k, { color: new THREE.Color(m[k][0]), power: m[k][1] }])) as Look["lamps"];
+  return { lamps, wall: m.wall.map((c) => new THREE.Color(c)), at: [...m.at], leds: m.leds.map((c) => new THREE.Color(c)), floor: new THREE.Color(m.floor), env: m.env };
+}
+function mixLook(a: Look, b: Look, t: number): Look {
+  const c = (x: THREE.Color, y: THREE.Color) => x.clone().lerp(y, t), n = (x: number, y: number) => x + (y - x) * t;
+  const lamps = Object.fromEntries(LAMP_KEYS.map((k) => [k, { color: c(a.lamps[k].color, b.lamps[k].color), power: n(a.lamps[k].power, b.lamps[k].power) }])) as Look["lamps"];
+  return { lamps, wall: a.wall.map((x, i) => c(x, b.wall[i])), at: [n(a.at[0], b.at[0]), n(a.at[1], b.at[1])], leds: a.leds.map((x, i) => c(x, b.leds[i])), floor: c(a.floor, b.floor), env: n(a.env, b.env) };
+}
+
+/** The wall behind the PC: a soft pool of light that falls off to near-black corners. */
+function wallTexture(): { tex: THREE.CanvasTexture; draw: (k: Look) => void } {
+  const c = document.createElement("canvas"), S = 512;
+  c.width = c.height = S;
   const g = c.getContext("2d")!;
-  const grad = g.createRadialGradient(178, 84, 10, 150, 104, 210);
-  grad.addColorStop(0, "#3d434f");
-  grad.addColorStop(0.45, "#252932");
-  grad.addColorStop(1, "#0b0d11");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, 256, 256);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  return t;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return { tex, draw: (k) => {
+    const x = k.at[0] * S, y = k.at[1] * S, grad = g.createRadialGradient(x, y, 0, x - S * 0.06, y + S * 0.04, S * 0.82);
+    // many small steps along a smooth curve: four plain stops show as rings
+    for (let i = 0; i <= 24; i++) {
+      const f = (i / 24) * 3, a = Math.min(2, Math.floor(f)), u = f - a;
+      grad.addColorStop(i / 24, `#${k.wall[a].clone().lerp(k.wall[a + 1], u * u * (3 - 2 * u)).getHexString()}`);
+    }
+    g.fillStyle = grad;
+    g.fillRect(0, 0, S, S);
+    tex.needsUpdate = true;
+  } };
 }

@@ -302,3 +302,14 @@ Each entry: what I decided and why. Change any of these freely.
       still separately.
     - Measured on this laptop's Iris Xe, turning the PC: phone size 75-80 fps, desktop 57-62 fps (live site: 128 and 84-89).
     - Photos are at least 1440 pixels on the short side, with 48 samples instead of 64.
+77. **Moods (2026-12-26):** Joani found the studio look sharp but bland. The PC is now shown in one of four lights, picked
+    with dots in the top right corner and remembered: Dusk (default), Aurora, Ember, Studio (the neutral one).
+    - A mood is data (`src/scene/moods.ts`): backdrop, four lamps around the PC, two inside it, light-strip colours,
+      floor. The live view and photo mode use the same numbers.
+    - The two lamps inside the case do most of the work: a white case only looks good when it glows. They follow the RGB
+      switch: plain light when it's off, turning colours in Full.
+    - Saturation is raised by 28 % before tone mapping, which washes colour out.
+    - The camera swings in while the PC appears (not with reduced motion). The ring under the PC only shows in Low
+      graphics now; it cut through the reflection.
+    - Open question: in long automated runs that also took photos, 4 page loads crashed (the page itself, no error
+      message). 86 further loads in the same setup, 31 of them with a photo, had none. Cause unknown.

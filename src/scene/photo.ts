@@ -6,6 +6,7 @@
  * view stays as it is: its meshes are copied into a studio scene with plain materials, because the tracer reads
  * material values, not our shader patches (materials.ts). What those patches do is baked in here.
  */
+import type { Stage } from "./stage";
 import * as THREE from "three/webgpu";
 import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { PhysicalCamera } from "three-gpu-pathtracer";
@@ -28,6 +29,8 @@ export interface PhotoOptions {
   samples?: number;
   /** false = leave the grain in (to compare). */
   clean?: boolean;
+  /** The live view's lamps and backdrop colours. */
+  light: ReturnType<Stage["lightNow"]>;
   onProgress?: (stage: PhotoStage, f: number) => void;
   onError?: (e: unknown) => void;
 }
@@ -77,6 +80,8 @@ export function safeTangents(g: THREE.BufferGeometry): void {
   }
 }
 
+type Light = PhotoOptions["light"];
+
 class Studio {
   readonly scene = new THREE.Scene();
   private owned: { dispose(): void }[] = [];
@@ -122,9 +127,9 @@ class Studio {
     const turn = new THREE.Group();
     turn.rotation.y = Math.atan2(o.camera.position.x - o.focus.x, o.camera.position.z - o.focus.z) - HOME_TURN;
     this.scene.add(turn);
-    this.sweep(turn, o.floorY);
-    this.lights(turn);
-    this.inside(o.root);
+    this.sweep(turn, o.floorY, o.light);
+    this.lights(turn, o.light);
+    this.inside(o.root, o.light);
     this.scene.environment = env;
     this.scene.environmentIntensity = 0.4;
     this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
@@ -273,10 +278,10 @@ class Studio {
     m.emissiveMap = null;
     if (level <= 0) { m.emissive.setRGB(0, 0, 0); m.emissiveIntensity = 0; return; }
     m.emissiveIntensity = level;
-    const soft = globalUniforms.uRgbColor.value;
+    const soft = globalUniforms.uRgbColor.value, soft2 = globalUniforms.uRgbColor2.value;
     if (!src.emissiveMap) {
-      if (full) { m.emissive.setRGB(1, 1, 1); m.emissiveMap = this.rainbowBar(); }
-      else m.emissive.copy(soft);
+      m.emissive.setRGB(1, 1, 1);
+      m.emissiveMap = this.colourBar(full);
       return;
     }
     const key = `e|${src.emissiveMap.uuid}`;
@@ -287,16 +292,18 @@ class Studio {
     if (!t) { m.emissiveIntensity = 0; return; }
     this.baked.set(key, t);
     m.emissiveMap = t;
-    if (!full) { m.emissive.copy(soft); return; }
     if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
     const p = mesh.geometry.boundingSphere!.center.clone().applyMatrix4(mesh.matrixWorld);
-    m.emissive.setRGB(...rainbow(info.rainbow! + globalUniforms.uTime.value * 0.05 + (p.x + p.y) * 0.022));
+    const h = info.rainbow! + globalUniforms.uTime.value * 0.05 + (p.x + p.y) * 0.022;
+    if (full) m.emissive.setRGB(...rainbow(h));
+    else m.emissive.copy(soft).lerp(soft2, 0.5 + 0.5 * Math.sin(h * 2 * Math.PI));
   }
 
-  private rainbowBar(): THREE.Texture {
+  /** One round of the strips' colours: the rainbow, or the mood's two colours (materials.ts). */
+  private colourBar(full: boolean): THREE.Texture {
     if (this.bar) return this.bar;
     const n = 256, d = new Uint8Array(n * 4);
-    for (let i = 0; i < n; i++) { const c = rainbow(i / n); d.set([toByte(c[0]), toByte(c[1]), toByte(c[2]), 255], i * 4); }
+    for (let i = 0; i < n; i++) { const c = full ? rainbow(i / n) : globalUniforms.uRgbColor.value.clone().lerp(globalUniforms.uRgbColor2.value, 0.5 + 0.5 * Math.sin((i / n) * 2 * Math.PI)).toArray() as [number, number, number]; d.set([toByte(c[0]), toByte(c[1]), toByte(c[2]), 255], i * 4); }
     const t = this.own(new THREE.DataTexture(d, n, 1));
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = THREE.RepeatWrapping;
@@ -311,7 +318,7 @@ class Studio {
 
   /** Seamless studio paper: a floor that curves up into the wall behind the PC, so there is no horizon line. Glossy
    *  under the PC, matt from there back, or the wall would mirror the lamps. */
-  private sweep(to: THREE.Object3D, y: number): void {
+  private sweep(to: THREE.Object3D, y: number, light: Light): void {
     const near = 260, back = -112, r = 75, top = 330, half = 420, pts: [number, number][] = [[near, 0], [-6, 0], [back + r, 0]];
     for (let i = 1; i <= 20; i++) { const a = (i / 20) * Math.PI / 2; pts.push([back + r - Math.sin(a) * r, r - Math.cos(a) * r]); }
     pts.push([back, top]);
@@ -329,35 +336,42 @@ class Studio {
     const gloss = this.own(new THREE.DataTexture(new Uint8Array([0, 36, 0, 255, 0, 210, 0, 255]), 1, 2));
     gloss.magFilter = gloss.minFilter = THREE.LinearFilter;
     gloss.needsUpdate = true;
-    const m = this.own(new THREE.MeshPhysicalMaterial({ color: 0x101216, roughness: 1, roughnessMap: gloss, metalness: 0, side: THREE.DoubleSide }));
+    const m = this.own(new THREE.MeshPhysicalMaterial({ color: light.floor.clone().multiplyScalar(0.8), roughness: 1, roughnessMap: gloss, metalness: 0, side: THREE.DoubleSide }));
     const f = new THREE.Mesh(g, m);
     f.position.y = y;
     to.add(f);
   }
 
-  /** A lamp up inside the front of the case, so the dark parts read against the board. */
-  private inside(root: THREE.Object3D): void {
-    const l = new THREE.PointLight(0xfff1e0, 300, 0, 2);
-    l.position.set(6.5, 6, 6).applyMatrix4(root.matrixWorld);
-    this.scene.add(l);
+  /** The two lamps inside the case. The front one sits nearer the glass than in the live view, where nothing blocks it. */
+  private inside(root: THREE.Object3D, light: Light): void {
+    for (const [s, at] of [[light.lamp, [4.5, 7, 5.6]], [light.glow, [-5.5, -3, 3.2]]] as const) {
+      if (s.power <= 0) continue;
+      const l = new THREE.PointLight(s.color, s.power * 3.2, 0, 2);
+      l.position.set(at[0], at[1], at[2]).applyMatrix4(root.matrixWorld);
+      this.scene.add(l);
+    }
   }
 
   /** Softboxes placed like the live view's lights: a big warm key, a cool fill, two strips that draw the edges. */
-  private lights(parent: THREE.Object3D): void {
-    const box = (color: number, power: number, w: number, h: number, at: [number, number, number], to: [number, number, number] = [0, 0, 0]) => {
+  private lights(parent: THREE.Object3D, light: Light): void {
+    const box = (color: THREE.Color, power: number, w: number, h: number, at: [number, number, number], to: [number, number, number] = [0, 0, 0]) => {
       const l = new THREE.RectAreaLight(color, power, w, h);
       l.position.set(...at);
       l.lookAt(...to);
       parent.add(l);
       (l as THREE.Light & { visibleToCameraRays?: boolean }).visibleToCameraRays = false;
     };
-    box(0xfff1e2, 11, 40, 40, [-46, 58, 52]);
-    box(0xdbe6ff, 1.4, 50, 50, [80, 24, 50]);
+    box(light.key.color, light.key.power * 4.6, 40, 40, [-46, 58, 52]);
+    box(light.fill.color, light.fill.power * 2.5, 50, 50, [80, 24, 50]);
     // high enough that the glossy floor doesn't mirror them back at the camera
-    box(0xe4eeff, 26, 44, 16, [-34, 108, -52]);
-    box(0xffffff, 22, 44, 16, [50, 104, -44]);
+    box(light.rim.color, light.rim.power * 20, 44, 16, [-34, 108, -52]);
+    box(light.rim2.color, light.rim2.power * 22, 44, 16, [50, 104, -44]);
     // a wash of light on the paper behind the PC, so its outline stands out
-    box(0x9fc4ff, 7, 70, 20, [0, 96, -40], [0, 24, -120]);
+    // (between the backdrop's two brightest colours: orange light alone on dark paper comes out brown)
+    const wall = light.wall[0].clone().lerp(light.wall[1], 0.75), peak = Math.max(wall.r, wall.g, wall.b);
+    wall.multiplyScalar(1 / peak);
+    wall.g = Math.pow(wall.g, 1.25);
+    box(wall, 7 + peak * 130, 70, 20, [0, 96, -40], [0, 24, -120]);
   }
 
   private backdrop(): THREE.Texture {

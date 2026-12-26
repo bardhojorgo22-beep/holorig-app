@@ -25,6 +25,7 @@ import { canTakePhotos, photoOpen, takePhoto } from "../ui/photo";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
+import { MOODS, moodOf, type MoodId } from "../scene/moods";
 
 pretendToday(location.search);
 const cat = catalog();
@@ -39,6 +40,7 @@ let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") ===
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
 let sffMode = localStorage.getItem("holorig.sff") === "1";
 type Rgb = "off" | "subtle" | "full";
+let mood: MoodId = (() => { try { return moodOf(localStorage.getItem("holorig.mood")).id; } catch { return moodOf(null).id; } })();
 let rgbMode: Rgb = (() => {
   try { const v = localStorage.getItem("holorig.rgb"); return v === "off" || v === "full" ? v : "subtle"; } catch { return "subtle"; }
 })();
@@ -1038,6 +1040,28 @@ function bindChrome(): void {
   shot.addEventListener("click", () => { if (view) { closeCard(); void takePhoto(view, shot); } });
   $("#show-tour").addEventListener("click", () => { startTour(tourActs, true); $("#tour").scrollIntoView({ behavior: "smooth", block: "start" }); });
   // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
+  const moods = $("#moods");
+  moods.innerHTML = MOODS.map((m) => `<button type="button" role="radio" data-mood="${m.id}" aria-label="${m.name}" title="${m.name} light"><i style="--a:#${m.lamp[0].toString(16).padStart(6, "0")};--b:#${m.wall[0].toString(16).padStart(6, "0")}"></i></button>`).join("");
+  const showMood = () => moods.querySelectorAll<HTMLButtonElement>("[data-mood]").forEach((b) => { const on = b.dataset.mood === mood; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+  const pickMood = (id: MoodId) => {
+    mood = id;
+    try { localStorage.setItem("holorig.mood", id); } catch { /* ignore */ }
+    showMood();
+    view?.setMood(id);
+  };
+  showMood();
+  moods.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-mood]");
+    if (b) pickMood(b.dataset.mood as MoodId);
+  });
+  moods.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const i = (MOODS.findIndex((m) => m.id === mood) + step + MOODS.length) % MOODS.length;
+    pickMood(MOODS[i].id);
+    moods.querySelector<HTMLButtonElement>(`[data-mood="${mood}"]`)!.focus();
+  });
   const rgbSeg = $("#rgb-mode");
   const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
   showRgb();
@@ -1100,6 +1124,7 @@ async function boot3d(): Promise<void> {
       onLabels: updateLabels,
     });
     view.setRadiatorMount(ev.radiator?.mount ?? null);
+    view.setMood(mood, true);
     view.setRgb(rgbMode);
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);

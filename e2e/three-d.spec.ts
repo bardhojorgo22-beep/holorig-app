@@ -86,3 +86,21 @@ test("phones: drawn at the screen's own resolution, and the full models follow t
   await expect.poll(() => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>(".stage canvas")!; return c.width / c.clientWidth; }), { timeout: 10_000 }).toBeGreaterThan(2.9);
   await ctx.close();
 });
+
+test("moods: a dot changes the light, and the choice is remembered", async ({ page }) => {
+  type V = { holorig: { view: { settled(): boolean; stage: { lightNow(): { lamp: { color: { getHex(): number } } } } } } };
+  const ready = () => page.waitForFunction(() => document.body.dataset.ready === "1" && (window as unknown as V).holorig.view.settled(), null, { timeout: 60_000 });
+  const lamp = () => page.evaluate(() => (window as unknown as V).holorig.view.stage.lightNow().lamp.color.getHex());
+  await page.goto("/builder/#preset=1440p");
+  await ready();
+  await expect(page.locator('[data-mood="dusk"]')).toHaveAttribute("aria-checked", "true");
+  const dusk = await lamp();
+  await page.click('[data-mood="ember"]');
+  await expect.poll(lamp).toBe(0xff8a2e);
+  expect(dusk).not.toBe(0xff8a2e);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('[data-mood="studio"]')).toBeFocused();
+  await page.reload();
+  await ready();
+  await expect(page.locator('[data-mood="studio"]')).toHaveAttribute("aria-checked", "true");
+});

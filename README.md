@@ -15,6 +15,7 @@ Free, no account.
   real thing.
 - **Start from something.** Use a starter build, or answer a few questions and let **Build for me** choose.
 - **Take it apart.** Explode the PC, tap a part and read its specs.
+- **Set the mood.** Four lights to show it in: Dusk, Aurora, Ember and Studio.
 - **Take a photo.** One button turns the build into a studio picture with real shadows, reflections and light from the
   RGB strips. It's worked out on your own graphics chip and nothing is uploaded. (Browsers with WebGPU.)
 - **Share it.** The link holds the whole build, so it reopens exactly as you left it. Nothing is stored on a server.
