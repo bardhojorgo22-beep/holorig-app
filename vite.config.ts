@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
  * Plain static multi-page build in dist/ (works on Cloudflare Pages or any static host).
  * SITE_URL (env) is the public origin used in canonical links, Open Graph tags and the sitemap.
  */
-const SITE_URL = (process.env.SITE_URL || "https://holorig.pages.dev").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://holorig-app.pages.dev").replace(/\/$/, "");
 const PAGES = [
   { path: "/", file: "index.html", priority: "1.0" },
   { path: "/builder/", file: "builder/index.html", priority: "0.9" },
@@ -15,11 +15,14 @@ const PAGES = [
   { path: "/privacy/", file: "privacy/index.html", priority: "0.3" },
 ];
 /** Built but not in the sitemap (noindex part pages are added below). /affiliate/ is gone: public/_redirects sends it to /about/#links. */
-const UNLISTED: { path: string; file: string }[] = [];
-// Generated pages (scripts/gen-pages.ts): parts/<id>/ and guides/<slug>/. Pages in parts/unlisted.json (discontinued
+const UNLISTED: { path: string; file: string }[] = existsSync(join(import.meta.dirname, "404.html")) ? [{ path: "/404.html", file: "404.html" }] : [];
+const readJson = (f: string) => (existsSync(join(import.meta.dirname, f)) ? JSON.parse(readFileSync(join(import.meta.dirname, f), "utf8")) : null);
+/** When each generated page last really changed (scripts/gen-pages.ts). Pages without a known date get no <lastmod>. */
+const DATES: Record<string, string> = readJson("parts/dates.json") ?? {};
+// Generated pages (scripts/gen-pages.ts): parts/<id>/, guides/<slug>/ and builds/<id>/. Pages in parts/unlisted.json (discontinued
 // parts, which carry noindex) are built but left out of the sitemap.
-const NOINDEX = new Set<string>(existsSync(join(import.meta.dirname, "parts/unlisted.json")) ? JSON.parse(readFileSync(join(import.meta.dirname, "parts/unlisted.json"), "utf8")) : []);
-for (const [dir, priority, sub] of [["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
+const NOINDEX = new Set<string>(readJson("parts/unlisted.json") ?? []);
+for (const [dir, priority, sub] of [["builds", "0.8", "0.8"], ["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
   if (!existsSync(join(import.meta.dirname, dir, "index.html"))) continue;
   PAGES.push({ path: `/${dir}/`, file: `${dir}/index.html`, priority });
   for (const d of readdirSync(join(import.meta.dirname, dir), { withFileTypes: true })) {
@@ -39,8 +42,7 @@ function seo(): Plugin {
       return html.replaceAll("%SITE_URL%", SITE_URL).replace(/<head>/i, `<head>\n  ${theme}`);
     },
     generateBundle() {
-      const today = new Date().toISOString().slice(0, 10);
-      const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join("\n");
+      const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc>${DATES[p.path] ? `<lastmod>${DATES[p.path]}</lastmod>` : ""}<priority>${p.priority}</priority></url>`).join("\n");
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
       this.emitFile({ type: "asset", fileName: "robots.txt", source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n` });
     },
@@ -48,6 +50,7 @@ function seo(): Plugin {
 }
 
 export default defineConfig({
+  appType: "mpa", // unknown addresses are a 404 locally too
   plugins: [seo()],
   build: {
     outDir: "dist",

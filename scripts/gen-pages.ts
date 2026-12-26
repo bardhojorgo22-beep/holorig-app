@@ -2,6 +2,8 @@
  * Generates the static content pages at build time (run with vite-node, before `vite build`):
  *   parts/index.html, parts/<id>/index.html   one page per part in data/parts
  *   guides/index.html, guides/<slug>/index.html   the beginner guides
+ *   builds/index.html, builds/<id>/index.html   the starter builds, with the reason for every part
+ *   404.html   what a host shows for an address that does not exist
  * The output folders are generated (git-ignored); vite.config.ts picks every page up as a build input
  * and lists it in sitemap.xml.
  */
@@ -14,6 +16,11 @@ import { reportSpecUrl } from "../src/ui/report";
 import { CATEGORY_INFO, specLines } from "../src/ui/describe";
 import { CATEGORIES, type Category, type Part } from "../src/logic/types";
 import { GUIDES } from "./content/guides";
+import { BUILD_PAGES } from "./content/builds";
+import { PRESETS, type Preset } from "../src/logic/presets";
+import { evaluate } from "../src/logic/compat";
+import { resolve } from "../src/logic/catalog";
+import { buildHash } from "../src/logic/share";
 
 const ROOT = join(import.meta.dirname, "..");
 const cat = catalog();
@@ -21,7 +28,7 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides"; jsonld?: object[]; noindex?: boolean }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; image?: string; imageAlt?: string }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
@@ -31,7 +38,7 @@ function page(o: { path: string; title: string; description: string; body: strin
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${t}</title>
   <meta name="description" content="${d}">
-  <link rel="canonical" href="${SITE}${o.path}">${o.noindex ? '\n  <meta name="robots" content="noindex">' : ""}
+  ${o.path === "/404.html" ? "" : `<link rel="canonical" href="${SITE}${o.path}">`}${o.noindex ? '\n  <meta name="robots" content="noindex">' : ""}
   <meta name="theme-color" content="#07090e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -41,14 +48,14 @@ function page(o: { path: string; title: string; description: string; body: strin
   <meta property="og:title" content="${t}">
   <meta property="og:description" content="${d}">
   <meta property="og:url" content="${SITE}${o.path}">
-  <meta property="og:image" content="${SITE}/og.png">
+  <meta property="og:image" content="${SITE}${o.image ?? "/og.jpg"}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A white gaming PC with RGB lighting, rendered in 3D in the HoloRig builder">
+  <meta property="og:image:alt" content="${esc(o.imageAlt ?? "A white gaming PC with glass side panel, drawn in 3D by HoloRig")}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${t}">
   <meta name="twitter:description" content="${d}">
-  <meta name="twitter:image" content="${SITE}/og.png">
+  <meta name="twitter:image" content="${SITE}${o.image ?? "/og.jpg"}">
   ${ld}
 </head>
 <body>
@@ -58,6 +65,7 @@ function page(o: { path: string; title: string; description: string; body: strin
     <nav class="site-nav" aria-label="Main">
       <a href="/builder/">Builder</a>
       <a href="/parts/"${o.nav === "parts" ? ' aria-current="page"' : ""}>Parts</a>
+      <a href="/builds/"${o.nav === "builds" ? ' aria-current="page"' : ""}>Builds</a>
       <a href="/guides/"${o.nav === "guides" ? ' aria-current="page"' : ""}>Guides</a>
       <a href="/about/">About</a>
       <a href="/credits/">Credits</a>
@@ -72,7 +80,7 @@ ${o.body}
   <footer class="site-footer">
     <div class="inner">
       <a class="brand" href="/" style="font-size:18px"><span class="mark" aria-hidden="true" style="width:26px;height:26px"></span>HoloRig</a>
-      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
+      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
     </div>
   </footer>
   <script type="module" src="/src/pages/static.ts"></script>
@@ -108,7 +116,7 @@ function priceBlock(p: Part): string {
 /** Fills the eBay box after the page has painted (src/logic/ebay.ts, inlined: part pages load no bundle). */
 const EBAY_SCRIPT = `<script>(${hydrateEbay.toString()})(document)</script>`;
 /** Once a price is over 14 days old: the part page says "Price coming soon"; in the parts list the part becomes unpriced. */
-const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){if(e.tagName==="SPAN"){e.parentNode.classList.add("unpriced");e.remove()}else{e.innerHTML=${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
+const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){if(e.tagName==="SPAN"){e.parentNode.classList.add("unpriced");e.remove()}else{e.innerHTML=e.getAttribute("data-stale")||${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
 
 /** Short "works with" notes from the catalog itself. */
 function worksWith(p: Part): string {
@@ -176,6 +184,7 @@ function partPage(p: Part): string {
     <h2>Specs</h2>
     <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}${l.unverified ? ' <span class="badge-unconf" title="Not confirmed on the maker&#39;s own page">unverified</span>' : ""}</td></tr>`).join("")}${dimRows}</tbody></table>
     ${worksWith(p)}
+    ${usedIn(p)}
     <h2>Sources</h2>
     <p>Specs come from the maker's own pages only:</p>
     <ul>${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>
@@ -216,11 +225,12 @@ function guidePage(g: (typeof GUIDES)[number]): string {
     path: `/guides/${g.slug}/`, title: `${g.title} | HoloRig guides`, description: g.description, nav: "guides",
     body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a></nav>
     <h1>${esc(g.title)}</h1>${g.html}
+    ${g.sources ? `<h2>Sources</h2><p>Checked on ${formatDate(g.updated!)}:</p><ul>${g.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>` : ""}
     <div class="cta"><p><strong>Try it:</strong> the builder checks all of this for you as you pick parts.</p><a class="btn primary" href="/builder/">Open the builder</a></div>
     <h2>More guides</h2><ul>${others.map((o) => `<li><a href="/guides/${o.slug}/">${esc(o.title)}</a></li>`).join("")}</ul>`,
     jsonld: [
       crumbs([["Guides", "/guides/"], [g.title, `/guides/${g.slug}/`]]),
-      { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, author: { "@type": "Organization", name: "HoloRig" }, image: `${SITE}/og.png` },
+      { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, author: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, image: `${SITE}/og.jpg`, mainEntityOfPage: `${SITE}/guides/${g.slug}/`, ...(g.updated ? { datePublished: g.updated, dateModified: g.updated } : {}) },
     ],
   });
 }
@@ -228,11 +238,90 @@ function guidePage(g: (typeof GUIDES)[number]): string {
 function guidesIndex(): string {
   return page({
     path: "/guides/", title: "Beginner PC building guides | HoloRig", nav: "guides",
-    description: "Short, plain-English guides for first-time PC builders: CPU sockets, power supply size, DDR4 vs DDR5, air vs AIO coolers, case sizes and a first-build checklist.",
+    description: "Short, plain-English guides for first-time PC builders: building step by step, fixing a black screen, installing Windows, and choosing a power supply, memory, cooler and case.",
     body: `<h1>Guides</h1><p class="lead">Short guides for first-time builders. No jargon without an explanation.</p>
       <ul class="guide-list">${GUIDES.map((g) => `<li><a href="/guides/${g.slug}/"><b>${esc(g.title)}</b><span>${esc(g.short)}</span></a></li>`).join("")}</ul>`,
   });
 }
+
+// ------------------------------------------------------------------ starter builds
+const IDS = (p: Preset) => [p.build.cpu, p.build.gpu, p.build.motherboard, p.build.ram?.id, ...p.build.storage, p.build.cooler, p.build.psu, p.build.case, p.build.fan?.id].filter((x): x is string => !!x);
+const buildParts = (p: Preset): Part[] => IDS(p).map((id) => cat.get(id)!);
+const RECHECK = "being rechecked";
+
+/** The sum, only while every part has a current price. It carries the oldest check date, so it hides itself in time. */
+function buildTotal(p: Preset): string {
+  const list = buildParts(p), prices = list.map((x) => shownPrice(x));
+  if (prices.some((v) => v === null)) return `<p class="price-row">Some prices are being rechecked, so there's no total today. The parts are still right.</p>`;
+  const oldest = list.map((x) => x.price_checked!).sort()[0];
+  return `<p class="price-row" data-checked="${oldest}" data-stale="Some prices are being rechecked, so there's no total today. The parts are still right."><b>${formatMoney(prices.reduce<number>((a, b) => a + b!, 0))}</b> for the parts, at prices checked since ${formatDate(oldest)}. Not live prices, and without Windows, a monitor or a keyboard.</p>`;
+}
+
+/** Links from a part's page to the starter builds that use it. */
+function usedIn(p: Part): string {
+  const l = PRESETS.filter((x) => IDS(x).includes(p.id));
+  return l.length ? `<h2>In our starter builds</h2><ul>${l.map((x) => `<li><a href="/builds/${x.id}/">${esc(BUILD_PAGES[x.id].title)}</a></li>`).join("")}</ul>` : "";
+}
+
+function buildPage(p: Preset): string {
+  const c = BUILD_PAGES[p.id], parts = buildParts(p), ev = evaluate(p.build, cat), rb = resolve(p.build, cat);
+  const open = `/builder/${buildHash(p.build)}`;
+  const seen = new Set<Category>();
+  const rows = parts.map((x) => {
+    const v = shownPrice(x), first = !seen.has(x.category);
+    seen.add(x.category);
+    return `<li><div class="bp-h"><span class="bp-c">${esc(CATEGORY_INFO[x.category].label)}</span><a href="/parts/${x.id}/">${esc(partName(x))}</a><b class="bp-p"${v === null ? "" : ` data-checked="${x.price_checked}" data-stale="${RECHECK}"`}>${v === null ? RECHECK : formatMoney(v)}</b></div>${first && c.why[x.category] ? `<p>${esc(c.why[x.category])}</p>` : ""}</li>`;
+  }).join("");
+  const li = (l: string[]) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const notes = ev.issues.filter((i) => i.severity === "warning").map((i) => i.message);
+  const w = ev.power;
+  const path = `/builds/${p.id}/`, img = `/builds-img/${p.id}.jpg`, alt = `The ${p.label} build drawn in 3D: ${partName(rb.case!)} with a ${partName(rb.gpu!)}`;
+  return page({
+    path, title: `${c.title} | HoloRig`, description: c.description, nav: "builds", image: img, imageAlt: alt,
+    body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/builds/">Builds</a></nav>
+    <h1>${esc(c.title)}</h1>
+    <p class="lead">${esc(c.lead)}</p>
+    <a class="bp-img" href="${open}"><img src="${img}" width="1200" height="630" alt="${esc(alt)}"></a>
+    <p class="note">The 3D view shows sizes and layout. Colours and looks are generic, not the exact products.</p>
+    <p><a class="btn primary" href="${open}">Open this build in 3D</a></p>
+    ${buildTotal(p)}
+    <div class="bp-two"><div><h2>Good for</h2>${li(c.goodFor)}</div><div><h2>Not for</h2>${li(c.notFor)}</div></div>
+    <h2>The parts, and why</h2>
+    <ul class="bp-list">${rows}</ul>
+    <h2>Does it all fit?</h2>
+    <p>Yes. Our checker finds ${notes.length ? `no errors in this build, and one thing to look at:` : "no errors or warnings in this build."}</p>
+    ${notes.length ? li(notes) : ""}
+    <p>It can draw about <strong>${w.loadW} W</strong> at full load. We recommend a power supply of at least ${w.recommendedW} W, and this one is ${rb.psu!.specs.wattage_w} W. <a href="/guides/how-much-psu-do-i-need/">How we work that out</a>.</p>
+    <h2>What to change first</h2>${li(c.change)}
+    <h2>When you build it</h2>${li(c.tips)}
+    <h2>Read next</h2>
+    <ul>${c.guides.map((s) => { const g = GUIDES.find((x) => x.slug === s)!; return `<li><a href="/guides/${g.slug}/">${esc(g.title)}</a></li>`; }).join("")}</ul>
+    <h2>Other builds</h2>
+    <ul>${PRESETS.filter((x) => x.id !== p.id).map((x) => `<li><a href="/builds/${x.id}/">${esc(BUILD_PAGES[x.id].title)}</a></li>`).join("")}</ul>
+    <p class="note">Parts last chosen on ${formatDate(p.checked)}. We don't quote frame rates, because we haven't measured any.</p>`,
+    jsonld: [
+      crumbs([["Builds", "/builds/"], [c.title, path]]),
+      { "@context": "https://schema.org", "@type": "ItemList", name: c.title, description: c.description, image: `${SITE}${img}`, numberOfItems: parts.length, itemListElement: parts.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: partName(x), url: `${SITE}/parts/${x.id}/` })) },
+    ],
+  });
+}
+
+function buildsIndex(): string {
+  return page({
+    path: "/builds/", title: "PC builds for gaming and creators, explained | HoloRig", nav: "builds",
+    description: "Seven complete PC builds for different budgets, from a first gaming PC to 4K and video editing. Every part explained, checked for fit and shown in 3D.",
+    body: `<h1>Builds</h1><p class="lead">Seven complete PCs, each checked for fit. Every page says why each part is there, who the build is wrong for and what to change first.</p>
+      <ul class="build-list">${PRESETS.map((p) => `<li><a href="/builds/${p.id}/"><img src="/builds-img/${p.id}.jpg" width="1200" height="630" loading="lazy" alt=""><b>${esc(BUILD_PAGES[p.id].title)}</b><span>${esc(p.blurb)}</span></a></li>`).join("")}</ul>
+      <p>None of these quite right? <a href="/builder/">Open the builder</a> and press <strong>Build for me</strong>: it picks parts for your budget.</p>`,
+    jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRESETS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: BUILD_PAGES[p.id].title, url: `${SITE}/builds/${p.id}/` })) }],
+  });
+}
+
+const notFound = page({
+  path: "/404.html", title: "Page not found | HoloRig", description: "This page doesn't exist.", noindex: true,
+  body: `<h1>We can't find that page</h1><p class="lead">The link may be old, or the address has a typo.</p>
+  <p><a class="btn primary" href="/builder/">Open the builder</a> <a class="btn" href="/parts/">Parts</a> <a class="btn" href="/builds/">Builds</a> <a class="btn" href="/guides/">Guides</a></p>`,
+});
 
 function write(rel: string, html: string): void {
   const f = join(ROOT, rel);
@@ -241,12 +330,21 @@ function write(rel: string, html: string): void {
 }
 
 // The two output folders are fully generated: start clean so removed parts don't leave stale pages.
-for (const d of ["parts", "guides"]) rmSync(join(ROOT, d), { recursive: true, force: true });
+for (const d of ["parts", "guides", "builds"]) rmSync(join(ROOT, d), { recursive: true, force: true });
 write("parts/index.html", partsIndex());
 for (const p of cat.all()) write(`parts/${p.id}/index.html`, partPage(p));
 write("guides/index.html", guidesIndex());
 for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
+write("builds/index.html", buildsIndex());
+for (const p of PRESETS) write(`builds/${p.id}/index.html`, buildPage(p));
+write("404.html", notFound);
+// sitemap dates: only where we know when the page's content really changed
+const dates: Record<string, string> = {};
+for (const p of cat.all()) if (p.price_checked) dates[`/parts/${p.id}/`] = p.price_checked;
+for (const g of GUIDES) if (g.updated) dates[`/guides/${g.slug}/`] = g.updated;
+for (const p of PRESETS) dates[`/builds/${p.id}/`] = buildParts(p).map((x) => x.price_checked ?? p.checked).sort().at(-1)!;
+write("parts/dates.json", JSON.stringify(dates) + "\n");
 // vite.config.ts reads this: these pages are built but left out of sitemap.xml
 const noindex = cat.all().filter((p) => p.discontinued).map((p) => `/parts/${p.id}/`);
 write("parts/unlisted.json", JSON.stringify(noindex, null, 2) + "\n");
-console.log(`✔ generated ${cat.all().length} part pages (${noindex.length} noindex: discontinued) + ${GUIDES.length} guides`);
+console.log(`✔ generated ${cat.all().length} part pages (${noindex.length} noindex: discontinued) + ${GUIDES.length} guides + ${PRESETS.length} builds`);

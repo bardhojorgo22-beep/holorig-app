@@ -17,3 +17,6 @@
 
 /sfx/*
   Cache-Control: public, max-age=2592000
+
+/builds-img/*
+  Cache-Control: public, max-age=604800

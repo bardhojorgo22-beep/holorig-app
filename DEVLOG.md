@@ -358,3 +358,9 @@ After the merge (same day):
 - New parts go into research/holorig/data first, then `npm run build-data`; a rebuild reproduces data/parts exactly.
 - Rendering a small build showed a false "no mount for 280 mm" for the Corsair 2000D (its page gives no positions), so
   that case was removed.
+
+## 2026-12-26: seo-v1
+- Phone 3D: the wait was download, not drawing. Ten uncompressed .glb files (hosts don't gzip them) → one gzip pack, textures at most
+  256 px, about a third of the triangles. Compared side by side at phone size, assembled and exploded: no visible difference.
+- Desktop: 61 → 82-83 fps by computing GTAO at half resolution. Pixel ratio stays at 1.25 (smooth edges).
+- Browser test for the head tags, sitemap, expiring prices and build links: `e2e/pages.spec.ts`.

@@ -1,3 +1,5 @@
+import { MORE_GUIDES } from "./guides-more";
+
 /** The beginner guides. Plain words, correct, no made-up numbers (the power rule matches src/logic/power.ts). */
 export interface Guide {
   slug: string;
@@ -5,9 +7,13 @@ export interface Guide {
   short: string;
   description: string;
   html: string;
+  /** When it was written or last checked (guides-more.ts). */
+  updated?: string;
+  /** [what it is, URL] */
+  sources?: [string, string][];
 }
 
-export const GUIDES: Guide[] = [
+export const FIRST_GUIDES: Guide[] = [
   {
     slug: "what-is-a-cpu-socket",
     title: "What's a CPU socket?",
@@ -178,6 +184,7 @@ export const GUIDES: Guide[] = [
   <li>Install the graphics card and plug in its power cable firmly. A 16-pin plug should sit fully in, with no gap.</li>
   <li>Connect the 24-pin and CPU power cables, front-panel buttons, USB, fans.</li>
 </ol>
+<p>Each step in more detail: <a href="/guides/how-to-build-a-pc/">how to build a PC, step by step</a>.</p>
 <h2>First boot</h2>
 <ul>
   <li>Plug the monitor into the <strong>graphics card</strong>, not the motherboard (unless you have no graphics card).</li>
@@ -188,3 +195,6 @@ export const GUIDES: Guide[] = [
 `,
   },
 ];
+
+/** All guides, in the order the guides page lists them: building first, then choosing parts. */
+export const GUIDES: Guide[] = [...MORE_GUIDES.slice(0, 1), ...FIRST_GUIDES.slice(-1), ...MORE_GUIDES.slice(1), ...FIRST_GUIDES.slice(0, -1)];

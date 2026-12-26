@@ -1,5 +1,7 @@
 # Status
 
+**2026-12-26:** `upgrade-v2` is merged and live. `seo-v1` (faster 3D, guides, build pages, search tags) is on a branch, waiting for Joani. Merge it before about 1 January, when most prices pass 14 days: it keeps the builder useful without them. Lines below that call upgrade-v2 a waiting branch are older.
+
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.
 - Preview: https://upgrade-v2.holorig-app.pages.dev

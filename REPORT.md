@@ -428,3 +428,31 @@ From DEPLOY.md, Git integration:
    - `/sitemap.xml` loads.
 5. Optional: turn on Web Analytics (Blocked item 2) and add a custom domain, then set `SITE_URL` to it and
    redeploy.
+
+## seo-v1 (2026-12-26, branch, not merged)
+
+**3D loading.** Phones and slow connections download one compressed 508 kB pack of lighter models (`npm run lite-models`,
+`src/scene/lite.ts`) instead of ten files of about 1.8 MB, and it starts together with the 3D code. Lighting file for them:
+105 → 27 kB. If the pack can't be read, the full models load. `?q=high` always uses the full set.
+Desktop: corner shading (GTAO) is computed at half size.
+
+| Local test, Iris Xe laptop | upgrade-v2 | seo-v1 |
+|---|---|---|
+| Phone, slow 4G, 4x slower CPU: 3D live, home | 13.4 s | 6.4-6.7 s |
+| Same, builder | 13.1 s | 6.2-6.4 s |
+| Downloaded, phone | about 2,200 kB | about 908 kB |
+| Desktop builder, frames per second | 61 | 82-83 (105 before upgrade-v2) |
+
+**Search.** Canonical links, robots.txt and the sitemap named `holorig.pages.dev`, which isn't this site; now
+`holorig-app.pages.dev`. Missing pages answered 200 with the home page; there is a `404.html` now. New titles and
+descriptions, share picture (`og.jpg`, 55 kB, was 390 kB), WebSite / Article / ItemList data, sitemap dates only where known.
+
+**Pages.** Ten new guides (16 in all) and seven build pages with a picture each. Sources are listed on each new guide. Noctua, Dell,
+Kingston and AMD pages refused or timed out for the page reader: Noctua, Dell and Kingston facts were checked through search results quoting
+them, and nothing is claimed about AMD's warranty.
+
+**When prices run out (about 1-2 January).** Starter builds stay on offer with "+ N unpriced", the picker shows unpriced parts when fewer
+than five have a price, "Fix it for me" falls back to unpriced parts, and "Build for me" says why it can't total a build. Prices
+still hide after 14 days. Fixed too: the Core Ultra 5 225F was called a 6-core (it has 10), "Choose cpu".
+
+Checks: 325 unit tests, 61 browser tests (1 skipped), check-data and build pass. Not tested: a real phone, Safari, Firefox.

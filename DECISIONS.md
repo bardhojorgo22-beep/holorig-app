@@ -2,7 +2,7 @@
 
 Each entry: what I decided and why. Change any of these freely.
 
-1. **Hosting: Cloudflare Pages, static `dist/`.** Per Joani's instruction. Site URL defaults to `https://holorig.pages.dev`; override at build time with `SITE_URL=https://your-domain npm run build` once the real project name/domain is known.
+1. **Hosting: Cloudflare Pages, static `dist/`.** Per Joani's instruction. Site URL defaults to `https://holorig-app.pages.dev`; override at build time with `SITE_URL=https://your-domain npm run build` once the real project name/domain is known.
 2. **Multi-page static site** (real HTML per page) rather than a single-page app, so every page has its own title/description for Google.
 3. **Vitest pinned to 3.2.x** because Vitest 5 needs Node ≥ 21 and this machine has Node 20.
 4. **Prices without a dated retailer source stay `null`** and show "No price on file" / "Check price"; totals say how many parts are excluded.

@@ -2,3 +2,5 @@
 # The affiliate disclosure draft was retired (eBay Partner Network declined; no affiliate links anywhere): DECISIONS 68.
 /affiliate /about/#links 301
 /affiliate/ /about/#links 301
+# the share picture is a JPEG now; old posts still ask for the PNG
+/og.png /og.jpg 301
