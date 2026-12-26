@@ -4,7 +4,7 @@
  *   node scripts/screenshots.mjs            -> docs/screenshots/*.jpg (every page, desktop + mobile, dark + light,
  *                                              builder valid / errors / exploded / picker / wizard / compare)
  *   node scripts/screenshots.mjs --only=xyz -> just the shots whose name contains xyz
- *   node scripts/screenshots.mjs --og       -> also public/og.png (1200x630 share preview) and favicon PNGs
+ *   node scripts/screenshots.mjs --og       -> also public/og.jpg (1200x630 share preview), public/builds-img/*.jpg and favicon PNGs
  *   --rgb=off|subtle|full                   -> the 3D viewer's RGB setting (default: the site default, subtle)
  *   --out=dir                               -> write the shots there instead of docs/screenshots
  * Fails if any page logs a console error.
@@ -42,7 +42,7 @@ const MOBILE = { viewport: { width: 390, height: 844 }, mobile: true, dpr: 2 };
 /** Open a page in a fresh context with the theme preset (as if chosen with the header toggle). */
 async function open(path, { viewport, mobile = false, dpr = 1, theme = "dark", wait = 600 } = {}) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: dpr, isMobile: mobile, hasTouch: mobile, colorScheme: theme });
-  await ctx.addInitScript(([t, rgb]) => { localStorage.setItem("holorig.theme", t); if (rgb) localStorage.setItem("holorig.rgb", rgb); }, [theme, RGB]);
+  await ctx.addInitScript(([t, rgb]) => { localStorage.setItem("holorig.theme", t); localStorage.setItem("holorig.tour", "done"); if (rgb) localStorage.setItem("holorig.rgb", rgb); }, [theme, RGB]);
   const page = await ctx.newPage();
   page.on("console", (m) => m.type() === "error" && errors.push(`${path}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${path}: ${e.message}`));
@@ -156,23 +156,28 @@ for (const theme of ["dark", "light"]) {
 }
 
 if (OG) {
-  // share preview: the 3D build, big and centred, with a slim title bar
-  const { page, ctx } = await open("/builder/?og=1#preset=1440p", { viewport: { width: 1200, height: 630 }, wait: 3500 });
-  await page.addStyleTag({ content: ".side,.site-header,.stage-tools,.stage-foot,.stage-hint,.status-pill,.skip{display:none!important} body.builder{height:630px} .app{grid-template-columns:1fr!important}" });
-  await page.evaluate(() => window.dispatchEvent(new Event("resize")));
-  await page.waitForTimeout(900);
-  await page.evaluate(() => {
-    const t = document.createElement("div");
-    t.innerHTML = `<div style="display:flex;align-items:center;gap:16px"><span style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#5eead4,#60a5fa,#a78bfa);display:grid;place-items:center"><span style="width:30px;height:30px;border-radius:8px;background:#0d111a"></span></span><span style="font:800 54px Inter,system-ui;color:#eef2fa;letter-spacing:-1px">HoloRig</span></div><div style="font:600 30px Inter,system-ui;color:#c7d1e3;margin-top:14px;max-width:440px;line-height:1.25">Build your PC in 3D. Compatibility checks in plain English.</div>`;
-    t.style.cssText = "position:fixed;left:64px;top:50%;transform:translateY(-50%);z-index:99";
-    document.body.appendChild(t);
-    // shift the camera target instead of the canvas, so the 3D background fills the whole image
-    window.holorig?.view?.setViewOffset?.(-0.22);
-  });
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: "public/og.png" });
-  console.log("  ✓ public/og.png");
-  await ctx.close();
+  // the share picture (with the name and what it does) and one picture per starter build (just the PC)
+  mkdirSync("public/builds-img", { recursive: true });
+  for (const id of ["", "budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"]) {
+    const { page, ctx } = await open(`/builder/?og=1#preset=${id || "1440p"}`, { viewport: { width: 1200, height: 630 }, wait: 1500, dpr: id ? 1.5 : 1 });
+    await page.addStyleTag({ content: ".side,.site-header,.stage-tools,.stage-foot,.stage-hint,.status-pill,.skip,.tour,.tour-scrim,.fix-bar{display:none!important} body.builder{height:630px} .app{grid-template-columns:1fr!important}" });
+    await page.evaluate((title) => {
+      window.dispatchEvent(new Event("resize"));
+      if (!title) return;
+      const t = document.createElement("div");
+      t.innerHTML = `<div style="display:flex;align-items:center;gap:16px"><span style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#5eead4,#60a5fa,#a78bfa);display:grid;place-items:center"><span style="width:30px;height:30px;border-radius:8px;background:#0d111a"></span></span><span style="font:800 54px Inter,system-ui;color:#eef2fa;letter-spacing:-1px">HoloRig</span></div><div style="font:600 34px Inter,system-ui;color:#c7d1e3;margin-top:18px;max-width:430px;line-height:1.25">Pick PC parts, see them in 3D and know they fit.</div>`;
+      t.style.cssText = "position:fixed;left:64px;top:50%;transform:translateY(-50%);z-index:99";
+      document.body.appendChild(t);
+      // shift the camera target instead of the canvas, so the 3D background fills the whole image
+      window.holorig?.view?.setViewOffset?.(-0.22);
+    }, !id);
+    await page.waitForTimeout(1500);
+    const file = id ? `public/builds-img/${id}.jpg` : "public/og.jpg";
+    // builds: the middle two thirds, so the PC fills the picture (still 1200x630 pixels)
+    await page.screenshot({ path: file, type: "jpeg", quality: 84, ...(id ? { clip: { x: 200, y: 140, width: 800, height: 420 } } : {}) });
+    console.log(`  ✓ ${file}`);
+    await ctx.close();
+  }
 
   const svg = readFileSync("public/favicon.svg", "utf8");
   for (const [name, size] of [["favicon-32.png", 32], ["apple-touch-icon.png", 180], ["icon-512.png", 512]]) {

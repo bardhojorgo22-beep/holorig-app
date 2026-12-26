@@ -2,8 +2,9 @@
  * One-click preset builds (grown from the Lens' HoloRigPresets: Budget / Mid-range / High-end).
  * Starter builds use priced parts only. Each preset is written with parts that had a current price on its
  * `checked` date; when one of them later loses its price (older than 14 days, or out of stock), presetBuild()
- * swaps in the closest priced part that keeps the build compatible (src/logic/priced.ts). A preset that can't be
- * made complete, compatible and fully priced is not offered. tests/presets.test.ts checks all of this.
+ * swaps in the closest priced part that keeps the build compatible (src/logic/priced.ts). When too few prices are
+ * current for that, the preset is offered as written and the total says how many parts are unpriced: a good list
+ * of parts beats an empty page. tests/presets.test.ts checks all of this.
  */
 import type { Build } from "./types";
 import { copyBuild } from "./types";
@@ -129,7 +130,7 @@ export const PRESETS: Preset[] = [
   {
     id: "sff-value",
     label: "Small & affordable",
-    blurb: "A cheap, compact gaming PC: a 34-litre Micro-ATX case (no Mini-ITX or SFX premium), a 6-core Core Ultra 5 225F, a 10 GB Intel Arc B570, 16 GB of DDR5 and a 1 TB SSD.",
+    blurb: "A cheap, compact gaming PC: a 34-litre Micro-ATX case (no Mini-ITX or SFX premium), a 10-core Core Ultra 5 225F, a 10 GB Intel Arc B570, 16 GB of DDR5 and a 1 TB SSD.",
     checked: "2026-12-18",
     build: {
       cpu: "intel-core-ultra-5-225f",
@@ -163,16 +164,17 @@ export function fullyPriced(b: Build, cat: Catalog = catalog(), today = priceTod
 
 /**
  * The build a preset loads today: its own parts, with any part that lost its price swapped for the closest priced
- * one. Null when that can't give a complete, error-free, fully priced build (the preset is then not offered).
+ * one; its parts as written when that can't give a complete, error-free, fully priced build. Null (not offered) only
+ * when the parts as written don't work together either.
  */
 export function presetBuild(p: Preset, cat: Catalog = catalog(), today = priceToday()): Build | null {
   const key = `${p.id}|${today}`;
   if (cat === catalog() && memo.has(key)) return memo.get(key) ? copyBuild(memo.get(key)!) : null;
-  const { build } = pricedVersion(p.build, cat, today);
-  const ev = evaluate(build, cat);
-  const ok = ev.errorCount === 0 && !ev.issues.some((i) => i.code === "MISSING") && fullyPriced(build, cat, today);
-  if (cat === catalog()) memo.set(key, ok ? build : null);
-  return ok ? copyBuild(build) : null;
+  const works = (b: Build) => { const ev = evaluate(b, cat); return ev.errorCount === 0 && !ev.issues.some((i) => i.code === "MISSING"); };
+  const priced = pricedVersion(p.build, cat, today).build;
+  const build = works(priced) && fullyPriced(priced, cat, today) ? priced : works(p.build) ? p.build : null;
+  if (cat === catalog()) memo.set(key, build);
+  return build ? copyBuild(build) : null;
 }
 
 /** Presets that can be offered today, with the build each one loads. */

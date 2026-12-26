@@ -15,6 +15,7 @@ export interface Repair { build: Build; swaps: Swap[]; /** Price change in USD, 
 
 const MAX_SWAPS = 5;
 /** Partial fixes kept after each round, and candidates tried per category. */
+const UNPRICED = 10_000; // sorts after every part with a price
 const BEAM = 6, PER_CATEGORY = 3;
 
 function idIn(b: Build, c: Category, slot: number): string | null {
@@ -34,7 +35,12 @@ const involved = (i: Issue): Category[] => [...new Set([...i.fix, ...i.parts])];
 
 interface Node { build: Build; swaps: Swap[]; issues: Issue[]; cost: number }
 
+/** Parts with a current price first; when those can't fix it (or prices have run out), any part still sold. */
 export function repairBuild(build: Build, cat: Catalog, keep: Category | null, opts: EvalOptions = {}): Repair | null {
+  return search(build, cat, keep, opts, (p) => buyable(p)) ?? search(build, cat, keep, opts, (p) => p.in_stock !== false);
+}
+
+function search(build: Build, cat: Catalog, keep: Category | null, opts: EvalOptions, usable: (p: Part) => boolean): Repair | null {
   const errorsOf = (b: Build) => evaluate(b, cat, opts).issues.filter((i) => i.severity === "error");
   const start: Node = { build, swaps: [], issues: errorsOf(build), cost: 0 };
   if (!start.issues.length) return null;
@@ -54,11 +60,11 @@ export function repairBuild(build: Build, cat: Catalog, keep: Category | null, o
         const mine = n.issues.filter((i) => involved(i).includes(c)).map(keyOf);
         const found: Node[] = [];
         for (const p of cat.list(c) as Part[]) {
-          if (p.id === from || p.discontinued || !buyable(p)) continue;
+          if (p.id === from || p.discontinued || !usable(p)) continue;
           const b = withPart(n.build, c, p.id, slot);
           const issues = errorsOf(b);
           if (!mine.some((k) => !issues.some((i) => keyOf(i) === k))) continue;
-          const price = shownPrice(p)!;
+          const price = shownPrice(p) ?? UNPRICED;
           found.push({ build: b, issues, cost: n.cost + (old === null ? price : Math.abs(price - old)), swaps: [...n.swaps, { category: c, slot, from, to: p.id }] });
         }
         found.sort((a, b) => a.issues.length - b.issues.length || a.cost - b.cost);

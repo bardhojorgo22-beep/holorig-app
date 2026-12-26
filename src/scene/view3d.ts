@@ -9,6 +9,7 @@ import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
+import { wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 
 export interface View3DOptions {
@@ -49,7 +50,7 @@ export class View3D {
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${matchMedia("(max-width: 860px)").matches ? 256 : 512}.hdr` });
+    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;

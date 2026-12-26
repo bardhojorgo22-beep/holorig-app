@@ -6,7 +6,7 @@ import { compareBuilds } from "../logic/compare";
 import { formatMoney, shownPrice, totalText } from "../logic/prices";
 import { availablePresets } from "../logic/presets";
 import { listSaved } from "../logic/saved";
-import type { Build, Category } from "../logic/types";
+import type { Build, Category, Part } from "../logic/types";
 import { CATEGORY_INFO } from "./describe";
 import { icon } from "./icons";
 import { closeDialog, dialog, esc } from "./dom";
@@ -49,9 +49,11 @@ export function openWizard(ctx: ToolCtx): void {
       const r = buildForMe(lastBudget, lastUse, ctx.cat);
       go.disabled = false;
       if (!r) {
+        // a budget needs prices: say so when they have run out, instead of blaming the budget
+        const few = (["cpu", "motherboard", "ram", "psu"] as Category[]).some((c) => (ctx.cat.list(c) as Part[]).filter((p) => shownPrice(p) !== null).length < 3);
         const s = suggestBudget(lastBudget, lastUse, ctx.cat);
-        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}Nothing compatible fits ${formatMoney(lastBudget)} with the parts we have prices for.</div>
-          <div class="m">${s ? `The cheapest working build for this is about ${formatMoney(s)}. Memory prices are very high right now, which pushes totals up.` : "Try a higher budget or a different use."}</div>
+        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}${few ? "We can't total a build for you today." : `Nothing compatible fits ${formatMoney(lastBudget)} with the parts we have prices for.`}</div>
+          <div class="m">${s ? `The cheapest working build for this is about ${formatMoney(s)}. Memory prices are very high right now, which pushes totals up.` : few ? "Our prices are over two weeks old and being rechecked, and we don't guess. The starter builds still work: close this and pick one, then change anything you like." : "Try a higher budget or a different use."}</div>
           ${s ? `<button class="btn small try" style="margin-top:8px">Try ${formatMoney(s)}</button>` : ""}</div>`;
         out.querySelector(".try")?.addEventListener("click", () => { lastBudget = s!; range.value = String(s); amt.textContent = formatMoney(s!); run(); });
         return;

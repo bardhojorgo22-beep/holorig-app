@@ -22,6 +22,7 @@ import { showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
+import { litePack, wantsLite } from "../scene/lite";
 
 const cat = catalog();
 const params = new URLSearchParams(location.search);
@@ -263,7 +264,9 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
     <div class="m">${esc(i.message)}</div>
     ${showWhy ? `<div class="why"><b>Why it matters:</b> ${esc(i.why)}</div><div class="how"><b>How to fix:</b> ${esc(i.howTo)}</div>` : ""}`;
   if (withFixes && i.fix.length && i.code !== "MISSING") {
-    const fixes = suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly: !showUnpriced });
+    const some = (pricedOnly: boolean) => suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly });
+    const priced = some(!showUnpriced);
+    const fixes = priced.length ? priced : some(false);
     if (fixes.length) {
       const f = el("div", "fixes", `<div class="lbl">Fix it: one click</div>`);
       // fixes whose spec lines match also show what sets them apart (the names may be cut at two lines)
@@ -291,7 +294,7 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
   const chooseCat: Category | undefined = i.code === "MISSING" ? i.parts[0] : (i.code === "COOL-STOCK" && i.severity !== "info") ? "cooler" : i.code === "IGPU-NEEDED" ? "gpu" : undefined;
   if (chooseCat) {
     const c = chooseCat;
-    const b = el("button", "btn small", `${icon(c)} Choose ${esc(CATEGORY_INFO[c].label.toLowerCase())}`);
+    const b = el("button", "btn small", `${icon(c)} Choose ${esc(inText(CATEGORY_INFO[c].label))}`);
     b.style.marginTop = "8px";
     b.addEventListener("click", () => openPicker(c));
     d.appendChild(b);
@@ -601,10 +604,15 @@ function limitsBanner(c: Category): string {
   return `<div class="limits">${icon("case")} Your case: ${esc(bits.join(" · "))}</div>`;
 }
 
+/** A label inside a sentence: "memory", but still "CPU". */
+const inText = (label: string) => (/^[A-Z]{2}/.test(label) ? label : label.toLowerCase());
+
 function openPicker(c: Category, slot?: number): void {
   closePicker();
   const info = CATEGORY_INFO[c];
-  pickerState = { c, slot, f: { ...defaultFilters(), hideUnpriced: !showUnpriced }, compatibleOnly: false };
+  // with only a handful of current prices, hiding the rest would leave next to nothing to choose from
+  const showAll = showUnpriced || (cat.list(c) as Part[]).filter((p) => shownPrice(p) !== null).length < 5;
+  pickerState = { c, slot, f: { ...defaultFilters(), hideUnpriced: !showAll }, compatibleOnly: false };
   if (sffMode && c === "case") pickerState.f = { ...pickerState.f, maxLitres: SFF_MAX_LITRES, sort: "litres" };
   const all = cat.list(c) as Part[];
   const fc = facets(all, c);
@@ -618,7 +626,7 @@ function openPicker(c: Category, slot?: number): void {
     values.length > 1 ? `<div class="grp" data-key="${key}"><span>${label}</span>${values.map((v) => `<button class="fchip" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>` : "";
   pk.innerHTML = `
     <header>
-      <div class="top"><h2>${icon(c)}Choose ${esc(info.label.toLowerCase())}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
+      <div class="top"><h2>${icon(c)}Choose ${esc(inText(info.label))}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
       <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
       <div class="filters shut">
         ${chipGroup("Brand", "brands", fc.brands)}
@@ -630,7 +638,7 @@ function openPicker(c: Category, slot?: number): void {
         ${fc.maxPrice ? `<label class="range">Max price <input type="range" class="maxp" min="0" max="${fc.maxPrice}" step="10" value="${fc.maxPrice}"><b class="maxp-v">Any</b></label>` : ""}
         <select class="sort" aria-label="Sort">${sortOptions(c).map((o) => `<option value="${o.key}">${o.label}</option>`).join("")}</select>
         <label class="toggle small"><input type="checkbox" class="compat"> Show compatible only</label>
-        <label class="toggle small"><input type="checkbox" class="unpriced"${showUnpriced ? " checked" : ""}> Show unpriced parts</label>
+        <label class="toggle small"><input type="checkbox" class="unpriced"${showAll ? " checked" : ""}> Show unpriced parts</label>
       </div>
       ${limitsBanner(c)}
       ${sffMode && c === "case" ? `<div class="sff-note">${icon("info")} SFF mode: cases of ${SFF_MAX_LITRES} litres or less, smallest first. <button class="linkish" type="button" data-sff-off>Show all</button></div>` : ""}
@@ -1031,6 +1039,7 @@ async function boot3d(): Promise<void> {
     return;
   }
   try {
+    if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     view = new View3D({
       host: $("#canvas-host"),

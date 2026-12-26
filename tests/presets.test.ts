@@ -119,8 +119,13 @@ describe("presets today", () => {
 describe("presets as prices age", () => {
   // a week and three weeks on: some or all prices go stale
   for (const day of ["2026-12-26", "2027-01-07"]) {
-    it(`on ${day}: every offered preset is still complete, compatible and fully priced`, () => {
-      for (const { preset, build } of availablePresets(cat, day)) expectGood(build, `${preset.label} @ ${day}`, cat, day);
+    it(`on ${day}: all seven are offered, fully priced or else exactly as written`, () => {
+      const offered = availablePresets(cat, day);
+      expect(offered.length).toBe(PRESETS.length);
+      for (const { preset, build } of offered) {
+        if (fullyPriced(build, cat, day)) expectGood(build, `${preset.label} @ ${day}`, cat, day);
+        else expect(build, `${preset.label} @ ${day}`).toEqual(preset.build);
+      }
     });
   }
   it("when a preset part loses its price, the closest priced part takes its place", () => {

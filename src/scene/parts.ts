@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { Geo } from "./geo";
+import { litePack, wantsLite } from "./lite";
 import { PartUniforms, ThemeUniforms, applyFinish, globalUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
 
 export type PartKind = "PCCase" | "CaseSidePanel" | "Motherboard" | "CPU" | "CPUCooler" | "RAM" | "GPU" | "PSU" | "Storage";
@@ -153,9 +154,11 @@ export class PartFactory {
     MeshoptDecoder.useWorkers?.(2);
     loader.setMeshoptDecoder(MeshoptDecoder);
     let done = 0;
+    const lite = wantsLite() ? await litePack(base) : null;
     await Promise.all(
       MODEL_KEYS.map(async (k) => {
-        const gltf = await loader.loadAsync(`${base}models/${k}.glb`);
+        const small = lite?.get(k);
+        const gltf = small ? await loader.parseAsync(small, "") : await loader.loadAsync(`${base}models/${k}.glb`);
         this.models.set(k, gltf.scene);
         done++;
         onProgress?.(done / MODEL_KEYS.length);
