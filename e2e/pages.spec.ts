@@ -37,6 +37,6 @@ test("a build page opens exactly that build", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
   await page.goto("/builds/sff/");
   await page.locator(".bp-img").evaluate((a: HTMLAnchorElement) => { location.href = a.href + ""; });
-  await expect(page.locator('.row[data-cat="case"]')).toContainText("Ridge");
-  await expect(page.locator('.row[data-cat="gpu"]')).toContainText("9070 XT");
+  await expect(page.locator('.row[data-cat="case"]')).toContainText("Terra");
+  await expect(page.locator('.row[data-cat="gpu"]')).toContainText("5070");
 });

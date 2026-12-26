@@ -273,7 +273,7 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
         why: "Without that BIOS the PC won't start.", howTo: "Check the board's CPU list, or pick a B550/X570 board.",
         parts: ["motherboard", "cpu"], fix: ["motherboard"],
       }, [[mb, "specs.chipset"]]));
-    } else if (v === Y && col === "5000" && /^(X470|B450|X570|B550|A520)$/.test(AM4_CHIPSET(chip))) {
+    } else if (v === Y && col === "5000" && !ms.first_bios_cpus?.includes(cpu.model) && /^(X470|B450|X570|B550|A520)$/.test(AM4_CHIPSET(chip))) {
       biosWarnings.push(out.add({
         code: "CPU-AM4-5000-BIOS", severity: "warning", title: "May need a BIOS update for Ryzen 5000",
         message: `${chip} boards made before Ryzen 5000 came out may need a BIOS update first.${biosNote}`,

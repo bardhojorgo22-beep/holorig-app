@@ -4,7 +4,7 @@ import { evaluate, psuSwap, suggestFixes, withPart } from "../src/logic/compat";
 import { getPreset } from "../src/logic/presets";
 import { repairBuild } from "../src/logic/repair";
 import { speedOf } from "../src/logic/speed";
-import { copyBuild, type Part } from "../src/logic/types";
+import { copyBuild, emptyBuild, type Part } from "../src/logic/types";
 import { buildForMe, USE_CASES } from "../src/logic/wizard";
 import { cat } from "./helpers";
 
@@ -22,7 +22,7 @@ describe("Build for me", () => {
   it("at its lowest 1080p budget uses the boxed cooler and 16 GB, and says so", () => {
     let low = null, at = 0;
     for (at = 700; at <= 1000 && !low; at += 10) low = buildForMe(at, "gaming-1080", cat);
-    expect(at - 10, "close to the $818 Budget starter").toBeLessThanOrEqual(850);
+    expect(at - 10, "close to the $834 Budget starter").toBeLessThanOrEqual(850);
     expect(low!.build.cooler).toBeNull();
     expect(cat.get(low!.build.cpu, "cpu")!.specs.cooler_included).toBe(true);
     expect(low!.note).toMatch(/cooler that comes with the CPU/);
@@ -77,5 +77,14 @@ describe("speed words", () => {
     expect(all.length).toBeGreaterThan(50);
     for (const s of all) { expect(s.source.url).toMatch(/^https:\/\/www\.tomshardware\.com\//); expect(s.source.updated).toMatch(/^2026-/); }
     for (const g of cat.list("gpu")) expect(speedOf(g), `${g.id}: every chip we list was tested`).not.toBeNull();
+  });
+});
+
+describe("a board that supports the CPU from its first BIOS", () => {
+  const w = (motherboard: string, cpu: string) => evaluate({ ...emptyBuild(), cpu, motherboard }, cat).issues.map((i) => i.code);
+  it("gets no BIOS warning, only for the CPUs on the maker's list", () => {
+    expect(w("asus-prime-b550m-k-wifi", "amd-ryzen-5-5600x")).not.toContain("CPU-AM4-5000-BIOS");
+    expect(w("asus-prime-b550m-k-wifi", "amd-ryzen-5-5600")).toContain("CPU-AM4-5000-BIOS");
+    expect(w("asrock-b550m-hdv", "amd-ryzen-5-5600x")).toContain("CPU-AM4-5000-BIOS");
   });
 });

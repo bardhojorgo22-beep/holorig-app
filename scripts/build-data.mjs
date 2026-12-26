@@ -86,6 +86,7 @@ for (const c of CATS) {
     if (c === "motherboard") {
       s.lane_sharing_rules = o.lane_sharing_rules ?? (s.lane_sharing_rules ?? null);
       s.cudimm_support = o.cudimm_support ?? null;
+      s.first_bios_cpus ??= null;
       s.video_outputs ??= null;
       for (const slot of s.m2_slots ?? []) {
         const so = o.m2?.[slot.name] ?? {};

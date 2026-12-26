@@ -259,3 +259,14 @@ Each entry: what I decided and why. Change any of these freely.
     - ASRock PRO-650G: ASRock's spec tab lists one 6+2-pin PCIe connector, as we had it.
     - NZXT C1200 Gold: $199.99 on NZXT's own US site on 2026-12-26 (was $119.99 at Newegg on 17 Dec). The page has only
       a "Where to Buy" button, so stock is unknown.
+73. **Starter parts and the Budget board (2026-12-26):**
+    - Budget now uses the ASUS PRIME B550M-K WIFI. ASUS's CPU list supports the Ryzen 5 5600X from BIOS 0305, and its
+      BIOS page marks 0305 (2026-05-08) as "First Release", so no update is ever needed. New field `first_bios_cpus`
+      holds the CPUs we found on that list; the BIOS warning is skipped only for those (the plain 5600 isn't on it).
+    - Vision's research reported the Kingston NV3 1TB, Ryzen 7 9700X, ROG B850-I and Fractal Ridge as out of stock. We
+      couldn't confirm that, so their catalog stock is unchanged, but the starter builds no longer use them.
+      NV3 -> SanDisk Optimus 5100 1TB. Small form factor -> Core Ultra 5 225F with its boxed cooler, ROG B860-I,
+      Fractal Terra and RTX 5070 Founders Edition (the RX 9070 XT leaves only 2 mm in the Terra).
+    - Research prices not used: Newegg, B&H, Central Computers, Micro Center, Best Buy and Adorama refused our page
+      reader on 2026-12-26. Two maker stores differ from the shop prices: Samsung 990 PRO 2TB $639.99 (B&H $379.74 on
+      18 Dec), Hyper 212 Black $26.99 (Central Computers $19.99 on 18 Dec). The 18 Dec shop prices were kept.

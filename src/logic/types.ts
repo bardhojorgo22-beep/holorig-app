@@ -107,6 +107,8 @@ export interface MotherboardSpecs {
   bios_flashback: boolean | null;
   cpu_support: string[];
   bios_update_notes: string | null;
+  /** CPU models the maker lists as supported from the board's very first BIOS, so no update is ever needed; null = not known. */
+  first_bios_cpus: string[] | null;
   usb_c_front_header: boolean | null;
   part_number: string | null;
   /** NEW */
