@@ -1634,16 +1634,18 @@
       "height_mm": 470
     },
     "price_usd": 219.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Micro Center",
-    "price_url": "https://www.microcenter.com/product/678928/hyte-y70-dual-chamber-tempered-glass-atx-mid-tower-computer-case-black",
+    "price_checked": "2026-12-26",
+    "price_source": "HYTE",
+    "price_url": "https://hyte.com/store/y70/cs-hyte-y70-ww",
     "source_url": "https://hyte.com/store/y70/cs-hyte-y70-ww",
     "extra_sources": [],
     "unverified": [
       "specs.psu_form_factor",
       "specs.included_fans"
     ],
-    "in_stock": null
+    "in_stock": true,
+    "price_note": "Read on HYTE's own US store, in stock (Snow White)",
+    "price_read_on": null
   },
   {
     "id": "hyte-y60",
@@ -2669,18 +2671,19 @@
       "width_mm": 219,
       "height_mm": 495
     },
-    "price_usd": 69,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-atx-mid-tower-steel-plastic-tempered-glass-computer-case-3200d-rs-black/p/N82E16811139268",
+    "price_usd": 69.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
     "extra_sources": [],
     "unverified": [
       "specs.drive_bays"
     ],
-    "price_note": "Sold by Newegg, Add to cart shown on product page.",
-    "notes": "Max GPU 400mm, 375mm with front fans installed. fan_mounts counts 120mm positions (top 3, front 3, bottom 2, rear 1). Corsair spec table lists no drive bay counts."
+    "price_note": "Read on Corsair's own US store, In Stock",
+    "notes": "Max GPU 400mm, 375mm with front fans installed. fan_mounts counts 120mm positions (top 3, front 3, bottom 2, rear 1). Corsair spec table lists no drive bay counts.",
+    "price_read_on": null
   },
   {
     "id": "corsair-3500x-rs-r-argb-black",
@@ -2734,18 +2737,18 @@
       "width_mm": 240,
       "height_mm": 506
     },
-    "price_usd": 119,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16811139244",
+    "price_usd": 119.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
     "extra_sources": [],
     "unverified": [
       "specs.drive_bays"
     ],
-    "price_read_on": "https://www.newegg.com/p/pl?d=corsair+mid+tower+case",
-    "price_note": "Price read on Newegg search listing (sold by Newegg, Add to cart); part number taken from the listing's product URL.",
+    "price_read_on": null,
+    "price_note": "Read on Corsair's own US store, In Stock",
     "notes": "E-ATX up to 305x277mm. fan_mounts counts 120mm positions (top 3, side 3, bottom 3, rear 1). Dimensions listed by Corsair without units (mm). Corsair spec table lists no drive bay counts."
   },
   {
@@ -2805,18 +2808,18 @@
       "width_mm": 239,
       "height_mm": 486
     },
-    "price_usd": 110.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16811139230",
+    "price_usd": 114.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
     "extra_sources": [],
     "unverified": [
       "specs.drive_bays"
     ],
-    "price_read_on": "https://www.newegg.com/p/pl?d=corsair+mid+tower+case",
-    "price_note": "Price read on Newegg search listing (sold by Newegg, Add to cart, was $114.99). Newegg product page title matches 'FRAME 4000D RS Black ... 3X CORSAIR RS Fans' but did not show the CC part number.",
+    "price_read_on": null,
+    "price_note": "Read on Corsair's own US store, In Stock",
     "notes": "E-ATX up to 305x277mm; 7 horizontal or 3 vertical slots. fan_mounts counts 120mm positions (top 3, front 3, side 3, rear 1, bottom 2). Dimensions listed without units (mm). Corsair spec table lists no drive bay counts."
   },
   {

@@ -473,7 +473,7 @@ function renderCard(c: Category): void {
        <div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`
     : p.discontinued
       ? `<div class="pd-amount">${soonOrGone(p)}</div><div class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</div>`
-      : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>`;
+      : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>${p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : ""}`;
   card.innerHTML = `
     <div class="pd-head">
       <button class="btn small ghost back" type="button">${icon("back")} Back to build</button>

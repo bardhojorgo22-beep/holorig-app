@@ -1,6 +1,7 @@
 /**
  * eBay listing prices, shown next to (never instead of) our dated retailer price. Builds and totals never use them.
  *
+ * An expired retailer price is hidden, but the live eBay listing still shows (it is never saved: 6 h limit).
  * Pages put an empty `<div data-ebay="<part id>">` after a shown retailer price; hydrateEbay() asks /api/prices for
  * those parts after the page has painted and fills the box only when the server returned a confident match. No
  * match, an error or a local preview (no Pages Functions) leaves the box empty: never a wrong or made-up price.

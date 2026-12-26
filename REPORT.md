@@ -42,6 +42,18 @@ where each radiator size fits.
 The frame rate fell because edges are drawn at 1.25x for smoother lines. Below 55 fps the site lowers quality by itself.
 One phone run per page, three on desktop; no real phone was used.
 
+### Price recheck (2026-12-26)
+
+Read again today on the maker's own US store: 18 Corsair parts and the HYTE Y70. All other prices keep their old date and
+hide after 14 days. Not verified, and left alone:
+
+- AMD, NVIDIA Marketplace, ASUS, MSI, Kingston, Lian Li, Thermaltake: refused or timed out.
+- Fractal Design, Phanteks, Cooler Master, Montech, Thermalright, ARCTIC, NZXT: no US price on the pages read.
+- SanDisk, WD, Seagate: no price in the readable page. Samsung's store showed prices but no delivery, so not used.
+- Six Corsair parts are out of stock at Corsair; their older shop price stays until it expires.
+- eBay's API answers for 204 of 257 parts. Its data may only be shown for 6 hours, so it is never saved as our price,
+  but it now also shows when our own price has expired.
+
 ## UX fixes (2026-12-19)
 
 - **Small & affordable** rebuilt as a cheap compact Micro-ATX PC: **$1,067.77** (was $1,851.96 on Mini-ITX). The old
