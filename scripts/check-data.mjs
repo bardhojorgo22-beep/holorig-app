@@ -57,7 +57,8 @@ const SPEC_RULES = {
     ["m2_slots", (v) => arr(v) && v.every(m2Slot), true], ["pcie_x16_slots", arr, true], ["sata_ports", numOrNull],
     ["bios_flashback", boolOrNull], ["lane_sharing_notes", arr, true], ["usb_c_front_header", boolOrNull],
     // NEW FIELDS
-    ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", strOrNull]],
+    ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", strOrNull],
+    ["first_bios_cpus", (v) => v === null || (arr(v) && v.length > 0 && v.every((x) => typeof x === "string")), true]],
   ram: [["type", oneOf("DDR4", "DDR5"), true], ["capacity_gb", num, true], ["sticks", num, true], ["capacity_per_stick_gb", num, true],
     ["speed_mts", num, true], ["cas_latency", numOrNull], ["height_mm", inRange(25, 70)], ["rgb", boolOrNull], ["profiles", arr, true],
     ["cudimm", boolOrNull]],

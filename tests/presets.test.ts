@@ -44,12 +44,12 @@ describe("presets today", () => {
   it("all seven presets are offered (Small & affordable added in Vision pass 3)", () => {
     expect(availablePresets(cat, TODAY).map((x) => x.preset.id)).toEqual(["budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"]);
   });
-  it("Small form factor is really small: Mini-ITX, SFX, a low-profile cooler and a case under 20 litres", () => {
+  it("Small form factor is really small: Mini-ITX, SFX, the boxed or a low-profile cooler and a case under 20 litres", () => {
     for (const id of ["sff"]) {
       const rb = resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat);
       expect(rb.motherboard!.specs.form_factor, id).toBe("Mini-ITX");
       expect(rb.psu!.specs.form_factor, id).toBe("SFX");
-      expect(rb.cooler!.specs.low_profile, id).toBe(true);
+      expect(rb.cooler ? rb.cooler.specs.low_profile : rb.cpu!.specs.cooler_included, id).toBe(true);
       expect(rb.case!.specs.volume_l, id).toBeLessThan(20);
     }
   });
@@ -74,7 +74,7 @@ describe("presets today", () => {
   });
   it("price targets (Joani, 2026-12-18): Budget about $700-800, 1080p $1,000-1,200", () => {
     const t = (id: string) => priceBuild(resolve(presetBuild(PRESETS.find((p) => p.id === id)!, cat, TODAY)!, cat), defaultPriceProvider).total;
-    // Budget: $818 on 2026-12-18. The $90 Ryzen 5 5500F would make it $730, but MSI's CPU lists say it needs the
+    // Budget: $834 with the 2026-12-18 prices (board with Wi-Fi and no BIOS update). The $90 Ryzen 5 5500F would make it $730, but MSI's CPU lists say it needs the
     // newest beta BIOS on B550 boards, and the cheap boards have no Flashback (DECISIONS 60)
     expect(t("budget")).toBeGreaterThanOrEqual(700);
     expect(t("budget")).toBeLessThanOrEqual(850);
@@ -96,10 +96,10 @@ describe("presets today", () => {
     // DDR5 builds get no note
     expect(presetNote(presetBuild(PRESETS.find((p) => p.id === "1440p")!, cat, TODAY)!, cat, TODAY)).toBeNull();
   });
-  it("only Budget keeps a heads-up (Ryzen 5000 on B550 may need a BIOS); every other preset opens with no warning", () => {
+  it("every preset opens with no warning (Budget too since 2026-12-26: its board supports the 5600X from its first BIOS)", () => {
     for (const { preset, build } of availablePresets(cat, TODAY)) {
       const w = evaluate(build, cat).issues.filter((i) => i.severity === "warning").map((i) => i.code);
-      expect(w, preset.id).toEqual(preset.id === "budget" ? ["CPU-AM4-5000-BIOS"] : []);
+      expect(w, preset.id).toEqual([]);
     }
   });
   it("every offered preset is good, and the starter build is the 1440p one", () => {

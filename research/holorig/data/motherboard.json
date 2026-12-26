@@ -4192,7 +4192,7 @@
         "Ryzen 4000G",
         "Ryzen 3000"
       ],
-      "bios_update_notes": null,
+      "bios_update_notes": "ASUS's CPU list: supported from BIOS 0305 (2026-05-08), which ASUS marks as this board's first release.", "first_bios_cpus": ["Ryzen 7 5700X3D", "Ryzen 7 5700X", "Ryzen 7 5700G", "Ryzen 5 5600X", "Ryzen 5 5600G", "Ryzen 5 5500", "Ryzen 5 5500F"],
       "usb_c_front_header": false,
       "part_number": "90MB1R80-M0VAY0",
       "video_outputs": null
@@ -4209,7 +4209,7 @@
     "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
     "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg; $3.99 shipping.",
     "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k-wifi/techspec/",
-    "extra_sources": [
+    "extra_sources": ["https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b550m-k-wifi/helpdesk_cpu?model2Name=PRIME-B550M-K-WIFI", "https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b550m-k-wifi/helpdesk_bios?model2Name=PRIME-B550M-K-WIFI", 
       "https://eshop.asus.com/us/90mb1r80-m0vay0-prime-b550m-k-wifi.html"
     ],
     "unverified": [

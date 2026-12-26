@@ -1,6 +1,6 @@
 # Status
 
-**2026-12-26:** `upgrade-v2`, `seo-v1` and `wizard-old-prices` are merged and live (`12da01e`). On branch `calmer-builder`, waiting for Joani to try it: safer "Build for me", safer fixes, speed in plain words, a calmer panel (DECISIONS 72). Not done there: the price list and out-of-stock starter parts from Vision's research file, which never arrived. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
+**2026-12-26:** `upgrade-v2`, `seo-v1`, `wizard-old-prices` and `calmer-builder` are merged and live (`880c6b4`). On branch `fresh-prices`, waiting for Joani to try it: Budget starter without a BIOS warning, starter parts reported out of stock replaced (DECISIONS 73). The research pack's prices are NOT in: every shop page tried refused our reader, so none could be confirmed. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.
