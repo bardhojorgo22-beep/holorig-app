@@ -6,6 +6,54 @@ Everything in Jarvis's master plan is built, tested and pushed to `main` on
 github.com/bardhojorgo22-beep/holorig-app. **Pushing to `main` now deploys the live site** (Joani set up the
 Cloudflare Git integration), so every push must pass `npm test`, `npm run e2e` and `npm run screenshots` first.
 
+## upgrade-v2 (2026-12-26, on a branch, not merged)
+
+- **Installing:** every part now travels in on its own route (power supply through the side, board onto its standoffs,
+  cooler down onto the CPU). Power cables are drawn. A case swap puts the loose parts back in.
+- **Misfits never block:** one bar explains the problem, fixes it in one tap keeping the part you picked, with undo.
+- **Watch it get built:** nine steps with advice for the real build. This is the added feature.
+- **First visit:** a short introduction you can skip and bring back.
+- **Phone:** all pages fit 390 px with no sideways scroll; picker filters behind one button; the phone's own share sheet.
+- **Parts:** 7 added (358 → 365), mostly for small builds. Five have a price from Corsair's own store, read on
+  26 Dec (now an allowed source); one of the five was out of stock.
+
+| Part | Price | Why it's here |
+|---|---|---|
+| Corsair SF850 (2024) | $199.99 | small power supply between 750 and 1000 W |
+| Corsair RS140 | $19.99 | plain 140 mm fan |
+| Corsair Vengeance 64 GB CL40 / CL30 | $999.99 / $1,274.99 | 64 GB for two-slot boards |
+| Corsair iCUE LINK TITAN 280 RX RGB | $179.99, out of stock | first priced 280 mm liquid cooler |
+| Corsair NAUTILUS II 240 RS | none readable | 240 mm liquid cooler |
+| ASUS TUF GAMING B850I WIFI NEO | none readable | Mini-ITX AM5 board |
+
+Still thin: Mini-ITX cases and boards with a price. Newegg, B&H, Micro Center, Adorama and Central Computers refused our
+page reader, so nothing was priced from search snippets. Corsair's 2000D was tried and dropped: its page doesn't say
+where each radiator size fits.
+
+**Speed**, production build, same laptop (Iris Xe), before (`main`) → now:
+
+| | Before | Now |
+|---|---|---|
+| Slow 4G + 4x slower CPU, home: page visible / 3D live | 0.8 s / 14.4 s | 0.8 s / 13.4 s |
+| Same, builder: page visible / 3D live | 0.7 s / 14.2 s | 0.7 s / 13.1 s |
+| Downloaded on a phone (home / builder) | 2,396 / 2,419 kB | 2,206 / 2,204 kB |
+| Desktop builder, 1440 x 900, high quality | 105 fps | 61 fps |
+
+The frame rate fell because edges are drawn at 1.25x for smoother lines. Below 55 fps the site lowers quality by itself.
+One phone run per page, three on desktop; no real phone was used.
+
+### Price recheck (2026-12-26)
+
+Read again today on the maker's own US store: 18 Corsair parts and the HYTE Y70. All other prices keep their old date and
+hide after 14 days. Not verified, and left alone:
+
+- AMD, NVIDIA Marketplace, ASUS, MSI, Kingston, Lian Li, Thermaltake: refused or timed out.
+- Fractal Design, Phanteks, Cooler Master, Montech, Thermalright, ARCTIC, NZXT: no US price on the pages read.
+- SanDisk, WD, Seagate: no price in the readable page. Samsung's store showed prices but no delivery, so not used.
+- Six Corsair parts are out of stock at Corsair; their older shop price stays until it expires.
+- eBay's API answers for 204 of 257 parts. Its data may only be shown for 6 hours, so it is never saved as our price,
+  but it now also shows when our own price has expired.
+
 ## UX fixes (2026-12-19)
 
 - **Small & affordable** rebuilt as a cheap compact Micro-ATX PC: **$1,067.77** (was $1,851.96 on Mini-ITX). The old

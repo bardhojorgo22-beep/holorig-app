@@ -1,5 +1,10 @@
 # Status
 
+## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
+- Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.
+- Preview: https://upgrade-v2.holorig-app.pages.dev
+- Most prices were checked 12-18 Dec and are hidden after 14 days, so a new price pass is needed by 1 January.
+
 ## eBay listing prices (2026-12-18): **live in production** (verified on holorig-app.pages.dev)
 - `/api/prices` Pages Function (Browse API, strict matcher, 6 h cache); "eBay: $X · as of HH:MM" box on the builder
   part card and part pages. 207 of 252 priced parts get a confident match. See REPORT.md "eBay prices".

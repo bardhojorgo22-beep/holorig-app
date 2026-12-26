@@ -542,14 +542,8 @@ export class PartFactory {
       const c: [number, number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
       cab.cyl(CABLE, c, ax === 0 ? "x" : ax === 1 ? "y" : "z", r, Math.abs(dd[ax]) / 2 + r * 0.6, 10);
     };
-    const ribbon = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) =>
-      cab.cbox(CABLE, Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1), Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1), 0.08);
-    cab.box(PLUG, 6.4 * sx, 0.2 * sy, -3.75 * sz, 7.0 * sx, 2.8 * sy, -3.15 * sz);
-    ribbon(7.0 * sx, 0.3 * sy, -3.7 * sz, 7.7 * sx, 2.7 * sy, -3.2 * sz);
-    ribbon(7.15 * sx, ys, -3.75 * sz, 7.7 * sx, 2.7 * sy, -3.15 * sz);
-    cab.box(PLUG, -3.6 * sx, 8.3 * sy, -3.75 * sz, -2.6 * sx, 9.0 * sy, -3.2 * sz);
-    run([-3.1 * sx, 9.0 * sy, -3.45 * sz], [-3.1 * sx, h - 0.55, -3.45 * sz], 0.2);
-    run([-3.1 * sx, h - 0.55, -3.45 * sz], [-w + 0.7, h - 0.55, -3.45 * sz], 0.2);
+    // the power cables are their own object (cables.ts); this is the front fans' lead along the floor
+    run([w - 1.6 * sx, -h + 0.5, -3.2 * sz], [-1.5 * sx, -h + 0.5, -3.2 * sz], 0.09);
     const cables = cab.build("Theme_Cables");
     root.add(cables);
 
@@ -557,7 +551,7 @@ export class PartFactory {
   }
 
   /** CaseExtras.updateCasePanels: lid lifts + tilts, front panel slides + swings, cables hide. */
-  updateCasePanels(amount: number): void {
+  updateCasePanels(amount: number, door = 0): void {
     const c = this.caseRig;
     if (!c) return;
     const t = Math.max(0, Math.min(1, amount * 1.15));
@@ -573,7 +567,13 @@ export class PartFactory {
     // the glass comes off first: slides toward the viewer and fades, gone before the parts pass through it
     const g = Math.max(0, Math.min(1, amount / 0.3));
     c.glass.position.copy(c.glassBase).add(new THREE.Vector3(0, 0, 6 * (1 - Math.pow(1 - g, 3))));
-    (c.glass.material as THREE.MeshStandardMaterial).opacity = 0.14 * (1 - g);
+    (c.glass.material as THREE.MeshStandardMaterial).opacity = 0.14 * (1 - g) * (1 - 0.85 * Math.min(1, door * 4));
+    // assembled: the glass swings open like a door, hinged at the back edge, while a part goes in or out
+    const half = (c.glass.geometry as THREE.PlaneGeometry).parameters.width / 2;
+    const ang = -1.9 * door * door * (3 - 2 * door);
+    c.glass.rotation.y = ang;
+    c.glass.position.x += half * (Math.cos(ang) - 1);
+    c.glass.position.z -= half * Math.sin(ang);
     c.glass.visible = g < 0.999;
   }
 

@@ -27,16 +27,16 @@
       "height_mm": 86
     },
     "price_usd": 89.99,
-    "price_checked": "2026-12-16",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-750-w-cybenetics-gold-power-supply-black-rm750e/p/N82E16817139339",
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020295-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020295-na",
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $114.99)",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -68,18 +68,18 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": 115.76,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-850-w-cybenetics-gold-power-supply-black-rm850e/p/N82E16817139336",
+    "price_usd": 109.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020296-na/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-cp-9020296-na",
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_read_on": "https://www.newegg.com/p/17-139-336",
-    "price_note": "CP-9020296-NA; sold and shipped by Newegg; $115.76 sale (was $144.99); Add to cart shown, limit 5 (stored copy 2026-12-17). Fixed URL to canonical N82E product page. Best Buy 6611986 says no longer available new",
+    "in_stock": true,
+    "price_read_on": null,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $144.99)",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -110,17 +110,17 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": 151.99,
-    "price_checked": "2026-12-15",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-rmx-series-rm1000e-1000-w-cybenetics-gold/p/N82E16817139337",
+    "price_usd": 139.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020297-na/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-cp-9020297-na",
     "extra_sources": [
       "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $189.99)",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -153,14 +153,14 @@
       "height_mm": 86
     },
     "price_usd": 139.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Micro Center",
-    "price_url": "https://www.microcenter.com/product/705956/corsair-rm850x-shift-850-watt-cybenetics-gold-atx-fully-modular-power-supply-atx-31-compatible",
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020299-na/rm850x-shift-fully-modular-atx-power-supply-cp-9020299-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020299-na/rm850x-shift-fully-modular-atx-power-supply-cp-9020299-na",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $169.99)",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -192,17 +192,17 @@
       "width_mm": 125,
       "height_mm": 63.5
     },
-    "price_usd": 199.99,
-    "price_checked": "2026-12-16",
-    "price_source": "Micro Center",
-    "price_url": "https://www.microcenter.com/product/682749/corsair-sf750-750-watt-80-plus-platinum-atx-fully-modular-power-supply",
+    "price_usd": 159.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020284-na/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020284-na",
     "extra_sources": [
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $199.99)",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -234,17 +234,17 @@
       "width_mm": 125,
       "height_mm": 63.5
     },
-    "price_usd": 269.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/corsair-sf-series-cp-9020257-na-1000-w-80-plus-platinum-certified/p/N82E16817139332",
+    "price_usd": 224.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020257-na/sf-series-sf1000-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020257-na",
     "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020257-na/sf-series-sf1000-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020257-na",
     "extra_sources": [
       "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $269.99)",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1666,18 +1666,18 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": 85.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16817139346",
+    "price_usd": 69.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020310-na/cx650m-cp-9020310-na",
     "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=2",
+    "price_read_on": null,
     "source_url": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-cxm-2025/",
     "extra_sources": [
       "https://www.corsair.com/us/en/p/psu/cp-9020310-na/cx-m-series-cx650m-atx-3-1-cybenetics-bronze-semi-modular-psu-cp-9020310-na"
     ],
     "unverified": [],
-    "price_note": "Newegg listing names it CP-9020310-NA (Cybenetics Bronze); Corsair's page lists part number 75-006837 / model RPS0228",
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $89.99)",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1708,18 +1708,18 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": 93.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16817139345",
+    "price_usd": 79.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020311-na/cx750m-cp-9020311-na",
     "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007657%208000%204131&page=3",
+    "price_read_on": null,
     "source_url": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-cxm-2025/",
     "extra_sources": [
       "https://www.corsair.com/us/en/p/psu/cp-9020311-na/cx-m-series-cx750m-atx-3-1-cybenetics-bronze-semi-modular-psu-cp-9020311-na"
     ],
     "unverified": [],
-    "price_note": "Newegg listing names it CP-9020311-NA (Cybenetics Bronze); Corsair's page lists part number 75-006838 / model RPS0229",
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $99.99)",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1763,6 +1763,50 @@
     "price_read_on": "https://www.newegg.com/p/pl?N=100007657+50001379+600479296",
     "price_note": "Read on Newegg Thermaltake 700-799W listing (sold by Newegg, Add to cart). Maker P/N PS-SPD-0750NNFABx-7 (x = region; U = US).",
     "notes": "Thermaltake's spec table does not state modularity; 'full' comes from the maker page's own 'Full Modular Layout' caption. Native 12V-2x6 rated 600W. Bronze per page text and spec table (one badge image alt text says Platinum).",
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-sf850-2024",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "SF850 (2024)",
+    "specs": {
+      "wattage_w": 850,
+      "form_factor": "SFX",
+      "efficiency": "80 PLUS Platinum",
+      "cybenetics": "Platinum (Noise A-)",
+      "modular": "full",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 92,
+      "warranty_years": 7,
+      "part_number": "CP-9020256-NA",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": 1
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_usd": 199.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020256-na/sf-series-sf850-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020256-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020256-na/sf-series-sf850-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020256-na",
+    "extra_sources": [
+      "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
+    ],
+    "unverified": [
+      "specs.connector_16pin_watts"
+    ],
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $224.99)",
+    "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
   }

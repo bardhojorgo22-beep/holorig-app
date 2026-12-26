@@ -18,6 +18,9 @@ import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
+import { showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
+import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
+import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 
 const cat = catalog();
@@ -77,8 +80,10 @@ function baseBuild(): Build {
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
+  stopAssembly();
   document.querySelector(".side")?.classList.add("live");
   const before = ev;
+  const swapped = CATEGORIES.some((c) => JSON.stringify(partIds(build, c)) !== JSON.stringify(partIds(next, c)));
   build = next;
   ev = evaluate(build, cat, evalOpts);
   lastChanged = changed[0] ?? lastChanged;
@@ -88,11 +93,18 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   view?.setRadiatorMount(ev.radiator?.mount ?? null);
   view?.sync(resolve(build, cat), changed);
   view?.setIssues(ev.issues);
+  // phones: the 3D view is at the top of the page, so go there to see the part go in
+  if (swapped && opts.sound !== false && matchMedia("(max-width: 860px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
   if (opts.sound !== false) {
     if (ev.errorCount > before.errorCount) setTimeout(() => sfx("WarningTone"), 120);
     sfx(changed.length > 1 ? "SwapWhoosh" : "SnapClick");
   }
+  // a pick that doesn't fit: say so where you're looking, with a fix that keeps the pick
+  if (ev.errorCount && changed.length) showFixBar(fixCtx, changed.length === 1 ? changed[0] : null);
+  else hideFixBar();
 }
+const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
+const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed) };
 
 // ------------------------------------------------------------------ part list
 function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
@@ -461,7 +473,7 @@ function renderCard(c: Category): void {
        <div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`
     : p.discontinued
       ? `<div class="pd-amount">${soonOrGone(p)}</div><div class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</div>`
-      : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>`;
+      : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>${p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : ""}`;
   card.innerHTML = `
     <div class="pd-head">
       <button class="btn small ghost back" type="button">${icon("back")} Back to build</button>
@@ -607,8 +619,8 @@ function openPicker(c: Category, slot?: number): void {
   pk.innerHTML = `
     <header>
       <div class="top"><h2>${icon(c)}Choose ${esc(info.label.toLowerCase())}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
-      <div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div>
-      <div class="filters">
+      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
+      <div class="filters shut">
         ${chipGroup("Brand", "brands", fc.brands)}
         ${chipGroup("Socket", "sockets", fc.sockets)}
         ${chipGroup("Memory", "memory", fc.memory)}
@@ -626,6 +638,8 @@ function openPicker(c: Category, slot?: number): void {
     </header>
     <div class="list" role="list"></div>`;
   document.body.append(scrim, pk);
+  const fToggle = pk.querySelector<HTMLElement>(".f-toggle")!;
+  fToggle.addEventListener("click", () => fToggle.setAttribute("aria-expanded", String(!pk.querySelector(".filters")!.classList.toggle("shut"))));
   const st = pickerState;
   const listEl = pk.querySelector<HTMLElement>(".list")!;
   const currentIds = new Set(partsIn(c).map((x) => x.part.id));
@@ -895,6 +909,18 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   if (leaderSvg.dataset.h !== svgHtml) { leaderSvg.innerHTML = svgHtml; leaderSvg.dataset.h = svgHtml; }
 }
 
+// ------------------------------------------------------------------ step-by-step build, first visit
+function watchBuild(): void {
+  if (!view || assembling()) return;
+  closeCard();
+  hideFixBar();
+  const ex = $("#explode");
+  if (ex.getAttribute("aria-pressed") === "true") ex.click();
+  if (matchMedia("(max-width: 860px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
+  startAssembly(view, resolve(build, cat), () => view?.setIssues(ev.issues));
+}
+const tourActs = { buildForMe: () => openWizard(toolCtx), watch: watchBuild };
+
 // ------------------------------------------------------------------ boot
 function bindChrome(): void {
   installRipple();
@@ -913,7 +939,16 @@ function bindChrome(): void {
   const paintSound = () => { snd.innerHTML = icon(isMuted() ? "mute" : "sound"); snd.setAttribute("aria-label", isMuted() ? "Turn sound on" : "Turn sound off"); };
   paintSound();
   snd.addEventListener("click", () => { setMuted(!isMuted()); paintSound(); sfx("UITap"); });
-  $("#copy-link").addEventListener("click", () => copy(link(), "Link copied: anyone with it sees this build"));
+  // phones: the system's own share sheet (messages, WhatsApp, ...); everywhere else the link is copied
+  const sheet = matchMedia("(pointer: coarse)").matches && !!navigator.share;
+  if (sheet) $("#copy-link").textContent = "Share";
+  $("#copy-link").addEventListener("click", async () => {
+    if (sheet) {
+      try { return await navigator.share({ title: "My PC build on HoloRig", url: link() }); }
+      catch (e) { if ((e as Error).name === "AbortError") return; }
+    }
+    copy(link(), "Link copied: anyone with it sees this build");
+  });
   $("#export").addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
@@ -944,6 +979,8 @@ function bindChrome(): void {
     sfx(on ? "ExplodeWhoosh" : "SnapClick");
   });
   $("#reset-view").addEventListener("click", () => view?.resetView());
+  $("#watch-build").addEventListener("click", watchBuild);
+  $("#show-tour").addEventListener("click", () => { startTour(tourActs, true); $("#tour").scrollIntoView({ behavior: "smooth", block: "start" }); });
   // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
   const rgbSeg = $("#rgb-mode");
   const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
@@ -970,6 +1007,7 @@ function bindChrome(): void {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
+      else if (assembling()) stopAssembly();
       else if (pickerState) closePicker();
       else closeCard();
     }
@@ -1026,4 +1064,5 @@ if (/[#&](add|preset)=/.test(location.hash)) history.replaceState(null, "", `${l
 if (addedOnLoad) setTimeout(() => toast(`Added ${partName(addedOnLoad!)} to your build`), 300);
 // let the list paint first, then fetch three.js + models
 // the page (list, prices, checks) paints first; three.js and the models load once the browser is idle
+if (!/[#&](s|b|add)=/.test(location.hash) || !document.referrer) startTour(tourActs);
 startWhenIdle(boot3d);

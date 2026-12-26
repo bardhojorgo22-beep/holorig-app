@@ -3,7 +3,7 @@
  * (part list, prices, checks) is usable before three.js and the models arrive.
  */
 import * as THREE from "three";
-import { Stage } from "./stage";
+import { Stage, HOME_DIR } from "./stage";
 import { PcRig, KIND_OF, CATEGORY_OF, KINDS } from "./rig";
 import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
@@ -26,6 +26,9 @@ export interface View3DOptions {
   onLabels?: (items: { cat: Category; x: number; y: number; visible: boolean }[], amount: number) => void;
 }
 
+/** Framing radius (cm): the PC on its own, and pulled apart with its labels. */
+const NEAR = 20, FAR = 27;
+
 /** Let the browser paint and handle input before the next startup step. */
 const nextTask = () => new Promise<void>((r) => setTimeout(r, 0));
 
@@ -46,7 +49,7 @@ export class View3D {
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_512.hdr` });
+    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${matchMedia("(max-width: 860px)").matches ? 256 : 512}.hdr` });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;
@@ -74,15 +77,19 @@ export class View3D {
     await Promise.all([this.rig.load(this.opts.base, this.opts.onProgress), this.stage.envReady, hq]);
     await nextTask();
     this.rig.init(rb);
-    this.stage.frame(this.opts.hero ? 25 : 27);
+    this.lift();
+    this.stage.frame(NEAR);
     await nextTask();
     // compile every shader before the first frame, without blocking the page (no hitch on the intro)
     globalUniforms.uClipY.value = -1e4;
     await this.stage.warmUp();
     await nextTask();
-    this.introT = this.reducedMotion ? -1 : 0;
-    if (this.reducedMotion) globalUniforms.uClipY.value = 1e4;
-    this.stage.setBaseLevel(this.reducedMotion ? 1 : 0);
+    // the home page fades in over a still picture of the same PC (home.ts), so there it has to start out whole
+    const whole = this.reducedMotion || !!this.opts.hero;
+    this.introT = whole ? -1 : 0;
+    if (whole) globalUniforms.uClipY.value = 1e4;
+    this.stage.setBaseLevel(whole ? 1 : 0);
+    if (this.opts.hero && !this.reducedMotion) this.act = 1.2;
     this.bindPointer();
     // pause rendering when the canvas is off screen or the tab is hidden
     new IntersectionObserver((e) => (this.visible = e[0]?.isIntersecting ?? true)).observe(this.opts.host);
@@ -120,6 +127,7 @@ export class View3D {
         this.introT = -1;
       }
     }
+    if (this.opts.hero) { this.perform(dt); this.sway(); }
     this.stepCamera(dt);
     this.stage.update(dt);
     this.rig.update(dt);
@@ -137,6 +145,29 @@ export class View3D {
       }
       this.opts.onLabels(items, amt);
     }
+  }
+
+  /** Home page, once: the parts come out of the case, then the PC puts itself together. Counts down to the start. */
+  private act = -1;
+  private rebuilding = false;
+  private perform(dt: number): void {
+    if (this.act > 0 && (this.act -= dt) <= 0) {
+      this.rig.setStaged(["PCCase"]);
+      this.rebuilding = true;
+    } else if (this.rebuilding && !this.rig.popping()) {
+      this.rebuilding = false;
+      this.rig.pace = 0.8;
+      this.rig.setStaged(null);
+    }
+  }
+
+  /** Home page: hold still while the PC is built, then turn slowly to and fro, always showing the glass side. */
+  private sway(): void {
+    const c = this.stage.controls;
+    c.autoRotate = !this.reducedMotion && this.act <= 0 && !this.rebuilding && !this.rig.popping();
+    const a = c.getAzimuthalAngle();
+    if (a > 0.85) c.autoRotateSpeed = Math.abs(c.autoRotateSpeed);
+    else if (a < -0.45) c.autoRotateSpeed = -Math.abs(c.autoRotateSpeed);
   }
 
   /** Rolling 2-second frame-rate windows: drives the quality watchdog and the measurement hook (window.holorig.fps). */
@@ -204,7 +235,7 @@ export class View3D {
     const changed = this.rig.sync(rb, true);
     for (const c of popCats) {
       const k = KIND_OF[c];
-      if (!changed.includes(k)) this.rig.pop(k);
+      if (!changed.includes(k)) this.rig.pop(k, c === "fan");
     }
   }
 
@@ -249,7 +280,7 @@ export class View3D {
     const c = this.stage.controls;
     const dist = this.stage.camera.position.distanceTo(c.target);
     let toT = View3D.HOME.clone();
-    let toD = Math.max(dist, 62);
+    let toD = this.stage.distanceFor(this.rig.isExploded() ? FAR : NEAR);
     if (cat) {
       const p = this.rig.center(KIND_OF[cat], new THREE.Vector3());
       if (!p) return;
@@ -281,21 +312,44 @@ export class View3D {
   }
   rgb: RgbMode = "subtle";
 
+  /** Step-by-step build: which categories are in the PC so far (null = all of them). */
+  setStaged(cats: Category[] | null, animate = true): void {
+    this.rig.setStaged(cats ? cats.map((c) => KIND_OF[c]) : null, animate);
+  }
+
+  /** Lights and fans on or off (the step-by-step build switches the PC on at the end). */
+  setPower(on: boolean): void {
+    this.rig.powered = on;
+    setRgbMode(on ? this.rgb : "off");
+  }
+
   toggleExplode(): boolean {
     const to = this.rig.isExploded() ? 0 : 1;
-    this.rig.explodeTo(to);
+    this.explodeTo(to);
     return to > 0.5;
   }
 
   explodeTo(to: number): void {
     this.rig.explodeTo(to);
+    this.lift();
+    // step back so the spread-out parts and their labels fit, and come closer again afterwards
+    const c = this.stage.controls;
+    this.camTween = { t: 0, dur: this.reducedMotion ? 0.001 : 1, fromT: c.target.clone(), toT: View3D.HOME.clone(), fromD: this.stage.camera.position.distanceTo(c.target), toD: this.stage.distanceFor(to > 0.5 ? FAR : NEAR) };
+  }
+
+  /** Phones: the buttons under the PC take up part of the view, so the PC sits a little higher. */
+  private lift(): void {
+    const h = this.opts.host;
+    this.stage.viewLift = !this.opts.hero && h.clientWidth < 700 && !this.rig.isExploded() ? 0.1 : 0;
+    this.stage.resize();
   }
 
   resetView(): void {
     this.camTween = null;
-    this.stage.camera.position.set(34, 12, 70);
-    this.stage.controls.target.set(0, -0.5, 0);
-    this.stage.frame(27);
+    this.stage.controls.target.copy(View3D.HOME);
+    this.stage.camera.position.copy(HOME_DIR);
+    this.lift();
+    this.stage.frame(this.rig.isExploded() ? FAR : NEAR);
   }
 
   /** Render one frame now and return it as a data URL (screenshots / share previews). */

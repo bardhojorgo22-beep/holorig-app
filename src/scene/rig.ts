@@ -1,7 +1,6 @@
 /**
  * PcRig: the 3D build. Owns one visual per part kind, keeps it in step with the build (rebuilding only
- * what changed: the old part slides out along its install direction, the new one settles in, one soft
- * highlight), runs the staggered explode, the issue outlines (red errors / amber warnings, steady, no pulse),
+ * what changed: the old part is taken out and the new one carried in the way it's really installed, install.ts), runs the staggered explode, the issue outlines (red errors / amber warnings, steady, no pulse),
  * hover + selection rims, picking, and label anchors. `reducedMotion` turns every animation into a cut.
  */
 import * as THREE from "three";
@@ -9,8 +8,10 @@ import type { ResolvedBuild } from "../logic/catalog";
 import { PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
 import type { Category, RadPosition } from "../logic/types";
 import { computeLooks, PartLook, CASE_SIZE, BOARD_SIZE, caseClass, boardClass } from "./visualSpec";
-import { boardOffset, coolerHeadroom, easeOut, installDir, partLocalAt, staggerProgress } from "./layout";
-import { globalUniforms } from "./materials";
+import { boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
+import { BUILD_ORDER, GLOW_SECONDS, IN_SECONDS, OUT_SECONDS, heldAside, routeOffset, routeScale, throughGlass } from "./install";
+import { globalUniforms, makePartUniforms } from "./materials";
+import { Cables } from "./cables";
 import type { Stage } from "./stage";
 
 export const KINDS: PartKind[] = ["PCCase", "Motherboard", "CPU", "CPUCooler", "RAM", "GPU", "PSU", "Storage"];
@@ -31,13 +32,12 @@ const HIGHLIGHT = new THREE.Color(1, 1, 1);
 /** Whole explode, outer parts first; each part moves for ~40 % of it with an ease-out. */
 export const EXPLODE_SECONDS = 1.1;
 
-interface Pop { t: number; dur: number }
-/** Swap (seconds / cm): the old part slides out along its install direction and fades; the new one slides in and settles. */
-const SWAP_OUT = 0.26;
-const SWAP_IN_DELAY = 0.1;
-const SWAP_IN = 0.34;
-const SWAP_GLOW = 0.6;
-const SWAP_DIST = 3;
+/** A part on its way in or out. `out` runs first (a swap that looks the same takes the part out and brings it back). */
+interface Move { out: number; in: number; wait: number; hide: boolean; seated: boolean }
+/** Parts fixed to the motherboard: they travel with it. */
+const ON_BOARD = new Set<PartKind>(["CPU", "CPUCooler", "RAM", "GPU"]);
+/** Pulled apart, everything is already in the open: parts only make a short trip. */
+const EXPLODED_TRIP = 0.3;
 
 export class PcRig {
   readonly factory = new PartFactory();
@@ -49,8 +49,25 @@ export class PcRig {
   private target = 0;
   private caseScale: [number, number, number] = [1, 1, 1];
   private board: [number, number, number] = [0, 0, 0];
-  private pops = new Map<PartKind, Pop>();
-  private leaving: { g: THREE.Group; t: number; p0: THREE.Vector3; dir: THREE.Vector3 }[] = [];
+  private moves = new Map<PartKind, Move>();
+  private glows = new Map<PartKind, number>();
+  private leaving: { kind: PartKind; g: THREE.Group; t: number; p0: THREE.Vector3 }[] = [];
+  /** 0 = glass closed, 1 = swung open for a part to go in. */
+  private door = 0;
+  /** 0 = cooler in place, 1 = held aside while the CPU under it changes. */
+  private aside = 0;
+  private cables = new Cables(makePartUniforms());
+  private caseGoal: [number, number, number] = [1, 1, 1];
+  private boardGoal: [number, number, number] = [0, 0, 0];
+  private rb: ResolvedBuild | null = null;
+  /** Step-by-step build: only these parts are in the PC yet (null = all of them). */
+  private staged: Set<PartKind> | null = null;
+  /** Fans turn only while the PC is on. */
+  powered = true;
+  /** Playback speed of the installs. */
+  pace = 1;
+  /** Called when a part clicks home. */
+  onSeated: ((kind: PartKind) => void) | null = null;
   /** prefers-reduced-motion: explode, swaps and fans cut straight to the end state. */
   reducedMotion = false;
   private glow = new Map<PartKind, "error" | "warning">();
@@ -94,11 +111,34 @@ export class PcRig {
       this.looks.set(k, l.key);
       this.stage.pcRoot.add(pv.slot);
     }
-    this.applyLayoutInputs(rb);
-    this.applyVisibility(rb);
+    this.rb = rb;
+    this.applyLayoutInputs(rb, false);
+    this.visible = this.present();
+    this.applyVisibility();
     this.layout();
     this.trackGlass();
+    this.stage.pcRoot.add(this.cables.group);
+    this.wire(rb);
+    this.stepCables(0, true);
     this.stage.requestShadow();
+  }
+
+  /** Route the cables for this case, board and card. */
+  private wire(rb: ResolvedBuild): void {
+    const caseSize = CASE_SIZE[caseClass(rb)], boardSize = BOARD_SIZE[boardClass(rb)];
+    const at = (k: PartKind, f: number): [number, number, number] => {
+      const p = partLocalAt(k, 0, this.caseGoal);
+      if (k === "GPU") p[0] = this.insideFront(p[0] + this.boardGoal[0] * f, this.caseGoal[0]) - this.boardGoal[0] * f;
+      return [p[0] + this.boardGoal[0] * f, p[1] + this.boardGoal[1] * f, p[2]];
+    };
+    const g = this.parts.get("GPU")!;
+    this.cables.update({ caseSize, boardSize, board: at("Motherboard", 1), gpu: rb.gpu ? { at: at("GPU", 0.8), size: [g.size.x, g.size.y, g.size.z] } : null });
+  }
+
+  private stepCables(dt: number, instant = false): boolean {
+    const free = (k: PartKind) => this.visible.has(k) && !this.moves.has(k) && !this.leaving.some((l) => l.kind === k);
+    // the graphics card's cable comes off with the board too, and nothing is plugged in while the PC is pulled apart
+    return this.cables.step(dt * this.pace, this.amount < 0.03 && free("PCCase") && free("Motherboard"), free, instant || this.reducedMotion);
   }
 
   /** The case's glass panel stays out of the bloom, AO and outline passes (it's rebuilt with the case). */
@@ -110,28 +150,44 @@ export class PcRig {
     this.glass = g;
   }
 
-  /** Bring the 3D build in line with `rb`. Returns the part kinds that were rebuilt (they pop). */
+  /** Bring the 3D build in line with `rb`. Returns the part kinds that were rebuilt or moved. */
   sync(rb: ResolvedBuild, animate = true): PartKind[] {
     const looks = this.looksFor(rb);
+    const sameCase = this.rb?.case?.id === rb.case?.id;
+    this.rb = rb;
+    const was = this.visible, now = this.present();
+    const go = animate && !this.reducedMotion;
     const changed: PartKind[] = [];
     for (const k of KINDS) {
       const l: PartLook = looks[k];
       const pv = this.parts.get(k);
       if (!pv || this.looks.get(k) === l.key) continue;
-      const old = this.factory.rebuild(pv, new THREE.Vector3(...l.size), l.opts, animate && pv.slot.visible);
+      // new fans in the same case: nobody takes the case apart for that
+      const swap = go && was.has(k) && !(k === "PCCase" && sameCase);
+      const old = this.factory.rebuild(pv, new THREE.Vector3(...l.size), l.opts, swap);
       if (old) {
-        // the old part keeps its place in the slot and lifts out
         old.position.copy(pv.pop.position);
         pv.slot.add(old);
-        if (this.reducedMotion) disposeVisual(old);
-        else this.leaving.push({ g: old, t: 0, p0: old.position.clone(), dir: new THREE.Vector3(...installDir(k)) });
+        this.leaving.push({ kind: k, g: old, t: 0, p0: old.position.clone() });
       }
       this.looks.set(k, l.key);
       changed.push(k);
     }
-    this.applyLayoutInputs(rb);
-    this.applyVisibility(rb);
-    if (animate) for (const k of changed) this.pop(k);
+    this.visible = now;
+    this.applyLayoutInputs(rb, go);
+    this.wire(rb);
+    if (go) {
+      let n = 0;
+      for (const k of BUILD_ORDER) {
+        const left = this.leaving.some((x) => x.kind === k && x.t === 0);
+        if (now.has(k) && (!was.has(k) || left)) this.moves.set(k, { out: 1, in: 0, wait: 0.14 * n++, hide: false, seated: false });
+        else if (now.has(k) && changed.includes(k)) this.glows.set(k, GLOW_SECONDS);
+        else if (!now.has(k) && was.has(k) && !left) this.moves.set(k, { out: 0, in: 1, wait: 0, hide: true, seated: true });
+        else if (!now.has(k)) this.moves.delete(k);
+      }
+    } else this.moves.clear();
+    this.applyVisibility();
+    for (const k of KINDS) if (was.has(k) !== now.has(k) && !changed.includes(k)) changed.push(k);
     this.layout();
     this.trackGlass();
     this.stage.refreshOutline();
@@ -139,33 +195,55 @@ export class PcRig {
     return changed;
   }
 
-  /** Snap-in animation for a part (also used when a part is re-picked without a visual change). */
-  /** True while any swap pop is still animating. */
+  /** True while any part is still on its way in or out. */
   popping(): boolean {
-    return this.pops.size > 0 || this.leaving.length > 0;
+    return this.moves.size > 0 || this.leaving.length > 0 || this.door > 0 || this.aside > 0 || this.glows.size > 0;
   }
 
-  pop(kind: PartKind): void {
-    if (this.reducedMotion) return;
-    this.pops.set(kind, { t: 0, dur: SWAP_IN_DELAY + SWAP_IN + SWAP_GLOW });
+  /** Re-picked without a visible change: take the part out and put the new one in (fans just light up). */
+  pop(kind: PartKind, soft = false): void {
+    if (this.reducedMotion || !this.visible.has(kind)) return;
+    if (soft) this.glows.set(kind, GLOW_SECONDS);
+    else this.moves.set(kind, { out: 0, in: 0, wait: 0, hide: false, seated: false });
   }
 
-  private applyLayoutInputs(rb: ResolvedBuild): void {
+  /** Step-by-step build: show only these parts (null = the whole PC). New ones are carried in, others taken out. */
+  setStaged(kinds: PartKind[] | null, animate = true): void {
+    this.staged = kinds ? new Set(kinds) : null;
+    if (this.rb) this.sync(this.rb, animate);
+  }
+
+  private applyLayoutInputs(rb: ResolvedBuild, ease: boolean): void {
     const cs = CASE_SIZE[caseClass(rb)];
-    this.caseScale = [cs[0] / 20, cs[1] / 20, cs[2] / 9.5];
-    this.board = boardOffset(boardClass(rb), cs[1], BOARD_SIZE[boardClass(rb)][1]);
+    this.caseGoal = [cs[0] / 20, cs[1] / 20, cs[2] / 9.5];
+    this.boardGoal = boardOffset(boardClass(rb), cs[1], BOARD_SIZE[boardClass(rb)][1]);
+    if (ease) return;
+    this.caseScale = [...this.caseGoal];
+    this.board = [...this.boardGoal];
   }
 
-  private applyVisibility(rb: ResolvedBuild): void {
-    const v = new Set<PartKind>(["PCCase", "Motherboard"]);
+  /** Parts of this build that belong in the picture. */
+  private present(): Set<PartKind> {
+    const rb = this.rb!;
+    const v = new Set<PartKind>(["PCCase"]);
     if (rb.cpu) v.add("CPU");
     if (rb.cooler) v.add("CPUCooler");
     if (rb.ram) v.add("RAM");
     if (rb.gpu) v.add("GPU");
+    // a stand-in board as soon as something has to sit on one, so nothing floats
+    if (rb.motherboard || v.size > 1) v.add("Motherboard");
     if (rb.psu) v.add("PSU");
     if (rb.storage.length) v.add("Storage");
-    this.visible = v;
-    for (const [k, pv] of this.parts) pv.slot.visible = v.has(k);
+    if (this.staged) for (const k of [...v]) if (!this.staged.has(k)) v.delete(k);
+    return v;
+  }
+
+  private applyVisibility(): void {
+    const oldBoard = this.leaving.some((l) => l.kind === "Motherboard") && this.carrying();
+    for (const [k, pv] of this.parts) {
+      pv.pop.visible = (this.visible.has(k) || !!this.moves.get(k)?.hide) && !(k === "Motherboard" && oldBoard);
+      pv.slot.visible = pv.pop.visible || this.leaving.some((l) => l.kind === k);
+    }
   }
 
   setIssues(glow: Map<PartKind, "error" | "warning">): void {
@@ -197,7 +275,14 @@ export class PcRig {
     return this.amount;
   }
 
+  /** Long cards sit back against the slots instead of poking through the front of a small case. */
+  private insideFront(x: number, scale: number): number {
+    return Math.min(x, 10 * scale - 1.3 - (this.parts.get("GPU")?.size.x ?? 0) / 2);
+  }
+
   private layout(): void {
+    // every case stands on the floor, whatever its height
+    this.stage.pcRoot.position.y = 10 * (this.caseScale[1] - 1);
     const cs = this.caseScale;
     for (const [k, pv] of this.parts) {
       const p = partLocalAt(k, this.amount, cs);
@@ -209,16 +294,17 @@ export class PcRig {
         p[0] += this.board[0] * f * (k === "Motherboard" ? 1 : inv);
         p[1] += this.board[1] * f * (k === "Motherboard" ? 1 : inv);
       }
+      if (k === "GPU") p[0] += (this.insideFront(p[0], this.caseScale[0]) - p[0]) * inv;
       pv.slot.position.set(p[0], p[1], p[2]);
     }
-    this.factory.updateCasePanels(this.amount);
+    this.factory.updateCasePanels(this.amount, this.door);
   }
 
   update(dt: number): void {
     this.time += dt;
     globalUniforms.uTime.value = this.time;
     this.factory.setFloorGlowTime(this.time);
-    let moving = this.leaving.length > 0 || this.pops.size > 0;
+    let moving = this.popping();
     if (this.tween) {
       // linear overall progress: each part eases out inside its own stagger window (layout.ts)
       const tw = this.tween;
@@ -229,44 +315,22 @@ export class PcRig {
       moving = true;
     }
     this.layout();
-    if (!this.reducedMotion) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
+    if (!this.reducedMotion && this.powered) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
 
-    // old parts: slide out along the way they're installed, shrinking away (no fade: a transparent variant of
-    // every shader would compile mid-swap)
-    for (const l of this.leaving) {
-      l.t += dt;
-      const x = Math.min(1, l.t / SWAP_OUT);
-      l.g.position.copy(l.p0).addScaledVector(l.dir, SWAP_DIST * x * x);
-      l.g.scale.setScalar(Math.max(0.001, 1 - x * x));
-      if (x >= 1) disposeVisual(l.g);
-    }
-    this.leaving = this.leaving.filter((l) => l.t < SWAP_OUT);
+    if (moving) this.stepInstalls(dt);
+    if (this.stepCables(dt)) moving = true;
 
     for (const [k, pv] of this.parts) {
-      // new part: waits for the old one to start leaving, slides in along its install direction (ease-out, no
-      // bounce), then one soft white highlight on its edges fades away
-      let off = 0, s = 1, glowA = 0;
-      const pp = this.pops.get(k);
-      if (pp) {
-        pp.t += dt;
-        const t = pp.t - SWAP_IN_DELAY;
-        const e = easeOut(t / SWAP_IN);
-        off = SWAP_DIST * (1 - e);
-        s = t < 0 ? 0.001 : 0.6 + 0.4 * e;
-        if (t > SWAP_IN * 0.5) glowA = 0.5 * (1 - Math.min(1, (t - SWAP_IN * 0.5) / SWAP_GLOW));
-        if (pp.t >= pp.dur) {
-          this.pops.delete(k);
-          glowA = 0;
-        }
-      }
-      pv.pop.scale.setScalar(s);
+      const off = this.offsetOf(k);
+      pv.pop.scale.setScalar(this.scaleOf(k));
       const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
       const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
       const next = this.reducedMotion ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
       if (Math.abs(next - cur) > 1e-4) moving = true;
       pv.pop.userData.lift = next;
-      const d = installDir(k);
-      pv.pop.position.set(d[0] * off, next + d[1] * off, d[2] * off);
+      pv.pop.position.set(off[0], next + off[1], off[2]);
+      const gl = this.glows.get(k);
+      const glowA = gl ? 0.5 * (gl / GLOW_SECONDS) : 0;
 
       const tint = pv.uniforms.uTint.value;
       pv.uniforms.uTintFill.value = k === "PCCase" || k === "Motherboard" ? 0 : 1;
@@ -281,6 +345,103 @@ export class PcRig {
       else tint.set(0, 0, 0, 0);
     }
     if (moving) this.stage.requestShadow();
+  }
+
+  /** Progress of a part along its route: 0 = outside, 1 = seated. */
+  private routeAt(k: PartKind): number {
+    const m = this.moves.get(k);
+    if (!m) return 1;
+    return m.out < 1 ? 1 - m.out : m.hide ? 0 : m.in;
+  }
+
+  private trip(k: PartKind, u: number): [number, number, number] {
+    const o = routeOffset(k, u);
+    const f = this.amount > 0.5 ? EXPLODED_TRIP : 1;
+    return [o[0] * f, o[1] * f, o[2] * f];
+  }
+
+  private offsetOf(k: PartKind): [number, number, number] {
+    if (this.moves.has(k)) return this.trip(k, this.routeAt(k));
+    if (this.amount > 0.5) return [0, 0, 0];
+    // everything on the board goes where the board goes
+    if (ON_BOARD.has(k)) {
+      const l = this.leaving.find((x) => x.kind === "Motherboard");
+      if (l) return this.trip("Motherboard", 1 - l.t);
+      if (this.moves.has("Motherboard")) return this.trip("Motherboard", this.routeAt("Motherboard"));
+    }
+    if (k === "CPUCooler" && this.aside > 0) return heldAside(this.aside);
+    return [0, 0, 0];
+  }
+
+  /** The board is being changed with parts still on it: it never shrinks away under them. */
+  private carrying(): boolean {
+    return this.amount < 0.5 && [...ON_BOARD].some((k) => this.visible.has(k) && !this.moves.has(k));
+  }
+
+  private scaleOf(k: PartKind): number {
+    if (k === "Motherboard" && this.carrying()) return 1;
+    return this.moves.has(k) ? routeScale(this.routeAt(k)) : 1;
+  }
+
+  /** What has to happen before a part can start going in. */
+  private blocked(k: PartKind): boolean {
+    if (this.leaving.some((l) => l.kind === k && l.t < (k === "Motherboard" ? 1 : 0.75))) return true;
+    if (this.amount > 0.5) return false;
+    if (throughGlass(k) && this.door < 0.75) return true;
+    if (k === "CPU" && this.visible.has("CPUCooler") && !this.moves.has("CPUCooler") && this.aside < 0.9) return true;
+    // several parts at once: each waits for the one it sits on
+    const under: PartKind[] = k === "CPUCooler" ? ["Motherboard", "CPU"] : k === "GPU" ? ["Motherboard", "CPUCooler"] : ON_BOARD.has(k) ? ["Motherboard"] : [];
+    return under.some((b) => this.moves.has(b) && !this.moves.get(b)!.hide && this.moves.get(b)!.in < 0.8);
+  }
+
+  private stepInstalls(dt: number): void {
+    const d = dt * this.pace;
+    for (const l of this.leaving) {
+      // the glass opens before anything comes out through it
+      if (this.amount < 0.5 && throughGlass(l.kind) && l.t === 0 && this.door < 0.6) continue;
+      l.t = Math.min(1, l.t + d / OUT_SECONDS);
+      const o = this.trip(l.kind, 1 - l.t);
+      l.g.position.set(l.p0.x + o[0], l.p0.y + o[1], l.p0.z + o[2]);
+      l.g.scale.setScalar(l.kind === "Motherboard" && this.carrying() ? 1 : routeScale(1 - l.t));
+      if (l.t >= 1) disposeVisual(l.g);
+    }
+    this.leaving = this.leaving.filter((l) => l.t < 1);
+
+    for (const [k, m] of this.moves) {
+      if (m.out < 1) {
+        if (this.amount < 0.5 && throughGlass(k) && m.out === 0 && this.door < 0.6) continue;
+        if (k === "CPU" && this.amount < 0.5 && m.out === 0 && this.visible.has("CPUCooler") && !this.moves.has("CPUCooler") && this.aside < 0.9) continue;
+        m.out = Math.min(1, m.out + d / OUT_SECONDS);
+        continue;
+      }
+      if (m.hide) {
+        this.moves.delete(k);
+        this.applyVisibility();
+        continue;
+      }
+      if (m.wait > 0) { m.wait -= d; continue; }
+      if (m.in === 0 && this.blocked(k)) continue;
+      m.in = Math.min(1, m.in + d / IN_SECONDS);
+      if (!m.seated && m.in > 0.93) {
+        m.seated = true;
+        this.glows.set(k, GLOW_SECONDS);
+        this.onSeated?.(k);
+      }
+      if (m.in >= 1) this.moves.delete(k);
+    }
+    if (!this.leaving.length) this.applyVisibility();
+
+    const busy = [...this.moves.keys(), ...this.leaving.map((l) => l.kind)];
+    const toward = (v: number, to: number, s: number) => (v < to ? Math.min(to, v + d / s) : Math.max(to, v - d / s));
+    this.door = toward(this.door, this.amount < 0.5 && busy.some(throughGlass) ? 1 : 0, 0.35);
+    this.aside = toward(this.aside, this.amount < 0.5 && busy.includes("CPU") && !busy.includes("CPUCooler") ? 1 : 0, 0.5);
+    for (const [k, t] of this.glows) t - d <= 0 ? this.glows.delete(k) : this.glows.set(k, t - d);
+    // a different case or board size: the parts settle into their new places instead of jumping
+    const f = busy.length ? 1 - Math.exp(-d * 7) : 1;
+    for (let i = 0; i < 3; i++) {
+      this.caseScale[i] += (this.caseGoal[i] - this.caseScale[i]) * f;
+      this.board[i] += (this.boardGoal[i] - this.board[i]) * f;
+    }
   }
 
   /** Part under a pointer at normalized device coords, or null. */
@@ -316,6 +477,11 @@ export class PcRig {
     pv.slot.getWorldPosition(out);
     out.y += Math.min(4, pv.size.y * 0.5);
     return out;
+  }
+
+  /** Kinds in the build, in the order a real PC goes together. */
+  order(): PartKind[] {
+    return BUILD_ORDER.filter((k) => this.visible.has(k));
   }
 
   isVisible(kind: PartKind): boolean {

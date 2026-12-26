@@ -507,5 +507,39 @@
     "in_stock": true,
     "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
     "price_note": "Single fan, black, CO-9051017-WW"
+  },
+  {
+    "id": "corsair-rs140",
+    "category": "fan",
+    "brand": "Corsair",
+    "model": "RS140",
+    "specs": {
+      "size_mm": 140,
+      "rpm_max": 1700,
+      "rpm_min": 330,
+      "airflow_cfm": 95.5,
+      "static_pressure_mmh2o": 3.46,
+      "noise_dba": 36,
+      "rgb": false,
+      "pwm": true,
+      "pack_count": 1,
+      "connector": "4-pin PWM (daisy-chain)",
+      "part_number": "CO-9050190-WW"
+    },
+    "dimensions": {
+      "length_mm": 140,
+      "width_mm": 140,
+      "thickness_mm": 25
+    },
+    "price_usd": 19.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/case-fans/co-9050190-ww/rs140-140mm-pwm-fan-co-9050190-ww",
+    "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9050190-ww/rs140-140mm-pwm-fan-co-9050190-ww",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock",
+    "price_read_on": null
   }
 ]
