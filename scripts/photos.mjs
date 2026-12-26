@@ -2,14 +2,14 @@
 /**
  * The share picture (public/og.jpg) and one picture per starter build (public/builds-img/*.jpg), taken with the site's
  * own photo mode. Needs a computer with a graphics chip that does WebGPU, and the built site running (`npm run preview`).
- *   node scripts/photos.mjs                 -> all of them (about a minute each on a laptop)
+ *   node scripts/photos.mjs                 -> all of them (about 100 seconds each on a laptop)
  *   node scripts/photos.mjs budget og       -> just these
  *   BASE=http://... OUT=dir SAMPLES=160     -> another address, folder or quality
  */
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const BASE = process.env.BASE ?? "http://127.0.0.1:4173", OUT = process.env.OUT ?? "public", SAMPLES = Number(process.env.SAMPLES ?? 160);
+const BASE = process.env.BASE ?? "http://127.0.0.1:4173", OUT = process.env.OUT ?? "public", SAMPLES = Number(process.env.SAMPLES ?? 64);
 const ALL = ["og", "budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"];
 const want = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 mkdirSync(`${OUT}/builds-img`, { recursive: true });
