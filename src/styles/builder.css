@@ -337,6 +337,12 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .wiz-picks .n { font-weight: 650; }
 .wiz-picks .p { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 4px; }
 .wiz-picks .w { color: var(--text-2); font-size: 14.5px; }
+.wiz-old { border: 1px solid rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); border-radius: 12px; padding: 12px 14px; }
+.wiz-old b { display: flex; align-items: center; gap: 8px; font-size: 17px; color: var(--warn-text); }
+.wiz-old b svg { width: 20px; height: 20px; flex: none; }
+.wiz-old p { margin: 6px 0 0; color: var(--text); font-size: 15px; }
+.wiz-picks .old { margin-top: 5px; font-size: 13.5px; color: var(--warn-text); }
+.old-prices .wiz-picks { max-height: none; }
 .wiz-fine { font-size: 13px !important; color: var(--faint) !important; }
 .cmp-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
 .cmp-pick label { display: flex; align-items: center; gap: 8px; font-weight: 700; }

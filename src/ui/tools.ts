@@ -1,9 +1,10 @@
 /** Builder tools in dialogs: "Build for me" (wizard) and Compare. */
 import type { Catalog } from "../logic/catalog";
 import { resolve, partName } from "../logic/catalog";
-import { buildForMe, suggestBudget, USE_CASES, UseCase } from "../logic/wizard";
+import { buildForMe, oldPriceBuild, type OldPriceResult, suggestBudget, suggestOldBudget, USE_CASES, UseCase } from "../logic/wizard";
+import { hydrateEbay } from "../logic/ebay";
 import { compareBuilds } from "../logic/compare";
-import { formatMoney, shownPrice, totalText } from "../logic/prices";
+import { ageDays, formatDate, formatMoney, listingUrl, shownPrice, storeName, totalText } from "../logic/prices";
 import { availablePresets } from "../logic/presets";
 import { listSaved } from "../logic/saved";
 import type { Build, Category, Part } from "../logic/types";
@@ -15,6 +16,31 @@ export interface ToolCtx {
   cat: Catalog;
   current: () => Build;
   apply: (b: Build, label: string) => void;
+}
+
+const days = (iso: string) => { const n = ageDays(iso); return `${n} day${n === 1 ? "" : "s"}`; };
+
+/** The result when prices have expired: how old they are, no amounts for them, no total. */
+function oldPriceHtml(r: OldPriceResult, budget: number, cat: Catalog): string {
+  const n = r.expired.length, all = r.picks.filter((p) => p.partId).length;
+  const when = r.oldest === r.newest ? `on ${formatDate(r.oldest)}, ${days(r.oldest)} ago` : `between ${formatDate(r.oldest)} and ${formatDate(r.newest)}, ${ageDays(r.newest)} to ${days(r.oldest)} ago`;
+  const row = (p: OldPriceResult["picks"][number]) => {
+    const part = p.partId ? cat.get(p.partId) : null;
+    const old = part && r.expired.includes(part.id);
+    const url = part && listingUrl(part);
+    const price = !part ? "" : old
+      ? `<div class="old">Price ${days(part.price_checked!)} old, last checked ${formatDate(part.price_checked!)}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener nofollow">See today's price at ${esc(storeName(part))}</a>` : ""}</div>`
+      : `<div class="old">${formatMoney(shownPrice(part)!)}, checked ${formatDate(part.price_checked!)}</div>`;
+    return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}</div><div class="w">${esc(p.why)}</div>${price}${old ? `<div data-ebay="${esc(part.id)}" data-ebay-style="line"></div>` : ""}</div></li>`;
+  };
+  return `<div class="wiz-result old-prices">
+    <div class="wiz-old"><b>${icon("warning")}Picked with old prices</b>
+      <p>${n === all ? "All of these" : `${n} of these ${all}`} prices are out of date. The shops were last checked ${when}.</p>
+      <p>We used those prices to aim for ${formatMoney(budget)}, but today it could cost more, and some parts may be sold out. That's why there's no total. The parts do fit together.</p></div>
+    ${r.note ? `<p class="wiz-note">${esc(r.note)}</p>` : ""}
+    <ul class="wiz-picks">${r.picks.map(row).join("")}</ul>
+    <p class="wiz-fine">eBay offers are live and shown separately. We didn't use them to pick parts.</p>
+  </div>`;
 }
 
 let lastUse: UseCase = "gaming-1440";
@@ -48,12 +74,23 @@ export function openWizard(ctx: ToolCtx): void {
     setTimeout(() => {
       const r = buildForMe(lastBudget, lastUse, ctx.cat);
       go.disabled = false;
+      const use = (b: Build) => {
+        go.innerHTML = `${icon("swap")} Use this build`;
+        go.onclick = () => { closeDialog(); ctx.apply(b, "Your build is ready"); };
+      };
+      const old = r ? null : oldPriceBuild(lastBudget, lastUse, ctx.cat);
+      if (old) {
+        out.innerHTML = oldPriceHtml(old, lastBudget, ctx.cat);
+        hydrateEbay(out);
+        use(old.build);
+        return;
+      }
       if (!r) {
         // a budget needs prices: say so when they have run out, instead of blaming the budget
         const few = (["cpu", "motherboard", "ram", "psu"] as Category[]).some((c) => (ctx.cat.list(c) as Part[]).filter((p) => shownPrice(p) !== null).length < 3);
-        const s = suggestBudget(lastBudget, lastUse, ctx.cat);
-        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}${few ? "We can't total a build for you today." : `Nothing compatible fits ${formatMoney(lastBudget)} with the parts we have prices for.`}</div>
-          <div class="m">${s ? `The cheapest working build for this is about ${formatMoney(s)}. Memory prices are very high right now, which pushes totals up.` : few ? "Our prices are over two weeks old and being rechecked, and we don't guess. The starter builds still work: close this and pick one, then change anything you like." : "Try a higher budget or a different use."}</div>
+        const now = suggestBudget(lastBudget, lastUse, ctx.cat), s = now ?? suggestOldBudget(lastBudget, lastUse, ctx.cat);
+        out.innerHTML = `<div class="issue warning"><div class="t">${icon("warning")}${few && !s ? "We can't total a build for you today." : `Nothing compatible fits ${formatMoney(lastBudget)} with the parts we have prices for.`}</div>
+          <div class="m">${s && !now ? `Going by our last known prices, which are out of date, this needs a budget of about ${formatMoney(s)}.` : s ? `The cheapest working build for this is about ${formatMoney(s)}. Memory prices are very high right now, which pushes totals up.` : few ? "Our prices are over two weeks old and being rechecked, and we don't guess. The starter builds still work: close this and pick one, then change anything you like." : "Try a higher budget or a different use."}</div>
           ${s ? `<button class="btn small try" style="margin-top:8px">Try ${formatMoney(s)}</button>` : ""}</div>`;
         out.querySelector(".try")?.addEventListener("click", () => { lastBudget = s!; range.value = String(s); amt.textContent = formatMoney(s!); run(); });
         return;
@@ -66,8 +103,7 @@ export function openWizard(ctx: ToolCtx): void {
         <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part && shownPrice(part) !== null ? ` <span class="p">${formatMoney(shownPrice(part)!)}</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
         <p class="wiz-fine">Picked from our parts list using reference prices with check dates. A rough guide, not a benchmark.</p>
       </div>`;
-      go.innerHTML = `${icon("swap")} Use this build`;
-      go.onclick = () => { closeDialog(); ctx.apply(r.build, "Your build is ready"); };
+      use(r.build);
       void rb;
     }, 20);
   };

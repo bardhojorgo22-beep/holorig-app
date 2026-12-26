@@ -101,8 +101,14 @@ export class PcRig {
     return looks;
   }
 
-  /** First build after load: creates every part. */
+  /** False until init() has created the parts. */
+  get ready(): boolean {
+    return this.parts.size > 0;
+  }
+
+  /** First build after load: creates every part. A build picked while the models were loading wins over `rb`. */
   init(rb: ResolvedBuild): void {
+    rb = this.rb ?? rb;
     const looks = this.looksFor(rb);
     for (const k of KINDS) {
       const l = looks[k];
@@ -152,6 +158,10 @@ export class PcRig {
 
   /** Bring the 3D build in line with `rb`. Returns the part kinds that were rebuilt or moved. */
   sync(rb: ResolvedBuild, animate = true): PartKind[] {
+    if (!this.ready) {
+      this.rb = rb; // still loading: init() starts with this one
+      return [];
+    }
     const looks = this.looksFor(rb);
     const sameCase = this.rb?.case?.id === rb.case?.id;
     this.rb = rb;

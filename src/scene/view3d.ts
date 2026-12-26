@@ -234,6 +234,7 @@ export class View3D {
   /** Sync the 3D build. Returns the categories whose part visibly changed. */
   sync(rb: ResolvedBuild, popCats: Category[] = []): void {
     const changed = this.rig.sync(rb, true);
+    if (!this.rig.ready) return;
     for (const c of popCats) {
       const k = KIND_OF[c];
       if (!changed.includes(k)) this.rig.pop(k, c === "fan");
@@ -241,6 +242,7 @@ export class View3D {
   }
 
   setIssues(issues: Issue[]): void {
+    if (!this.rig.ready) return; // the builder sets them again after load
     const glow = new Map<PartKind, "error" | "warning">();
     for (const i of issues) {
       if (i.severity === "info") continue;

@@ -10,7 +10,7 @@ import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, 
 import { availablePresets, getPreset, presetBuild, presetNote, PRESETS, starterBuild } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
 import { hydrateEbay } from "../logic/ebay";
-import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
+import { pretendToday, defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
 import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
@@ -24,6 +24,7 @@ import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
 
+pretendToday(location.search);
 const cat = catalog();
 const params = new URLSearchParams(location.search);
 const LOW = params.get("low") === "1";
@@ -342,9 +343,10 @@ function renderTotal(): void {
   const rb = resolve(build, cat);
   const sum = priceBuild(rb, prices);
   const sumEl = $("#total-sum");
-  sumEl.textContent = formatMoney(sum.total);
+  const none = !sum.total && sum.unpricedCount > 0; // every price has expired: "$0" would be wrong
+  sumEl.textContent = none ? "No total" : formatMoney(sum.total);
   const un = $("#total-unpriced");
-  un.textContent = sum.unpricedCount ? `+ ${sum.unpricedCount} unpriced` : "";
+  un.textContent = sum.unpricedCount ? `${none ? "" : "+ "}${sum.unpricedCount} unpriced` : "";
   un.hidden = !sum.unpricedCount;
   un.title = sum.unpricedCount ? `${sum.unpricedCount} part${sum.unpricedCount > 1 ? "s" : ""} in this build ${sum.unpricedCount > 1 ? "have" : "has"} no current price yet, so ${sum.unpricedCount > 1 ? "they aren't" : "it isn't"} in the total.` : "";
   if (lastTotal >= 0 && lastTotal !== sum.total) {

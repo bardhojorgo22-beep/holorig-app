@@ -1,6 +1,6 @@
 # Status
 
-**2026-12-26:** `upgrade-v2` is merged and live. `seo-v1` (faster 3D, guides, build pages, search tags) is on a branch, waiting for Joani. Merge it before about 1 January, when most prices pass 14 days: it keeps the builder useful without them. Lines below that call upgrade-v2 a waiting branch are older.
+**2026-12-26:** `upgrade-v2` and `seo-v1` are both merged and live (`b609356`). On branch `wizard-old-prices`, waiting for Joani to try it: "Build for me" keeps working after prices expire (DECISIONS 71). Prices still need rechecking: most pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.
