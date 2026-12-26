@@ -26,6 +26,8 @@ import { SilhouetteOutlinePass } from "./outline";
 import { globalUniforms } from "./materials";
 
 export const PC_HALF_HEIGHT_CM = 10;
+/** Default view: mostly from the glass side, so you look into the PC rather than at its front panel. */
+export const HOME_DIR = new THREE.Vector3(24, 11, 70);
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
 const BASE_RING = new THREE.Color(0.7, 0.8, 0.9);
 /** Bloom in Full RGB mode (setRgbFull). */
@@ -117,7 +119,7 @@ export class Stage {
     });
 
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
-    this.camera.position.set(34, 12, 70);
+    this.camera.position.copy(HOME_DIR);
     this.controls = new OrbitControls(this.camera, r.domElement);
     this.controls.target.set(0, -0.5, 0);
     this.controls.enableDamping = true;
@@ -158,6 +160,10 @@ export class Stage {
     const rim2 = new THREE.DirectionalLight(0xffffff, 1.0);
     rim2.position.set(40, 22, -26);
     this.scene.add(rim2);
+    // a soft light inside the case, up by the front corner: the dark parts read against the board (no shadow, cheap)
+    const inside = new THREE.PointLight(0xfff1e0, 30, 26, 1.5);
+    inside.position.set(6.5, 6, 6);
+    this.pcRoot.add(inside);
 
     this.makeFloor();
     this.scene.add(this.pcRoot);
@@ -485,20 +491,27 @@ export class Stage {
 
   /** Fit the camera distance so a sphere of `radius` cm fills the view (portrait screens zoom out). */
   frame(radius: number): void {
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.camera.position.copy(this.controls.target).addScaledVector(dir, this.distanceFor(radius));
+  }
+
+  /** Camera distance at which a sphere of `radius` cm fills the view. */
+  distanceFor(radius: number): number {
     const v = (this.camera.fov * Math.PI) / 180;
     const h = 2 * Math.atan(Math.tan(v / 2) * this.camera.aspect);
     const dist = radius / Math.sin(Math.min(v, h) / 2);
-    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
-    this.camera.position.copy(this.controls.target).addScaledVector(dir, Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, dist)));
+    return Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, dist));
   }
 
   /** Horizontal frame shift as a fraction of the width (negative moves the subject right). Used for the share image. */
   viewShift = 0;
+  /** Vertical frame shift as a fraction of the height (positive moves the PC up, clear of buttons below it). */
+  viewLift = 0;
 
   resize(): void {
     const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
     this.camera.aspect = w / h;
-    if (this.viewShift) this.camera.setViewOffset(w, h, this.viewShift * w, 0, w, h);
+    if (this.viewShift || this.viewLift) this.camera.setViewOffset(w, h, this.viewShift * w, this.viewLift * h, w, h);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
@@ -529,9 +542,9 @@ function backdrop(): THREE.Texture {
   c.height = 256;
   const g = c.getContext("2d")!;
   const grad = g.createRadialGradient(128, 112, 10, 128, 128, 190);
-  grad.addColorStop(0, "#1a1a1c");
-  grad.addColorStop(0.55, "#0f0f11");
-  grad.addColorStop(1, "#070708");
+  grad.addColorStop(0, "#262a33");
+  grad.addColorStop(0.55, "#13151b");
+  grad.addColorStop(1, "#08090c");
   g.fillStyle = grad;
   g.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c);
