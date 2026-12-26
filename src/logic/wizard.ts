@@ -39,6 +39,8 @@ interface Profile {
   needGpu: boolean;
   /** CPU ranking: weight on cores vs. tier. */
   cores: number;
+  /** Lowest budgets: use the cooler that comes with the CPU when there is one. */
+  boxed?: boolean;
 }
 
 const PROFILES: Record<UseCase, Profile> = {
@@ -182,6 +184,8 @@ export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): Wizar
   // last resort, only when nothing fits with 32 GB: 16 GB of RAM (not for editing), so the lowest budgets still
   // get a full build; noteFor() says so. Never used when a 32 GB build fits, so it can't trade RAM for a bigger card.
   if (want.ramGb < 64) passes.push([want, 16], ...(want.needGpu ? [[relaxed, 16] as [Profile, number]] : []));
+  // the very lowest budgets: what the Budget starter build does (boxed cooler, 500 GB drive, 16 GB of RAM)
+  if (use === "gaming-1080") passes.push([{ ...relaxed, storageGb: 500, boxed: true }, 16]);
   for (const [prof, ramFloor] of passes) {
     const r = search(budgetUsd, use, cat, prof, ramFloor, want);
     if (r) return r;
@@ -197,6 +201,19 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
   const cpus = priced("cpu").filter((p) => classOf(p) != null && !beta.some((m) => p.model.endsWith(m)));
   const gpus = priced("gpu").filter((p) => classOf(p) != null && p.specs.length_mm != null);
   const tier = (p: Part) => classOf(p) ?? 0;
+
+  const boxed = (c: Part<"cpu">) => (use === "office" || !!prof.boxed) && c.specs.cooler_included === true;
+  // boards for a CPU: same socket, and never one that may need a BIOS update a beginner can't do (no Flashback button)
+  const boardMemo = new Map<string, Part<"motherboard">[]>();
+  const boardsFor = (c: Part<"cpu">) => {
+    let l = boardMemo.get(c.id);
+    if (!l) {
+      l = priced("motherboard").filter((m) => m.specs.socket === c.specs.socket && m.specs.form_factor !== "Mini-ITX" &&
+        (m.specs.bios_flashback === true || !evaluate({ ...emptyBuild(), cpu: c.id, motherboard: m.id }, cat).issues.some((i) => i.code === "BIOS-FLASHBACK")));
+      boardMemo.set(c.id, l);
+    }
+    return l;
+  };
 
   const gamingOnly = use.startsWith("gaming");
   const cpuScore = (p: Part<"cpu">) => {
@@ -244,9 +261,9 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
   const fixedFloor = minCost(drives) + minCost(priced("psu")) + minCost(priced("case"));
   const floorFor = new Map<Part<"cpu">, number>();
   for (const c of cpuCands) {
-    const boards = priced("motherboard").filter((m) => m.specs.socket === c.specs.socket && m.specs.form_factor !== "Mini-ITX");
+    const boards = boardsFor(c);
     const platform = Math.min(...boards.map((m) => cost(m) + minCost(ramOptions(m.specs.memory_type).flat())), Infinity);
-    const cooling = use === "office" && c.specs.cooler_included === true ? 0 : minCost(priced("cooler").filter((x) => x.specs.supported_sockets.includes(c.specs.socket)));
+    const cooling = boxed(c) ? 0 : minCost(priced("cooler").filter((x) => x.specs.supported_sockets.includes(c.specs.socket)));
     floorFor.set(c, cost(c) + platform + cooling + fixedFloor);
   }
 
@@ -262,7 +279,7 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
       if (cost(cpu) + (gpu ? cost(gpu) : 0) > budgetUsd * 0.8) continue;
       const start: Build = { ...emptyBuild(), cpu: cpu.id, gpu: gpu?.id ?? null };
       // board: same socket, supported chipset; prefer ATX/mATX (the 3D and most cases)
-      const boards = priced("motherboard").filter((m) => m.specs.socket === cpu.specs.socket && m.specs.form_factor !== "Mini-ITX");
+      const boards = boardsFor(cpu);
       // the board is picked before the drive, and nothing backtracks: prefer boards with an M.2 slot for ordinary
       // 2280 drives (the Gigabyte A620M S2H lists only 2580, which would sink every build it's picked for)
       const m2ok = boards.filter((m) => m.specs.m2_slots.some((s) => /\b2280\b/.test(s.sizes ?? "")));
@@ -282,7 +299,7 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
     b = fill(b, cat, "storage", driveCands());
     if (!b) return null;
     // cooler: skip when the CPU has a box cooler and it's an office build; prefer ones rated for the CPU
-    if (!(use === "office" && cpu.specs.cooler_included === true)) {
+    if (!boxed(cpu)) {
       const cpuW = estimatePower(resolve(b, cat)).cpuW;
       const coolers = priced("cooler").filter((c) => c.specs.supported_sockets.includes(cpu.specs.socket) && (!c.specs.tdp_rating_w || c.specs.tdp_rating_w >= cpuW));
       const air = coolers.filter((c) => c.specs.type === "air" && !c.specs.low_profile);
@@ -305,6 +322,8 @@ function search(budgetUsd: number, use: UseCase, cat: Catalog, prof: Profile, ra
 }
 
 function noteFor(b: Build, cat: Catalog, prof: Profile, gpu: Part<"gpu"> | null): string | null {
+  const low = resolve(b, cat);
+  if (prof.needGpu && !low.cooler && low.ram) return `To fit this budget we used the cooler that comes with the CPU, ${low.ram.part.specs.capacity_gb} GB of RAM and a ${low.storage[0]?.specs.capacity_gb} GB drive. All three are easy to upgrade later.`;
   if (gpu && (classOf(gpu) ?? 0) < prof.minGpuTier) return "This budget is tight for that use, so the graphics card is a class lower than we'd like. Raise the budget for a stronger card.";
   const rb = resolve(b, cat);
   if (rb.ram && rb.ram.part.specs.capacity_gb < prof.ramGb) return `We picked ${rb.ram.part.specs.capacity_gb} GB of RAM to stay on budget; ${prof.ramGb} GB would be better for this.`;
@@ -347,7 +366,7 @@ function reasons(b: Build, cat: Catalog, use: UseCase, budget: number): WizardPi
       ? `A ${s.radiator_mm} mm liquid cooler: this CPU can draw ~${estimatePower(rb).cpuW} W at full boost.`
       : `Quieter and cooler than a stock fan${s.tdp_rating_w ? `, rated for ${s.tdp_rating_w} W` : ""}, and it fits the case.`);
   } else if (rb.cpu?.specs.cooler_included) {
-    out.push({ category: "cooler", partId: "", why: "No extra cooler: the one in the CPU's box is enough for office work." });
+    out.push({ category: "cooler", partId: "", why: use === "office" ? "No extra cooler: the one in the CPU's box is enough for office work." : "No extra cooler: the one in the CPU's box works, and saves money. A bigger one would be quieter." });
   }
   if (rb.psu) {
     const p = estimatePower(rb);

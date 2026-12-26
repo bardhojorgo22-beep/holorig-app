@@ -4,9 +4,9 @@
  */
 import type { Build, Category } from "../logic/types";
 import type { Catalog } from "../logic/catalog";
-import type { Evaluation } from "../logic/compat";
+import { psuSwap, withPart, type Evaluation } from "../logic/compat";
 import { partName } from "../logic/catalog";
-import { formatMoney } from "../logic/prices";
+import { formatMoney, shownPrice } from "../logic/prices";
 import { repairBuild } from "../logic/repair";
 import { CATEGORY_INFO } from "./describe";
 import { icon } from "./icons";
@@ -30,6 +30,25 @@ function bar(html: string, cls: string): HTMLElement {
   b.setAttribute("role", "status");
   document.querySelector(".total")!.prepend(b);
   return b;
+}
+
+/** No errors, but the power supply is a weak match (too small, or needs an adapter): offer one that isn't. */
+export function showPsuBar(ctx: FixBarCtx): void {
+  const { build, ev } = ctx.get();
+  const issue = ev.issues.find((i) => i.severity === "warning" && /^(PSU|PWR)-/.test(i.code) && i.fix.includes("psu"));
+  const to = issue && psuSwap(build, ctx.cat);
+  if (!to) return hideFixBar();
+  const price = shownPrice(to);
+  const b = bar(`<div class="fb-t">${icon("warning")}<b>${esc(issue.title)}</b></div>
+    <p>${esc(`${partName(to)} (${to.specs.wattage_w} W${price === null ? "" : `, ${formatMoney(price)}`}) clears this.`)}</p>
+    <div class="fb-b"><button class="btn primary" type="button" data-psu>Swap the power supply</button><button class="btn" type="button" data-keep>Keep mine</button></div>`, "warn");
+  b.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
+  b.querySelector("[data-psu]")!.addEventListener("click", () => {
+    ctx.apply(withPart(build, "psu", to.id), ["psu"]);
+    const done = bar(`<div class="fb-t">${icon("check")}<b>Swapped the power supply.</b></div><div class="fb-b"><button class="btn" type="button" data-undo>Undo</button><button class="btn" type="button" data-keep>OK</button></div>`, "good");
+    done.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
+    done.querySelector("[data-undo]")!.addEventListener("click", () => { ctx.apply(build, ["psu"]); showPsuBar(ctx); });
+  });
 }
 
 /** Call after a pick. `keep` is the part just chosen: the fix never replaces it. */

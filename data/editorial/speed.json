@@ -1,0 +1,113 @@
+{
+ "note": "Which speed group each chip falls in, from published tests. gpu: the highest resolution where the chip averaged 60+ frames a second at ultra settings without ray tracing. cpu: 1080p gaming score next to the fastest CPU tested (top 90%+, very-fast 75%+, fast 65%+, good below). 'as': the same chip with built-in graphics was tested. Chips the source didn't test are left out.",
+ "gpu_source": {
+  "name": "Tom's Hardware GPU benchmarks",
+  "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+  "updated": "2026-11-19",
+  "read": "2026-12-26"
+ },
+ "cpu_source": {
+  "name": "Tom's Hardware CPU benchmarks",
+  "url": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html",
+  "updated": "2026-11-20",
+  "read": "2026-12-26"
+ },
+ "gpu": {
+  "RTX 5090|32": "4K",
+  "RTX 5080|16": "4K",
+  "RTX 5070 Ti|16": "4K",
+  "RTX 5070|12": "1440p",
+  "RTX 5060 Ti|16": "1440p",
+  "RTX 5060 Ti|8": "1440p",
+  "RTX 5060|8": "1080p",
+  "RTX 5050|8": "1080p",
+  "RX 9070 XT|16": "4K",
+  "RX 9070|16": "1440p",
+  "RX 9060 XT|16": "1440p",
+  "RX 9060 XT|8": "1440p",
+  "Arc B580|12": "1080p",
+  "Arc B570|10": "1080p"
+ },
+ "cpu": {
+  "amd-ryzen-9-9950x3d": {
+   "band": "top"
+  },
+  "amd-ryzen-9-9950x": {
+   "band": "very-fast"
+  },
+  "amd-ryzen-9-9900x3d": {
+   "band": "very-fast"
+  },
+  "amd-ryzen-9-9900x": {
+   "band": "fast"
+  },
+  "amd-ryzen-7-9850x3d": {
+   "band": "top"
+  },
+  "amd-ryzen-7-9800x3d": {
+   "band": "top"
+  },
+  "amd-ryzen-5-9600x": {
+   "band": "fast"
+  },
+  "amd-ryzen-7-7800x3d": {
+   "band": "very-fast"
+  },
+  "amd-ryzen-7-7700x": {
+   "band": "fast"
+  },
+  "amd-ryzen-5-7600x": {
+   "band": "fast"
+  },
+  "intel-core-i9-14900k": {
+   "band": "very-fast"
+  },
+  "intel-core-i7-14700k": {
+   "band": "very-fast"
+  },
+  "intel-core-i5-14600k": {
+   "band": "fast"
+  },
+  "intel-core-ultra-9-285k": {
+   "band": "fast"
+  },
+  "intel-core-ultra-7-270k-plus": {
+   "band": "very-fast"
+  },
+  "intel-core-ultra-7-265k": {
+   "band": "fast"
+  },
+  "intel-core-ultra-5-250k-plus": {
+   "band": "fast"
+  },
+  "intel-core-ultra-5-245k": {
+   "band": "fast"
+  },
+  "intel-core-i5-14400": {
+   "band": "good"
+  },
+  "intel-core-ultra-5-225": {
+   "band": "good"
+  },
+  "intel-core-i5-14400f": {
+   "band": "good",
+   "as": "Core i5-14400"
+  },
+  "intel-core-ultra-5-225f": {
+   "band": "good",
+   "as": "Core Ultra 5 225"
+  },
+  "intel-core-ultra-5-245kf": {
+   "band": "fast",
+   "as": "Core Ultra 5 245K"
+  },
+  "intel-core-i5-14600kf": {
+   "band": "fast",
+   "as": "Core i5-14600K"
+  },
+  "intel-core-ultra-5-250kf-plus": {
+   "band": "fast",
+   "as": "Core Ultra 5 250K Plus"
+  }
+ }
+}

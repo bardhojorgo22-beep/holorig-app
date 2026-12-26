@@ -6,6 +6,7 @@ import "../styles/base.css";
 import "../styles/builder.css";
 import { catalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
+import { speedOf } from "../logic/speed";
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
 import { availablePresets, getPreset, presetBuild, presetNote, PRESETS, starterBuild } from "../logic/presets";
 import { buildFromHash, buildHash, encodeBuild, exportMarkdown, shareUrl } from "../logic/share";
@@ -18,7 +19,7 @@ import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
-import { showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
+import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
@@ -69,6 +70,9 @@ function initialBuild(): Build {
   return baseBuild();
 }
 
+/** Nothing saved from an earlier visit to the builder. */
+const FIRST_VISIT = (() => { try { return localStorage.getItem("holorig.beginner") === null && localStorage.getItem("holorig.tour") === null && !lastBuild(); } catch { return true; } })();
+
 function baseBuild(): Build {
   const fromHash = buildFromHash(location.hash, cat);
   if (fromHash) return fromHash;
@@ -84,6 +88,7 @@ function baseBuild(): Build {
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
   stopAssembly();
   document.querySelector(".side")?.classList.add("live");
+  if (noView) queueMicrotask(() => showPicture($("#skeleton"), noView));
   const before = ev;
   const swapped = CATEGORIES.some((c) => JSON.stringify(partIds(build, c)) !== JSON.stringify(partIds(next, c)));
   build = next;
@@ -103,6 +108,7 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   }
   // a pick that doesn't fit: say so where you're looking, with a fix that keeps the pick
   if (ev.errorCount && changed.length) showFixBar(fixCtx, changed.length === 1 ? changed[0] : null);
+  else if (changed.length) showPsuBar(fixCtx);
   else hideFixBar();
 }
 const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
@@ -120,6 +126,17 @@ function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
       return p ? [{ part: p }] : [];
     }
   }
+}
+
+/** The part an issue is about: the one to change, else the first one named. Always a part that's in the build. */
+const ownerOf = (i: Issue): Category => [...i.fix, ...i.parts].find((c) => partsIn(c).length) ?? i.parts[0];
+
+/** "Compatible · 1 heads-up": the same words and counts on the 3D view and above the list. */
+function verdict(): string {
+  const many = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
+  const missing = ev.issues.find((i) => i.code === "MISSING")?.parts.length ?? 0;
+  const first = ev.errorCount ? `${many(ev.errorCount, "problem")} to fix` : missing ? `${many(missing, "part")} to go` : "Compatible";
+  return [first, ...(ev.warningCount ? [many(ev.warningCount, "heads-up")] : [])].join(" · ");
 }
 
 function severityFor(c: Category): "error" | "warning" | null {
@@ -147,11 +164,8 @@ function priceHtml(p: Part, qty = 1): string {
 
 const UNVERIFIED_TIP = "The maker's own page didn't confirm some of the specs our compatibility check uses (for example a size or a power figure). The check uses the best value we found; double-check those before you buy.";
 
-/** Small "unconfirmed" badge for parts with specs the maker's page didn't confirm. */
-function unconfirmedBadge(p: Part): string {
-  const n = unconfirmedCompatFields(p).length;
-  return n ? `<span class="chip unconf" title="${esc(UNVERIFIED_TIP)}" tabindex="0">Some specs unverified</span>` : "";
-}
+/** How fast it is, in a few words, when a published test covers it. */
+const speedChip = (p: Part): string => { const s = speedOf(p); return s ? `<span class="chip speed">${esc(s.short)}</span>` : ""; };
 
 function chipsHtml(p: Part): string {
   return specChips(p).map((c) => `<span class="chip">${term(c.text, c.term)}</span>`).join("");
@@ -164,6 +178,8 @@ function renderList(flash: Category[] = []): void {
     const info = CATEGORY_INFO[c];
     const items = partsIn(c);
     const sev = severityFor(c);
+    // each problem is counted on one row only, so the chips add up to the summary line
+    const mine = ev.issues.filter((i) => i.severity === sev && i.code !== "MISSING" && ownerOf(i) === c).length;
     const rows = items.length ? items : [null];
     rows.forEach((it, idx) => {
       const row = el("div", `row${it ? "" : " empty"}${sev ? " " + sev : ""}${selected === c ? " sel" : ""}${flash.includes(c) ? " flash" : ""}`);
@@ -178,8 +194,8 @@ function renderList(flash: Category[] = []): void {
         // the name comes from the visible text (plus a hidden "change" hint), so voice control and screen readers agree
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
-          <div class="mid"><div class="cat">${esc(catLabel)}${sev ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${sev === "error" ? "Problem" : "Heads-up"}</span>` : ""}</div>
-            <div class="name">${esc(partName(it.part))}</div><div class="specs">${unconfirmedBadge(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
+          <div class="mid"><div class="cat">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
+            <div class="name">${esc(partName(it.part))}</div><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" aria-label="Quantity"><button data-q="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button data-q="1" aria-label="One more">+</button></span>` : ""}</div>
           <span class="sr-only">, change</span>
@@ -218,6 +234,29 @@ function renderList(flash: Category[] = []): void {
       list.appendChild(add);
     }
   }
+  list.insertAdjacentHTML("beforeend", forgetHtml());
+}
+
+/** What a parts list leaves out. No prices: we don't track these. */
+function forgetHtml(): string {
+  const items: [string, string][] = [
+    ["Windows", "Not included with parts. You can install it from a USB stick; it needs a licence."],
+    ["Monitor", "Match it to the graphics card: 1080p, 1440p or 4K."],
+    ["Keyboard and mouse", "Any USB ones work."],
+    ["Thermal paste", "Goes between the CPU and its cooler. Many coolers come with some: check the box."],
+  ];
+  return `<details class="forget"><summary>${icon("info")}<span><b>Don't forget</b> Windows, monitor, keyboard, mouse, thermal paste</span></summary><ul>${items.map(([n, d]) => `<li><b>${n}</b> ${d}</li>`).join("")}</ul></details>`;
+}
+
+/** No 3D on this device: a picture of the starter build (or the closest thing we have), clearly labelled. */
+let noView = "";
+function showPicture(sk: HTMLElement, why: string): void {
+  noView = why;
+  sk.classList.add("error", "picture");
+  const p = PRESETS.find((x) => JSON.stringify(x.build) === JSON.stringify(build));
+  const box = sk.querySelector<HTMLElement>(".box")!;
+  box.innerHTML = `<img src="/builds-img/${p?.id ?? "1440p"}.jpg" alt="${esc(p ? `The ${p.label} starter build` : "An example PC")}">`;
+  sk.querySelector(".txt")!.textContent = `${why} ${p ? "This is a picture of the starter build." : "This is an example picture, not your exact build."} Everything else works.`;
 }
 
 function removePart(c: Category, slot?: number): void {
@@ -261,9 +300,10 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
   const d = el("div", `issue ${i.severity}`);
   d.dataset.rule = i.code;
   const showWhy = i.code !== "MISSING" && i.code !== "OS-TPM";
-  d.innerHTML = `<div class="t">${icon(i.severity === "error" ? "error" : i.severity === "warning" ? "warning" : "info")}<span>${esc(i.title)}</span>${i.unconfirmed ? `<span class="chip unconf">${term("Unconfirmed spec", "unconfirmed")}</span>` : ""}</div>
+  const why = `<div class="why"><b>Why it matters:</b> ${esc(i.why)}</div><div class="how"><b>How to fix:</b> ${esc(i.howTo)}</div>${i.unconfirmed ? `<div class="how">The maker's page didn't confirm one of the specs behind this. Check it before you buy.</div>` : ""}`;
+  d.innerHTML = `<div class="t">${icon(i.severity === "error" ? "error" : i.severity === "warning" ? "warning" : "info")}<span>${esc(i.title.replace(/ \(unconfirmed spec\)$/, ""))}</span></div>
     <div class="m">${esc(i.message)}</div>
-    ${showWhy ? `<div class="why"><b>Why it matters:</b> ${esc(i.why)}</div><div class="how"><b>How to fix:</b> ${esc(i.howTo)}</div>` : ""}`;
+    ${showWhy ? (i.severity === "error" ? why : `<details class="more-why"><summary>Why, and what to do</summary>${why}</details>`) : ""}`;
   if (withFixes && i.fix.length && i.code !== "MISSING") {
     const some = (pricedOnly: boolean) => suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly });
     const priced = some(!showUnpriced);
@@ -308,15 +348,12 @@ function renderIssues(): void {
   box.innerHTML = "";
   const serious = ev.issues.filter((i) => i.severity !== "info");
   const notes = ev.issues.filter((i) => i.severity === "info");
-  if (!serious.length) {
-    const ok = ev.status === "incomplete" ? `${icon("info")} No problems so far. Keep picking parts.` : `${icon("check")} Everything fits together.`;
-    box.appendChild(el("div", "all-good", ok));
-  }
+  box.appendChild(el("div", `verdict ${ev.status}`, `${icon(ev.errorCount ? "error" : ev.warningCount ? "warning" : ev.status === "incomplete" ? "info" : "check")} ${esc(verdict())}`));
   for (const i of serious.sort((a, b) => (a.severity === "error" ? -1 : 0) - (b.severity === "error" ? -1 : 0))) box.appendChild(issueEl(i));
-  const shown = showAllNotes ? notes : notes.slice(0, 2);
+  const shown = showAllNotes ? notes : [];
   for (const i of shown) box.appendChild(issueEl(i));
-  if (notes.length > 2) {
-    const more = el("button", "more-notes", showAllNotes ? "Show fewer notes" : `Show ${notes.length - 2} more note${notes.length - 2 > 1 ? "s" : ""}`);
+  if (notes.length) {
+    const more = el("button", "more-notes", showAllNotes ? "Hide notes" : `Show ${notes.length} note${notes.length > 1 ? "s" : ""} (nothing to fix)`);
     more.addEventListener("click", () => {
       showAllNotes = !showAllNotes;
       renderIssues();
@@ -328,13 +365,7 @@ function renderIssues(): void {
 function renderStatus(): void {
   const pill = $("#status-pill");
   pill.className = `status-pill glass ${ev.status}`;
-  const missing = ev.issues.find((i) => i.code === "MISSING")?.parts.length ?? 0;
-  const text =
-    ev.status === "error" ? `${ev.errorCount} problem${ev.errorCount > 1 ? "s" : ""} to fix`
-    : ev.status === "incomplete" ? `${missing} part${missing > 1 ? "s" : ""} to go`
-    : ev.status === "warning" ? `Compatible · ${ev.warningCount} heads-up${ev.warningCount > 1 ? "s" : ""}`
-    : "Compatible";
-  pill.innerHTML = `<span class="dot"></span>${text}`;
+  pill.innerHTML = `<span class="dot"></span>${esc(verdict())}`;
 }
 
 // ------------------------------------------------------------------ totals
@@ -451,6 +482,11 @@ const FIT_FOR: Partial<Record<Category, string[]>> = {
   case: ["gpu-length", "cooler-height", "psu-length", "gpu-slots", "gpu-thickness", "gpu-width"],
 };
 
+function speedHtml(p: Part): string {
+  const s = speedOf(p);
+  return s ? `<p class="pd-speed">${esc(s.long)} <a href="${esc(s.source.url)}" target="_blank" rel="noopener nofollow">${esc(s.source.name)}, ${esc(formatDate(s.source.updated))}</a></p>` : "";
+}
+
 /** The part panel: a drawer over the right sidebar (a bottom sheet on phones), never over the 3D view. */
 function renderCard(c: Category): void {
   const card = $("#spec-card");
@@ -487,7 +523,8 @@ function renderCard(c: Category): void {
     <div class="pd-body">
       <span class="kicker">${icon(c)}${esc(info.title)}</span>
       <h3>${esc(partName(p))}</h3>
-      <p class="pd-sum">${esc(summaryLine(p))}${unconfirmedBadge(p)}</p>
+      <p class="pd-sum">${esc(summaryLine(p))}</p>
+      ${speedHtml(p)}
       <section class="pd-price" aria-label="Price">
         ${priceBlock}
         ${others.length ? `<div class="pd-other"><span>Other stores:</span> <span class="pd-links">${others.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow"${l.store === "eBay" ? ` data-ebay-dup="${esc(p.id)}"` : ""}>${esc(l.store)}</a>`).join("")}</span></div>` : ""}
@@ -670,7 +707,7 @@ function openPicker(c: Category, slot?: number): void {
       row.dataset.fit = chk.sev ?? "ok";
       const badge = chk.sev === "error" ? `<span class="chip err">${icon("error").replace("<svg", '<svg width="13" height="13"')} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${icon("warning").replace("<svg", '<svg width="13" height="13"')} Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
-        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${unconfirmedBadge(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
+        <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${speedChip(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
         <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : soonOrGone(p, "div")}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
@@ -938,7 +975,11 @@ function bindChrome(): void {
   installMenu();
   renderPresets();
   const beginner = $<HTMLInputElement>("#beginner");
-  try { beginner.checked = localStorage.getItem("holorig.beginner") === "1"; } catch { /* ignore */ }
+  // on for a first visit (and remembered), otherwise as the visitor left it
+  try {
+    if (FIRST_VISIT) localStorage.setItem("holorig.beginner", "1");
+    beginner.checked = localStorage.getItem("holorig.beginner") === "1";
+  } catch { beginner.checked = true; }
   document.body.classList.toggle("beginner", beginner.checked);
   beginner.addEventListener("change", () => {
     document.body.classList.toggle("beginner", beginner.checked);
@@ -1035,8 +1076,7 @@ async function boot3d(): Promise<void> {
   const sk = $("#skeleton");
   const bar = sk.querySelector<HTMLElement>(".bar i")!;
   if (!webglAvailable()) {
-    sk.classList.add("error");
-    sk.querySelector(".txt")!.textContent = "This browser has 3D (WebGL) turned off. The builder, checks and prices all still work.";
+    showPicture(sk, "This browser has 3D (WebGL) turned off.");
     document.body.dataset.ready = "1";
     return;
   }
@@ -1062,8 +1102,7 @@ async function boot3d(): Promise<void> {
     document.body.dataset.ready = "1";
   } catch (err) {
     console.error(err);
-    sk.classList.add("error");
-    sk.querySelector(".txt")!.textContent = "3D view couldn't start on this device (WebGL off?). The builder still works.";
+    showPicture(sk, "The 3D view couldn't load.");
     document.body.dataset.ready = "1";
   }
 }
