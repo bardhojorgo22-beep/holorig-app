@@ -350,3 +350,11 @@ After the merge (same day):
 - eBay's license PDF says listing data at most 6 h old → cache 6 h (brief said ~12 h); eBay content visually isolated.
 - Fetching developer.ebay.com pages gets 403 for our fetcher; the 2018 license PDF was readable.
 - Wrangler needs Node 22 (we have 20), so the function bundle was checked with esbuild (75 KB with the part index).
+
+## 2026-12-26 (upgrade-v2)
+- Swaps filmed frame by frame through the real picker; the board used to vanish under its parts, fixed.
+- Pixel ratio 1.5 dropped the Iris Xe to 40 fps, so 1.25 is used (61 fps on the last run, 105 before).
+- Phone test caught the parts list sliding over the step buttons on a scrolled page; fixed.
+- New parts go into research/holorig/data first, then `npm run build-data`; a rebuild reproduces data/parts exactly.
+- Rendering a small build showed a false "no mount for 280 mm" for the Corsair 2000D (its page gives no positions), so
+  that case was removed.

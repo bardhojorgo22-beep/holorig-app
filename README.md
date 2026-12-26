@@ -1,0 +1,70 @@
+# HoloRig
+
+Plan a real PC build in 3D. Pick parts, see them go into the case, and read in plain English whether everything fits.
+Free, no account.
+
+**Live site:** https://holorig-app.pages.dev
+
+![The home page: a 3D PC next to the words Build your PC in 3D](docs/readme/home.jpg)
+
+## What you can do
+
+- **Pick anything.** A part that doesn't fit never blocks you. HoloRig says what's wrong, offers **Fix it for me**
+  (with undo) and lets you keep going.
+- **Watch it get built.** Nine steps, one part at a time, with what to do and what to look out for when you build the
+  real thing.
+- **Start from something.** Use a starter build, or answer a few questions and let **Build for me** choose.
+- **Take it apart.** Explode the PC, tap a part and read its specs.
+- **Share it.** The link holds the whole build, so it reopens exactly as you left it. Nothing is stored on a server.
+
+| A part that doesn't fit | Step by step |
+|---|---|
+| ![Two problems found, with a Fix it for me button](docs/readme/fix.jpg) | ![Step 6 of 9: click in the memory](docs/readme/steps.jpg) |
+
+<p>
+  <img src="docs/readme/phone.jpg" width="240" alt="The builder on a phone">
+  <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
+</p>
+
+## Where the data comes from
+
+- 365 parts. Specs come from the makers' own pages, and every part links to its source. A spec we couldn't confirm is
+  left empty and marked unverified, not guessed.
+- Prices are read from store pages and show the date they were checked. After 14 days a price is hidden until someone
+  checks it again. eBay prices are looked up separately and never counted in the total.
+- Nothing is taken from PCPartPicker.
+
+The 3D models are generic stand-ins, resized for the parts you pick. They show how things go together, not exactly what
+each product looks like. Treat the checks as a careful second opinion and confirm the important ones with the maker
+before you buy.
+
+## Run it yourself
+
+You need Node 20 or newer.
+
+```bash
+npm ci
+npm run dev        # local site
+npm test           # unit tests
+npm run e2e        # builds, then runs the browser tests (once: npx playwright install chromium)
+npm run build      # checks the parts data, then writes the site to dist/
+```
+
+## How it's put together
+
+| Folder | What's in it |
+|---|---|
+| `src/logic/` | Fit checks, repairs, prices, share links. No page code, so it's easy to test |
+| `src/scene/` | The 3D PC (three.js): models, how each part goes in, cables, lighting |
+| `src/pages/`, `src/ui/` | The pages and their panels, in plain TypeScript |
+| `research/holorig/data/` | The parts as researched. **Add or change parts here**, then run `npm run build-data` |
+| `data/parts/` | Generated from the folder above; don't edit it by hand |
+| `functions/` | The eBay price lookup (Cloudflare Pages Function) |
+
+The rules for adding a part are in `research/holorig/data/WORKER-RULES.md`. Cloudflare Pages deploys every push to
+`main`; see `DEPLOY.md`.
+
+## Credits
+
+3D models, lighting and data credits are in [CREDITS.md](CREDITS.md). Built with [three.js](https://threejs.org) and
+[Vite](https://vite.dev), with AI coding tools.

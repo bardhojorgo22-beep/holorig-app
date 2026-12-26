@@ -32,7 +32,7 @@ export function buildSteps(rb: ResolvedBuild): Step[] {
   } else if (rb.cpu?.specs.cooler_included) s.push({ category: "cooler", title: "Fit the cooler from the CPU's box", text: "This CPU comes with its own cooler. Lower it straight on and fasten it evenly.", watch: "Its paste is usually already on, so don't add more." });
   if (rb.ram) {
     const n = rb.ram.part.specs.sticks * rb.ram.qty;
-    s.push({ category: "ram", title: `Click in the memory`, text: `Open the clips, line up the notch and press ${n === 1 ? "the stick" : `all ${n} sticks`} down until the clips snap shut.`, watch: n === 2 ? "With four slots, use the second and fourth from the CPU. The board's manual shows which." : "It takes a firm push. Half-seated memory is the most common reason a new PC won't start." });
+    s.push({ category: "ram", title: `Click in the memory`, text: `Open the clips, line up the notch and press ${n === 1 ? "the stick" : n === 2 ? "both sticks" : `all ${n} sticks`} down until the clips snap shut.`, watch: n === 2 ? "With four slots, use the second and fourth from the CPU. The board's manual shows which." : "It takes a firm push. Half-seated memory is the most common reason a new PC won't start." });
   }
   if (rb.storage.length) {
     const m2 = rb.storage.some((d) => d.specs.form_factor.startsWith("M.2"));
