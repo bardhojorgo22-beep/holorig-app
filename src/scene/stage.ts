@@ -1,7 +1,7 @@
 /**
  * Stage: renderer, camera, orbit controls, product-shot studio lighting (key / fill / rim lights with soft shadows,
- * plus the Poly Haven CC0 HDRI for reflections, AgX tone mapping), a graphite backdrop, a faint grid floor that
- * fades out, one thin ring under the PC, and post-processing:
+ * plus the Poly Haven CC0 HDRI for reflections, AgX tone mapping), a studio-paper backdrop, a polished floor that
+ * mirrors the PC (drawn from a mirrored camera at half resolution), one thin ring under the PC, and post-processing:
  *   - selective bloom: a half-resolution pass where every surface outputs only its emitted light, thresholded so
  *     only real LEDs glow (no halos on lit surfaces);
  *   - error outlines: a clean thin red line around the problem part (outline.ts, only while there is one);
@@ -9,7 +9,7 @@
  * The shadow map is only re-rendered while something moves (requestShadow), not every frame.
  * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
  * ?low=1 (opts.low): no post-processing, no shadows, pixel ratio 1. Quality also steps down by itself
- * (AO off, then pixel ratio 1) if the frame rate stays low.
+ * (AO off, then pixel ratio 1 and no mirror) if the frame rate stays low.
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -62,6 +62,11 @@ export class Stage {
   private gtao: GTAOPass | null = null;
   private floorMat!: THREE.ShaderMaterial;
   private contact!: THREE.Mesh;
+  private floorShadow!: THREE.Mesh;
+  private mirror: THREE.WebGLRenderTarget | null = null;
+  private mirrorCam = new THREE.PerspectiveCamera();
+  /** The floor and what lies on it: never in its own reflection. */
+  private floorParts: THREE.Object3D[] = [];
   /** "high" = AO + bloom + SMAA at device pixel ratio; "medium" = no AO; "low" = also pixel ratio 1. */
   quality: "high" | "medium" | "low" = "high";
   /** Resolves when the environment lighting is ready. */
@@ -113,7 +118,7 @@ export class Stage {
           pmrem.dispose();
           tex.dispose();
           // reflections and soft ambient only; the studio lights below do the shaping
-          this.scene.environmentIntensity = 0.62;
+          this.scene.environmentIntensity = 0.26;
           this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
           done();
         },
@@ -145,7 +150,7 @@ export class Stage {
     // product-shot studio lighting: a warm-white key from high front-left (the only shadow caster, soft; the shadow
     // falls to the right on the floor), a weak cool fill from the right so that side falls off and shows the form,
     // and two rim lights from behind that draw the edges against the dark backdrop
-    const key = new THREE.DirectionalLight(0xfff3e6, 2.5);
+    const key = new THREE.DirectionalLight(0xfff3e6, 2.7);
     key.position.set(-30, 44, 30);
     key.castShadow = !opts.low;
     key.shadow.mapSize.set(2048, 2048);
@@ -155,7 +160,7 @@ export class Stage {
     key.shadow.normalBias = 0.04;
     this.key = key;
     this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdbe6ff, 0.3);
+    const fill = new THREE.DirectionalLight(0xdbe6ff, 0.55);
     fill.position.set(40, 8, 22);
     this.scene.add(fill);
     const rim = new THREE.DirectionalLight(0xe4eeff, 1.3);
@@ -164,8 +169,8 @@ export class Stage {
     const rim2 = new THREE.DirectionalLight(0xffffff, 1.0);
     rim2.position.set(40, 22, -26);
     this.scene.add(rim2);
-    // a soft light inside the case, up by the front corner: the dark parts read against the board (no shadow, cheap)
-    const inside = new THREE.PointLight(0xfff1e0, 30, 26, 1.5);
+    // a soft light inside the case, up by the front corner: the dark parts read against the board (no shadow: tried, barely visible, 4 fps)
+    const inside = new THREE.PointLight(0xfff1e0, 85, 34, 1.5);
     inside.position.set(6.5, 6, 6);
     this.pcRoot.add(inside);
 
@@ -184,7 +189,14 @@ export class Stage {
       this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.28, 0.6);
       this.bloomComposer.addPass(this.bloom);
 
-      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
+      // 4 samples per pixel on small views: thin light strips and case edges came out as dashes on phones. Too heavy
+      // for a big desktop view (72 -> 44 fps on an Iris Xe)
+      const small = host.clientWidth * host.clientHeight < 400_000;
+      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: small ? 4 : 0 }));
+      this.mirror = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      this.floorMat.uniforms.uMirror.value = this.mirror.texture;
+      this.floorMat.uniforms.uMirrorOn.value = 1;
+      this.floorShadow.visible = false; // a polished floor shows the reflection, not a hard-edged shadow
       this.composer.addPass(new RenderPass(this.scene, this.camera));
       if (!opts.hero) {
         this.gtao = new GTAOPass(this.scene, this.camera, 1, 1);
@@ -219,22 +231,32 @@ export class Stage {
   private makeFloor(): void {
     const geo = new THREE.PlaneGeometry(600, 600);
     geo.rotateX(-Math.PI / 2);
-    // a faint grid that fades into the backdrop well before the horizon (transparent, so the backdrop shows)
+    // polished dark floor: mirrors the PC, sharp where it touches and softer further out, and fades into the backdrop
     const mat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { uBase: { value: new THREE.Color(0x0f1012) }, uLine: { value: new THREE.Color(0x18191c) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
+      uniforms: { uBase: { value: new THREE.Color(0x12151b) }, uMirror: { value: null }, uMirrorM: { value: new THREE.Matrix4() }, uMirrorOn: { value: 0 }, uFoot: { value: new THREE.Vector2(11, 6) }, uEmissiveOnly: globalUniforms.uEmissiveOnly },
       vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform vec3 uLine; uniform float uEmissiveOnly;
-        float grid(vec2 p, float s, float w){ vec2 g = abs(fract(p/s - 0.5) - 0.5) * s; vec2 fw = fwidth(p) * 1.2; vec2 l = 1.0 - smoothstep(vec2(w), vec2(w) + fw, g); return max(l.x, l.y); }
+      fragmentShader: `varying vec3 vW; uniform vec3 uBase; uniform sampler2D uMirror; uniform mat4 uMirrorM; uniform float uMirrorOn; uniform vec2 uFoot; uniform float uEmissiveOnly;
         void main(){
           float d = length(vW.xz);
-          float major = grid(vW.xz, 20.0, 0.06);
-          float minor = grid(vW.xz, 5.0, 0.03) * 0.3;
-          float lines = max(major, minor) * (1.0 - smoothstep(18.0, 70.0, d));
-          vec3 c = mix(uBase, uLine, lines);
+          vec3 c = uBase;
           float a = 1.0 - smoothstep(60.0, 190.0, d);
           if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, a); return; }
+          if (uMirrorOn > 0.5) {
+            vec4 p = uMirrorM * vec4(vW, 1.0);
+            vec2 uv = p.xy / p.w;
+            // the further from the PC's edge, the higher up the reflected point: blurrier and weaker
+            float away = length(max(abs(vW.xz) - uFoot, 0.0));
+            float spread = 0.0008 + 0.0011 * away, lod = clamp(log2(1.0 + away * 0.55), 0.0, 4.0);
+            vec3 m = vec3(0.0);
+            for (int i = 0; i < 8; i++) {
+              float t = float(i) * 2.39996;
+              m += min(textureLod(uMirror, uv + vec2(cos(t), sin(t)) * sqrt((float(i) + 0.5) / 8.0) * spread, lod).rgb, vec3(4.0));
+            }
+            float facing = normalize(cameraPosition - vW).y;
+            c += m / 8.0 * mix(0.55, 0.16, clamp(facing * 1.6, 0.0, 1.0)) * exp(-away / 20.0);
+          }
           gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
         }`,
@@ -242,11 +264,13 @@ export class Stage {
     const floor = new THREE.Mesh(geo, mat);
     floor.position.y = FLOOR_Y;
     floor.userData.noPick = true;
+    this.floorMat = mat;
     this.scene.add(floor);
     floor.renderOrder = -1;
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(140, 140).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: 0.42 }));
     sh.position.y = FLOOR_Y + 0.01;
     sh.receiveShadow = true;
+    this.floorShadow = sh;
     sh.userData.noPick = true;
     this.scene.add(sh);
     // soft contact shadow: a blurred dark footprint right under the PC (sized by setContactShadow)
@@ -269,12 +293,14 @@ export class Stage {
     this.contact.renderOrder = 1;
     this.contact.userData.noPick = true;
     this.scene.add(this.contact);
+    this.floorParts = [floor, sh, this.contact, this.base];
   }
 
   /** Size the contact shadow to the PC's footprint (cm). */
   setContactShadow(width: number, depth: number, visible = true): void {
     this.contact.scale.set(width * 1.35, 1, depth * 1.6);
     this.contact.visible = visible;
+    this.floorMat.uniforms.uFoot.value.set(width / 2, depth / 2);
   }
 
   /** The stand: one thin, dim ring under the PC (no pool, no spinning dashes, no pulse; never blooms). */
@@ -292,7 +318,7 @@ export class Stage {
         void main(){ if (uEmissiveOnly > 0.5) discard;
           float d = abs(length(vP) - uR); float px = fwidth(length(vP));
           float a = 1.0 - smoothstep(px * 0.6, px * 1.8, d);
-          gl_FragColor = vec4(uCol, a * 0.16 * uLevel); }`,
+          gl_FragColor = vec4(uCol, a * 0.02 * uLevel); }`,
     });
     this.baseMats.push(m);
     const ring = new THREE.Mesh(g, m);
@@ -395,6 +421,37 @@ export class Stage {
     this.requestShadow();
   }
 
+  /** Draw the PC as the floor sees it (a camera mirrored below the floor), for the floor's shader. */
+  private drawMirror(): void {
+    if (!this.mirror || !this.floorMat.uniforms.uMirrorOn.value) return;
+    const cam = this.camera, m = this.mirrorCam, r = this.renderer;
+    cam.updateMatrixWorld();
+    const eye = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
+    const ahead = new THREE.Vector3(0, 0, -1).transformDirection(cam.matrixWorld).add(eye);
+    const up = new THREE.Vector3(0, 1, 0).transformDirection(cam.matrixWorld);
+    const flip = (v: THREE.Vector3) => ((v.y = 2 * FLOOR_Y - v.y), v);
+    m.up.set(up.x, -up.y, up.z);
+    m.position.copy(flip(eye));
+    m.lookAt(flip(ahead));
+    m.up.set(0, 1, 0);
+    m.updateMatrixWorld();
+    m.projectionMatrix.copy(cam.projectionMatrix);
+    m.projectionMatrixInverse.copy(cam.projectionMatrixInverse);
+    (this.floorMat.uniforms.uMirrorM.value as THREE.Matrix4)
+      .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
+      .multiply(m.projectionMatrix)
+      .multiply(m.matrixWorldInverse);
+    const hidden = [...this.floorParts, ...this.passHidden].filter((o) => o.visible), bg = this.scene.background;
+    for (const o of hidden) o.visible = false;
+    this.scene.background = this.black;
+    r.setRenderTarget(this.mirror);
+    r.clear();
+    r.render(this.scene, m);
+    r.setRenderTarget(null);
+    this.scene.background = bg;
+    for (const o of hidden) o.visible = true;
+  }
+
   private black = new THREE.Color(0);
   render(): void {
     if (!this.composer) {
@@ -412,6 +469,7 @@ export class Stage {
       this.scene.background = bg;
       for (const o of shown) o.visible = true;
     }
+    this.drawMirror();
     this.composer.render();
   }
 
@@ -487,6 +545,8 @@ export class Stage {
     if (this.quality !== "low" && this.renderer.getPixelRatio() > 1) {
       this.renderer.setPixelRatio(1);
       this.quality = "low";
+      this.floorMat.uniforms.uMirrorOn.value = 0;
+      this.floorShadow.visible = true;
       this.resize();
       return true;
     }
@@ -528,6 +588,8 @@ export class Stage {
       // corner shading is soft anyway: half resolution looks the same and gives back most of its cost (DEVLOG)
       this.gtao?.setSize(Math.ceil((w * pr) / 2), Math.ceil((h * pr) / 2));
     }
+    // a soft reflection doesn't need more than half resolution
+    this.mirror?.setSize(Math.ceil((w * this.renderer.getPixelRatio()) / 2), Math.ceil((h * this.renderer.getPixelRatio()) / 2));
     if (this.bloomComposer) {
       // half resolution is plenty for a blur
       this.bloomComposer.setPixelRatio(this.renderer.getPixelRatio() * 0.5);
@@ -541,16 +603,16 @@ export class Stage {
   }
 }
 
-/** Graphite studio backdrop: a soft, slightly lighter centre falling off to near-black edges. */
+/** Studio paper lit from the right, dark towards the floor: the same set photo mode uses. */
 function backdrop(): THREE.Texture {
   const c = document.createElement("canvas");
   c.width = 256;
   c.height = 256;
   const g = c.getContext("2d")!;
-  const grad = g.createRadialGradient(128, 112, 10, 128, 128, 190);
-  grad.addColorStop(0, "#262a33");
-  grad.addColorStop(0.55, "#13151b");
-  grad.addColorStop(1, "#08090c");
+  const grad = g.createRadialGradient(178, 84, 10, 150, 104, 210);
+  grad.addColorStop(0, "#3d434f");
+  grad.addColorStop(0.45, "#252932");
+  grad.addColorStop(1, "#0b0d11");
   g.fillStyle = grad;
   g.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c);

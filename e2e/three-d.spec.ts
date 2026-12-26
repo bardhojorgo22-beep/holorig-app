@@ -63,3 +63,14 @@ test("?low=1 runs the light renderer", async ({ page }) => {
   await openBuilder(page, "#preset=1440p", "low=1");
   expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.stage.low)).toBe(true);
 });
+
+test("the floor mirrors the PC, and Low graphics turns that off", async ({ page }) => {
+  type Mirror = { holorig: { view: { stage: { mirror: unknown; floorMat: { uniforms: { uMirrorOn: { value: number } } } } } } };
+  const on = () => page.evaluate(() => { const s = (window as unknown as Mirror).holorig.view.stage; return [!!s.mirror, s.floorMat.uniforms.uMirrorOn.value]; });
+  await page.goto("/builder/?q=high#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  expect(await on()).toEqual([true, 1]);
+  await page.goto("/builder/?low=1#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  expect(await on()).toEqual([false, 0]);
+});

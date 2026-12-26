@@ -283,3 +283,9 @@ Each entry: what I decided and why. Change any of these freely.
     - Time on this laptop's Intel Iris Xe: about 35 s at 1225x1045, about 20 s at phone size (emulated on the laptop,
       not a real phone).
     - `npm run photos` makes the share picture and the starter-build pictures with it.
+75. **Studio look in the live 3D view (2026-12-26):** the floor grid is gone; the floor mirrors the PC, sharper where it
+    touches and softer further out, and the backdrop and light follow photo mode.
+    - The mirror is a second camera under the floor at half resolution. Not in Low graphics; the frame-rate watchdog
+      drops it at its last step. Phone-size views also get 4 samples per pixel (clean light strips and edges).
+    - Tried and dropped: shadows from the lamp inside the case (barely visible, about 4 fps) and 4 samples per pixel on
+      desktop (72 -> 44 fps on this laptop's Iris Xe).
