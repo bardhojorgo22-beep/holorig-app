@@ -567,7 +567,7 @@ export class PartFactory {
     // the glass comes off first: slides toward the viewer and fades, gone before the parts pass through it
     const g = Math.max(0, Math.min(1, amount / 0.3));
     c.glass.position.copy(c.glassBase).add(new THREE.Vector3(0, 0, 6 * (1 - Math.pow(1 - g, 3))));
-    (c.glass.material as THREE.MeshStandardMaterial).opacity = 0.14 * (1 - g);
+    (c.glass.material as THREE.MeshStandardMaterial).opacity = 0.14 * (1 - g) * (1 - 0.85 * Math.min(1, door * 4));
     // assembled: the glass swings open like a door, hinged at the back edge, while a part goes in or out
     const half = (c.glass.geometry as THREE.PlaneGeometry).parameters.width / 2;
     const ang = -1.9 * door * door * (3 - 2 * door);

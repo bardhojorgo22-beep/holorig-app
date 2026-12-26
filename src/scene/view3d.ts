@@ -49,7 +49,7 @@ export class View3D {
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_512.hdr` });
+    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${matchMedia("(max-width: 860px)").matches ? 256 : 512}.hdr` });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;
@@ -79,15 +79,17 @@ export class View3D {
     this.rig.init(rb);
     this.lift();
     this.stage.frame(NEAR);
-    if (this.opts.hero && !this.reducedMotion) this.rig.setStaged(["PCCase"], false);
     await nextTask();
     // compile every shader before the first frame, without blocking the page (no hitch on the intro)
     globalUniforms.uClipY.value = -1e4;
     await this.stage.warmUp();
     await nextTask();
-    this.introT = this.reducedMotion ? -1 : 0;
-    if (this.reducedMotion) globalUniforms.uClipY.value = 1e4;
-    this.stage.setBaseLevel(this.reducedMotion ? 1 : 0);
+    // the home page fades in over a still picture of the same PC (home.ts), so there it has to start out whole
+    const whole = this.reducedMotion || !!this.opts.hero;
+    this.introT = whole ? -1 : 0;
+    if (whole) globalUniforms.uClipY.value = 1e4;
+    this.stage.setBaseLevel(whole ? 1 : 0);
+    if (this.opts.hero && !this.reducedMotion) this.act = 1.2;
     this.bindPointer();
     // pause rendering when the canvas is off screen or the tab is hidden
     new IntersectionObserver((e) => (this.visible = e[0]?.isIntersecting ?? true)).observe(this.opts.host);
@@ -123,11 +125,9 @@ export class View3D {
       if (s >= 1) {
         globalUniforms.uClipY.value = 1e4;
         this.introT = -1;
-        // the home page: the PC puts itself together
-        if (this.opts.hero) { this.rig.pace = 0.6; this.rig.setStaged(null); }
       }
     }
-    if (this.opts.hero) this.sway();
+    if (this.opts.hero) { this.perform(dt); this.sway(); }
     this.stepCamera(dt);
     this.stage.update(dt);
     this.rig.update(dt);
@@ -147,10 +147,24 @@ export class View3D {
     }
   }
 
+  /** Home page, once: the parts come out of the case, then the PC puts itself together. Counts down to the start. */
+  private act = -1;
+  private rebuilding = false;
+  private perform(dt: number): void {
+    if (this.act > 0 && (this.act -= dt) <= 0) {
+      this.rig.setStaged(["PCCase"]);
+      this.rebuilding = true;
+    } else if (this.rebuilding && !this.rig.popping()) {
+      this.rebuilding = false;
+      this.rig.pace = 0.8;
+      this.rig.setStaged(null);
+    }
+  }
+
   /** Home page: hold still while the PC is built, then turn slowly to and fro, always showing the glass side. */
   private sway(): void {
     const c = this.stage.controls;
-    c.autoRotate = !this.reducedMotion && this.introT < 0 && !this.rig.popping();
+    c.autoRotate = !this.reducedMotion && this.act <= 0 && !this.rebuilding && !this.rig.popping();
     const a = c.getAzimuthalAngle();
     if (a > 0.85) c.autoRotateSpeed = Math.abs(c.autoRotateSpeed);
     else if (a < -0.45) c.autoRotateSpeed = -Math.abs(c.autoRotateSpeed);

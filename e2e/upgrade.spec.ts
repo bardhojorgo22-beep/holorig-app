@@ -80,3 +80,13 @@ test("first visit: the introduction can be skipped, stays away, and can be broug
   await page.locator("#show-tour").click();
   await expect(page.locator("#tour")).toBeVisible();
 });
+
+test("home: the still picture gives way to the live PC, which takes itself apart and builds itself", async ({ page }) => {
+  await page.goto("/?low=1");
+  await expect(page.locator("#hero-skeleton img")).toBeVisible();
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  await expect(page.locator("#hero-skeleton")).toHaveCSS("opacity", "0");
+  const parts = () => page.evaluate(() => (window as unknown as Hook).holorig.view.rig.order().length);
+  await expect.poll(parts, { timeout: 20_000 }).toBe(1);
+  await expect.poll(parts, { timeout: 20_000 }).toBe(8);
+});

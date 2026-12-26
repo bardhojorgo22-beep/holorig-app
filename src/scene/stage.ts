@@ -74,7 +74,8 @@ export class Stage {
     this.low = opts.low;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
     // 1.5 is the sweet spot with SMAA: 2x costs ~1.8x the GPU time for edges SMAA already cleans up (measured, DEVLOG)
-    r.setPixelRatio(opts.low ? 1 : Math.min(window.devicePixelRatio, 1.5));
+    // (ordinary 1x screens too: thin case edges were visibly jagged; slow machines step down by themselves)
+    r.setPixelRatio(opts.low ? 1 : Math.min(Math.max(window.devicePixelRatio, 1.25), 1.5));
     r.toneMapping = THREE.AgXToneMapping;
     r.toneMappingExposure = 1.45;
     r.outputColorSpace = THREE.SRGBColorSpace;
@@ -109,7 +110,7 @@ export class Stage {
           pmrem.dispose();
           tex.dispose();
           // reflections and soft ambient only; the studio lights below do the shaping
-          this.scene.environmentIntensity = 0.42;
+          this.scene.environmentIntensity = 0.62;
           this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
           done();
         },

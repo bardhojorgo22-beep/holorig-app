@@ -239,8 +239,9 @@ export class PcRig {
   }
 
   private applyVisibility(): void {
+    const oldBoard = this.leaving.some((l) => l.kind === "Motherboard") && this.carrying();
     for (const [k, pv] of this.parts) {
-      pv.pop.visible = this.visible.has(k) || !!this.moves.get(k)?.hide;
+      pv.pop.visible = (this.visible.has(k) || !!this.moves.get(k)?.hide) && !(k === "Motherboard" && oldBoard);
       pv.slot.visible = pv.pop.visible || this.leaving.some((l) => l.kind === k);
     }
   }
@@ -372,7 +373,13 @@ export class PcRig {
     return [0, 0, 0];
   }
 
+  /** The board is being changed with parts still on it: it never shrinks away under them. */
+  private carrying(): boolean {
+    return this.amount < 0.5 && [...ON_BOARD].some((k) => this.visible.has(k) && !this.moves.has(k));
+  }
+
   private scaleOf(k: PartKind): number {
+    if (k === "Motherboard" && this.carrying()) return 1;
     return this.moves.has(k) ? routeScale(this.routeAt(k)) : 1;
   }
 
@@ -395,7 +402,7 @@ export class PcRig {
       l.t = Math.min(1, l.t + d / OUT_SECONDS);
       const o = this.trip(l.kind, 1 - l.t);
       l.g.position.set(l.p0.x + o[0], l.p0.y + o[1], l.p0.z + o[2]);
-      l.g.scale.setScalar(routeScale(1 - l.t));
+      l.g.scale.setScalar(l.kind === "Motherboard" && this.carrying() ? 1 : routeScale(1 - l.t));
       if (l.t >= 1) disposeVisual(l.g);
     }
     this.leaving = this.leaving.filter((l) => l.t < 1);
