@@ -88,6 +88,11 @@ let todayOverride: string | null = null;
 export function setPriceToday(iso: string | null): void {
   todayOverride = iso;
 }
+/** For trying out expired prices: ?today=2027-01-10. Later dates only, so it can hide prices but never revive one. */
+export function pretendToday(search: string): void {
+  const d = /[?&]today=(\d{4}-\d{2}-\d{2})(?:&|$)/.exec(search)?.[1];
+  if (d && !isNaN(Date.parse(d)) && d > priceToday()) todayOverride = d;
+}
 export function priceToday(): string {
   return todayOverride ?? new Date().toISOString().slice(0, 10);
 }
@@ -123,8 +128,9 @@ export function buyable(part: Part, today = priceToday()): boolean {
   return isPriced(part, today) && inStock(part);
 }
 
-/** "$1,234" or "$1,234 + 2 unpriced": the build total with unpriced parts counted next to the number. */
+/** "$1,234" or "$1,234 + 2 unpriced": the build total with unpriced parts counted next to the number (never "$0"). */
 export function totalText(total: number, unpriced: number, currency: Currency = "USD"): string {
+  if (!total && unpriced) return "No current prices";
   return formatMoney(total, currency) + (unpriced ? ` + ${unpriced} unpriced` : "");
 }
 

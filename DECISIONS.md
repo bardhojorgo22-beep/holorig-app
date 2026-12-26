@@ -241,3 +241,9 @@ Each entry: what I decided and why. Change any of these freely.
     Esc close it; on phones opening it no longer scrolls the page, so the 3D view stays above the sheet (≤ 48 % of
     the screen). "Unconfirmed" is now "Some specs unverified" with a tooltip; the total says "Prices from
     retailers, checked Dec 17+. eBay shown separately." instead of "Not live prices".
+71. **"Build for me" when prices have expired (2026-12-26):** if no build can be made from current prices, it picks with
+    the last known shop prices (at most 90 days old), says how old they are, and shows no amounts for them and no
+    total. eBay offers appear per part in their own box and are never used to pick parts or saved: eBay's API licence
+    doesn't allow mixing its content with other shops' (see 66). A builder total with no current price at all reads
+    "No total" instead of "$0". To try a later day: `/builder/?today=2027-01-10` (later dates only, so it can hide
+    prices but never bring one back).

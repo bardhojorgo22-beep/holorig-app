@@ -6,14 +6,15 @@
  * cheapest part that keeps the build error-free, and return the first combination that fits the budget.
  * Every part must have a price that can be shown (checked within 14 days) and not be marked out of stock: the
  * wizard never picks a part it can't price, so totals are always complete.
+ * When that finds nothing because prices have expired, oldPriceBuild() picks with the last known shop prices instead.
+ * It returns their dates, never an amount: the page says how old they are and shows no total.
  * No FPS claims anywhere: reasons talk about classes, memory and fit.
  */
-import type { Catalog } from "./catalog";
-import { resolve, partName } from "./catalog";
+import { Catalog, resolve, partName } from "./catalog";
 import { evaluate } from "./compat";
 import { estimatePower } from "./power";
 import { classOf, CLASS_LABEL } from "./classes";
-import { buyable, shownPrice } from "./prices";
+import { ageDays, buyable, inStock, priceHiddenReason, priceToday, shownPrice } from "./prices";
 import type { Build, Category, Part } from "./types";
 import { emptyBuild } from "./types";
 
@@ -128,6 +129,49 @@ export function suggestBudget(budgetUsd: number, use: UseCase, cat: Catalog): nu
     if (buildForMe(b, use, cat)) return b;
   }
   return null;
+}
+
+/** Beyond this, a price says nothing useful about a budget, so there's no fallback either. */
+export const MAX_OLD_DAYS = 90;
+
+export interface OldPriceResult {
+  build: Build;
+  picks: WizardPick[];
+  note: string | null;
+  /** Parts in the build whose price is too old to show, and when those prices were checked. */
+  expired: string[];
+  oldest: string;
+  newest: string;
+}
+
+/** The catalog as if each expired (but not ancient) shop price were still current. Null when none has expired. */
+function lastKnown(cat: Catalog): Catalog | null {
+  const today = priceToday();
+  let any = false;
+  const parts = cat.all().map((p) => {
+    if (priceHiddenReason(p, today) !== "stale" || !inStock(p) || ageDays(p.price_checked!, today) > MAX_OLD_DAYS) return p;
+    any = true;
+    return { ...p, price_checked: today } as Part;
+  });
+  return any ? new Catalog(parts) : null;
+}
+
+/** A build picked with the last known shop prices, for when buildForMe() finds nothing. No amounts, only dates. */
+export function oldPriceBuild(budgetUsd: number, use: UseCase, cat: Catalog): OldPriceResult | null {
+  const old = lastKnown(cat);
+  const r = old && buildForMe(budgetUsd, use, old);
+  if (!r) return null;
+  const expired = r.picks.map((p) => p.partId).filter((id) => id && shownPrice(cat.get(id)!) === null);
+  const dates = expired.map((id) => cat.get(id)!.price_checked!).sort();
+  // the usual reasons say "best-priced", "lowest price" and "fits your budget", which we can't claim with old prices
+  const picks = r.picks.map((p) => ({ ...p, why: p.why.replace("The best-priced", "A good-value").replace("that fits your budget for", "that fit your budget at our last known prices, for").replace(", for the lowest price that does.", ".") }));
+  return expired.length ? { build: r.build, picks, note: r.note, expired, oldest: dates[0], newest: dates.at(-1)! } : null;
+}
+
+/** suggestBudget() with the last known prices. */
+export function suggestOldBudget(budgetUsd: number, use: UseCase, cat: Catalog): number | null {
+  const old = lastKnown(cat);
+  return old && suggestBudget(budgetUsd, use, old);
 }
 
 export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog): WizardResult | null {
