@@ -19,14 +19,14 @@ for (const id of want) {
   const page = await (await browser.newContext({ viewport: { width: 1200, height: 630 } })).newPage();
   await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
   await page.goto(`${BASE}/builder/#preset=${og ? "4k" : id}`);
-  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  await page.waitForFunction(() => document.body.dataset.ready === "1" && window.holorig.view.settled(), null, { timeout: 60_000 });
   await page.addStyleTag({ content: ".side,.site-header,.skip,.tour,.fix-bar{display:none!important} body.builder{height:630px} .app{grid-template-columns:1fr!important}" });
   const jpg = await page.evaluate(async ([og, samples]) => {
     const frames = (n) => new Promise((r) => { const f = () => (n-- ? requestAnimationFrame(f) : r()); f(); });
     window.dispatchEvent(new Event("resize"));
     await frames(5);
     const view = window.holorig.view;
-    view.setRgb(og ? "full" : "subtle");
+    view.setRgb("subtle");
     view.setViewOffset(og ? -0.2 : 0);
     view.stage.frame(og ? 17 : 14.6);
     await frames(5);

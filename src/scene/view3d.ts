@@ -14,6 +14,7 @@ import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 import { FLOOR_Y } from "./stage";
 import type { Photo, PhotoStage } from "./photo";
 import { moodOf, type MoodId } from "./moods";
+import type { CaseColor } from "./parts";
 
 export interface View3DOptions {
   host: HTMLElement;
@@ -379,6 +380,11 @@ export class View3D {
   setMood(id: MoodId, instant = false): void {
     this.closePhoto();
     this.stage.setMood(moodOf(id), instant || this.reducedMotion);
+  }
+
+  setCaseColor(color: CaseColor): void {
+    this.closePhoto();
+    this.rig.factory.setColor(color, this.stage.pcRoot);
   }
 
   /** Step-by-step build: which categories are in the PC so far (null = all of them). */

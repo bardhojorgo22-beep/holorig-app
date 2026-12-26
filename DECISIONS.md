@@ -313,3 +313,6 @@ Each entry: what I decided and why. Change any of these freely.
       graphics now; it cut through the reflection.
     - Open question: in long automated runs that also took photos, 4 page loads crashed (the page itself, no error
       message). 86 further loads in the same setup, 31 of them with a photo, had none. Cause unknown.
+78. **White or black case (2026-12-26):** Joani wanted to choose. White stays the default; the button under the mood dots
+    switches the case, its panels and the fans, and is remembered. "Black" is a dark grey: true black hid the detail
+    inside. The 3D case is one generic model, so its colour says nothing about the case you picked.

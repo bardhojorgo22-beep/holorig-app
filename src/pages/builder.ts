@@ -40,6 +40,7 @@ let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") ===
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
 let sffMode = localStorage.getItem("holorig.sff") === "1";
 type Rgb = "off" | "subtle" | "full";
+let caseColor: "white" | "black" = (() => { try { return localStorage.getItem("holorig.case") === "black" ? "black" : "white"; } catch { return "white"; } })();
 let mood: MoodId = (() => { try { return moodOf(localStorage.getItem("holorig.mood")).id; } catch { return moodOf(null).id; } })();
 let rgbMode: Rgb = (() => {
   try { const v = localStorage.getItem("holorig.rgb"); return v === "off" || v === "full" ? v : "subtle"; } catch { return "subtle"; }
@@ -1062,6 +1063,18 @@ function bindChrome(): void {
     pickMood(MOODS[i].id);
     moods.querySelector<HTMLButtonElement>(`[data-mood="${mood}"]`)!.focus();
   });
+  const caseBtn = $("#case-color");
+  const showCase = () => {
+    caseBtn.dataset.color = caseColor;
+    caseBtn.querySelector("span")!.textContent = caseColor === "white" ? "White case" : "Black case";
+  };
+  showCase();
+  caseBtn.addEventListener("click", () => {
+    caseColor = caseColor === "white" ? "black" : "white";
+    try { localStorage.setItem("holorig.case", caseColor); } catch { /* ignore */ }
+    showCase();
+    view?.setCaseColor(caseColor);
+  });
   const rgbSeg = $("#rgb-mode");
   const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
   showRgb();
@@ -1125,6 +1138,7 @@ async function boot3d(): Promise<void> {
     });
     view.setRadiatorMount(ev.radiator?.mount ?? null);
     view.setMood(mood, true);
+    view.setCaseColor(caseColor);
     view.setRgb(rgbMode);
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);

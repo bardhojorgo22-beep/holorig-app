@@ -88,12 +88,23 @@ const RAINBOW_MATERIALS = /(^|\/)(M_Cover|Atlas|Front)$/;
 /** RgbGlow RGB_PHASE: each part's place on the rainbow. */
 const RGB_PHASE: { [K in PartKind]?: number } = { GPU: 0.0, CPUCooler: 0.22, RAM: 0.4, PCCase: 0.62 };
 
-/** PartTheme light palette (sRGB): the white showcase build. */
-const PALETTE: { [k: string]: [number[], number[]] } = {
-  PCCase: [[0.8, 0.81, 0.83], [0.93, 0.935, 0.94]],
-  Fan: [[0.8, 0.81, 0.84], [0.94, 0.945, 0.95]],
-  FanDark: [[0.16, 0.17, 0.19], [0.26, 0.27, 0.3]],
-  CaseMetal: [[0.5, 0.52, 0.55], [0.7, 0.72, 0.75]],
+/** Case, fan and bracket colours (sRGB, dark to light). */
+export type CaseColor = "white" | "black";
+type Shell = { [k: string]: [number[], number[]] };
+const PALETTE: { [k in CaseColor]: Shell } = {
+  white: {
+    PCCase: [[0.8, 0.81, 0.83], [0.93, 0.935, 0.94]],
+    Fan: [[0.8, 0.81, 0.84], [0.94, 0.945, 0.95]],
+    FanDark: [[0.16, 0.17, 0.19], [0.26, 0.27, 0.3]],
+    CaseMetal: [[0.5, 0.52, 0.55], [0.7, 0.72, 0.75]],
+  },
+  // not pure black: that hid the detail inside
+  black: {
+    PCCase: [[0.13, 0.137, 0.153], [0.24, 0.25, 0.272]],
+    Fan: [[0.11, 0.115, 0.13], [0.2, 0.208, 0.23]],
+    FanDark: [[0.11, 0.115, 0.13], [0.2, 0.208, 0.23]],
+    CaseMetal: [[0.26, 0.27, 0.295], [0.4, 0.415, 0.445]],
+  },
 };
 
 const MODEL_KEYS: ModelKey[] = ["PCCase", "Motherboard", "CPU", "CPUCooler", "RAM", "GPU", "PSU", "Storage", "Fan"];
@@ -135,9 +146,30 @@ export class PartFactory {
   private themes: { [key: string]: ThemeUniforms } = {};
   caseRig: CaseRig | null = null;
 
+  /** Case colour; `root` holds the parts already built. */
+  private color: CaseColor = "white";
+  setColor(color: CaseColor, root?: THREE.Object3D): void {
+    this.color = color;
+    for (const [key, th] of Object.entries(this.themes)) {
+      const [lo, hi] = PALETTE[color][key];
+      th.uLo.value.setRGB(lo[0], lo[1], lo[2], THREE.SRGBColorSpace);
+      th.uHi.value.setRGB(hi[0], hi[1], hi[2], THREE.SRGBColorSpace);
+    }
+    root?.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      for (const x of Array.isArray(m) ? m : m ? [m] : []) if (x.userData.shell) this.tone(x as THREE.MeshStandardMaterial);
+    });
+  }
+
+  /** Colour a panel made by paint(). */
+  private tone(m: THREE.MeshStandardMaterial): void {
+    const [key, i] = m.userData.shell as [string, number], c = PALETTE[this.color][key][i];
+    m.color.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
+  }
+
   constructor() {
     for (const key of ["PCCase", "Fan", "FanDark"]) {
-      const p = PALETTE[key];
+      const p = PALETTE.white[key];
       this.themes[key] = {
         uLo: { value: new THREE.Color().setRGB(p[0][0], p[0][1], p[0][2], THREE.SRGBColorSpace) },
         uHi: { value: new THREE.Color().setRGB(p[1][0], p[1][1], p[1][2], THREE.SRGBColorSpace) },
@@ -187,8 +219,8 @@ export class PartFactory {
     }
     // satin powder coat (the case) or brushed steel (brackets)
     const m = solidMaterial(u, 0xffffff, key === "CaseMetal" ? rough : Math.max(rough, 0.58), key === "CaseMetal" ? 0.55 : 0.04, { map });
-    const c = PALETTE[key][level === "hi" ? 1 : 0];
-    m.color.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace);
+    m.userData.shell = [key, level === "hi" ? 1 : 0];
+    this.tone(m);
     return m;
   }
 

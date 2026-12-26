@@ -104,3 +104,27 @@ test("moods: a dot changes the light, and the choice is remembered", async ({ pa
   await ready();
   await expect(page.locator('[data-mood="studio"]')).toHaveAttribute("aria-checked", "true");
 });
+
+test("case colour: white by default, black on a tap, remembered", async ({ page }) => {
+  await page.goto("/builder/#preset=1440p");
+  const btn = page.locator("#case-color");
+  const ready = () => page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  // the brightest painted case panel in the 3D scene
+  const shell = () => page.evaluate(() => {
+    let max = 0;
+    type O = { traverse(f: (o: { material?: { userData?: { shell?: unknown }; color: { r: number } } }) => void): void };
+    (window as unknown as { holorig: { view: { stage: { pcRoot: O } } } }).holorig.view.stage.pcRoot.traverse((o) => { if (o.material?.userData?.shell) max = Math.max(max, o.material.color.r); });
+    return max;
+  });
+  await ready();
+  await expect(btn).toHaveText("White case");
+  expect(await shell()).toBeGreaterThan(0.5);
+  await btn.click();
+  await expect(btn).toHaveText("Black case");
+  expect(await shell()).toBeLessThan(0.2);
+  expect(await shell()).toBeGreaterThan(0);
+  await page.reload();
+  await ready();
+  await expect(btn).toHaveText("Black case");
+  expect(await shell()).toBeLessThan(0.2);
+});
