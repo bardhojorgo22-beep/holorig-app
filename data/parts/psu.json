@@ -1765,5 +1765,49 @@
     "notes": "Thermaltake's spec table does not state modularity; 'full' comes from the maker page's own 'Full Modular Layout' caption. Native 12V-2x6 rated 600W. Bronze per page text and spec table (one badge image alt text says Platinum).",
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "corsair-sf850-2024",
+    "category": "psu",
+    "brand": "Corsair",
+    "model": "SF850 (2024)",
+    "specs": {
+      "wattage_w": 850,
+      "form_factor": "SFX",
+      "efficiency": "80 PLUS Platinum",
+      "cybenetics": "Platinum (Noise A-)",
+      "modular": "full",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 92,
+      "warranty_years": 7,
+      "part_number": "CP-9020256-NA",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": 1
+    },
+    "dimensions": {
+      "depth_mm": 100,
+      "width_mm": 125,
+      "height_mm": 63.5
+    },
+    "price_usd": 199.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/psu/cp-9020256-na/sf-series-sf850-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020256-na",
+    "source_url": "https://www.corsair.com/us/en/p/psu/cp-9020256-na/sf-series-sf850-fully-modular-80-plus-platinum-sfx-power-supply-cp-9020256-na",
+    "extra_sources": [
+      "https://corsair.com/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know"
+    ],
+    "unverified": [
+      "specs.connector_16pin_watts"
+    ],
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $224.99)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

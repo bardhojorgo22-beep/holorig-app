@@ -19,7 +19,7 @@ const MAX_AGE_DAYS = +arg("max-age", 30);
 const CATEGORIES = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Central Computers", "Adorama", "Walmart"];
+const PRICE_SOURCES = ["Amazon", "Newegg", "Best Buy", "B&H", "Micro Center", "Central Computers", "Adorama", "Walmart", "Corsair"]; // Corsair = its own US store
 // keep in step with NOT_A_LISTING in src/logic/prices.ts
 const NOT_A_LISTING = /\/c\/(buy|search|accessories)\/|\/p\/pl\?|\/s\?|\/search\/|\/sch\/|[?&](q|k|d|N|_nkw|query|keyword)=/i;
 const API_ONLY = ["Amazon", "Walmart"];

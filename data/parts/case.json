@@ -3300,5 +3300,72 @@
     "notes": "Glass front and side panel; fans: top 3x120, bottom 3x120, rear 1x120 (no front/side mounts). Top radiator up to 410 x 130 x 38 mm. Storage is combo: 1x 3.5 (or 2x 2.5 via bracket) + 2x 2.5 (or 1x 3.5).",
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "corsair-2000d-airflow",
+    "category": "case",
+    "brand": "Corsair",
+    "model": "2000D AIRFLOW",
+    "specs": {
+      "type": "Mini-ITX",
+      "motherboard_support": [
+        "Mini-ITX"
+      ],
+      "max_gpu_length_mm": 365,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": null,
+        "top": null,
+        "rear": null,
+        "side": [
+          360
+        ],
+        "bottom": null
+      },
+      "psu_form_factor": [
+        "SFX",
+        "SFX-L"
+      ],
+      "max_psu_length_mm": 130,
+      "expansion_slots": 3,
+      "included_fans": null,
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": null,
+        "2.5": 3
+      },
+      "front_usb_c": true,
+      "side_panel": "steel mesh",
+      "part_number": "CC-9011244-WW",
+      "volume_l": 24.8,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 271,
+      "width_mm": 200,
+      "height_mm": 458
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011244-ww/2000d-airflow-mini-itx-pc-case-black-cc-9011244-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.included_fans",
+      "specs.drive_bays.3.5",
+      "specs.radiator_support.front",
+      "specs.radiator_support.top",
+      "specs.radiator_support.rear",
+      "specs.radiator_support.bottom"
+    ],
+    "in_stock": null,
+    "price_note": "No price readable on Corsair's page (Dec 26)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

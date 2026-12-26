@@ -4709,5 +4709,87 @@
       "specs.video_outputs"
     ],
     "notes": "DDR5 OC 8666+ only with 1 DIMM per channel single-rank; 2 DIMMs per channel dual-rank up to 5600+. Supports CUDIMM. Wi-Fi 7 needs Windows 11. ASRock's FAQ CPU list also names Core Ultra 200S Plus chips (e.g. 270K PLUS, 250K PLUS)."
+  },
+  {
+    "id": "asus-tuf-gaming-b850i-wifi-neo",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "TUF GAMING B850I WIFI NEO",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "Mini-ITX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 128,
+      "max_memory_speed_mts": 8200,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 5,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 2,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 5,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "M.2_1 and the x16 slot run at PCIe 4.0 with Ryzen 8000 CPUs."
+      ],
+      "wifi": "Wi-Fi 6E",
+      "bluetooth": null,
+      "lan": "2.5GbE",
+      "bios_flashback": true,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": true,
+      "part_number": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
+      "lane_sharing_rules": null,
+      "cudimm_support": null
+    },
+    "dimensions": {
+      "width_mm": 170,
+      "depth_mm": 170
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850i-wifi-neo/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bluetooth",
+      "specs.bios_update_notes",
+      "specs.part_number"
+    ],
+    "in_stock": null,
+    "price_note": "Shop pages could not be opened on Dec 26, so no price",
+    "price_read_on": null
   }
 ]

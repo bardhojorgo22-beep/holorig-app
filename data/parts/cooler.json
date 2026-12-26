@@ -1250,5 +1250,97 @@
     "price_read_on": null,
     "discontinued": true,
     "discontinued_reason": "discontinued"
+  },
+  {
+    "id": "corsair-nautilus-ii-240-rs",
+    "category": "cooler",
+    "brand": "Corsair",
+    "model": "NAUTILUS II 240 RS",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 240,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": null,
+      "rgb": null,
+      "ram_clearance_mm": null,
+      "part_number": "CW-9061055-WW"
+    },
+    "dimensions": {
+      "radiator_length_mm": 278
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/CW-9061055-WW/nautilus-ii-240-rs-liquid-cpu-cooler-ww-9061055-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.height_mm",
+      "specs.radiator_thickness_mm",
+      "specs.tdp_rating_w",
+      "specs.ram_clearance_mm",
+      "specs.rgb",
+      "specs.fan_size_mm"
+    ],
+    "in_stock": null,
+    "price_note": "No price readable on Corsair's page (Dec 26)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-icue-link-titan-280-rx-rgb",
+    "category": "cooler",
+    "brand": "Corsair",
+    "model": "iCUE LINK TITAN 280 RX RGB",
+    "specs": {
+      "type": "aio",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": null,
+      "radiator_mm": 280,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 2,
+      "fan_size_mm": 140,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "CW-9061017-WW"
+    },
+    "dimensions": {
+      "radiator_length_mm": 312
+    },
+    "price_usd": 179.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061017-ww/icue-link-titan-280-rx-rgb-aio-liquid-cpu-cooler-cw-9061017-ww",
+    "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061017-ww/icue-link-titan-280-rx-rgb-aio-liquid-cpu-cooler-cw-9061017-ww",
+    "extra_sources": [],
+    "unverified": [
+      "specs.height_mm",
+      "specs.radiator_thickness_mm",
+      "specs.tdp_rating_w",
+      "specs.ram_clearance_mm"
+    ],
+    "in_stock": false,
+    "price_note": "Read on Corsair's own US store, Out Of Stock",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

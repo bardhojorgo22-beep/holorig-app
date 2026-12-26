@@ -1520,5 +1520,89 @@
     "notes": "JEDEC-only module: PNY sell sheet says JEDEC 3200 (PC4-25600), XMP & EXPO: No. Module 133.35 x 32 mm per sell sheet.",
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "corsair-vengeance-ddr5-64gb-6000-cl40-cmk64gx5m2d6000z40",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5 64GB (2x32GB) DDR5-6000 CL40 Gray",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2,
+      "capacity_per_stick_gb": 32,
+      "speed_mts": 6000,
+      "cas_latency": 40,
+      "timings": null,
+      "voltage_v": 1.35,
+      "height_mm": 35,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "CMK64GX5M2D6000Z40",
+      "cudimm": null
+    },
+    "dimensions": {},
+    "price_usd": 999.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2d6000z40/vengeance-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmk64gx5m2d6000z40",
+    "source_url": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2d6000z40/vengeance-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmk64gx5m2d6000z40",
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ],
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $1,071.99)",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "corsair-vengeance-ddr5-64gb-6000-cl30-cmk64gx5m2b6000z30",
+    "category": "ram",
+    "brand": "Corsair",
+    "model": "Vengeance DDR5 64GB (2x32GB) DDR5-6000 CL30 Gray",
+    "specs": {
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "sticks": 2,
+      "capacity_per_stick_gb": 32,
+      "speed_mts": 6000,
+      "cas_latency": 30,
+      "timings": null,
+      "voltage_v": 1.4,
+      "height_mm": 35,
+      "rgb": null,
+      "profiles": [
+        "XMP 3.0",
+        "EXPO"
+      ],
+      "part_number": "CMK64GX5M2B6000Z30",
+      "cudimm": null
+    },
+    "dimensions": {},
+    "price_usd": 1274.99,
+    "price_checked": "2026-12-26",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000z30/vengeance-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-cmk64gx5m2b6000z30",
+    "source_url": "https://www.corsair.com/us/en/p/memory/cmk64gx5m2b6000z30/vengeance-64gb-2x32gb-ddr5-dram-6000mt-s-cl30-amd-expo-intel-xmp-memory-kit-cmk64gx5m2b6000z30",
+    "extra_sources": [
+      "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+    ],
+    "unverified": [
+      "specs.timings",
+      "specs.rgb"
+    ],
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]
