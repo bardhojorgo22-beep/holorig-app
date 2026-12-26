@@ -293,9 +293,9 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .fix-btn svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
 @media (max-width: 860px) {
   .hide-sm { display: none; }
-  .total { background: var(--panel); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5); display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
+  .total { background: var(--panel); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.16); display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
   /* fixed width so the buttons don't shift when the total fills in ($0 -> $3,281.87) */
-  .total .head { flex-direction: column; align-items: flex-start; gap: 0; min-width: 8.6em; }
+  .total .head { flex-direction: column; align-items: flex-start; gap: 0; min-width: 7.6em; }
   .total .sum { font-variant-numeric: tabular-nums; }
   .total .lbl { font-size: 11.5px; }
   .total .sum { font-size: 24px; }
@@ -466,4 +466,26 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .stage-tools .btn { min-height: 40px; }
   /* pulled apart, the labels need the room */
   .stage-tools:has(#explode[aria-pressed="true"]) #watch-build { display: none; }
+}
+
+/* the picker's filters: always there on a wide screen, behind one button on a phone so the parts come first */
+.f-toggle { display: none; }
+@media (max-width: 860px) {
+  .picker .search-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .picker .search-row .search { flex: 1; margin: 0; }
+  .f-toggle { display: inline-flex; min-height: 46px; }
+  .f-toggle[aria-expanded="true"] { border-color: var(--accent); }
+  .filters.shut { display: none; }
+}
+@media (max-width: 430px) {
+  .builder .site-header { padding: 0 10px; gap: 4px; }
+  .builder .site-header .brand { font-size: 19px; gap: 8px; }
+}
+/* fingers need more room than a mouse pointer */
+@media (pointer: coarse) {
+  .site-header .btn.small { min-height: 40px; }
+  .qty button { width: 40px; height: 38px; font-size: 18px; }
+  .row .x { width: 38px; height: 38px; top: 0; right: 0; opacity: 0.75; }
+  .row .right { padding-top: 20px; }
+  .side-tools .btn.small, .note-toggle { min-height: 40px; }
 }

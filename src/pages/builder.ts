@@ -619,8 +619,8 @@ function openPicker(c: Category, slot?: number): void {
   pk.innerHTML = `
     <header>
       <div class="top"><h2>${icon(c)}Choose ${esc(info.label.toLowerCase())}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
-      <div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div>
-      <div class="filters">
+      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
+      <div class="filters shut">
         ${chipGroup("Brand", "brands", fc.brands)}
         ${chipGroup("Socket", "sockets", fc.sockets)}
         ${chipGroup("Memory", "memory", fc.memory)}
@@ -638,6 +638,8 @@ function openPicker(c: Category, slot?: number): void {
     </header>
     <div class="list" role="list"></div>`;
   document.body.append(scrim, pk);
+  const fToggle = pk.querySelector<HTMLElement>(".f-toggle")!;
+  fToggle.addEventListener("click", () => fToggle.setAttribute("aria-expanded", String(!pk.querySelector(".filters")!.classList.toggle("shut"))));
   const st = pickerState;
   const listEl = pk.querySelector<HTMLElement>(".list")!;
   const currentIds = new Set(partsIn(c).map((x) => x.part.id));
@@ -937,7 +939,16 @@ function bindChrome(): void {
   const paintSound = () => { snd.innerHTML = icon(isMuted() ? "mute" : "sound"); snd.setAttribute("aria-label", isMuted() ? "Turn sound on" : "Turn sound off"); };
   paintSound();
   snd.addEventListener("click", () => { setMuted(!isMuted()); paintSound(); sfx("UITap"); });
-  $("#copy-link").addEventListener("click", () => copy(link(), "Link copied: anyone with it sees this build"));
+  // phones: the system's own share sheet (messages, WhatsApp, ...); everywhere else the link is copied
+  const sheet = matchMedia("(pointer: coarse)").matches && !!navigator.share;
+  if (sheet) $("#copy-link").textContent = "Share";
+  $("#copy-link").addEventListener("click", async () => {
+    if (sheet) {
+      try { return await navigator.share({ title: "My PC build on HoloRig", url: link() }); }
+      catch (e) { if ((e as Error).name === "AbortError") return; }
+    }
+    copy(link(), "Link copied: anyone with it sees this build");
+  });
   $("#export").addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
