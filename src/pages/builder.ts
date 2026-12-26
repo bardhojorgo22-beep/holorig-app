@@ -22,6 +22,7 @@ import { showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
+import { litePack, wantsLite } from "../scene/lite";
 
 const cat = catalog();
 const params = new URLSearchParams(location.search);
@@ -1031,6 +1032,7 @@ async function boot3d(): Promise<void> {
     return;
   }
   try {
+    if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     view = new View3D({
       host: $("#canvas-host"),

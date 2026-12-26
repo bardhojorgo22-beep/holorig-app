@@ -522,6 +522,8 @@ export class Stage {
       const pr = this.renderer.getPixelRatio();
       this.composer.setPixelRatio(pr);
       this.composer.setSize(w, h);
+      // corner shading is soft anyway: half resolution looks the same and gives back most of its cost (DEVLOG)
+      this.gtao?.setSize(Math.ceil((w * pr) / 2), Math.ceil((h * pr) / 2));
     }
     if (this.bloomComposer) {
       // half resolution is plenty for a blur
