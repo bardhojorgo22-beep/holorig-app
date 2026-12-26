@@ -9,7 +9,7 @@
  * The shadow map is only re-rendered while something moves (requestShadow), not every frame.
  * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
  * ?low=1 (opts.low): no post-processing, no shadows, pixel ratio 1. Quality also steps down by itself
- * (AO off, then pixel ratio 1 and no mirror) if the frame rate stays low.
+ * (fewer pixels while moving, AO off, then no mirror) if the frame rate stays low.
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -29,6 +29,8 @@ export const PC_HALF_HEIGHT_CM = 10;
 /** Default view: mostly from the glass side, so you look into the PC rather than at its front panel. */
 export const HOME_DIR = new THREE.Vector3(24, 11, 70);
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
+/** Pixels per CSS pixel for the floor's reflection and the glow of the lights. */
+const SOFT_RATIO = 0.7;
 const BASE_RING = new THREE.Color(0.7, 0.8, 0.9);
 /** Bloom in Full RGB mode (setRgbFull). */
 const FULL_BLOOM = { strength: 0.7, threshold: 0.35, factors: [1.0, 0.25, 0.0, 0.0, 0.0] };
@@ -81,9 +83,7 @@ export class Stage {
     this.hdrUrl = opts.hdrUrl;
     this.low = opts.low;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
-    // 1.5 is the sweet spot with SMAA: 2x costs ~1.8x the GPU time for edges SMAA already cleans up (measured, DEVLOG)
-    // (ordinary 1x screens too: thin case edges were visibly jagged; slow machines step down by themselves)
-    r.setPixelRatio(opts.low ? 1 : Math.min(Math.max(window.devicePixelRatio, 1.25), 1.5));
+    r.setPixelRatio(1); // resize() sets the real one (ratioFor)
     r.toneMapping = THREE.AgXToneMapping;
     r.toneMappingExposure = 1.45;
     r.outputColorSpace = THREE.SRGBColorSpace;
@@ -155,7 +155,7 @@ export class Stage {
     key.castShadow = !opts.low;
     key.shadow.mapSize.set(2048, 2048);
     const sc = key.shadow.camera;
-    sc.left = -32; sc.right = 32; sc.top = 32; sc.bottom = -32; sc.near = 5; sc.far = 120;
+    sc.left = -23; sc.right = 23; sc.top = 23; sc.bottom = -23; sc.near = 5; sc.far = 120;
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.04;
     this.key = key;
@@ -188,12 +188,10 @@ export class Stage {
       // half the old strength, a tighter radius and a threshold: only real LEDs glow, nothing haloes
       this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.28, 0.6);
       this.bloomComposer.addPass(this.bloom);
+      globalUniforms.uLitBoost.value = 1;
 
-      // 4 samples per pixel on small views: thin light strips and case edges came out as dashes on phones. Too heavy
-      // for a big desktop view (72 -> 44 fps on an Iris Xe)
-      const small = host.clientWidth * host.clientHeight < 400_000;
-      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: small ? 4 : 0 }));
-      this.mirror = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
+      this.mirror = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
       this.floorMat.uniforms.uMirror.value = this.mirror.texture;
       this.floorMat.uniforms.uMirrorOn.value = 1;
       this.floorShadow.visible = false; // a polished floor shows the reflection, not a hard-edged shadow
@@ -212,7 +210,9 @@ export class Stage {
       }
       const mix = new ShaderPass(
         new THREE.ShaderMaterial({
-          uniforms: { baseTexture: { value: null }, bloomTexture: { value: this.bloomComposer.renderTarget2.texture } },
+          uniforms: { baseTexture: { value: null }, // the blurred glow only: the pass's own output also holds its low-resolution input, which drew every light
+          // a second time in coarse steps
+          bloomTexture: { value: this.bloom.renderTargetsHorizontal[0].texture } },
           vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
           fragmentShader: `uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv;
             void main(){ gl_FragColor = texture2D(baseTexture, vUv) + vec4(texture2D(bloomTexture, vUv).rgb, 0.0); }`,
@@ -535,15 +535,58 @@ export class Stage {
     geo.dispose();
   }
 
+  /** Pixels drawn while the picture moves; the watchdog lowers it on slow devices. */
+  private moveBudget = 1.6e6;
+  private moving = true;
+  /** Off when even the still picture is too slow at full sharpness. */
+  private sharpStill = true;
+
+  /**
+   * How many pixels to draw per CSS pixel. Standing still: every pixel the screen has (at least 2 per CSS pixel, up to
+   * about 4K in all). Moving: as many as stay smooth, which on phones is normally the same.
+   */
+  private ratioFor(w: number, h: number): number {
+    if (this.low) return 1;
+    const full = Math.min(Math.max(window.devicePixelRatio, 2), 3.5, Math.sqrt(8.3e6 / (w * h)));
+    return this.moving || !this.sharpStill ? Math.max(1, Math.min(full, Math.sqrt(this.moveBudget / (w * h)))) : full;
+  }
+
+  /** Tell the stage whether anything big is moving; the picture sharpens when it stops. */
+  setMoving(moving: boolean): void {
+    if (moving === this.moving) return;
+    this.moving = moving;
+    const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
+    // standing still there's time for 4 samples per pixel: without them thin light strips break into dashes
+    const samples = moving || !this.sharpStill || w * h * this.ratioFor(w, h) ** 2 > 2e6 ? 0 : 4; // too heavy for big views
+    const targets = this.composer ? [this.composer.renderTarget1, this.composer.renderTarget2] : [];
+    const switched = targets.some((t) => t.samples !== samples);
+    for (const t of targets) if (t.samples !== samples) { t.samples = samples; t.dispose(); }
+    if (switched || Math.abs(this.ratioFor(w, h) - this.renderer.getPixelRatio()) > 0.01) this.resize();
+  }
+
+  /** The still picture is too slow at full sharpness: keep it at the moving one. */
+  dropStill(): void {
+    if (!this.sharpStill) return;
+    this.sharpStill = false;
+    this.moving = true; // so the next setMoving(false) drops the extra samples too
+    this.setMoving(false);
+    this.resize();
+  }
+
   /** Step quality down (called by the frame-rate watchdog). Returns false when already at the lowest step. */
   stepDown(): boolean {
+    if (this.moveBudget > 0.8e6 && this.quality === "high") {
+      this.moveBudget = 0.8e6; // fewer pixels while moving is the least visible saving
+      this.resize();
+      return true;
+    }
     if (this.quality === "high" && this.gtao) {
       this.gtao.enabled = false;
       this.quality = "medium";
       return true;
     }
-    if (this.quality !== "low" && this.renderer.getPixelRatio() > 1) {
-      this.renderer.setPixelRatio(1);
+    if (this.quality !== "low" && !this.low) {
+      this.moveBudget = 0.4e6;
       this.quality = "low";
       this.floorMat.uniforms.uMirrorOn.value = 0;
       this.floorShadow.visible = true;
@@ -578,6 +621,7 @@ export class Stage {
     if (this.viewShift || this.viewLift) this.camera.setViewOffset(w, h, this.viewShift * w, this.viewLift * h, w, h);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
+    this.renderer.setPixelRatio(this.ratioFor(w, h));
     this.renderer.setSize(w, h, false);
     this.renderer.domElement.style.width = "100%";
     this.renderer.domElement.style.height = "100%";
@@ -586,13 +630,14 @@ export class Stage {
       this.composer.setPixelRatio(pr);
       this.composer.setSize(w, h);
       // corner shading is soft anyway: half resolution looks the same and gives back most of its cost (DEVLOG)
-      this.gtao?.setSize(Math.ceil((w * pr) / 2), Math.ceil((h * pr) / 2));
+      this.outlineErr?.setWidth(1.1 * pr);
+      const ao = Math.min(pr / 2, 1);
+      this.gtao?.setSize(Math.ceil(w * ao), Math.ceil(h * ao));
     }
-    // a soft reflection doesn't need more than half resolution
-    this.mirror?.setSize(Math.ceil((w * this.renderer.getPixelRatio()) / 2), Math.ceil((h * this.renderer.getPixelRatio()) / 2));
+    // blurred things keep one resolution, so the reflection and the glow look the same moving and still
+    this.mirror?.setSize(Math.ceil(w * SOFT_RATIO), Math.ceil(h * SOFT_RATIO));
     if (this.bloomComposer) {
-      // half resolution is plenty for a blur
-      this.bloomComposer.setPixelRatio(this.renderer.getPixelRatio() * 0.5);
+      this.bloomComposer.setPixelRatio(SOFT_RATIO);
       this.bloomComposer.setSize(w, h);
     }
   }

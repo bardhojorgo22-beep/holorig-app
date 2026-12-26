@@ -146,24 +146,36 @@ export class PartFactory {
     }
   }
 
+  /** The full models were loaded (load with `full`): build with them from now on. */
+  use(models: Map<ModelKey, THREE.Group>): void {
+    this.models = models;
+  }
+
   /** Loads every GLB in parallel; resolves when all are in. */
-  async load(base: string, onProgress?: (f: number) => void): Promise<void> {
+  async load(base: string, onProgress?: (f: number) => void, full = false): Promise<Map<ModelKey, THREE.Group>> {
     const loader = new GLTFLoader();
     // models are meshopt-compressed (scripts/optimize-models.mjs); decode in two workers, off the main thread.
     // WebAssembly needs 'wasm-unsafe-eval' in the CSP (public/_headers; e2e/headers.spec.ts checks it).
     MeshoptDecoder.useWorkers?.(2);
     loader.setMeshoptDecoder(MeshoptDecoder);
     let done = 0;
-    const lite = wantsLite() ? await litePack(base) : null;
+    const models = new Map<ModelKey, THREE.Group>();
+    const lite = !full && wantsLite() ? await litePack(base) : null;
     await Promise.all(
       MODEL_KEYS.map(async (k) => {
         const small = lite?.get(k);
         const gltf = small ? await loader.parseAsync(small, "") : await loader.loadAsync(`${base}models/${k}.glb`);
-        this.models.set(k, gltf.scene);
+        gltf.scene.traverse((o) => {
+          const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+          for (const t of [m?.map, m?.normalMap, m?.roughnessMap, m?.metalnessMap, m?.emissiveMap]) if (t) t.anisotropy = 8; // sharp at an angle
+        });
+        models.set(k, gltf.scene);
         done++;
         onProgress?.(done / MODEL_KEYS.length);
       })
     );
+    if (!full) this.models = models;
+    return models;
   }
 
   private paint(u: PartUniforms, key: string, level: "hi" | "lo", rough: number, perf = 0): THREE.MeshStandardMaterial {
@@ -477,10 +489,11 @@ export class PartFactory {
     shell.box(PAINT, xs0, ys - 0.3, d - 1.0, xs1, ys, d - 0.25);
     shell.box(PAINT, xs0, ys - 1.2, d - 0.55, xs1, ys - 0.3, d - 0.25);
     shell.box(PAINT, xs1 - 0.3, -h + 0.3, -d + 0.35, xs1, ys - 0.3, d - 0.55);
-    const t = 0.22, zf = d - 0.55;
+    // strips thinner than about 0.25 cm fall between pixels and look dashed
+    const t = 0.26, zf = d - 0.55;
     shell.box(rgb(p0), w - 1.15, ys + 0.3, zf - t, w - 1.15 + t, h - 1.4, zf);
     shell.box(rgb(p0 + 0.15), -w + 1.4, h - 1.25 - t, zf - t, w - 1.6, h - 1.25, zf);
-    shell.box(rgb(p0 + 0.3), xs0 + 0.6, ys - 0.12, d - 0.25, xs1 - 0.4, ys + 0.02, d - 0.1);
+    shell.box(rgb(p0 + 0.3), xs0 + 0.6, ys - 0.24, d - 0.25, xs1 - 0.4, ys + 0.03, d - 0.1);
     shell.box(rgb(p0 + 0.45), -w + 0.8, -h + 0.08, d, w - 0.4, -h + 0.38, d + 0.14);
     shell.box(rgb(p0 + 0.5), w, -h + 0.08, -d + 0.6, w + 0.14, -h + 0.38, d);
     root.add(shell.build("Case_Shell"));

@@ -74,3 +74,15 @@ test("the floor mirrors the PC, and Low graphics turns that off", async ({ page 
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
   expect(await on()).toEqual([false, 0]);
 });
+
+test("phones: drawn at the screen's own resolution, and the full models follow the light ones", async ({ browser }) => {
+  type V = { holorig: { view: { settled(): boolean; rig: { sharp: boolean } } } };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto("/builder/#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1" && (window as unknown as V).holorig.view.settled(), null, { timeout: 60_000 });
+  await page.waitForFunction(() => (window as unknown as V).holorig.view.rig.sharp, null, { timeout: 30_000 });
+  // give a slow test computer's quality watchdog no say: only the still picture counts
+  await expect.poll(() => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>(".stage canvas")!; return c.width / c.clientWidth; }), { timeout: 10_000 }).toBeGreaterThan(2.9);
+  await ctx.close();
+});

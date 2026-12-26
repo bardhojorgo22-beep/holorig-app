@@ -289,3 +289,16 @@ Each entry: what I decided and why. Change any of these freely.
       drops it at its last step. Phone-size views also get 4 samples per pixel (clean light strips and edges).
     - Tried and dropped: shadows from the lamp inside the case (barely visible, about 4 fps) and 4 samples per pixel on
       desktop (72 -> 44 fps on this laptop's Iris Xe).
+76. **Full resolution (2026-12-26):** Joani's phone showed blocky 3D. Four causes, all fixed:
+    - The 3D was drawn at 1.5 pixels per CSS pixel. Now a still picture uses every pixel the screen has (at least 2 per
+      CSS pixel, up to about 4K in all): 585x658 -> 1170x1317 on a 390 px wide 3x phone, 1225x1045 -> 1960x1672 on a
+      1440x900 desktop. While something moves, big views drop to about 1.6 million pixels.
+    - The bloom pass's output includes its low-resolution input, so every light was drawn twice, once in coarse steps.
+      Only the blurred part is added now; `uLitBoost` keeps the lights as bright as before.
+    - Phones kept the light models (256 px textures, a third of the triangles). They still start with them, then swap in
+      the full ones (about 1.8 MB) unless the browser reports a slow connection or data saver.
+    - Light strips were too thin for one pixel at phone size.
+    - A still picture is redrawn about 30 times a second, not 60-120, to save battery. The watchdog now judges moving and
+      still separately.
+    - Measured on this laptop's Iris Xe, turning the PC: phone size 75-80 fps, desktop 57-62 fps (live site: 128 and 84-89).
+    - Photos are at least 1440 pixels on the short side, with 48 samples instead of 64.

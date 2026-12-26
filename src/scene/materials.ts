@@ -21,6 +21,8 @@ export const globalUniforms = {
   uRgbColor: { value: new THREE.Color(0.62, 0.78, 1.0) },
   /** 1 while the selective-bloom pass renders: surfaces output only their emitted light (lights, ARGB, warning tint). */
   uEmissiveOnly: { value: 0 },
+  /** 1 with post-processing: lights are twice as bright as in Low graphics, which has no glow around them. */
+  uLitBoost: { value: 0 },
 };
 
 /** RGB lighting in the viewer: off, subtle (one soft colour, default) or full (the animated rainbow). */
@@ -81,6 +83,7 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     shader.uniforms.uRgbRainbow = globalUniforms.uRgbRainbow;
     shader.uniforms.uRgbColor = globalUniforms.uRgbColor;
     shader.uniforms.uEmissiveOnly = globalUniforms.uEmissiveOnly;
+    shader.uniforms.uLitBoost = globalUniforms.uLitBoost;
     shader.uniforms.uRgbPart = o.part.uRgbPart;
     shader.uniforms.uPhase = { value: o.rainbow ?? 0 };
     shader.uniforms.uRbGain = { value: o.rainbowGain ?? 1 };
@@ -105,6 +108,7 @@ uniform float uRgb;
 uniform float uRgbRainbow;
 uniform vec3 uRgbColor;
 uniform float uEmissiveOnly;
+uniform float uLitBoost;
 uniform float uRgbPart;
 uniform float uPhase;
 uniform float uRbGain;
@@ -154,7 +158,8 @@ ${RAINBOW_GLSL}
     totalEmissiveRadiance += vec3(0.75, 0.85, 1.0) * edge * 0.9;
   }
   // selective bloom: only emitted light reaches the bloom buffer (lit surfaces never glow) and the tint never does
-  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit, 0.0), 1.0); return; }\n`;
+  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit, 0.0), 1.0); return; }
+  totalEmissiveRadiance += max(totalEmissiveRadiance - hrTintEmit, 0.0) * uLitBoost;\n`;
     frag = frag.replace("#include <emissivemap_fragment>", emit);
     shader.fragmentShader = frag;
   };

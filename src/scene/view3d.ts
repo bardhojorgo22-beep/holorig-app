@@ -9,7 +9,7 @@ import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
-import { wantsLite } from "./lite";
+import { slowNet, wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 import { FLOOR_Y } from "./stage";
 import type { Photo, PhotoStage } from "./photo";
@@ -97,6 +97,7 @@ export class View3D {
     // pause rendering when the canvas is off screen or the tab is hidden
     new IntersectionObserver((e) => (this.visible = e[0]?.isIntersecting ?? true)).observe(this.opts.host);
     this.start();
+    void this.sharpen();
   }
 
   private start(): void {
@@ -108,12 +109,43 @@ export class View3D {
       last = now;
       if (this.visible && !document.hidden && !this.photo) {
         this.tick(dt);
-        this.stage.render();
-        this.countFps(dt);
+        this.stage.setMoving(this.isMoving(now));
+        // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery
+        if (this.isMoving(now) || now - this.drawn > 30) {
+          this.countFps(this.drawn ? Math.min(0.25, (now - this.drawn) / 1000) : dt);
+          this.drawn = now;
+          this.stage.render();
+        }
       }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+
+  private drawn = 0;
+  private lastMove = 0;
+  private lastCam = new THREE.Matrix4();
+  /** Is the camera or a part on the move, or was it a moment ago? */
+  private isMoving(now: number): boolean {
+    const m = this.stage.camera.matrixWorld.elements, l = this.lastCam.elements;
+    if (!this.settled() || m.some((x, i) => Math.abs(x - l[i]) > 0.002)) {
+      this.lastMove = now;
+      this.lastCam.copy(this.stage.camera.matrixWorld);
+    }
+    return now - this.lastMove < 250;
+  }
+
+  /** Phones start with small textures and simple models; bring in the full ones once everything is running. */
+  private async sharpen(): Promise<void> {
+    if (!wantsLite() || this.opts.low || slowNet()) return;
+    await new Promise((r) => setTimeout(r, 1500));
+    try {
+      const swap = await this.rig.fullModels(this.opts.base);
+      while (!this.settled() || this.photo) await new Promise((r) => setTimeout(r, 200));
+      await swap();
+    } catch (e) {
+      console.warn("full models:", e); // the small ones stay
+    }
   }
 
   private tick(dt: number): void {
@@ -174,10 +206,12 @@ export class View3D {
   }
 
   /** Rolling 2-second frame-rate windows: drives the quality watchdog and the measurement hook (window.holorig.fps). */
-  private win = { t: 0, n: 0, cool: 0 };
+  private win = { t: 0, n: 0, cool: 0, still: false };
   lastFps = 0;
   private watchdog(dt: number): void {
     if (this.introT >= 0) return; // the intro compiles and reveals; don't judge it
+    const still = performance.now() - this.lastMove >= 250;
+    if (still !== this.win.still) { this.win.still = still; this.win.t = this.win.n = 0; return; } // judge them apart
     this.win.t += dt;
     this.win.n++;
     this.win.cool = Math.max(0, this.win.cool - dt);
@@ -185,7 +219,11 @@ export class View3D {
     this.lastFps = this.win.n / this.win.t;
     this.win.t = 0;
     this.win.n = 0;
-    if (!this.opts.pinQuality && this.lastFps < 55 && this.win.cool === 0 && this.stage.stepDown()) this.win.cool = 3;
+    if (still) {
+      if (!this.opts.pinQuality && this.lastFps < 18) this.stage.dropStill();
+      return;
+    }
+    if (!this.opts.pinQuality && this.lastFps < 50 && this.win.cool === 0 && this.stage.stepDown()) this.win.cool = 3;
   }
 
   private countFps(dt: number): void {
@@ -378,8 +416,8 @@ export class View3D {
       while (!gone() && !this.settled()) await new Promise((r) => setTimeout(r, 100));
       if (gone()) return null;
       const h = this.opts.host, w = Math.max(1, h.clientWidth), ht = Math.max(1, h.clientHeight);
-      // about 1.3 million pixels at most: sharp on a normal screen without a long wait on a big one
-      const ratio = Math.min(Math.max(devicePixelRatio, 1.25), 2, Math.sqrt(1.3e6 / (w * ht)));
+      // at least 1440 pixels on the short side (unless the view is very long and thin)
+      const ratio = Math.min(1440 / Math.min(w, ht), Math.sqrt(3.2e6 / (w * ht)));
       const photo = new Photo({
         root: this.stage.pcRoot, camera: this.stage.camera, floorY: FLOOR_Y, width: w, height: ht, pixelRatio: ratio,
         hdrUrl: this.stage.hdrUrl!, focus: this.stage.controls.target.clone(), samples: o.samples, clean: o.clean,

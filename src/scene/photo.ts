@@ -33,7 +33,7 @@ export interface PhotoOptions {
 }
 
 /** Enough for the clean-up pass to work from; more only sharpens fine shadows. */
-const DEFAULT_SAMPLES = 64;
+const DEFAULT_SAMPLES = 48;
 /** Camera angle around the PC that the lamps are placed for (stage.ts HOME_DIR). */
 const HOME_TURN = Math.atan2(24, 70);
 /** Lens blur: background and foreground just soften. Higher = sharper. */

@@ -1,6 +1,6 @@
 # Status
 
-**2026-12-26 (late):** everything up to `fresh-prices` is merged and live (`e8ec596`). On branch `photo-mode`, waiting for Joani to try it: a Photo button (path-traced studio picture, WebGPU browsers), a mirrored floor and studio light in the live 3D view (DECISIONS 75), and new share and starter-build pictures (DECISIONS 74). The research pack's prices are NOT in: every shop page tried refused our reader. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
+**2026-12-26 (late):** everything up to `fresh-prices` is merged and live (`e8ec596`). On branch `photo-mode`, waiting for Joani to try it: a Photo button (path-traced studio picture, WebGPU browsers), a mirrored floor and studio light in the live 3D view (DECISIONS 75), full screen resolution (DECISIONS 76), and new share and starter-build pictures (DECISIONS 74). The research pack's prices are NOT in: every shop page tried refused our reader. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.
