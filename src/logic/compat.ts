@@ -210,7 +210,7 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
       code: "CPU-SOCKET", severity: "error", title: "CPU doesn't fit this motherboard",
       message: `The ${name(cpu)} uses the ${cs.socket} socket, but the ${name(mb)} has ${ms.socket}. Different sockets are physically different.`,
       why: "A CPU only fits a board with the same socket; it won't go in at all.",
-      howTo: `Pick a ${cs.socket} motherboard, or a ${ms.socket} CPU.`,
+      howTo: `Pick a motherboard with the ${cs.socket} socket, or a CPU for ${ms.socket}.`,
       parts: ["cpu", "motherboard"], fix: ["motherboard", "cpu"],
     }, [[cpu, "specs.socket"], [mb, "specs.socket"]]);
     return;

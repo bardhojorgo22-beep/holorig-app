@@ -1,0 +1,82 @@
+/**
+ * "Fix it for me": the fewest swaps that clear every compatibility problem in a build.
+ *
+ * suggestFixes() (compat.ts) offers single swaps, and some picks can't be fixed by one: a DDR4-only CPU in a DDR5 build
+ * needs a new board and new memory. This searches several swaps deep, never touches the part you just picked, and
+ * prefers fewer changes, then parts priced close to the ones they replace.
+ */
+import type { Build, Category, Part } from "./types";
+import type { Catalog } from "./catalog";
+import { evaluate, withPart, type EvalOptions, type Issue } from "./compat";
+import { buyable, shownPrice } from "./prices";
+
+export interface Swap { category: Category; /** Which drive (storage only). */ slot: number; from: string | null; to: string }
+export interface Repair { build: Build; swaps: Swap[]; /** Price change in USD, or null when a part involved has no price. */ delta: number | null }
+
+const MAX_SWAPS = 5;
+/** Partial fixes kept after each round, and candidates tried per category. */
+const BEAM = 6, PER_CATEGORY = 3;
+
+function idIn(b: Build, c: Category, slot: number): string | null {
+  if (c === "ram" || c === "fan") return b[c]?.id ?? null;
+  if (c === "storage") return b.storage[slot] ?? null;
+  return b[c];
+}
+
+const priceOf = (cat: Catalog, id: string | null): number | null => {
+  const p = id ? cat.get(id) : undefined;
+  return p ? shownPrice(p) : null;
+};
+
+/** One rule can fail twice (memory against the board, and against the CPU), so the parts are in the key. */
+const keyOf = (i: Issue) => `${i.code}:${i.parts.join()}`;
+const involved = (i: Issue): Category[] => [...new Set([...i.fix, ...i.parts])];
+
+interface Node { build: Build; swaps: Swap[]; issues: Issue[]; cost: number }
+
+export function repairBuild(build: Build, cat: Catalog, keep: Category | null, opts: EvalOptions = {}): Repair | null {
+  const errorsOf = (b: Build) => evaluate(b, cat, opts).issues.filter((i) => i.severity === "error");
+  const start: Node = { build, swaps: [], issues: errorsOf(build), cost: 0 };
+  if (!start.issues.length) return null;
+  let beam: Node[] = [start];
+  for (let depth = 0; depth < MAX_SWAPS; depth++) {
+    const next: Node[] = [];
+    const seen = new Set<string>();
+    for (const n of beam) {
+      const done = new Set(n.swaps.map((s) => `${s.category}${s.slot}`));
+      // any part in the problem may change: a rule often only names the part you picked, which is the one to keep
+      const cats = new Set(n.issues.flatMap(involved).filter((c) => c !== keep));
+      // each drive can be swapped on its own
+      const spots = [...cats].flatMap((c): [Category, number][] => (c === "storage" ? n.build.storage.map((_, i): [Category, number] => [c, i]) : [[c, 0]])).filter(([c, i]) => !done.has(`${c}${i}`));
+      for (const [c, slot] of spots) {
+        const from = idIn(n.build, c, slot);
+        const old = priceOf(cat, from);
+        const mine = n.issues.filter((i) => involved(i).includes(c)).map(keyOf);
+        const found: Node[] = [];
+        for (const p of cat.list(c) as Part[]) {
+          if (p.id === from || p.discontinued || !buyable(p)) continue;
+          const b = withPart(n.build, c, p.id, slot);
+          const issues = errorsOf(b);
+          if (!mine.some((k) => !issues.some((i) => keyOf(i) === k))) continue;
+          const price = shownPrice(p)!;
+          found.push({ build: b, issues, cost: n.cost + (old === null ? price : Math.abs(price - old)), swaps: [...n.swaps, { category: c, slot, from, to: p.id }] });
+        }
+        found.sort((a, b) => a.issues.length - b.issues.length || a.cost - b.cost);
+        for (const f of found.slice(0, PER_CATEGORY)) {
+          const key = f.swaps.map((s) => s.to).sort().join();
+          if (!seen.has(key)) { seen.add(key); next.push(f); }
+        }
+      }
+    }
+    next.sort((a, b) => a.issues.length - b.issues.length || a.cost - b.cost);
+    if (next[0] && !next[0].issues.length) {
+      const { build: fixed, swaps } = next[0];
+      const pairs = swaps.map((s) => [priceOf(cat, s.from), priceOf(cat, s.to)] as const);
+      const known = pairs.every(([a, b]) => a !== null && b !== null);
+      return { build: fixed, swaps, delta: known ? pairs.reduce((t, [a, b]) => t + b! - a!, 0) : null };
+    }
+    beam = next.slice(0, BEAM);
+    if (!beam.length) return null;
+  }
+  return null;
+}
