@@ -247,3 +247,15 @@ Each entry: what I decided and why. Change any of these freely.
     doesn't allow mixing its content with other shops' (see 66). A builder total with no current price at all reads
     "No total" instead of "$0". To try a later day: `/builder/?today=2027-01-10` (later dates only, so it can hide
     prices but never bring one back).
+72. **Calmer, safer builder (2026-12-26):**
+    - "Build for me" never picks a board that may need a BIOS update and has no (or no confirmed) Flashback. That raises
+      the lowest budget for office from $600 to $800 and for streaming from $1,100 to $1,200. At the lowest 1080p
+      budgets it uses the boxed cooler, 16 GB and a 500 GB drive (from about $840) and says so.
+    - A fix never swaps an SSD for a hard drive. Power supply warnings (not only errors) get a one-tap swap with Undo.
+    - Speed words come from Tom's Hardware's published tests (GPU table updated 2026-11-19, CPU 2026-11-20, read
+      2026-12-26): `data/editorial/speed.json` holds the group each chip falls in, not their numbers. GPU: the highest
+      resolution with 60+ fps on average at ultra, no ray tracing. CPU: 1080p gaming score. 20 CPUs weren't in that
+      table and show nothing. Intel F/KF chips use the same chip with graphics, and say so.
+    - ASRock PRO-650G: ASRock's spec tab lists one 6+2-pin PCIe connector, as we had it.
+    - NZXT C1200 Gold: $199.99 on NZXT's own US site on 2026-12-26 (was $119.99 at Newegg on 17 Dec). The page has only
+      a "Where to Buy" button, so stock is unknown.

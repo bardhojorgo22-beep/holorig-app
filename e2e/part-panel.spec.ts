@@ -48,12 +48,10 @@ for (const size of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }]
   });
 }
 
-test("'Some specs unverified' replaces the bare 'Unconfirmed' badge and explains itself", async ({ page }) => {
-  await openBuilder(page, "#preset=sff-value");
-  const chip = page.locator(".row .chip.unconf").first();
-  if (await chip.count()) {
-    await expect(chip).toHaveText("Some specs unverified");
-    await expect(chip).toHaveAttribute("title", /maker's own page didn't confirm/);
-  }
-  await expect(page.getByText(/^Unconfirmed$/)).toHaveCount(0);
+test("'unverified' only appears inside the part's full spec list", async ({ page }) => {
+  await page.goto("/builder/?low=1");
+  await expect(page.locator("#part-list .row").first()).toBeVisible();
+  await expect(page.locator(".chip.unconf")).toHaveCount(0);
+  await page.locator('.row[data-cat="gpu"]').hover();
+  await expect(page.getByText(/unconfirmed/i)).toHaveCount(0);
 });

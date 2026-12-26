@@ -849,10 +849,10 @@
       "width_mm": 150,
       "height_mm": 86
     },
-    "price_usd": 119.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/nzxt-pa-2g2bb-us-1200-w/p/N82E16817116054",
+    "price_usd": 199.99,
+    "price_checked": "2026-12-26",
+    "price_source": "NZXT",
+    "price_url": "https://nzxt.com/products/c1200-gold-atx",
     "source_url": "https://nzxt.com/products/c1200-gold-atx",
     "extra_sources": [
       "https://nzxt.com/collection/power"
@@ -861,8 +861,8 @@
       "specs.pcie_version"
     ],
     "in_stock": null,
-    "price_note": null,
     "price_read_on": null,
+    "price_note": null,
     "discontinued": false,
     "discontinued_reason": null
   },

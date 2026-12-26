@@ -7,7 +7,7 @@
  */
 import type { Build, Category, Part } from "./types";
 import type { Catalog } from "./catalog";
-import { evaluate, withPart, type EvalOptions, type Issue } from "./compat";
+import { evaluate, slowerDrive, withPart, type EvalOptions, type Issue } from "./compat";
 import { buyable, shownPrice } from "./prices";
 
 export interface Swap { category: Category; /** Which drive (storage only). */ slot: number; from: string | null; to: string }
@@ -60,7 +60,7 @@ function search(build: Build, cat: Catalog, keep: Category | null, opts: EvalOpt
         const mine = n.issues.filter((i) => involved(i).includes(c)).map(keyOf);
         const found: Node[] = [];
         for (const p of cat.list(c) as Part[]) {
-          if (p.id === from || p.discontinued || !usable(p)) continue;
+          if (p.id === from || p.discontinued || !usable(p) || (c === "storage" && slowerDrive(from ? cat.get(from) : null, p))) continue;
           const b = withPart(n.build, c, p.id, slot);
           const issues = errorsOf(b);
           if (!mine.some((k) => !issues.some((i) => keyOf(i) === k))) continue;

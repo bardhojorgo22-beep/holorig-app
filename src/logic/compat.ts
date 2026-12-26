@@ -525,7 +525,8 @@ function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[])
       out.add({
         code: "STO-GEN-DOWN", severity: "info", title: `Runs at PCIe ${pick.s.pcie_gen}.0 speed`,
         message: `The ${name(d)} is a Gen${d.specs.pcie_gen} drive in a Gen${pick.s.pcie_gen} slot (${pick.s.name}). It works, at Gen${pick.s.pcie_gen} speed.`,
-        why: "PCIe is backward compatible; the slot sets the speed.", howTo: "Fine for most uses. A Gen4 drive costs less for the same real-world feel.",
+        why: "PCIe is backward compatible; the slot sets the speed.",
+        howTo: `Nothing to do: you'd only notice when copying very large files.${pick.s.pcie_gen === 4 ? " If you haven't bought it yet, a Gen4 drive usually costs less." : ""}`,
         parts: ["storage"], fix: ["storage"],
       });
     }
@@ -1213,6 +1214,24 @@ export interface FixSuggestion {
  * without adding new errors. Cheapest first (unpriced last). `avoid` moves a category to the back
  * (e.g. swap the board, not the CPU the user just picked).
  */
+/** True when `to` is a hard drive and `from` isn't: a fix must never trade an SSD for something many times slower. */
+export function slowerDrive(from: Part | null, to: Part): boolean {
+  const hdd = (p: Part) => (p as Part<"storage">).specs.type === "HDD";
+  return !!from && from.category === "storage" && to.category === "storage" && hdd(to) && !hdd(from);
+}
+
+const PSU_ISSUE = /^(PSU|PWR)-/;
+/** One power supply that clears every power warning in a build that otherwise fits, cheapest first. Null if none does. */
+export function psuSwap(build: Build, cat: Catalog, opts: EvalOptions = {}): Part<"psu"> | null {
+  const bad = (b: Build) => evaluate(b, cat, opts).issues.filter((i) => i.severity !== "info");
+  const now = bad(build);
+  if (!build.psu || !now.some((i) => PSU_ISSUE.test(i.code) && i.fix.includes("psu"))) return null;
+  const others = now.filter((i) => !PSU_ISSUE.test(i.code)).length;
+  const good = (cat.list("psu") as Part<"psu">[]).filter((p) => p.id !== build.psu && p.in_stock !== false && !p.discontinued)
+    .sort((a, b) => (shownPrice(a) ?? Infinity) - (shownPrice(b) ?? Infinity) || a.specs.wattage_w - b.specs.wattage_w);
+  return good.find((p) => { const l = bad(withPart(build, "psu", p.id)); return l.length <= others && !l.some((i) => PSU_ISSUE.test(i.code)); }) ?? null;
+}
+
 export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { limit?: number; avoid?: Category | null; pricedOnly?: boolean } = {}): FixSuggestion[] {
   const limit = opts.limit ?? 4;
   const before = evaluate(build, cat);
@@ -1226,6 +1245,7 @@ export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { l
       if (p.in_stock === false || p.discontinued) continue;
       if (opts.pricedOnly && shownPrice(p) === null) continue;
       const slot = c === "storage" ? Math.max(0, build.storage.length - 1) : 0;
+      if (c === "storage" && slowerDrive(cat.get(build.storage[slot]), p)) continue;
       const next = withPart(build, c, p.id, slot);
       const ev = evaluate(next, cat);
       const stillThere = ev.issues.some((i) => i.code === issue.code && i.severity === issue.severity);

@@ -13,6 +13,7 @@ import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
 import { formatDate, formatMoney, inStock, listingUrl, partLinks, shownPrice, STALE_DAYS } from "../src/logic/prices";
 import { reportSpecUrl } from "../src/ui/report";
+import { speedOf } from "../src/logic/speed";
 import { CATEGORY_INFO, specLines } from "../src/ui/describe";
 import { CATEGORIES, type Category, type Part } from "../src/logic/types";
 import { GUIDES } from "./content/guides";
@@ -170,7 +171,8 @@ function partPage(p: Part): string {
   const dimRows = Object.entries(dims).filter(([, v]) => v != null).map(([k, v]) => `<tr><th>${esc(k.replace(/_mm$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</th><td>${v} mm</td></tr>`).join("");
   const unvSpecs = p.unverified.filter((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
   const unv = unvSpecs.length
-    ? `<p class="note warn"><span class="badge-unconf" title="The maker&#39;s own page didn&#39;t confirm some specs our compatibility check uses. Double-check those before you buy.">Some specs unverified</span> The maker's page didn't confirm ${unvSpecs.length === 1 ? "one value" : `${unvSpecs.length} values`} (marked below). Check them before you buy.</p>` : "";
+    ? `<p class="note warn"><span class="badge-unconf" title="The maker&#39;s own page didn&#39;t confirm some specs our compatibility check uses. Double-check those before you buy.">Some specs unverified</span> The maker's page didn't confirm ${unvSpecs.length === 1 ? "one value" : `${unvSpecs.length} values`} (marked above). Check them before you buy.</p>` : "";
+  const fast = speedOf(p);
   const sources = [p.source_url, ...p.extra_sources].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
   const report = reportSpecUrl(p);
   const desc = `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
@@ -180,9 +182,10 @@ function partPage(p: Part): string {
     <p class="lead">${esc(info.title)}. ${esc(info.whatItDoes)}</p>
     ${priceBlock(p)}
     <p><a class="btn primary" href="/builder/#add=${p.id}">Add to my build</a> <a class="btn" href="/builder/#add=${p.id}">See it in 3D</a></p>
-    ${unv}
+    ${fast ? `<p><b>How fast is it?</b> ${esc(fast.long)} Source: <a href="${esc(fast.source.url)}" rel="nofollow noopener">${esc(fast.source.name)}</a>, updated ${esc(formatDate(fast.source.updated))}.</p>` : ""}
     <h2>Specs</h2>
     <table class="specs"><tbody>${lines.map((l) => `<tr><th>${esc(l.label)}</th><td>${esc(l.value)}${l.unverified ? ' <span class="badge-unconf" title="Not confirmed on the maker&#39;s own page">unverified</span>' : ""}</td></tr>`).join("")}${dimRows}</tbody></table>
+    ${unv}
     ${worksWith(p)}
     ${usedIn(p)}
     <h2>Sources</h2>
