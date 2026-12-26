@@ -26,7 +26,7 @@ export const globalUniforms = {
 /** RGB lighting in the viewer: off, subtle (one soft colour, default) or full (the animated rainbow). */
 export type RgbMode = "off" | "subtle" | "full";
 /** Full mode's strip level: the old look's energy. Tone mapping turns brighter LEDs white, so colour comes from saturation. */
-const FULL_RGB = 0.85;
+export const FULL_RGB = 0.85;
 export function setRgbMode(mode: RgbMode): void {
   globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? 0.16 : FULL_RGB;
   globalUniforms.uRgbRainbow.value = mode === "full" ? 1 : 0;
@@ -65,7 +65,11 @@ vec3 hrHue(float h) {
   return k * k * (3.0 - 2.0 * k);
 }`;
 
+/** What each patched material was given, so photo mode can bake the same look into plain materials (photo.ts). */
+export const patchInfo = new WeakMap<THREE.Material, PatchOptions>();
+
 export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions): void {
+  patchInfo.set(mat, o);
   const rainbow = o.rainbow !== undefined;
   const theme = !!o.theme;
   mat.onBeforeCompile = (shader) => {

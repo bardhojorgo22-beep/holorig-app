@@ -11,6 +11,8 @@ import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
 import { wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
+import { FLOOR_Y } from "./stage";
+import type { Photo, PhotoStage } from "./photo";
 
 export interface View3DOptions {
   host: HTMLElement;
@@ -104,7 +106,7 @@ export class View3D {
     const loop = (now: number) => {
       const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
-      if (this.visible && !document.hidden) {
+      if (this.visible && !document.hidden && !this.photo) {
         this.tick(dt);
         this.stage.render();
         this.countFps(dt);
@@ -233,6 +235,7 @@ export class View3D {
 
   /** Sync the 3D build. Returns the categories whose part visibly changed. */
   sync(rb: ResolvedBuild, popCats: Category[] = []): void {
+    this.closePhoto();
     const changed = this.rig.sync(rb, true);
     if (!this.rig.ready) return;
     for (const c of popCats) {
@@ -309,6 +312,7 @@ export class View3D {
 
   /** RGB lighting: off, subtle (one soft colour; the default) or full (the animated rainbow). */
   setRgb(mode: RgbMode): void {
+    this.closePhoto();
     this.rgb = mode;
     setRgbMode(mode);
     this.stage.setRgbFull(mode === "full");
@@ -333,6 +337,7 @@ export class View3D {
   }
 
   explodeTo(to: number): void {
+    this.closePhoto();
     this.rig.explodeTo(to);
     this.lift();
     // step back so the spread-out parts and their labels fit, and come closer again afterwards
@@ -353,6 +358,53 @@ export class View3D {
     this.stage.camera.position.copy(HOME_DIR);
     this.lift();
     this.stage.frame(this.rig.isExploded() ? FAR : NEAR);
+  }
+
+  /** Path-traced picture of what is on screen (photo.ts, its own download). The live view waits underneath. */
+  private photo: Photo | null = null;
+  private photoClosed: ((failed: boolean) => void) | null = null;
+  async openPhoto(o: { onProgress: (s: PhotoStage, f: number) => void; onClosed: (failed: boolean) => void; samples?: number; clean?: boolean }): Promise<Photo | null> {
+    this.closePhoto();
+    const closed = (this.photoClosed = o.onClosed);
+    const gone = () => this.photoClosed !== closed;
+    const fail = (e: unknown) => {
+      if (gone()) return;
+      console.warn("photo mode:", e);
+      this.closePhoto(true);
+    };
+    try {
+      const { Photo } = await import("./photo");
+      // parts still on their way in finish first
+      while (!gone() && !this.settled()) await new Promise((r) => setTimeout(r, 100));
+      if (gone()) return null;
+      const h = this.opts.host, w = Math.max(1, h.clientWidth), ht = Math.max(1, h.clientHeight);
+      // about 1.3 million pixels at most: sharp on a normal screen without a long wait on a big one
+      const ratio = Math.min(Math.max(devicePixelRatio, 1.25), 2, Math.sqrt(1.3e6 / (w * ht)));
+      const photo = new Photo({
+        root: this.stage.pcRoot, camera: this.stage.camera, floorY: FLOOR_Y, width: w, height: ht, pixelRatio: ratio,
+        hdrUrl: this.stage.hdrUrl!, focus: this.stage.controls.target.clone(), samples: o.samples, clean: o.clean,
+        onProgress: o.onProgress, onError: fail,
+      });
+      this.photo = photo;
+      photo.canvas.className = "photo";
+      photo.canvas.setAttribute("role", "img");
+      photo.canvas.setAttribute("aria-label", "Photo of the PC build");
+      h.appendChild(photo.canvas);
+      await photo.start();
+      return gone() ? null : photo;
+    } catch (e) {
+      fail(e);
+      return null;
+    }
+  }
+
+  /** Back to the live view. Any change to the build does this too: the photo would show the wrong PC. */
+  closePhoto(failed = false): void {
+    this.photo?.close();
+    this.photo = null;
+    const cb = this.photoClosed;
+    this.photoClosed = null;
+    cb?.(failed);
   }
 
   /** Render one frame now and return it as a data URL (screenshots / share previews). */

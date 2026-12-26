@@ -66,11 +66,14 @@ export class Stage {
   quality: "high" | "medium" | "low" = "high";
   /** Resolves when the environment lighting is ready. */
   envReady!: Promise<void>;
+  /** Where the studio reflections come from (photo mode uses the same file). */
+  readonly hdrUrl: string | undefined;
   private host: HTMLElement;
   private ro: ResizeObserver;
 
   constructor(host: HTMLElement, opts: StageOptions) {
     this.host = host;
+    this.hdrUrl = opts.hdrUrl;
     this.low = opts.low;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
     // 1.5 is the sweet spot with SMAA: 2x costs ~1.8x the GPU time for edges SMAA already cleans up (measured, DEVLOG)

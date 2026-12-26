@@ -21,6 +21,7 @@ import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isM
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
+import { canTakePhotos, photoOpen, takePhoto } from "../ui/photo";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
@@ -1031,6 +1032,10 @@ function bindChrome(): void {
   });
   $("#reset-view").addEventListener("click", () => view?.resetView());
   $("#watch-build").addEventListener("click", watchBuild);
+  const shot = $<HTMLButtonElement>("#photo");
+  shot.innerHTML = `${icon("camera")} Photo`;
+  shot.title = "Take a studio photo of this build";
+  shot.addEventListener("click", () => { if (view) { closeCard(); void takePhoto(view, shot); } });
   $("#show-tour").addEventListener("click", () => { startTour(tourActs, true); $("#tour").scrollIntoView({ behavior: "smooth", block: "start" }); });
   // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
   const rgbSeg = $("#rgb-mode");
@@ -1059,6 +1064,7 @@ function bindChrome(): void {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
       else if (assembling()) stopAssembly();
+      else if (photoOpen()) view?.closePhoto();
       else if (pickerState) closePicker();
       else closeCard();
     }
@@ -1098,6 +1104,7 @@ async function boot3d(): Promise<void> {
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);
     sk.classList.add("done");
+    void canTakePhotos().then((yes) => { $("#photo").hidden = !yes; });
     (window as unknown as Record<string, unknown>).holorig = { view, get build() { return build; }, setBuild: (b: Build) => setBuild(b, CATEGORIES.slice(), { sound: false }) };
     document.body.dataset.ready = "1";
   } catch (err) {
