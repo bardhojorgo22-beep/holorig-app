@@ -18,6 +18,9 @@ import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
+import { showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
+import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
+import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 
 const cat = catalog();
@@ -77,8 +80,10 @@ function baseBuild(): Build {
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
+  stopAssembly();
   document.querySelector(".side")?.classList.add("live");
   const before = ev;
+  const swapped = CATEGORIES.some((c) => JSON.stringify(partIds(build, c)) !== JSON.stringify(partIds(next, c)));
   build = next;
   ev = evaluate(build, cat, evalOpts);
   lastChanged = changed[0] ?? lastChanged;
@@ -88,11 +93,18 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   view?.setRadiatorMount(ev.radiator?.mount ?? null);
   view?.sync(resolve(build, cat), changed);
   view?.setIssues(ev.issues);
+  // phones: the 3D view is at the top of the page, so go there to see the part go in
+  if (swapped && opts.sound !== false && matchMedia("(max-width: 860px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
   if (opts.sound !== false) {
     if (ev.errorCount > before.errorCount) setTimeout(() => sfx("WarningTone"), 120);
     sfx(changed.length > 1 ? "SwapWhoosh" : "SnapClick");
   }
+  // a pick that doesn't fit: say so where you're looking, with a fix that keeps the pick
+  if (ev.errorCount && changed.length) showFixBar(fixCtx, changed.length === 1 ? changed[0] : null);
+  else hideFixBar();
 }
+const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
+const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed) };
 
 // ------------------------------------------------------------------ part list
 function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
@@ -895,6 +907,18 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   if (leaderSvg.dataset.h !== svgHtml) { leaderSvg.innerHTML = svgHtml; leaderSvg.dataset.h = svgHtml; }
 }
 
+// ------------------------------------------------------------------ step-by-step build, first visit
+function watchBuild(): void {
+  if (!view || assembling()) return;
+  closeCard();
+  hideFixBar();
+  const ex = $("#explode");
+  if (ex.getAttribute("aria-pressed") === "true") ex.click();
+  if (matchMedia("(max-width: 860px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
+  startAssembly(view, resolve(build, cat), () => view?.setIssues(ev.issues));
+}
+const tourActs = { buildForMe: () => openWizard(toolCtx), watch: watchBuild };
+
 // ------------------------------------------------------------------ boot
 function bindChrome(): void {
   installRipple();
@@ -944,6 +968,8 @@ function bindChrome(): void {
     sfx(on ? "ExplodeWhoosh" : "SnapClick");
   });
   $("#reset-view").addEventListener("click", () => view?.resetView());
+  $("#watch-build").addEventListener("click", watchBuild);
+  $("#show-tour").addEventListener("click", () => { startTour(tourActs, true); $("#tour").scrollIntoView({ behavior: "smooth", block: "start" }); });
   // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
   const rgbSeg = $("#rgb-mode");
   const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
@@ -970,6 +996,7 @@ function bindChrome(): void {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
+      else if (assembling()) stopAssembly();
       else if (pickerState) closePicker();
       else closeCard();
     }
@@ -1026,4 +1053,5 @@ if (/[#&](add|preset)=/.test(location.hash)) history.replaceState(null, "", `${l
 if (addedOnLoad) setTimeout(() => toast(`Added ${partName(addedOnLoad!)} to your build`), 300);
 // let the list paint first, then fetch three.js + models
 // the page (list, prices, checks) paints first; three.js and the models load once the browser is idle
+if (!/[#&](s|b|add)=/.test(location.hash) || !document.referrer) startTour(tourActs);
 startWhenIdle(boot3d);

@@ -412,3 +412,58 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .total .unpriced-count { font-size: 14px; font-weight: 650; color: var(--muted); white-space: nowrap; cursor: help; }
 .prow > div:first-child { min-width: 0; }
 :root[data-theme="light"] .row .add, :root[data-theme="light"] .tip b { color: var(--accent-text); }
+
+/* ---------- fix bar: in the total panel, so it never covers the 3D view ---------- */
+.fix-bar { margin: 0 0 12px; padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255, 90, 106, 0.55); background: rgba(255, 60, 80, 0.09); font-size: 14.5px; }
+.fix-bar.good { border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.09); }
+.fb-t { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--err-text); }
+.fix-bar.good .fb-t { color: var(--ok-text); }
+.fb-t svg { width: 18px; height: 18px; flex: none; }
+.fb-t b { flex: 1; min-width: 0; line-height: 1.3; }
+.fb-t span { color: var(--muted); font-size: 13px; }
+.fix-bar details, .fix-bar > p { margin: 5px 0 0; color: var(--text-2); }
+.fix-bar summary { cursor: pointer; }
+.fix-bar ul { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+.fix-bar li span { color: var(--muted); }
+.fix-bar details p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.fb-b { display: flex; gap: 8px; margin-top: 9px; }
+.fb-b .btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 14.5px; }
+
+/* ---------- step-by-step build ---------- */
+.assembling :is(.stage-tools, .stage-foot, .stage-hint, .status-pill, .labels) { display: none; }
+.assembling .canvas-host { bottom: 200px; }
+.assembly { position: absolute; z-index: 7; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin: 0 auto; padding: 14px 16px; border-radius: 14px; background: rgba(12, 16, 25, 0.9); border: 1px solid var(--line-strong); }
+.as-bar { display: flex; gap: 4px; margin-bottom: 11px; }
+.as-bar i { flex: 1; height: 4px; border-radius: 4px; background: rgb(var(--ink) / 0.16); transition: background 0.3s; }
+.as-bar i.on { background: var(--accent); }
+.assembly h3 { margin: 0 0 4px; font-size: 18px; line-height: 1.3; }
+.assembly h3 span { color: var(--muted); font-weight: 500; }
+.assembly p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--text-2); }
+.assembly .as-watch { margin-top: 5px; color: var(--warn-text); }
+.as-btns { display: flex; gap: 8px; margin-top: 12px; }
+.as-btns .btn { justify-content: center; min-width: 84px; }
+.as-btns .as-x { min-width: 0; margin-left: auto; }
+.as-btns .as-x svg { width: 18px; height: 18px; }
+
+/* ---------- first visit ---------- */
+.tour { margin: 0 0 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--accent); background: rgba(94, 234, 212, 0.08); }
+.tour h3 { margin: 0 0 3px; font-size: 17.5px; }
+.tour p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+.tour-b { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 11px; font-size: 14px; }
+.tour-b span { margin-left: auto; color: var(--muted); }
+.tour-target { outline: 2px solid var(--accent); outline-offset: -2px; }
+.stage.tour-target { outline-offset: -3px; }
+
+@media (max-width: 860px) {
+  .fix-bar { grid-column: 1 / -1; margin: 0; padding: 9px 11px; }
+  /* phones: the steps take the bottom of the stage and the PC moves up, so the card never covers it */
+  /* above the parts list, which otherwise slides over the buttons when the page scrolls */
+  .stage.assembling { height: 74svh; z-index: 3; }
+  .assembly { left: 0; right: 0; bottom: 0; border-radius: 0; border-width: 1px 0 0; padding: 11px 14px 12px; }
+  .assembling .canvas-host { bottom: 238px; }
+  .assembly h3 { font-size: 16.5px; }
+  .assembly p { font-size: 14.5px; }
+  .stage-tools .btn { min-height: 40px; }
+  /* pulled apart, the labels need the room */
+  .stage-tools:has(#explode[aria-pressed="true"]) #watch-build { display: none; }
+}

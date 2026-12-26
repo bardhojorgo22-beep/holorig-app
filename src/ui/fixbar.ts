@@ -1,0 +1,60 @@
+/**
+ * The bar above the total after a pick that doesn't fit: what's wrong in one line, one button that fixes it, one that
+ * lets you carry on. It never blocks anything and never covers the 3D view. After a fix it offers Undo.
+ */
+import type { Build, Category } from "../logic/types";
+import type { Catalog } from "../logic/catalog";
+import type { Evaluation } from "../logic/compat";
+import { partName } from "../logic/catalog";
+import { formatMoney } from "../logic/prices";
+import { repairBuild } from "../logic/repair";
+import { CATEGORY_INFO } from "./describe";
+import { icon } from "./icons";
+import { el, esc } from "./dom";
+
+export interface FixBarCtx { cat: Catalog; get(): { build: Build; ev: Evaluation }; apply(b: Build, changed: Category[]): void }
+
+const nameOf = (cat: Catalog, id: string | null) => { const p = id ? cat.get(id) : undefined; return p ? partName(p) : ""; };
+const money = (d: number | null) => (d === null ? "" : Math.abs(d) < 0.5 ? "Same price." : d > 0 ? `Adds ${formatMoney(d)}.` : `Saves ${formatMoney(-d)}.`);
+const label = (c: Category) => CATEGORY_INFO[c].label.toLowerCase().replace("cpu", "CPU");
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+export function hideFixBar(): void {
+  document.querySelector("#fix-bar")?.remove();
+}
+
+function bar(html: string, cls: string): HTMLElement {
+  hideFixBar();
+  const b = el("div", `fix-bar ${cls}`, html);
+  b.id = "fix-bar";
+  b.setAttribute("role", "status");
+  document.querySelector(".total")!.prepend(b);
+  return b;
+}
+
+/** Call after a pick. `keep` is the part just chosen: the fix never replaces it. */
+export function showFixBar(ctx: FixBarCtx, keep: Category | null): void {
+  const { build, ev } = ctx.get();
+  const errors = ev.issues.filter((i) => i.severity === "error");
+  if (!errors.length) return hideFixBar();
+  const fix = repairBuild(build, ctx.cat, keep) ?? repairBuild(build, ctx.cat, null);
+  const kept = keep && fix && !fix.swaps.some((s) => s.category === keep) ? ` Keeps your ${label(keep)}.` : "";
+  const plan = fix
+    ? `<ul>${fix.swaps.map((s) => `<li><span>${esc(CATEGORY_INFO[s.category].label)}</span> ${esc(nameOf(ctx.cat, s.to))}</li>`).join("")}</ul><p>${esc(`${money(fix.delta)}${kept}`.trim())}</p>`
+    : "<p>You can keep building and come back to this.</p>";
+  const b = bar(`<div class="fb-t">${icon("error")}<b>${esc(errors[0].title)}</b>${errors.length > 1 ? `<span>and ${errors.length - 1} more</span>` : ""}</div>
+    ${fix ? `<details><summary>Changing the ${esc(list(fix.swaps.map((s) => label(s.category))))} fixes ${errors.length > 1 ? "all of it" : "it"}</summary>${plan}</details>` : plan}
+    <div class="fb-b">${fix ? `<button class="btn primary" type="button" data-fix>Fix it for me</button>` : ""}<button class="btn" type="button" data-keep>Keep going</button></div>`, "bad");
+  b.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
+  b.querySelector("[data-fix]")?.addEventListener("click", () => {
+    ctx.apply(fix!.build, fix!.swaps.map((s) => s.category));
+    const done = bar(`<div class="fb-t">${icon("check")}<b>Fixed. New ${esc(list(fix!.swaps.map((s) => label(s.category))))}.</b></div>
+      <div class="fb-b"><button class="btn" type="button" data-undo>Undo</button><button class="btn" type="button" data-keep>OK</button></div>`, "good");
+    done.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
+    done.querySelector("[data-undo]")!.addEventListener("click", () => {
+      ctx.apply(build, fix!.swaps.map((s) => s.category));
+      showFixBar(ctx, keep);
+    });
+    done.querySelector<HTMLElement>("[data-undo]")!.focus({ preventScroll: true });
+  });
+}

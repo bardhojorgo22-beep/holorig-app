@@ -53,7 +53,8 @@
       <button class="status-pill glass" id="status-pill" type="button"></button>
       <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
       <div class="stage-tools">
-        <button class="btn primary" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
+        <button class="btn primary" id="watch-build" type="button">Watch it get built</button>
+        <button class="btn" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
         <button class="btn" id="reset-view" type="button">Reset view</button>
         <div class="seg" id="rgb-mode" role="radiogroup" aria-label="RGB lighting"><span class="seg-label" aria-hidden="true">RGB</span><button type="button" role="radio" aria-checked="false" data-rgb="off">Off</button><button type="button" role="radio" aria-checked="true" data-rgb="subtle">Subtle</button><button type="button" role="radio" aria-checked="false" data-rgb="full">Full</button></div>
       </div>
@@ -75,7 +76,7 @@
           <label class="opt"><input type="checkbox" id="want-wifi"> I need Wi-Fi</label>
           <label class="opt"><input type="checkbox" id="sff-mode"> Small build (SFF) mode</label>
         </div>
-        <div class="side-tools"><button class="btn small ghost" id="my-builds" type="button">My saved builds</button><button class="btn small ghost" id="compare" type="button">Compare builds</button></div>
+        <div class="side-tools"><button class="btn small ghost" id="my-builds" type="button">My saved builds</button><button class="btn small ghost" id="compare" type="button">Compare builds</button><button class="btn small ghost" id="show-tour" type="button">Show me around</button></div>
       </div>
       <section class="spec-card part-drawer hidden" id="spec-card" aria-label="Part details" aria-hidden="true"></section>
       <div class="total">
@@ -84,7 +85,7 @@
         <div class="power"><div class="bar"><i id="power-bar"></i></div><div class="txt" id="power-txt"></div></div>
         <div class="actions">
           <button class="btn primary" id="copy-link" type="button">Copy link</button>
-          <button class="btn" id="export" type="button">Reddit text</button>
+          <button class="btn" id="export" type="button">Export</button>
           <button class="btn" id="save" type="button">Save</button>
         </div>
       </div>
