@@ -544,3 +544,5 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .ph-btns .btn { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .canvas-host canvas.photo { animation: none; } }
+/* while the 3D loads its buttons can't do anything yet, and on phones they covered the loading text */
+.stage:has(.skeleton:not(.done)) .stage-tools { visibility: hidden; }

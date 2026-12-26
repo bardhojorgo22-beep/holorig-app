@@ -270,3 +270,16 @@ Each entry: what I decided and why. Change any of these freely.
     - Research prices not used: Newegg, B&H, Central Computers, Micro Center, Best Buy and Adorama refused our page
       reader on 2026-12-26. Two maker stores differ from the shop prices: Samsung 990 PRO 2TB $639.99 (B&H $379.74 on
       18 Dec), Hyper 212 Black $26.99 (Central Computers $19.99 on 18 Dec). The 18 Dec shop prices were kept.
+74. **Photo mode (2026-12-26):** a Photo button renders the PC on screen with real light transport (path tracing).
+    - `src/scene/photo.ts` copies the live meshes into a studio scene and bakes in what our shader patches do (theme
+      colour, RGB). The live view is never changed. Library: three-gpu-pathtracer 0.0.31 (MIT), which needs WebGPU.
+      Without WebGPU, or with only a software renderer, the button isn't shown.
+    - 64 samples, then `clean.ts`: our own edge-aware filter (wavelet, guided by the surface colour and direction the
+      tracer provides). Intel's denoiser was not used: it needs an extra model file.
+    - Triangles whose glow texture is black are split off, because each one counted as a lamp. In a test at 16 samples,
+      turning those glow textures off cut the grain on the back panel by about a quarter (44.8 to 34.0).
+    - Its code (about 1.1 MB, not compressed) downloads only on the first press. The ordinary 3D download grew by about
+      1 %. `vite.config.ts` claims the shared three.js code first; `e2e/photo.spec.ts` fails if photo code leaks in.
+    - Time on this laptop's Intel Iris Xe: about 35 s at 1225x1045, about 20 s at phone size (emulated on the laptop,
+      not a real phone).
+    - `npm run photos` makes the share picture and the starter-build pictures with it.

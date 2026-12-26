@@ -1,6 +1,6 @@
 # Status
 
-**2026-12-26:** `upgrade-v2`, `seo-v1`, `wizard-old-prices` and `calmer-builder` are merged and live (`880c6b4`). On branch `fresh-prices`, waiting for Joani to try it: Budget starter without a BIOS warning, starter parts reported out of stock replaced (DECISIONS 73). The research pack's prices are NOT in: every shop page tried refused our reader, so none could be confirmed. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
+**2026-12-26 (late):** everything up to `fresh-prices` is merged and live (`e8ec596`). On branch `photo-mode`, waiting for Joani to try it: a Photo button (path-traced studio picture, WebGPU browsers) and new share and starter-build pictures (DECISIONS 74). The research pack's prices are NOT in: every shop page tried refused our reader. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.

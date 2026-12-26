@@ -14,6 +14,7 @@
     "price-report": "vite-node scripts/price-report.ts",
     "build-data": "node scripts/build-data.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "photos": "node scripts/photos.mjs",
     "lite-models": "node scripts/lite-models.mjs",
     "optimize-models": "node scripts/optimize-models.mjs",
     "probe3d": "node scripts/probe3d.mjs - gpu",
