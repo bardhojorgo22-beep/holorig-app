@@ -18,29 +18,52 @@ const NEEDED = ["cpu", "motherboard", "ram", "storage", "psu", "case"] as const;
 
 $("#try-example").addEventListener("click", () => {
   list.value = ($("#example-list") as HTMLElement).textContent!.trim();
-  cur.value = "USD";
+  cur.value = ($("#try-example") as HTMLElement).dataset.currency!;
   form.requestSubmit();
 });
 $<HTMLInputElement>("#try-file").addEventListener("change", async (e) => {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (!f) return;
-  if (f.size > 2_000_000) { out.innerHTML = `<p class="try-bad">That file is over 2 MB. Save just the PC parts as CSV and try again.</p>`; return; }
+  if (f.size > 2_000_000) { out.innerHTML = `<p class="try-bad">${T.big}</p>`; return; }
   const bytes = new Uint8Array(await f.arrayBuffer());
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) { out.innerHTML = `<p class="try-bad">That's an Excel workbook. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.</p>`; return; }
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) { out.innerHTML = `<p class="try-bad">${T.excel}</p>`; return; }
   list.value = decodeList(bytes);
 });
 
+const SQ = document.documentElement.lang === "sq";
+/** Part kinds in Albanian come from the builder's own word list. */
+let say = (s: string): string => s;
+const words: Promise<void> = SQ ? import("../ui/sq").then((m) => { say = m.sq; }) : Promise.resolve();
+const T = SQ ? {
+  shop: "Dyqani im", big: "Skedari është mbi 2 MB. Ruaj vetëm pjesët e PC-ve si CSV dhe provo sërish.",
+  excel: "Ky është skedar Excel. Në Excel zgjidh File, Save As, pastaj CSV. Ose kopjo kolonat dhe ngjiti këtu.",
+  none: "<b>Nuk njohëm asnjë pjesë.</b> Shkruaj një produkt për rresht, me emrin e plotë dhe çmimin në fund, për shembull: AMD Ryzen 5 9600X 20.000",
+  found: (n: number, of: number) => `Njohëm ${n} nga ${of} produkte`, which: "Cilat janë këto?", choose: "Zgjidh, ose lëre jashtë",
+  phone: "Numri i WhatsApp-it nuk duket i saktë. Fillo me kodin e shtetit, për shembull 355.", needs: "Për një PC të plotë, listës i duhen edhe:",
+  open: (s: string) => `Hap ndërtuesin: ${s}`, local: "Ruhet vetëm në këtë shfletues. Ne nuk e marrim listën tënde.",
+  blocked: "Ky shfletues e bllokon ruajtjen. Provo në një dritare normale (jo private).", list: (n: number) => `${n} produkte që njohëm`, out: "s'ka gjendje",
+  unknown: (n: number) => `${n} që nuk i kemi ende`, why: "Një pjesë shfaqet vetëm kur kemi përmasat dhe specifikimet e saj të vërteta.",
+} : {
+  shop: "My shop", big: "That file is over 2 MB. Save just the PC parts as CSV and try again.",
+  excel: "That's an Excel workbook. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.",
+  none: "<b>We didn't recognise any parts.</b> Put one product per line, with its full name and its price at the end, for example: AMD Ryzen 5 9600X 199.99",
+  found: (n: number, of: number) => `We recognised ${n} of ${of} product${of === 1 ? "" : "s"}`, which: "Which ones are these?", choose: "Choose, or leave it out",
+  phone: "That WhatsApp number doesn't look right. Start with the country code, for example 355.", needs: "To make a complete PC, the list also needs:",
+  open: (s: string) => `Open ${s}'s builder`, local: "Saved in this browser only. We don't receive your list.",
+  blocked: "This browser blocks storage, so we can't open the builder. Try a normal (not private) window.", list: (n: number) => `${n} recognised product${n === 1 ? "" : "s"}`, out: "out of stock",
+  unknown: (n: number) => `${n} we don't have yet`, why: "We only show a part once we have its real measurements and specs.",
+};
+
 /** Lines the shop owner has explained: "this one is that part". */
 const chosen = new Map<string, string>();
-const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 function draw(scroll: boolean): void {
-  const c = cur.value as ShopCurrency, name = $<HTMLInputElement>("#try-name").value.trim() || "My shop";
+  const c = cur.value as ShopCurrency, name = $<HTMLInputElement>("#try-name").value.trim() || T.shop;
   const r = readPriceList(list.value, cat, chosen);
   const maybe = r.unmatched.slice(0, 200).map((line) => ({ line, options: suggestParts(r.names.get(line)!, cat) }));
   const ask = maybe.filter((m) => m.options.length), unknown = maybe.filter((m) => !m.options.length);
   if (!r.matched.length && !ask.length) {
-    out.innerHTML = `<p class="try-bad"><b>We didn't recognise any parts.</b> Put one product per line, with its full name and its price at the end, for example: AMD Ryzen 5 9600X 199.99</p>`;
+    out.innerHTML = `<p class="try-bad">${T.none}</p>`;
     return;
   }
   const counts = CATEGORIES.map((k) => [k, r.matched.filter((m) => m.part.category === k).length] as const);
@@ -49,17 +72,17 @@ function draw(scroll: boolean): void {
   let saved = false;
   try { localStorage.setItem(TRY_KEY, JSON.stringify(shop)); localStorage.removeItem("holorig.last.v1.try"); saved = !!shop; } catch { /* storage blocked */ }
   const phone = $<HTMLInputElement>("#try-phone").value.trim();
-  out.innerHTML = `<h3>We recognised ${r.matched.length} of ${plural(r.matched.length + r.unmatched.length, "product")}</h3>
-    <p class="try-counts">${counts.filter(([, n]) => n).map(([k, n]) => `<span><b>${n}</b> ${esc(CATEGORY_INFO[k].label)}</span>`).join("")}</p>
-    ${ask.length ? `<div class="try-ask"><h4>Which ones are these?</h4>${ask.map((m) => `<label>${esc(m.line)}<select data-line="${esc(m.line)}"><option value="">Choose, or leave it out</option>${m.options.map((p) => `<option value="${esc(p.id)}">${esc(partName(p))}</option>`).join("")}</select></label>`).join("")}</div>` : ""}
-    ${phone && shop && !shop.whatsapp ? `<p class="try-bad">That WhatsApp number doesn't look right. Start with the country code, for example 355.</p>` : ""}
-    ${missing.length ? `<p class="try-bad">To make a complete PC, the list also needs: ${missing.map((k) => esc(CATEGORY_INFO[k].label.toLowerCase().replace("cpu", "CPU"))).join(", ")}.</p>`
-      : saved ? `<p><a class="btn primary" href="/shop/try/">Open ${esc(name)}'s builder</a></p><p class="note">Saved in this browser only. We don't receive your list.</p>` : `<p class="try-bad">This browser blocks storage, so we can't open the builder. Try a normal (not private) window.</p>`}
-    <details><summary>${plural(r.matched.length, "recognised product")}</summary><ul>${r.matched.map((m) => `<li>${esc(partName(m.part))}: ${esc(formatMoney(m.price, c))}</li>`).join("")}</ul></details>
-    ${unknown.length ? `<details><summary>${unknown.length} we don't have yet</summary><p>We only show a part once we have its real measurements and specs.</p><ul>${unknown.map((m) => `<li>${esc(m.line)}</li>`).join("")}</ul></details>` : ""}`;
+  out.innerHTML = `<h3>${T.found(r.matched.length, r.matched.length + r.unmatched.length)}</h3>
+    <p class="try-counts">${counts.filter(([, n]) => n).map(([k, n]) => `<span><b>${n}</b> ${esc(say(CATEGORY_INFO[k].label))}</span>`).join("")}</p>
+    ${ask.length ? `<div class="try-ask"><h4>${T.which}</h4>${ask.map((m) => `<label>${esc(m.line)}<select data-line="${esc(m.line)}"><option value="">${T.choose}</option>${m.options.map((p) => `<option value="${esc(p.id)}">${esc(partName(p))}</option>`).join("")}</select></label>`).join("")}</div>` : ""}
+    ${phone && shop && !shop.whatsapp ? `<p class="try-bad">${T.phone}</p>` : ""}
+    ${missing.length ? `<p class="try-bad">${T.needs} ${missing.map((k) => esc(say(CATEGORY_INFO[k].label).toLowerCase().replace("cpu", "CPU").replace("ram", "RAM"))).join(", ")}.</p>`
+      : saved ? `<p><a class="btn primary" href="/shop/try/">${T.open(esc(name))}</a></p><p class="note">${T.local}</p>` : `<p class="try-bad">${T.blocked}</p>`}
+    <details><summary>${T.list(r.matched.length)}</summary><ul>${r.matched.map((m) => `<li>${esc(partName(m.part))}: ${esc(formatMoney(m.price, c))}${r.parts[m.part.id].stock === false ? ` (${T.out})` : ""}</li>`).join("")}</ul></details>
+    ${unknown.length ? `<details><summary>${T.unknown(unknown.length)}</summary><p>${T.why}</p><ul>${unknown.map((m) => `<li>${esc(m.line)}</li>`).join("")}</ul></details>` : ""}`;
   if (scroll) out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
-form.addEventListener("submit", (e) => { e.preventDefault(); chosen.clear(); draw(true); });
+form.addEventListener("submit", (e) => { e.preventDefault(); chosen.clear(); void words.then(() => draw(true)); });
 out.addEventListener("change", (e) => {
   const s = e.target as HTMLSelectElement;
   if (s.dataset.line && s.value) { chosen.set(s.dataset.line, s.value); draw(false); out.querySelector<HTMLElement>(".try-ask select, a.primary")?.focus({ preventScroll: true }); }

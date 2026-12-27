@@ -393,9 +393,23 @@ const SHOPS = readdirSync(join(ROOT, "data/shops")).filter((f) => f.endsWith(".j
 
 /** How a shop reaches us. Empty until Joani picks a public address (docs/EARN.md); then the page shows it. */
 const CONTACT = JSON.parse(readFileSync(join(ROOT, "data/contact.json"), "utf8")) as { email: string | null; whatsapp: string | null };
-function forShops(): string {
-  const demo = SHOPS.find((s) => s.id === "demo")!;
+/** The "try it with your own prices" form, in English or Albanian (src/pages/for-shops.ts runs both). */
+function tryForm(demoId: string, sq: boolean): string {
+  const demo = SHOPS.find((s) => s.id === demoId)!, w = (en: string, al: string) => (sq ? al : en), on = (yes: boolean) => (yes ? " selected" : "");
   const example = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case"].flatMap((c) => Object.keys(demo.parts).map((id) => cat.get(id)!).filter((p) => p.category === c).slice(0, 6)).map((p) => `${partName(p)}\t${demo.parts[p.id].price}`).join("\n");
+  return `<form id="try-form">
+      <label>${w("Price list", "Lista e çmimeve")}<textarea id="try-list" required spellcheck="false" placeholder="AMD Ryzen 5 9600X    ${w("199.99", "20.000")}&#10;Corsair RM850e    ${w("129.99", "13.000")}"></textarea></label>
+      <div class="two"><label>${w("Shop name", "Emri i dyqanit")}<input id="try-name" maxlength="60" autocomplete="organization" placeholder="${w("My shop", "Dyqani im")}"></label>
+      <label>${w("Currency", "Monedha")}<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL"${on(sq)}>${w("Lek (ALL)", "Lekë (ALL)")}</option><option value="USD">${w("US dollar ($)", "Dollar ($)")}</option><option value="GBP">${w("Pound (£)", "Paund (£)")}</option></select></label>
+      <label>${w("WhatsApp (optional)", "WhatsApp (jo e detyrueshme)")}<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
+      <label>${w("Your customers read", "Klientët lexojnë")}<select id="try-lang"><option value="en">${w("English", "Anglisht")}</option><option value="sq"${on(sq)}>${w("Albanian (Shqip)", "Shqip")}</option></select></label></div>
+      <label>${w("Or choose a CSV file", "Ose zgjidh një skedar CSV")}<input id="try-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+      <div class="row"><button class="btn primary" type="submit">${w("Make my builder", "Krijo ndërtuesin tim")}</button><button class="btn" type="button" id="try-example" data-currency="${demo.currency}">${w("Use an example list", "Përdor një listë shembull")}</button></div>
+    </form>
+    <div id="try-out" aria-live="polite"></div>
+    <pre id="example-list" hidden>${esc(example)}</pre>`;
+}
+function forShops(): string {
   const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
   return page({
     path: "/for-shops/", head: ALTERNATE, title: "3D PC builder for your computer shop | HoloRig", script: "/src/pages/for-shops.ts",
@@ -413,18 +427,8 @@ function forShops(): string {
       <li><b>Helps beginners decide</b>They give a budget and it suggests a PC from your stock.</li>
     </ul>
     <h2 id="try">See it with your own prices</h2>
-    <p>Paste a few lines from your price list: a product name and a price on each line. Copying two columns from Excel works. Your list stays in this browser.</p>
-    <form id="try-form">
-      <label>Price list<textarea id="try-list" required spellcheck="false" placeholder="AMD Ryzen 5 9600X    199.99&#10;Corsair RM850e    129.99"></textarea></label>
-      <div class="two"><label>Shop name<input id="try-name" maxlength="60" autocomplete="organization" placeholder="My shop"></label>
-      <label>Currency<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL">Lek (ALL)</option><option value="USD">US dollar ($)</option><option value="GBP">Pound (£)</option></select></label>
-      <label>WhatsApp number (optional)<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
-      <label>Your customers read<select id="try-lang"><option value="en">English</option><option value="sq">Albanian (Shqip)</option></select></label></div>
-      <label>Or choose a CSV file<input id="try-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
-      <div class="row"><button class="btn primary" type="submit">Make my builder</button><button class="btn" type="button" id="try-example">Use an example list</button></div>
-    </form>
-    <div id="try-out" aria-live="polite"></div>
-    <pre id="example-list" hidden>${esc(example)}</pre>
+    <p>Paste a few lines from your price list: a product name and a price on each line. You can copy the columns straight from Excel. If there is a stock column, we read that too. Your list stays in this browser.</p>
+    ${tryForm("demo", false)}
     <h2>Good to know</h2>
     <ul>
       <li>We have measurements and specs for ${cat.all().length} parts. If you sell something we don't have, it needs adding before it shows up.</li>
@@ -439,16 +443,16 @@ function forShops(): string {
   });
 }
 
-/** The same page for shops in Albania and Kosovo. The price-list tool itself is on the English page. */
+/** The same page for shops in Albania and Kosovo. */
 const ALTERNATE = `\n  <link rel="alternate" hreflang="en" href="${SITE}/for-shops/">\n  <link rel="alternate" hreflang="sq" href="${SITE}/for-shops/sq/">`;
 function forShopsSq(): string {
   const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
   return page({
-    path: "/for-shops/sq/", lang: "sq", head: ALTERNATE, title: "Ndërtues PC-je në 3D për dyqanin tënd | HoloRig", script: "/src/pages/for-shops-sq.ts",
+    path: "/for-shops/sq/", lang: "sq", head: ALTERNATE, title: "Ndërtues PC-je në 3D për dyqanin tënd | HoloRig", script: "/src/pages/for-shops.ts",
     description: "Klientët ndërtojnë një PC në 3D me pjesët që shet ti. Çdo PC kontrollohet nëse pjesët përshtaten, dhe lista të vjen në WhatsApp ose e-mail.",
     body: `<h1>Ndërtues PC-je në 3D për dyqanin tënd</h1>
     <p class="lead">Klientët ndërtojnë një PC me pjesët që shet ti, me çmimet e tua, dhe e shohin në 3D. Pastaj të dërgojnë listën e plotë.</p>
-    <p><a class="btn primary" href="/shop/demo-sq/">Provo dyqanin demo</a> <a class="btn" href="/for-shops/#try">Provo me çmimet e tua</a></p>
+    <p><a class="btn primary" href="/shop/demo-sq/">Provo dyqanin demo</a> <a class="btn" href="#try">Provo me çmimet e tua</a></p>
     <a class="shop-shot" href="/shop/demo-sq/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="Një PC në ndërtuesin 3D"></a>
     <p><a href="/for-shops/" hreflang="en" lang="en">English</a></p>
     <h2>Çfarë fiton</h2>
@@ -458,6 +462,9 @@ function forShopsSq(): string {
       <li><b>Vetëm pjesët e tua</b>Produktet, çmimet dhe emri yt. Asnjë link për dyqane të tjera.</li>
       <li><b>Ndihmon fillestarët</b>Ata japin buxhetin dhe ai sugjeron një PC nga pjesët që shet ti.</li>
     </ul>
+    <h2 id="try">Provoje me çmimet e tua</h2>
+    <p>Ngjit disa rreshta nga lista jote: emri i produktit dhe çmimi në çdo rresht. Mund t'i kopjosh kolonat direkt nga Excel-i. Nëse ka një kolonë për gjendjen, e lexojmë edhe atë. Lista mbetet në këtë shfletues.</p>
+    ${tryForm("demo-sq", true)}
     <h2>Mirë të dihet</h2>
     <ul>
       <li>Çmimet mund të jenë në lekë ose në euro.</li>

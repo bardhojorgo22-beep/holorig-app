@@ -1,12 +1,12 @@
 /* /for-shops/ */
 .shop-shot { display: block; margin: 22px 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
 .shop-shot img { display: block; width: 100%; height: auto; }
-.prose .shop-points, .shop-points { list-style: none; padding: 0; margin-left: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.prose .shop-points, .shop-points { list-style: none; padding: 0; margin-left: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .shop-points li { margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; }
 .shop-points b { display: block; margin-bottom: 4px; }
 #try-form { display: grid; gap: 14px; }
 #try-form label { display: grid; gap: 6px; font-weight: 600; }
-#try-form .two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+#try-form .two { display: grid; gap: 14px; align-items: end; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 #try-form input, #try-form select, #try-form textarea { font: inherit; font-weight: 400; color: var(--text); background: var(--panel, transparent); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; box-sizing: border-box; }
 #try-form select option { color: #111; }
 #try-form textarea { min-height: 170px; font-family: ui-monospace, monospace; font-size: 14px; }

@@ -65,3 +65,17 @@ test("a shop in Albanian: page, budget helper and order", async ({ page }) => {
   await page.locator(".send").click();
   await expect(page.locator(".dialog textarea")).toHaveValue(/^Përshëndetje Dyqani Demo, dua këtë PC:[\s\S]*Karta grafike: [\s\S]*Totali: /);
 });
+
+test("the Albanian page makes a builder from a list with a stock column", async ({ page }) => {
+  await page.goto("/for-shops/sq/");
+  await page.locator("#try-example").click();
+  await expect(page.locator("#try-out h3")).toHaveText(/^Njohëm \d+ nga \d+ produkte$/);
+  const rows = (await page.locator("#example-list").textContent())!.trim().split("\n").map((l, i) => `${l}\t${i % 5}`);
+  await page.locator("#try-list").fill(["Produkti\tÇmimi\tGjendja", ...rows].join("\n"));
+  await page.locator("#try-form button[type=submit]").click();
+  await expect(page.locator("#try-out details").first()).toContainText("s'ka gjendje");
+  await page.locator("#try-out a.primary").click();
+  await ready(page);
+  await expect(page.locator("html")).toHaveAttribute("lang", "sq");
+  await expect(page.locator("#total-sum")).toHaveText(/^\d{2,3},\d{3} L$/);
+});
