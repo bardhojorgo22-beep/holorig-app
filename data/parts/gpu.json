@@ -2550,5 +2550,367 @@
     "notes": "Power consumption 180 W from MSI. Boost 2602 MHz. Weight 600 g.",
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 115,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060-O8G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-evo-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 EVO OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 115,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060-O8G-EVO",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g-evo/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-ti-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 Ti OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060 Ti",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 165,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060TI-O8G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060ti-o8g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count",
+      "specs.board_power_w"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one. NVIDIA prints '165 or 160' W for the 16 GB and 8 GB cards together; the higher one is used."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-3060-v2-12gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 3060 V2 OC Edition 12GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 3060",
+      "board_partner": "ASUS",
+      "vram_gb": 12,
+      "vram_type": "GDDR6",
+      "length_mm": 200,
+      "slot_thickness": 2,
+      "fan_count": null,
+      "board_power_w": 170,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1",
+      "part_number": "DUAL-RTX3060-O12G-V2",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 200,
+      "width_mm": 123,
+      "thickness_mm": 38
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx3060-o12g-v2/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count",
+      "specs.board_power_w"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4070-12gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4070 OC Edition 12GB GDDR6X",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4070",
+      "board_partner": "ASUS",
+      "vram_gb": 12,
+      "vram_type": "GDDR6X",
+      "length_mm": 267.01,
+      "slot_thickness": 2.56,
+      "fan_count": null,
+      "board_power_w": 200,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1",
+      "part_number": "DUAL-RTX4070-O12G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 267.01,
+      "width_mm": 133.94,
+      "thickness_mm": 51.13
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4070-o12g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "sapphire-pulse-radeon-rx-7600-8gb",
+    "category": "gpu",
+    "brand": "Sapphire",
+    "model": "PULSE Radeon RX 7600 8GB",
+    "specs": {
+      "chip_maker": "AMD",
+      "chip": "Radeon RX 7600",
+      "board_partner": "Sapphire",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 240,
+      "slot_thickness": 2,
+      "fan_count": 2,
+      "board_power_w": 185,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0 x8",
+      "factory_oc": null,
+      "outputs": "3x DisplayPort 1.4, 1x HDMI",
+      "part_number": "11324-01-20G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 240,
+      "width_mm": 107.1,
+      "thickness_mm": 44.07
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-8g-gddr6",
+    "extra_sources": [],
+    "unverified": [
+      "specs.factory_oc"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "PSU is Sapphire's minimum."
+  },
+  {
+    "id": "sapphire-pulse-radeon-rx-6600-8gb",
+    "category": "gpu",
+    "brand": "Sapphire",
+    "model": "PULSE Radeon RX 6600 8GB",
+    "specs": {
+      "chip_maker": "AMD",
+      "chip": "Radeon RX 6600",
+      "board_partner": "Sapphire",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 193,
+      "slot_thickness": 2,
+      "fan_count": 2,
+      "board_power_w": 140,
+      "recommended_psu_w": 500,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0 x8",
+      "factory_oc": null,
+      "outputs": "3x DisplayPort 1.4, 1x HDMI",
+      "part_number": "11310-01-20G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 193,
+      "width_mm": 120.05,
+      "thickness_mm": 40.05
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6",
+    "extra_sources": [],
+    "unverified": [
+      "specs.factory_oc"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "PSU is Sapphire's minimum. A 'Lite' version (11310-04-20G) has one DisplayPort."
   }
 ]

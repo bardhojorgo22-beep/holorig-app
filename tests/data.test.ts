@@ -20,8 +20,8 @@ describe("real catalog", () => {
     expect(cat.list("motherboard").some((m) => m.specs.memory_type === "DDR4")).toBe(true);
     expect(cat.list("ram").some((r) => r.specs.type === "DDR4")).toBe(true);
   });
-  it("has 365 parts (358 after Vision pass 3 + 7 for small builds), each with a source link and an unverified list", () => {
-    expect(cat.all().length).toBe(365);
+  it("has 380 parts (358 after Vision pass 3 + 7 for small builds + 15 that small shops sell), each with a source link and an unverified list", () => {
+    expect(cat.all().length).toBe(380);
     for (const p of cat.all()) {
       expect(p.source_url, p.id).toMatch(/^https:\/\//);
       expect(Array.isArray(p.unverified), p.id).toBe(true);

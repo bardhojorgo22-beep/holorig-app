@@ -5721,5 +5721,343 @@
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "asus-prime-h610m-k-d4",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME H610M-K D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 3200,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": true,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "SATA6G_4 is unavailable when a SATA drive is installed in the M.2 slot.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI, 1x D-Sub (VGA)",
+      "lane_sharing_rules": [
+        {
+          "when_used": "M.2",
+          "affects": "SATA6G_4",
+          "effect": "disabled",
+          "only_sata_drive": true
+        }
+      ],
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 234,
+      "depth_mm": 203
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-d4/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-b760m-k-d4",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME B760M-K D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "Two extra PCIe 4.0 x1 slots from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI, 1x VGA",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 211
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-k-d4/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-a520m-k",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME A520M-K",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "A520",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5100,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": true,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 3,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "Two extra PCIe 3.0 x1 slots from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI 2.1, 1x D-Sub (VGA)",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 226,
+      "depth_mm": 221
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-a620m-k",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME A620M-K",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 96,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "The graphics slot runs x16 with Ryzen 9000/7000 and x8 or x4 with Ryzen 8000.",
+        "ASUS says this board supports CPUs up to 120 W.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI 2.1, 1x VGA",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 226,
+      "depth_mm": 221
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-k/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
   }
 ]

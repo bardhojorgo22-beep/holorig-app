@@ -342,3 +342,8 @@ Each entry: what I decided and why. Change any of these freely.
     "name, price, stock" sold a processor for 5. It now reads headings (English and Albanian), and without headings treats
     small whole numbers next to a column of prices as stock. Zero stock becomes "out of stock". A 3,000-line list takes
     0.3 s; before, about 11 s (estimated from 300 lines in 1.1 s).
+85. **15 parts that smaller shops still sell (2026-12-27):** four 12th to 14th gen Intel CPUs, RTX 4070 / 4060 Ti / 4060 /
+    3060, RX 7600 / 6600 and four budget ASUS boards. All specs come from the makers' pages (Intel, ASUS, Sapphire, and
+    NVIDIA for board power). No prices yet, so the main site hides them by default. Left out: Ryzen 5 7500F and Ryzen 7
+    5800X (amd.com didn't answer), MSI and Gigabyte cards (they refuse automated reading), ASUS RX 7600 / 6600 (no board
+    power printed) and PRIME B450M-A II (its page is incomplete).

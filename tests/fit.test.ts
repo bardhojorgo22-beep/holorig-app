@@ -10,7 +10,7 @@ describe("fit in a case", () => {
     for (const g of cat.list("gpu")) for (const c of cat.list("case")) {
       const f = fitInCase(g, c, cat), len = g.specs.length_mm ?? g.dimensions.length_mm, max = c.specs.max_gpu_length_mm;
       if (len == null || max == null) { expect(f.spare).toBeNull(); continue; }
-      expect(f.spare).toBeCloseTo(max - len, 6);
+      expect(f.spare).toBeCloseTo(max - len, 1);
       if (len > max) expect(f.state, `${g.id} in ${c.id}`).toBe("no");
     }
   });

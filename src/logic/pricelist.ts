@@ -116,7 +116,8 @@ export function readRows(textIn: string): Row[] {
 
 /** Shops often leave out the chip maker's name. */
 function withBrand(name: string): string {
-  let n = name;
+  // "i5 12400F", "i5-12400F" -> "Core i5-12400F"
+  let n = name.replace(/(?<!core\s)\bi([3579])[\s-]?(\d{4,5}[a-z]{0,2})\b/i, "Core i$1-$2");
   if (/\b(ryzen|threadripper)\b/i.test(n) && !/\bamd\b/i.test(n)) n = `AMD ${n}`;
   if (/\bcore\s+(ultra|i[3579])\b/i.test(n) && !/\bintel\b/i.test(n)) n = `Intel ${n}`;
   // "box" and "tray" say how a CPU is packed, not which one it is
