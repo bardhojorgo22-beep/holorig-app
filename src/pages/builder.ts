@@ -695,7 +695,7 @@ function openPicker(c: Category, slot?: number): void {
   pk.innerHTML = `
     <header>
       <div class="top"><h2>${icon(c)}Choose ${esc(inText(info.label))}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
-      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
+      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(/^[A-Z]{2}/.test(info.label) ? info.label : info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
       <div class="filters shut">
         ${chipGroup("Brand", "brands", fc.brands)}
         ${chipGroup("Socket", "sockets", fc.sockets)}

@@ -1,7 +1,7 @@
 # Status
 
-**2026-12-27:** `fresh-prices` is merged and live (`e8ec596`). On branch `shops-v1`, waiting for Joani: the free site with the
-new look (`photo-mode` is included), and the shop builder on its own addresses, which the free site doesn't mention (DECISIONS 79).
+**2026-12-27:** `shops-v1` is merged into `main` with Joani's yes: the free site has the new look (`photo-mode` is included),
+and the shop builder has its own addresses, which the free site doesn't mention (DECISIONS 79).
 `earn-v1` is not going live as it is.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**

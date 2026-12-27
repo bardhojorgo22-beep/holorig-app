@@ -1,4 +1,5 @@
 /* /for-shops/ */
+.site-footer .inner { max-width: 776px; }
 .shop-shot { display: block; margin: 22px 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); }
 .shop-shot img { display: block; width: 100%; height: auto; }
 .prose .shop-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); }

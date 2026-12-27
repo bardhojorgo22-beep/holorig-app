@@ -223,7 +223,7 @@ function partsIndex(): string {
     path: "/parts/", title: "PC parts list: specs and compatibility | HoloRig", nav: "parts",
     description: `Specs, dimensions and compatibility notes for ${n} PC parts: CPUs, motherboards, memory, graphics cards, storage, power supplies, cases, coolers and fans.`,
     body: `<h1>Parts</h1><p class="lead">Every part in HoloRig (${n}), with specs from the makers' own pages. Prices are dated reference prices, not live.</p>
-      <p class="jump">${CATEGORIES.map((c) => `<a href="#${c}">${esc(CATEGORY_INFO[c].label)}</a>`).join(" · ")}</p>
+      <p class="jump">${CATEGORIES.map((c) => `<a href="#${c}">${esc(CATEGORY_INFO[c].label)}</a>`).join("")}</p>
       <label class="toggle small"><input type="checkbox" id="show-unpriced"> Show unpriced parts</label>${sections}`,
   });
 }
@@ -385,7 +385,8 @@ const ALTERNATE = `\n  <link rel="alternate" hreflang="en" href="${SITE}/for-sho
 function forShops(sq: boolean): string {
   const w = (en: string, al: string) => (sq ? al : en), L = sq ? "sq" : "en", demo = sq ? "/shop/demo-sq/" : "/shop/demo/";
   const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
-  const step = (n: number, title: string, text: string, alt: string) => `<li><img src="/shop-img/${L}-${n}.jpg" width="780" height="900" loading="lazy" alt="${alt}"><b>${n}. ${title}</b><span>${text}</span></li>`;
+  const whole = (s: string) => s.replace(/(PC|e)-(?=\p{L})/gu, "$1\u2011"); // "PC-në" and "e-mail" stay on one line
+  const step = (n: number, title: string, text: string, alt: string) => `<li><img src="/shop-img/${L}-${n}.jpg" width="780" height="900" loading="lazy" alt="${alt}"><b>${n}. ${whole(title)}</b><span>${whole(text)}</span></li>`;
   const ask = (q: string, a: string) => `<details><summary>${q}</summary><p>${a}</p></details>`;
   return page({
     path: sq ? "/for-shops/sq/" : "/for-shops/", lang: L, head: ALTERNATE, script: "/src/pages/for-shops.ts",
