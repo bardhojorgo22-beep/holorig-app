@@ -384,3 +384,6 @@ Each entry: what I decided and why. Change any of these freely.
     renderer on Joani's laptop, two runs each: one drag across the PC took 19-20 s before and 1.7-1.9 s now; opening the order
     1.4 s and 0.5 s. A real old computer wasn't tried. The suite was run with a graphics chip (`playwright.config.ts` asks for the
     software renderer, where these pages now show the light version).
+97. **Prices as shops write them (2026-12-27):** 23 ways of writing a price were tried on the "paste your list" box; "39.000 L",
+    "39 000 lekë", "39.000,00 Lekë" and lists with one column with and one without VAT gave nothing. They work now. Spaces between
+    thousands are only read for lek: "RM850e 850 120 €" has to stay 120 €. "39k" and a price before the name are still not read.

@@ -148,3 +148,13 @@ describe("price lists with columns", () => {
     }
   }, 60000);
 });
+
+it("one-line prices, the ways shops really write them", () => {
+  const ryzen = "AMD Ryzen 7 7800X3D";
+  const read = (list: string) => readPriceList(list, cat).matched.map((m) => m.price);
+  for (const p of ["39.000 L", "39,000 L", "39 000 lekë", "39.000,00 Lekë", "39000 ALL", "- 39.000 lek", "– 39.000L ✅"]) expect(read(`${ryzen} ${p}`), p).toEqual([39000]);
+  expect(read(`${ryzen} 2.499,00 EUR`)).toEqual([2499]);
+  expect(read("Corsair RM850e 850 120 €")).toEqual([120]); // not 850 120
+  expect(read(`${ryzen},389.99,12`)).toEqual([389.99]); // the 12 is stock
+  expect(read(`Produkti\tÇmimi pa TVSH\tÇmimi me TVSH\n${ryzen}\t32500\t39000`)).toEqual([39000]);
+});

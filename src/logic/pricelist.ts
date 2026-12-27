@@ -22,9 +22,13 @@ export interface PriceListResult {
   noPrice: string[];
 }
 
-/** "1.299,00" "1,299.00" "1 299" "45.000" -> number. Null when it isn't a price. */
+const MONEY = "usd|eur|euro|gbp|lek[eë]?|all|l|\\$|€|£";
+const AMOUNT = new RegExp(`^(.*\\S)\\s+[-–:]?\\s*((?:[$€£]\\s*)?\\d[\\d.,]*\\s*(?:${MONEY})?)$`, "i");
+/** "39 000 lekë": a space between the thousands, only for lek (in euro, "RM 850 120 €" is a 120 € power supply). */
+const LEK_SPACED = /^(.*?\S)\s+[-–:]?\s*(\d{1,3}(?:[\s\u00a0]\d{3})+(?:[.,]\d{1,2})?\s*(?:lek[eë]?|all|l))$/i;
+/** "1.299,00" "1,299.00" "1 299" "45.000 L" -> number. Null when it isn't a price. */
 export function readPrice(s: string): number | null {
-  let t = s.replace(/(usd|eur|euro|gbp|lek[eë]?|all|\$|€|£)/gi, "").replace(/[\s\u00a0']/g, "");
+  let t = s.trim().replace(new RegExp(`^(?:${MONEY})(?![a-z])|(?:${MONEY})$`, "gi"), "").replace(/[\s\u00a0']/g, "");
   if (!/^\d[\d.,]*$/.test(t)) return null;
   const dot = t.lastIndexOf("."), com = t.lastIndexOf(",");
   if (dot >= 0 && com >= 0) t = dot > com ? t.replace(/,/g, "") : t.replace(/\./g, "").replace(",", ".");
@@ -44,7 +48,7 @@ export function splitLine(line: string): { name: string; price: number | null } 
       if (price !== null) return { name: cells.slice(0, i).join(" "), price };
     }
   }
-  const m = /^(.*\S)\s+[-–:]?\s*((?:[$€£]\s*)?\d[\d.,]*\s*(?:usd|eur|euro|gbp|lek[eë]?|all|\$|€|£)?)$/i.exec(line.trim());
+  const end = line.replace(/[^\p{L}\p{N})€$£]+$/u, "").trim(), m = LEK_SPACED.exec(end) ?? AMOUNT.exec(end); // "… 39.000 L ✅" ends at the L
   const price = m ? readPrice(m[2]) : null;
   return m && price !== null ? { name: m[1].replace(/[-–:]\s*$/, "").trim(), price } : { name: line.trim(), price: null };
 }
@@ -69,6 +73,8 @@ const HEAD = {
   price: /\b(price|prices|cmimi|cena|preis|prix|prezzo|pvp|msrp)\b/, stock: /\b(stock|qty|quantity|sasia|gjendja?|available|availability|pcs|cope|copa|units?)\b/,
   other: /\b(ean|barcode|barkod\w*|gtin|upc|sku|id|kodi?|code|warranty|garanci\w*|discount|zbritje|cost|kosto|purchase|blerje|weight|vat|tvsh)\b/,
 };
+/** A column that isn't the shop's price. "Price incl. VAT" is one; "price without VAT" isn't what a customer pays. */
+const isOther = (h: string) => HEAD.other.test(h) && !(HEAD.price.test(h) && /\b(me|incl|including|inc|with)\b/.test(h));
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[_.:]/g, " ");
 const median = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
 
@@ -86,7 +92,9 @@ export function readRows(textIn: string): Row[] {
   // "Ryzen 5 7600 199,99": the comma is a decimal comma, not a column
   if (d === ",") {
     const body = table.filter((r) => r.length > 1);
-    const decimal = body.filter((r) => /\d$/.test(r.at(-2)!) && !/[.,]\d/.test(r.at(-2)!) && /^\d{2}\s*(€|eur|euro|usd|\$|gbp|£|lek[eë]?|all)?$/i.test(r.at(-1)!)).length;
+    // "… 39,000 L" is one price too, but "Arc B 580,250" is a name and a price
+    const thousands = (r: string[]) => /^(\d{3}\s*(lek[eë]?|all|l)|000)$/i.test(r.at(-1)!) && /[a-z].*\s\d{1,3}$/i.test(r.at(-2)!);
+    const decimal = body.filter((r) => thousands(r) || (/\d$/.test(r.at(-2)!) && (!/[.,]\d/.test(r.at(-2)!) || /[a-z].*\s\d{1,3}(\.\d{3})+$/i.test(r.at(-2)!)) && /^\d{2}\s*(€|eur|euro|usd|\$|gbp|£|lek[eë]?|all)?$/i.test(r.at(-1)!))).length;
     if (decimal > body.length / 2) return plainRows();
   }
   const width = Math.max(0, ...table.map((r) => r.length));
@@ -96,7 +104,7 @@ export function readRows(textIn: string): Row[] {
   const body = table.slice(headAt + 1);
   const nums = cols.map((c) => body.map((r) => r[c] ?? "").filter((v) => !/^\d{8,}$/.test(v)).map(readPrice).filter((n): n is number => n !== null));
   // a price column has a number in a good share of the rows; barcodes (8+ digits in one go) don't count
-  const numeric = cols.filter((c) => nums[c].length >= Math.max(1, body.length * 0.3) && !HEAD.other.test(heads[c] ?? ""));
+  const numeric = cols.filter((c) => nums[c].length >= Math.max(1, body.length * 0.3) && !isOther(heads[c] ?? ""));
   const isStock = (c: number) => HEAD.stock.test(heads[c] ?? "")
     // no heading: small whole numbers next to a column of real prices
     || (!heads[c] && body.every((r) => !r[c] || readPrice(r[c]) === null || /^\d{1,3}$/.test(r[c])) && median(nums[c]) <= 30 && numeric.some((o) => o !== c && median(nums[o]) > 30));
