@@ -168,3 +168,11 @@ test("a shop owner offers something we don't know as an extra", async ({ page })
   await ready(page);
   await expect(page.locator(".extras label")).toHaveText(["Office <b>chair</b>$99.50"]);
 });
+
+test("a shop's link previews as that shop, in its language", async ({ request }) => {
+  const sq = await (await request.get("/shop/demo-sq/")).text();
+  expect(sq).toContain('property="og:title" content="Ndërto PC-në tënde në 3D | Dyqani Demo"');
+  expect(sq).toContain('property="og:site_name" content="Dyqani Demo"');
+  expect(sq).not.toContain("dated reference prices");
+  expect(await (await request.get("/shop/demo/")).text()).toContain('property="og:title" content="Build your PC in 3D | Demo PC Shop"');
+});

@@ -387,3 +387,5 @@ Each entry: what I decided and why. Change any of these freely.
 97. **Prices as shops write them (2026-12-27):** 23 ways of writing a price were tried on the "paste your list" box; "39.000 L",
     "39 000 lekë", "39.000,00 Lekë" and lists with one column with and one without VAT gave nothing. They work now. Spaces between
     thousands are only read for lek: "RM850e 850 120 €" has to stay 120 €. "39k" and a price before the name are still not read.
+98. **Link previews (2026-12-27):** shop pages carried HoloRig's English title and text, so an Albanian shop's link looked wrong in
+    WhatsApp. They now show the shop's name in its language. `/shop/try/` serves every demo link, so its text is in both languages.

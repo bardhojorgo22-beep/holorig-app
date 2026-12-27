@@ -22,7 +22,7 @@ import { PRESETS, type Preset } from "../src/logic/presets";
 import { evaluate } from "../src/logic/compat";
 import { resolve } from "../src/logic/catalog";
 import { buildHash } from "../src/logic/share";
-import { parseShop } from "../src/logic/shop";
+import { parseShop, type Shop } from "../src/logic/shop";
 import { fitInCase, type Fit } from "../src/logic/fit";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -373,12 +373,20 @@ function fitPage(): string {
  * site, the browser may block storage: then settings are kept in memory for the visit.
  */
 const MEMORY_STORE = `<script>(function(){try{localStorage.getItem("x")}catch(e){var m={};Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}})()</script>`;
-function shopPage(id: string, data: object): string {
+function shopPage(id: string, data: Partial<Shop> & { try?: boolean }): string {
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   let html = readFileSync(join(ROOT, "builder/index.html"), "utf8");
   const put = (from: RegExp, to: string) => { if (!from.test(html)) throw new Error(`builder/index.html changed: ${from}`); html = html.replace(from, () => to); };
   put(/<link rel="canonical"[^>]*>/, `<meta name="robots" content="noindex">\n  ${MEMORY_STORE}`);
-  put(/<title>[^<]*<\/title>/, `<title>Build your PC</title>`);
+  // What WhatsApp and the browser tab show: the shop and its language, not HoloRig. /shop/try/ is shared by every demo link.
+  const sq = data.lang === "sq", name = data.name ? esc(data.name) : "";
+  const title = data.try ? "PC builder in 3D | Ndërtues PC-je në 3D" : sq ? `Ndërto PC-në tënde në 3D | ${name}` : `Build your PC in 3D | ${name}`;
+  const about = data.try ? "A demo with your shop's prices. Demo me çmimet e dyqanit tënd."
+    : sq ? "Zgjidh pjesët, shiko PC-në në 3D dhe kontrollo nëse pjesët përputhen." : "Pick your parts, see the PC in 3D and check that everything fits.";
+  put(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  for (const k of ['name="description"', 'property="og:description"', 'name="twitter:description"']) put(new RegExp(`<meta ${k} content="[^"]*">`), `<meta ${k} content="${about}">`);
+  for (const k of ['property="og:title"', 'name="twitter:title"']) put(new RegExp(`<meta ${k} content="[^"]*">`), `<meta ${k} content="${title}">`);
+  put(/<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${name || "HoloRig"}">`);
   html = html.replaceAll("%SITE_URL%/builder/", `%SITE_URL%/shop/${id}/`);
   put(/ {2}<script type="module"/, `  <script type="application/json" id="shop-data">${json}</script>\n  <script type="module"`);
   return html;
