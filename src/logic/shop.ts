@@ -24,6 +24,8 @@ export interface Shop {
   home?: string;
   /** Short line under the total, e.g. "VAT included". */
   price_note?: string;
+  /** Language customers see: English unless "sq" (Albanian). */
+  lang?: "sq";
   /** Not a real shop: says so on the page. */
   demo?: boolean;
 }
@@ -54,7 +56,7 @@ export function parseShop(v: unknown): Shop | null {
     id, name, updated, parts, currency: o.currency as ShopCurrency,
     whatsapp: phone && /^[1-9]\d{7,14}$/.test(phone) ? phone : undefined,
     email: mail && /^[^\s@?&"'<>]+@[^\s@?&"'<>]+\.[a-z]{2,}$/i.test(mail) ? mail : undefined,
-    home: web(o.home), price_note: text(o.price_note, 80), demo: o.demo === true,
+    home: web(o.home), price_note: text(o.price_note, 80), demo: o.demo === true, lang: o.lang === "sq" ? "sq" : undefined,
   };
 }
 
@@ -89,6 +91,13 @@ export const moneyScale = (): number => SCALE[currency()];
 export interface OrderLine { label: string; name: string; qty: number; price: string }
 /** The message a customer sends to the shop. */
 export function orderText(shop: Shop, lines: OrderLine[], total: string, link: string, problems: string[] = []): string {
+  if (shop.lang === "sq") return [
+    `Përshëndetje ${shop.name}, dua këtë PC:`, "",
+    ...lines.map((l) => `- ${l.label}: ${l.name}${l.qty > 1 ? ` x${l.qty}` : ""} (${l.price})`), "",
+    `Totali: ${total}`,
+    ...(problems.length ? ["", "Ndërtuesi paralajmëroi për:", ...problems.map((p) => `- ${p}`)] : []),
+    "", `Shihe në 3D: ${link}`,
+  ].join("\n");
   return [
     `Hi ${shop.name}, I'd like this PC:`, "",
     ...lines.map((l) => `- ${l.label}: ${l.name}${l.qty > 1 ? ` x${l.qty}` : ""} (${l.price})`), "",

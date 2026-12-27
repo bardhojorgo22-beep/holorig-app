@@ -5,14 +5,18 @@ import { dialog, el, esc } from "./dom";
 import { icon } from "./icons";
 
 const SHOP = currentShop();
+/** The shop's language, for text that isn't on the page (the order message). */
+let say = (s: string): string => s;
 
 /** Header, title and buttons. `order` is asked for the message when the button is pressed. */
 export function shopChrome(order: () => { lines: OrderLine[]; total: string; link: string; problems: string[] }, copy: (t: string, done: string) => void): void {
   if (!SHOP) return;
   document.body.classList.add("shop");
+  if (SHOP.lang === "sq") void import("./sq").then((m) => { say = m.sq; m.translatePage(); document.title = `Ndërto PC-në tënde | ${SHOP.name}`; });
   document.title = `Build your PC | ${SHOP.name}`;
   const brand = document.querySelector<HTMLAnchorElement>(".site-header .brand")!;
   brand.textContent = SHOP.name;
+  brand.dataset.asis = ""; // a name is never translated
   if (SHOP.home) brand.href = SHOP.home; else brand.removeAttribute("href");
   document.querySelector(".site-nav")?.remove();
   document.querySelector(".site-header .menu-btn")?.remove();
@@ -25,7 +29,10 @@ export function shopChrome(order: () => { lines: OrderLine[]; total: string; lin
   actions.before(send);
   actions.querySelector(".primary")?.classList.remove("primary");
   send.addEventListener("click", () => {
-    const o = order(), msg = orderText(SHOP, o.lines, o.total, o.link, o.problems);
+    const o = order();
+    o.lines = o.lines.map((l) => ({ ...l, label: say(l.label), price: say(l.price) }));
+    o.problems = o.problems.map(say);
+    const msg = orderText(SHOP, o.lines, o.total, o.link, o.problems);
     // a shop's own website can listen for this and put the parts in its cart
     if (window.parent !== window) window.parent.postMessage({ type: "holorig:build", shop: SHOP.id, total: o.total, link: o.link, parts: o.lines }, "*");
     const wa = whatsappUrl(SHOP, msg), mail = mailUrl(SHOP, msg);

@@ -44,7 +44,7 @@ function draw(scroll: boolean): void {
   }
   const counts = CATEGORIES.map((k) => [k, r.matched.filter((m) => m.part.category === k).length] as const);
   const missing = NEEDED.filter((k) => !counts.find(([x]) => x === k)![1]);
-  const shop = parseShop({ id: "try", name, currency: c, updated: new Date().toISOString().slice(0, 10), parts: r.parts, whatsapp: $<HTMLInputElement>("#try-phone").value });
+  const shop = parseShop({ id: "try", name, currency: c, updated: new Date().toISOString().slice(0, 10), parts: r.parts, whatsapp: $<HTMLInputElement>("#try-phone").value, lang: $<HTMLSelectElement>("#try-lang").value });
   let saved = false;
   try { localStorage.setItem(TRY_KEY, JSON.stringify(shop)); localStorage.removeItem("holorig.last.v1.try"); saved = !!shop; } catch { /* storage blocked */ }
   const phone = $<HTMLInputElement>("#try-phone").value.trim();

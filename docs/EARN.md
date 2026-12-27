@@ -16,13 +16,15 @@ company. One paying shop is the first real proof.
 ## What's ready
 
 - `/for-shops/` (English) and `/for-shops/sq/` (Albanian): what it is, and a tool where a shop pastes its own prices.
-- `/shop/demo/`: a demo shop, clearly marked as one.
+- `/shop/demo/` and `/shop/demo-sq/`: a demo shop in English, and one in Albanian with prices in lek. Both are clearly
+  marked as demos with example prices.
 - `npm run add-shop`: turns a real price list into that shop's own page in about a minute.
 - It works inside the shop's website or as a link for Instagram and WhatsApp.
 
 ## Weak points to be honest about
 
-- Customers see the builder in English only.
+- The Albanian version covers what customers normally see. Long technical explanations are still in English. I wrote it
+  and nobody has checked it yet: **please read it before you show it to a shop.**
 - We know 365 parts. A shop will sell some we don't have, and each new part needs its real specs.
 - Prices change when you run the command again, not by themselves.
 - It takes no payments. The shop confirms the order itself.
@@ -60,7 +62,7 @@ Not sent to anyone. Change them so they sound like you.
 **Albanian**
 
 > Përshëndetje! Jam Joani. Kam bërë një ndërtues PC-je në 3D ku klienti zgjedh pjesët që shisni ju, me çmimet tuaja, dhe
-> ju dërgon listën e plotë në WhatsApp. Ja një demo: https://holorig-app.pages.dev/shop/demo/
+> ju dërgon listën e plotë në WhatsApp. Ja një demo: https://holorig-app.pages.dev/shop/demo-sq/
 > A mund t'jua tregoj 5 minuta me disa nga produktet tuaja? Muaji i parë është falas.
 
 **English**

@@ -54,3 +54,14 @@ for (const width of [320, 390, 1280]) {
     }
   });
 }
+
+test("a shop in Albanian: page, budget helper and order", async ({ page }) => {
+  await page.goto("/shop/demo-sq/?low=1");
+  await ready(page);
+  await expect(page.locator("html")).toHaveAttribute("lang", "sq");
+  await expect(page.locator("#status-pill")).toHaveText("Përputhen");
+  await expect(page.locator(".send")).toHaveText("Dërgo te Dyqani Demo");
+  await expect(page.locator("#total-sum")).toHaveText(/^[\d,]+ L$/);
+  await page.locator(".send").click();
+  await expect(page.locator(".dialog textarea")).toHaveValue(/^Përshëndetje Dyqani Demo, dua këtë PC:[\s\S]*Karta grafike: [\s\S]*Totali: /);
+});

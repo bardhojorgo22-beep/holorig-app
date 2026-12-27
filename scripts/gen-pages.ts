@@ -418,7 +418,8 @@ function forShops(): string {
       <label>Price list<textarea id="try-list" required spellcheck="false" placeholder="AMD Ryzen 5 9600X    199.99&#10;Corsair RM850e    129.99"></textarea></label>
       <div class="two"><label>Shop name<input id="try-name" maxlength="60" autocomplete="organization" placeholder="My shop"></label>
       <label>Currency<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL">Lek (ALL)</option><option value="USD">US dollar ($)</option><option value="GBP">Pound (£)</option></select></label>
-      <label>WhatsApp number (optional)<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label></div>
+      <label>WhatsApp number (optional)<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
+      <label>Your customers read<select id="try-lang"><option value="en">English</option><option value="sq">Albanian (Shqip)</option></select></label></div>
       <label>Or choose a CSV file<input id="try-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
       <div class="row"><button class="btn primary" type="submit">Make my builder</button><button class="btn" type="button" id="try-example">Use an example list</button></div>
     </form>
@@ -447,8 +448,8 @@ function forShopsSq(): string {
     description: "Klientët ndërtojnë një PC në 3D me pjesët që shet ti. Çdo PC kontrollohet nëse pjesët përshtaten, dhe lista të vjen në WhatsApp ose e-mail.",
     body: `<h1>Ndërtues PC-je në 3D për dyqanin tënd</h1>
     <p class="lead">Klientët ndërtojnë një PC me pjesët që shet ti, me çmimet e tua, dhe e shohin në 3D. Pastaj të dërgojnë listën e plotë.</p>
-    <p><a class="btn primary" href="/shop/demo/">Provo dyqanin demo</a> <a class="btn" href="/for-shops/#try">Provo me çmimet e tua</a></p>
-    <a class="shop-shot" href="/shop/demo/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="Një PC në ndërtuesin 3D"></a>
+    <p><a class="btn primary" href="/shop/demo-sq/">Provo dyqanin demo</a> <a class="btn" href="/for-shops/#try">Provo me çmimet e tua</a></p>
+    <a class="shop-shot" href="/shop/demo-sq/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="Një PC në ndërtuesin 3D"></a>
     <p><a href="/for-shops/" hreflang="en" lang="en">English</a></p>
     <h2>Çfarë fiton</h2>
     <ul class="shop-points">
@@ -461,7 +462,7 @@ function forShopsSq(): string {
     <ul>
       <li>Çmimet mund të jenë në lekë ose në euro.</li>
       <li>Kemi përmasat dhe specifikimet e ${cat.all().length} pjesëve. Nëse shet diçka që nuk e kemi, duhet shtuar para se të shfaqet.</li>
-      <li>Ndërtuesi për klientët është për momentin vetëm në anglisht.</li>
+      <li>Klientët e shohin ndërtuesin në shqip. Disa shpjegime teknike janë ende në anglisht.</li>
       <li>Pjesët në 3D janë të ngjashme dhe me përmasat e duhura, jo foto të produktit.</li>
       <li>Nuk merr pagesa. Çmimin dhe gjendjen i konfirmon ti me klientin.</li>
     </ul>
