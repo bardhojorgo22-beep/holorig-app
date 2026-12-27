@@ -438,7 +438,7 @@ function forShops(): string {
       <li>It doesn't take payments. You confirm the price and stock with the customer yourself.</li>
     </ul>
     <h2>Put it on your site</h2>
-    <p>Once your shop has its own page, this one line shows it on your website:</p>
+    <p>Once your shop has its own page, this one line shows it on your website (it has to start with https://):</p>
     <pre class="code"><code>&lt;iframe src="%SITE_URL%/shop/demo/" title="Build your PC" style="width:100%;height:850px;border:0" allow="web-share; clipboard-write"&gt;&lt;/iframe&gt;</code></pre>
     ${ways ? `<h2>Want it for your shop?</h2><p>${ways}</p>` : ""}`,
   });

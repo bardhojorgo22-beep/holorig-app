@@ -87,6 +87,9 @@ Not sent to anyone. Change them so they sound like you. **The demo links in them
 "Copy a demo link" and send it. They open it on their phone and see their own shop in 3D. It is always marked as a demo and
 has no contact details in it. Ask before you use a shop's name and prices.
 
+**On the shop's own website:** the one line of code on `/for-shops/` only works on `https://` websites. On an old `http://`
+site the box stays empty, so give that shop the link instead.
+
 **Extras:** a shop can also offer a monitor, Windows or its assembly fee. On `/for-shops/`, tick them under the products we
 don't know. For a real shop page, put them in a small file, one `name;price` per line, and add `--extras=extras.csv` to `add-shop`.
 
