@@ -376,3 +376,6 @@ Each entry: what I decided and why. Change any of these freely.
 94. **No browser storage (2026-12-27):** with every cookie blocked, `/builder/` never started, on the live site too: two settings
     were read without a guard. Fixed, and `e2e/no-storage.spec.ts` opens the main pages that way. The shop builder was also
     tried inside another website's page in Chromium, WebKit and Firefox: it loads, fits, and hands the order to that site.
+95. **Part rows and the keyboard (2026-12-27):** a filled row was a button with buttons inside, and Enter on its remove button
+    opened the picker instead. The part's name is now the button. axe-core finds no WCAG A/AA problems on the home, builder,
+    shop, for-shops and fit pages, light and dark, phone and desktop. That is an automated check, not a screen-reader test.

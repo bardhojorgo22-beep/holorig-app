@@ -211,22 +211,21 @@ function renderList(flash: Category[] = []): void {
     const rows = items.length ? items : [null];
     rows.forEach((it, idx) => {
       const row = el("div", `row${it ? "" : " empty"}${sev ? " " + sev : ""}${selected === c ? " sel" : ""}${flash.includes(c) ? " flash" : ""}`);
-      row.tabIndex = 0;
-      row.setAttribute("role", "button");
+      // a filled row holds buttons of its own, so there its name is the button; an empty row is one big button
+      if (!it) { row.tabIndex = 0; row.setAttribute("role", "button"); }
       row.dataset.cat = c;
       const catLabel = c === "storage" && items.length > 1 ? `${info.label} ${idx + 1}` : info.label;
       const sevIcon = sev ? icon(sev === "error" ? "error" : "warning") : "";
       if (it) {
         const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fan" ? MAX_FAN_PACKS : 0;
         const slotInfo = c === "storage" ? ev.drives.find((d) => d.driveId === it.part.id) : null;
-        // the name comes from the visible text (plus a hidden "change" hint), so voice control and screen readers agree
+        // the button is named by its visible text, so voice control and screen readers agree; "change" is its description
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
-          <div class="mid"><div class="cat">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
-            <div class="name">${esc(partName(it.part))}</div><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
+          <div class="mid"><div class="cat" id="row-${c}-${idx}">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
+            <button type="button" class="name" aria-describedby="row-${c}-${idx} row-change">${esc(partName(it.part))}</button><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" aria-label="Quantity"><button data-q="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button data-q="1" aria-label="One more">+</button></span>` : ""}</div>
-          <span class="sr-only">, change</span>
           <button class="x" aria-label="Remove ${esc(info.label)}">${icon("close")}</button>`;
         row.querySelector(".x")!.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -249,7 +248,7 @@ function renderList(flash: Category[] = []): void {
       }
       const open = () => openPicker(c, it?.slot);
       row.addEventListener("click", open);
-      row.addEventListener("keydown", (e) => {
+      if (!it) row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
       });
       row.addEventListener("mouseenter", () => view?.select(c));
