@@ -26,8 +26,19 @@ company. One paying shop is the first real proof.
 - The Albanian version covers what customers normally see. Only what board makers say themselves stays in English. I wrote it
   and nobody has checked it yet: **please read it before you show it to a shop.**
 - We know 380 parts. A shop will sell some we don't have, and each new part needs its real specs.
-- Prices change when you run the command again, not by themselves.
+- Prices change when you run the command again, or by themselves if the shop keeps them in a Google Sheet (below). I tested
+  that with made-up sheets, not yet with a real one.
 - It takes no payments. The shop confirms the order itself.
+
+## Let the shop change its own prices
+
+1. The shop makes a Google Sheet with three columns: product, price, stock. **Nothing private in it** (no buying prices):
+   anyone with the address can open a published sheet.
+2. In the sheet: File, Share, Publish to web, choose that one tab and "Comma-separated values (.csv)", then Publish.
+3. Add the address it shows to the command: `npm run add-shop -- list.csv ... --sheet="<address>"`.
+
+The page then reads the sheet when someone opens it, at most about five minutes old. If the sheet can't be read, or suddenly
+has under 60% of the saved products, customers see the last saved prices with their real date.
 
 ## What others charge
 

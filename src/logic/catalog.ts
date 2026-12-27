@@ -45,14 +45,17 @@ export class Catalog {
   }
 }
 
+const ROWS = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
 let shared: Catalog | null = null;
+
+/** Every part we know, on a shop's page too (to read its price list). */
+export const fullCatalog = (): Catalog => new Catalog(ROWS);
 
 /** The site catalog (lazy singleton); on a shop's page, that shop's parts and prices. */
 export function catalog(): Catalog {
   if (!shared) {
-    const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
     const shop = currentShop();
-    shared = new Catalog(shop ? shopParts(rows, shop) : rows);
+    shared = new Catalog(shop ? shopParts(ROWS, shop) : ROWS);
   }
   return shared;
 }

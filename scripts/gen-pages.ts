@@ -498,7 +498,9 @@ for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
 write("builds/index.html", buildsIndex());
 for (const p of PRESETS) write(`builds/${p.id}/index.html`, buildPage(p));
 write("404.html", notFound);
-for (const s of SHOPS) write(`shop/${s.id}/index.html`, shopPage(s.id, s));
+// the sheet's address stays on the server (functions/api/shop-prices.js); the page only knows there is one
+for (const { sheet, ...s } of SHOPS) write(`shop/${s.id}/index.html`, shopPage(s.id, { ...s, live: sheet ? true : undefined }));
+write("functions/_lib/shop-sheets.json", JSON.stringify(Object.fromEntries(SHOPS.filter((s) => s.sheet).map((s) => [s.id, s.sheet]))) + "\n");
 write("shop/try/index.html", shopPage("try", { try: true }));
 write("for-shops/index.html", forShops());
 write("for-shops/sq/index.html", forShopsSq());

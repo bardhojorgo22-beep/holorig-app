@@ -4,7 +4,7 @@
  */
 import "../styles/base.css";
 import "../styles/builder.css";
-import { catalog, resolve, partName } from "../logic/catalog";
+import { catalog, fullCatalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
 import { speedOf } from "../logic/speed";
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
@@ -33,6 +33,8 @@ import { shopChrome, shopMissing, shopPriceLine } from "../ui/shop";
 pretendToday(location.search);
 const SHOP = currentShop();
 if (onShopPage() && !SHOP) { shopMissing(); throw new Error("no shop data"); }
+// before the catalog is made, so the whole page uses the same prices
+if (SHOP?.live) await (await import("../logic/shop-sheet")).refreshShop(SHOP, fullCatalog, new Date().toISOString().slice(0, 10));
 const cat = catalog();
 /** eBay prices never show on a shop's page. */
 const ebayPrices = (root: ParentNode) => { if (!SHOP) hydrateEbay(root); };

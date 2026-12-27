@@ -97,3 +97,21 @@ test("a customer's PC prints as a one-page offer, without the rest of the page",
   await expect(page.locator(".site-header")).toBeHidden();
   await expect(page.locator(".dialog")).toBeHidden();
 });
+
+for (const [what, rows, first] of [["uses the prices in the shop's sheet", 999, 41_000], ["keeps the saved prices when the sheet is cut short", 3, 39_000]] as const) {
+  test(`a shop page ${what}`, async ({ page }) => {
+    await page.route("**/shop/demo-sq/?low=1", async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace('"id":"demo-sq"', '"id":"demo-sq","live":true') }); });
+    let asked = "";
+    await page.route("**/api/shop-prices*", async (r) => {
+      asked = r.request().url();
+      const saved = await (await page.request.get("/shop/demo-sq/")).text();
+      const parts = JSON.parse(/id="shop-data">([\s\S]*?)<\/script>/.exec(saved)![1]).parts as Record<string, { price: number }>;
+      await r.fulfill({ contentType: "text/csv", body: ["Produkti,Cmimi", ...Object.entries(parts).slice(0, rows).map(([id, p]) => `${id},${id === "amd-ryzen-7-7800x3d" ? 41000 : p.price}`)].join("\n") });
+    });
+    await page.goto("/shop/demo-sq/?low=1");
+    await ready(page);
+    expect(asked).toContain("shop=demo-sq");
+    await page.locator(".send").click();
+    await expect(page.locator(".dialog textarea")).toHaveValue(new RegExp(`7800X3D \\(${first.toLocaleString("en-US")} L\\)`));
+  });
+}

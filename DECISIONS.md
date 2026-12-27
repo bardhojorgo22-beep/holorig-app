@@ -353,3 +353,6 @@ Each entry: what I decided and why. Change any of these freely.
 87. **Printed offer (2026-12-27):** "Send to the shop" also prints a one-page offer (shop name, picture from the 3D view,
     parts, prices, total, problems), for customers at the counter. It uses the browser's own print window, so it also
     saves as a PDF. The demo shops say on the sheet that it isn't a real offer.
+88. **Prices from the shop's own sheet (2026-12-27):** a shop can keep its prices in a published Google Sheet. The server
+    fetches it (address only from data/shops, 5 minutes cache), the page applies it before the catalog is built, so every
+    total agrees. A missing, broken or much shorter sheet changes nothing. Not tried with a real sheet yet.

@@ -88,7 +88,7 @@ export function readRows(textIn: string): Row[] {
     const decimal = body.filter((r) => /\d$/.test(r.at(-2)!) && !/[.,]\d/.test(r.at(-2)!) && /^\d{2}\s*(€|eur|euro|usd|\$|gbp|£|lek[eë]?|all)?$/i.test(r.at(-1)!)).length;
     if (decimal > body.length / 2) return plainRows();
   }
-  const width = Math.max(...table.map((r) => r.length));
+  const width = Math.max(0, ...table.map((r) => r.length));
   const cols = [...Array(width).keys()];
   const headAt = table.slice(0, 5).findIndex((r) => r.some((c) => readPrice(c) === null && c.length < 40 && HEAD.price.test(plain(c))) && r.every((c) => readPrice(c) === null));
   const heads = headAt >= 0 ? table[headAt].map(plain) : [];

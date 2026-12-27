@@ -26,6 +26,9 @@ export interface Shop {
   price_note?: string;
   /** Language customers see: English unless "sq" (Albanian). */
   lang?: "sq";
+  /** Prices are kept in the shop's published Google Sheet (CSV address). On the page itself this is only `live`. */
+  sheet?: string;
+  live?: boolean;
   /** Not a real shop: says so on the page. */
   demo?: boolean;
 }
@@ -36,6 +39,9 @@ const SCALE: { [k in ShopCurrency]: number } = { USD: 1, EUR: 1, GBP: 1, ALL: 10
 
 const text = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : undefined);
 const web = (v: unknown) => { const s = text(v, 500); return s && /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : undefined; };
+
+/** "File > Share > Publish to web > CSV" in Google Sheets gives this kind of address. Same rule as functions/api/shop-prices.js. */
+export const SHEET_URL = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[\w-]+\/pub\?(?:[\w=]+&)*output=csv(?:&[\w=]+)*$/;
 
 /** Checks shop data from a file or from the visitor's browser. Null when it can't be used. */
 export function parseShop(v: unknown): Shop | null {
@@ -51,12 +57,13 @@ export function parseShop(v: unknown): Shop | null {
     parts[pid] = { price, ...(raw.stock === false ? { stock: false } : {}), ...(web(raw.url) ? { url: web(raw.url) } : {}) };
   }
   if (!Object.keys(parts).length) return null;
-  const phone = text(o.whatsapp, 30)?.replace(/[\s+()-]/g, ""), mail = text(o.email, 100);
+  const phone = text(o.whatsapp, 30)?.replace(/[\s+()-]/g, ""), mail = text(o.email, 100), sheet = text(o.sheet, 300);
   return {
     id, name, updated, parts, currency: o.currency as ShopCurrency,
     whatsapp: phone && /^[1-9]\d{7,14}$/.test(phone) ? phone : undefined,
     email: mail && /^[^\s@?&"'<>]+@[^\s@?&"'<>]+\.[a-z]{2,}$/i.test(mail) ? mail : undefined,
     home: web(o.home), price_note: text(o.price_note, 80), demo: o.demo === true, lang: o.lang === "sq" ? "sq" : undefined,
+    sheet: sheet && SHEET_URL.test(sheet) ? sheet : undefined, live: o.live === true || undefined,
   };
 }
 
