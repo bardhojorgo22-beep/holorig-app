@@ -379,3 +379,8 @@ Each entry: what I decided and why. Change any of these freely.
 95. **Part rows and the keyboard (2026-12-27):** a filled row was a button with buttons inside, and Enter on its remove button
     opened the picker instead. The part's name is now the button. axe-core finds no WCAG A/AA problems on the home, builder,
     shop, for-shops and fit pages, light and dark, phone and desktop. That is an automated check, not a screen-reader test.
+96. **No graphics chip (2026-12-27):** when the browser draws 3D on the processor, the page picks the light version by itself, cuts
+    animations and redraws only when something changes; "Full graphics" (`?low=0`) overrides it. Measured with Chrome's software
+    renderer on Joani's laptop, two runs each: one drag across the PC took 19-20 s before and 1.7-1.9 s now; opening the order
+    1.4 s and 0.5 s. A real old computer wasn't tried. The suite was run with a graphics chip (`playwright.config.ts` asks for the
+    software renderer, where these pages now show the light version).

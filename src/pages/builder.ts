@@ -17,7 +17,7 @@ import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
 import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
-import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
+import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, softwareGl, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
@@ -39,7 +39,7 @@ const cat = catalog();
 /** eBay prices never show on a shop's page. */
 const ebayPrices = (root: ParentNode) => { if (!SHOP) hydrateEbay(root); };
 const params = new URLSearchParams(location.search);
-const LOW = params.get("low") === "1";
+let LOW = params.get("low") === "1"; // also switched on when there is no graphics chip (boot3d)
 if (LOW) document.body.classList.add("low");
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -1126,9 +1126,10 @@ function bindChrome(): void {
     rgbSeg.querySelector<HTMLButtonElement>(`[data-rgb="${modes[i]}"]`)!.focus();
   });
   const low = $<HTMLAnchorElement>("#low-toggle");
+  const other = () => `${location.pathname}${LOW ? (softwareGl ? "?low=0" : "") : "?low=1"}${location.hash}`;
   low.textContent = LOW ? "Full graphics" : "Low graphics";
-  low.href = LOW ? location.pathname + location.hash : `${location.pathname}?low=1${location.hash}`;
-  low.addEventListener("click", (e) => { e.preventDefault(); location.href = LOW ? location.pathname + location.hash : `${location.pathname}?low=1${location.hash}`; });
+  low.href = other();
+  low.addEventListener("click", (e) => { e.preventDefault(); location.href = other(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
@@ -1156,11 +1157,18 @@ async function boot3d(): Promise<void> {
     return;
   }
   try {
+    const soft = softwareGl && !params.has("low");
+    if (soft) {
+      LOW = true;
+      document.body.classList.add("low");
+      $("#low-toggle").textContent = "Full graphics";
+    }
     if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     view = new View3D({
       host: $("#canvas-host"),
       low: LOW,
+      soft,
       base: import.meta.env.BASE_URL,
       showFps: params.get("fps") === "1",
       pinQuality: params.get("q") === "high",

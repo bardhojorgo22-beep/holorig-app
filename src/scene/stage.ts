@@ -40,6 +40,8 @@ export const ISSUE_RED = new THREE.Color().setRGB(0.94, 0.2, 0.24, THREE.SRGBCol
 export const ISSUE_AMBER = new THREE.Color().setRGB(0.98, 0.64, 0.16, THREE.SRGBColorSpace);
 
 export interface StageOptions {
+  /** No graphics chip: fewer pixels still. */
+  soft?: boolean;
   low: boolean;
   /** Home hero: slower camera, no zoom. */
   hero?: boolean;
@@ -54,6 +56,7 @@ export class Stage {
   readonly pcRoot = new THREE.Group();
   readonly base = new THREE.Group();
   readonly low: boolean;
+  private readonly soft: boolean;
   private baseMats: THREE.ShaderMaterial[] = [];
   /** Objects left out of the bloom source, AO and outline passes (the glass side panel). */
   readonly passHidden = new Set<THREE.Object3D>();
@@ -86,6 +89,7 @@ export class Stage {
     this.host = host;
     this.hdrUrl = opts.hdrUrl;
     this.low = opts.low;
+    this.soft = !!opts.soft;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
     r.setPixelRatio(1); // resize() sets the real one (ratioFor)
     r.toneMapping = THREE.AgXToneMapping;
@@ -608,7 +612,7 @@ export class Stage {
    * about 4K in all). Moving: as many as stay smooth, which on phones is normally the same.
    */
   private ratioFor(w: number, h: number): number {
-    if (this.low) return 1;
+    if (this.low) return this.soft ? Math.min(1, Math.sqrt(2.5e5 / (w * h))) : 1;
     const full = Math.min(Math.max(window.devicePixelRatio, 2), 3.5, Math.sqrt(8.3e6 / (w * h)));
     return this.moving || !this.sharpStill ? Math.max(1, Math.min(full, Math.sqrt(this.moveBudget / (w * h)))) : full;
   }

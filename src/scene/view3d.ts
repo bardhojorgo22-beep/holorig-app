@@ -19,6 +19,8 @@ import type { CaseColor } from "./parts";
 export interface View3DOptions {
   host: HTMLElement;
   low: boolean;
+  /** No graphics chip: every picture is slow, so changes are cuts and nothing is drawn while nothing changes. */
+  soft?: boolean;
   hero?: boolean;
   base: string;
   showFps?: boolean;
@@ -50,11 +52,12 @@ export class View3D {
   private introT = -1;
   private v = new THREE.Vector3();
   /** prefers-reduced-motion: no intro sweep, explode / swaps / camera moves cut to the end, no auto-rotate, fans still. */
-  readonly reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  readonly reducedMotion: boolean;
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
+    this.reducedMotion = !!opts.soft || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.stage = new Stage(opts.host, { low: opts.low, soft: opts.soft, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;
@@ -117,7 +120,7 @@ export class View3D {
         this.tick(dt);
         this.stage.setMoving(this.isMoving(now));
         // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery
-        if (this.isMoving(now) || now - this.drawn > 30) {
+        if (this.isMoving(now) || now - this.drawn > (this.opts.soft ? 1500 : 30)) {
           this.countFps(this.drawn ? Math.min(0.25, (now - this.drawn) / 1000) : dt);
           this.drawn = now;
           this.stage.render();
