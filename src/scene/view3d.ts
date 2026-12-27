@@ -341,11 +341,12 @@ export class View3D {
   private camTween: { t: number; dur: number; fromT: THREE.Vector3; toT: THREE.Vector3; fromD: number; toD: number } | null = null;
   private static HOME = new THREE.Vector3(0, -0.5, 0);
   focus(cat: Category | null): void {
-    if (this.opts.hero) return;
+    // pulled apart you look at all the parts at once: opening one must not push the others out of view
+    if (this.opts.hero || this.rig.isExploded()) return;
     const c = this.stage.controls;
     const dist = this.stage.camera.position.distanceTo(c.target);
     let toT = View3D.HOME.clone();
-    let toD = this.stage.distanceFor(this.rig.isExploded() ? FAR : NEAR);
+    let toD = this.stage.distanceFor(NEAR);
     if (cat) {
       const p = this.rig.center(KIND_OF[cat], new THREE.Vector3());
       if (!p) return;

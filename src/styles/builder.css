@@ -604,3 +604,27 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .extras p { margin: -4px 0 6px; color: var(--muted); font-size: 13.5px; }
 .extras .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .extras .opt span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .extras .opt b { white-space: nowrap; }
+
+/* ---------- convenience: undo, next part, filters that stay, swap from the exploded view ---------- */
+.parts-head { display: flex; align-items: center; gap: 4px; margin: 14px 4px 8px; }
+.parts-head h2 { margin: 0 auto 0 0; }
+.parts-head .btn:disabled { opacity: 0.4; cursor: default; }
+.next-part { position: absolute; top: 66px; left: 16px; z-index: 6; }
+.next-part[hidden] { display: none; }
+.fchip.none { opacity: 0.4; }
+.fchip.none[aria-pressed="true"] { opacity: 0.75; }
+.clear-f { min-height: 32px; }
+.label3d { display: flex; align-items: center; gap: 8px; }
+.label3d.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.label3d .sw { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -4px; padding: 0; border: 0; border-radius: 8px; color: var(--text); background: rgba(241, 245, 249, 0.12); cursor: pointer; }
+.label3d .sw:hover, .label3d .sw:focus-visible { background: var(--accent); color: #07110f; }
+.label3d .sw svg { width: 16px; height: 16px; }
+@media (min-width: 861px) {
+  .presets { flex-wrap: wrap; overflow: visible; }
+}
+@media (max-width: 860px) {
+  .next-part { top: 60px; left: 12px; min-height: 40px; }
+  .clear-f { min-height: 44px; }
+  /* Explode and Assemble are the same button: it stays under your thumb */
+  .stage-tools #explode { order: -1; }
+}

@@ -1,5 +1,7 @@
 # Status
 
+**2026-12-27, later:** branch `easier-v1` (DECISIONS 80), waiting for Joani to try it. Not merged.
+
 **2026-12-27:** `shops-v1` is merged into `main` with Joani's yes: the free site has the new look (`photo-mode` is included),
 and the shop builder has its own addresses, which the free site doesn't mention (DECISIONS 79).
 `earn-v1` is not going live as it is.

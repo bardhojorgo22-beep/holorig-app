@@ -327,3 +327,10 @@ Each entry: what I decided and why. Change any of these freely.
     - `/for-shops/` was rewritten to be understood quickly: three steps with pictures (`scripts/shop-shots.mjs`), one main
       button, details under questions. Customers in a shop get a three-line guide instead of the four cards.
     - The privacy page is unchanged. What happens to a price list and an order is said on `/for-shops/`.
+80. **More convenient (2026-12-27, from a friend of Joani's who tried it):** branch `easier-v1`.
+    - Pulled apart, opening a part no longer moves the camera, so the others stay in view. On a wide screen each label has
+      arrows that open that part's list directly. Esc puts the PC back together. On phones the button stays in one place.
+    - Memory can be filtered by speed and capacity (drives by capacity), and sorted fastest first. Filter buttons that would
+      leave nothing are dimmed. Filters and "Show compatible only" are kept while the page is open, with Clear filters.
+    - Undo and Redo (also Ctrl+Z), Start empty, and a "Next: ..." button while required parts are missing.
+    - Starter builds wrap onto several lines on a wide screen instead of being cut off.

@@ -54,6 +54,7 @@
       <button class="status-pill glass" id="status-pill" type="button"></button>
       <div class="moods" id="moods" role="radiogroup" aria-label="Lighting mood"></div>
       <button type="button" class="case-color" id="case-color" title="Switch the 3D case between white and black"><i></i><span></span></button>
+      <button class="btn primary small next-part" id="next-part" type="button" hidden></button>
       <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
       <div class="stage-tools">
         <button class="btn primary" id="watch-build" type="button">Watch it get built</button>
@@ -71,7 +72,7 @@
         <div class="presets" id="presets"></div>
         <h2>Compatibility</h2>
         <div class="issues" id="issues" aria-live="polite"></div>
-        <h2>Parts</h2>
+        <div class="parts-head"><h2>Parts</h2><button class="btn small ghost" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button><button class="btn small ghost" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button></div>
         <span id="row-change" hidden>, change</span>
         <div class="part-list" id="part-list"></div>
         <h2>Fit &amp; power</h2>
