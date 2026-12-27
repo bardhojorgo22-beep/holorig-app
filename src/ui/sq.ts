@@ -10,7 +10,7 @@ const EXACT: { [en: string]: string } = {
   "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen", "White case": "Kasë e bardhë", "Black case": "Kasë e zezë",
   "Drag to spin · scroll to zoom · click a part for its specs": "Tërhiqe për ta rrotulluar · kliko një pjesë për detaje",
   "Watch it get built": "Shiko si montohet", "Explode": "Ndaj pjesët", "Assemble": "Bashko pjesët", "Photo": "Foto", "Reset view": "Rikthe pamjen",
-  "Off": "Fikur", "Subtle": "Lehtë", "Full": "Plot", "3D builder by": "Ndërtuesi 3D nga", "3D model credits": "Autorët e modeleve 3D", "Low graphics": "Grafikë e ulët", "Full graphics": "Grafikë e plotë",
+  "Off": "Fikur", "Subtle": "Lehtë", "Full": "Plot", "3D builder by": "Ndërtuesi 3D nga", "3D model credits": "Autorët 3D", "Low graphics": "Grafikë e ulët", "Full graphics": "Grafikë e plotë",
   // first visit
   "New to this? Start here.": "Hera e parë? Fillo këtu.", "Next": "Tjetra", "Skip": "Kapërce", "Close": "Mbyll",
   "A PC is eight parts that plug together. This one is already complete, so you can change it without starting from nothing.": "Një PC ka tetë pjesë që lidhen bashkë. Ky është i plotë, kështu që mund ta ndryshosh pa filluar nga zeroja.",

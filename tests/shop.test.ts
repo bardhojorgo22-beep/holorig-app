@@ -1,8 +1,10 @@
 /** A shop's own builder: its data file, its prices, the order message and the price-list reader. */
+// @ts-expect-error plain JS
+import { identity, normalise, rejectReason } from "../functions/_lib/ebay-match.js";
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { Catalog, partName } from "../src/logic/catalog";
-import { findPart, readPrice, readPriceList, splitLine, suggestParts } from "../src/logic/pricelist";
+import { decodeList, findPart, readPrice, readPriceList, splitLine, suggestParts } from "../src/logic/pricelist";
 import { formatMoney, partLinks, shownPrice } from "../src/logic/prices";
 import { mailUrl, orderText, parseShop, setShop, shopParts, whatsappUrl, type Shop } from "../src/logic/shop";
 import { cat } from "./helpers";
@@ -93,4 +95,46 @@ describe("price lists", () => {
     expect(r.unmatched).toEqual(["GeForce RTX 9999;700"]);
     expect(r.noPrice).toHaveLength(2);
   });
+});
+
+describe("price lists with columns", () => {
+  const cpu = "AMD Ryzen 5 9600X", id = "amd-ryzen-5-9600x";
+  const other = "AMD Ryzen 7 9800X3D";
+  it.each([
+    ["name, price, stock", `${cpu},199.99,12\n${other},479.00,5`, 199.99],
+    ["one line with stock", `${cpu},199.99,5`, 199.99],
+    ["semicolons and decimal commas", `${cpu};199,99;5\n${other};479,00;0`, 199.99],
+    ["barcode last", `${cpu};199.99;5901234123457\n${other};479;5901234123458`, 199.99],
+    ["code first", `10234;${cpu};199.99\n10235;${other};479.00`, 199.99],
+    ["headings decide", `Sasia;Produkti;Cmimi;Garancia\n4;${cpu};24500;36\n2;${other};51000;36`, 24500],
+    ["Albanian spelling", `Produkti\tÇmimi\tGjendja\n${cpu}\t24.500\t3`, 24500],
+    ["quoted cells", `"${cpu}, box","1,199.00","3"\n"${other}","1,479.00","2"`, 1199],
+    ["decimal comma, no columns", `${cpu} 199,99\n${other} 479,00`, 199.99],
+    ["old price, then today's", `${cpu};249.99;199.99\n${other};529;479`, 199.99],
+  ])("%s", (_n, list, price) => expect(readPriceList(list as string, cat).parts[id]).toMatchObject({ price }));
+  it("marks what is out of stock", () => {
+    const r = readPriceList(`Product;Price;Stock\n${cpu};199;0\n${other};479;3`, cat);
+    expect(r.parts[id]).toEqual({ price: 199, stock: false });
+    expect(r.parts["amd-ryzen-7-9800x3d"]).toEqual({ price: 479 });
+  });
+  it("never takes a stock count for a price when the price is missing", () => {
+    expect(readPriceList(`Product;Price;Stock\n${cpu};ask us;7\n${other};479;3`, cat).parts[id]).toBeUndefined();
+  });
+  it("uses the part a person chose for a line", () => {
+    const line = "GeForce RTX 5070 Ti;900;2", list = `${line}\n${cpu};199;3`;
+    const p = suggestParts(readPriceList(list, cat).names.get(line)!, cat)[0];
+    expect(readPriceList(list, cat, new Map([[line, p.id]])).parts[p.id]).toEqual({ price: 900 });
+  });
+  it("reads files saved by Excel", () => {
+    const u16 = new Uint8Array([0xff, 0xfe, ...Buffer.from("Çmimi", "utf16le")]);
+    expect(decodeList(u16)).toBe("Çmimi");
+    expect(decodeList(new Uint8Array([0xc7, 0x6d]))).toBe("Çm");
+  });
+  it("skipping parts early changes no result", () => {
+    for (const p of cat.all()) for (const n of [partName(p), `${partName(p)} new`, p.model]) {
+      const slow = cat.all().filter((q) => rejectReason(q, n) === null);
+      const fast = cat.all().filter((q) => identity(q).every((w: string) => normalise(n).includes(w)) && rejectReason(q, n) === null);
+      if (slow.length !== fast.length) throw new Error(n);
+    }
+  }, 60000);
 });

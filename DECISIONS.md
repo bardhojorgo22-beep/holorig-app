@@ -338,3 +338,7 @@ Each entry: what I decided and why. Change any of these freely.
 83. **Loading no longer waits forever for shaders (2026-12-27):** with a second 3D page open, the browser could keep saying
     "not ready yet" for over 25 s although everything was downloaded, so the loading picture stayed. It happened in 4 of
     8 rounds. `Stage.warmUp` now waits 3 s in total and then draws. After that, 13 of 13 rounds loaded (9 with a 5 s limit, 4 with 3 s).
+84. **The price column is chosen once per list (2026-12-27):** the tool took the last number on each line, so
+    "name, price, stock" sold a processor for 5. It now reads headings (English and Albanian), and without headings treats
+    small whole numbers next to a column of prices as stock. Zero stock becomes "out of stock". A 3,000-line list takes
+    0.3 s; before, about 11 s (estimated from 300 lines in 1.1 s).

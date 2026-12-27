@@ -575,3 +575,4 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 @media (max-width: 480px) { .shop .site-header .brand { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .demo-tag { margin-left: 6px; padding: 4px 8px; font-size: 11.5px; } .shop .site-header .brand { flex: 0 1 auto; min-width: 0; display: block; } }
 @media (max-width: 360px) { .builder .site-header .brand { font-size: 17px; gap: 6px; } .site-header .toggle { gap: 5px; font-size: 13px; } }
 .wiz-amt, .total .sum, .price { white-space: nowrap; }
+@media (max-width: 375px) { .shop .stage-foot { gap: 7px; font-size: 12px; } }

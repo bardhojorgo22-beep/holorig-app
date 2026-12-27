@@ -4,7 +4,7 @@ import "../styles/shops.css";
 import { installMenu, esc } from "../ui/dom";
 import { catalog, partName } from "../logic/catalog";
 import { formatMoney } from "../logic/prices";
-import { readPriceList, splitLine, suggestParts } from "../logic/pricelist";
+import { decodeList, readPriceList, suggestParts } from "../logic/pricelist";
 import { CATEGORY_INFO } from "../ui/describe";
 import { parseShop, TRY_KEY, type ShopCurrency } from "../logic/shop";
 import { CATEGORIES } from "../logic/types";
@@ -25,7 +25,9 @@ $<HTMLInputElement>("#try-file").addEventListener("change", async (e) => {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (!f) return;
   if (f.size > 2_000_000) { out.innerHTML = `<p class="try-bad">That file is over 2 MB. Save just the PC parts as CSV and try again.</p>`; return; }
-  list.value = await f.text();
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) { out.innerHTML = `<p class="try-bad">That's an Excel workbook. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.</p>`; return; }
+  list.value = decodeList(bytes);
 });
 
 /** Lines the shop owner has explained: "this one is that part". */
@@ -34,9 +36,8 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 function draw(scroll: boolean): void {
   const c = cur.value as ShopCurrency, name = $<HTMLInputElement>("#try-name").value.trim() || "My shop";
-  // a chosen line is read again as "part id<tab>price"
-  const r = readPriceList(list.value.split(/\r?\n/).map((l) => { const id = chosen.get(l.trim()); return id ? `${id}\t${splitLine(l).price}` : l; }).join("\n"), cat);
-  const maybe = r.unmatched.slice(0, 200).map((line) => ({ line, options: suggestParts(splitLine(line).name, cat) }));
+  const r = readPriceList(list.value, cat, chosen);
+  const maybe = r.unmatched.slice(0, 200).map((line) => ({ line, options: suggestParts(r.names.get(line)!, cat) }));
   const ask = maybe.filter((m) => m.options.length), unknown = maybe.filter((m) => !m.options.length);
   if (!r.matched.length && !ask.length) {
     out.innerHTML = `<p class="try-bad"><b>We didn't recognise any parts.</b> Put one product per line, with its full name and its price at the end, for example: AMD Ryzen 5 9600X 199.99</p>`;

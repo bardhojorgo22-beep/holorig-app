@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { catalog, partName } from "../src/logic/catalog";
-import { readPriceList, splitLine, suggestParts } from "../src/logic/pricelist";
+import { decodeList, readPriceList, suggestParts } from "../src/logic/pricelist";
 import { parseShop } from "../src/logic/shop";
 import { CATEGORIES } from "../src/logic/types";
 
@@ -13,7 +13,7 @@ const args = process.argv.slice(2), file = args.find((a) => !a.startsWith("--"))
 const opt = (k: string) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const id = opt("id"), name = opt("name");
 if (!file || !id || !name) { console.error("Usage: npm run add-shop -- list.csv --id=my-shop --name=\"My Shop\" --currency=EUR --whatsapp=..."); process.exit(1); }
-const cat = catalog(), r = readPriceList(readFileSync(file, "utf8"), cat);
+const cat = catalog(), r = readPriceList(decodeList(readFileSync(file)), cat);
 const raw = { id, name, currency: opt("currency") ?? "EUR", updated: new Date().toISOString().slice(0, 10), whatsapp: opt("whatsapp"), email: opt("email"), home: opt("home"), price_note: opt("note"), lang: opt("lang"), parts: r.parts };
 const shop = parseShop(raw);
 if (!shop || id === "try") { console.error("✖ Not saved: check the id (a-z, 0-9, -), the name, the currency (USD, EUR, GBP, ALL) and that the list has parts we know."); process.exit(1); }
@@ -21,6 +21,6 @@ for (const k of ["whatsapp", "email", "home"] as const) if (raw[k] && !shop[k]) 
 writeFileSync(`data/shops/${id}.json`, JSON.stringify(shop, null, 1) + "\n");
 console.log(`✔ data/shops/${id}.json: ${r.matched.length} parts. ${CATEGORIES.map((c) => `${c} ${r.matched.filter((m) => m.part.category === c).length}`).join(", ")}`);
 for (const m of r.matched) console.log(`  ${m.line}  ->  ${partName(m.part)}`);
-if (r.unmatched.length) console.log(`\n${r.unmatched.length} not matched. If one of the ids under a line is right, put it in place of the name and run this again:`);
-for (const l of r.unmatched) console.log(`  ${l}${suggestParts(splitLine(l).name, cat, 4).map((p) => `\n      ${p.id}`).join("") || "\n      (we don't have it: add it to data/parts first, with real specs)"}`);
+if (r.unmatched.length) console.log(`\n${r.unmatched.length} not matched. If one of the ids under a line is right, put it in place of the name (keep the price and stock) and run this again:`);
+for (const l of r.unmatched) console.log(`  ${l}${suggestParts(r.names.get(l)!, cat, 4).map((p) => `\n      ${p.id}`).join("") || "\n      (we don't have it: add it to data/parts first, with real specs)"}`);
 if (!shop.whatsapp && !shop.email) console.log("\n! No WhatsApp or e-mail: customers can only copy their list.");
