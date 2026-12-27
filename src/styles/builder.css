@@ -22,7 +22,7 @@ body.builder { overflow: hidden; height: 100vh; height: 100dvh; display: flex; f
 
 .status-pill { position: absolute; top: 16px; left: 16px; z-index: 6; display: flex; align-items: center; gap: 10px; padding: 9px 15px 9px 12px; border-radius: 99px; font-weight: 650; font-size: 15.5px; cursor: pointer; border: 1px solid var(--line); transition: transform 0.15s var(--ease); }
 .status-pill:hover { transform: translateY(-1px); }
-.status-pill .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+.status-pill .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
 .status-pill.warning .dot { background: var(--warn); }
 .status-pill.error .dot { background: var(--err); }
 .status-pill.incomplete .dot { background: var(--accent-3); }
@@ -271,7 +271,7 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .total .sum { font-size: 26px; }
   .stage-tools { bottom: 34px; left: 10px; }
   .stage-tools .btn { padding: 8px 11px; font-size: 14px; }
-  .status-pill { top: 10px; left: 10px; font-size: 14px; }
+  .status-pill { top: 10px; left: 10px; font-size: 14px; line-height: 1.25; text-align: left; border-radius: 20px; max-width: calc(100% - 176px); /* the mood dots sit beside it */ }
   .stage-hint { display: none; }
   .stage-foot { left: 10px; bottom: 8px; }
   .picker { width: 100%; top: 8vh; border-radius: 20px 20px 0 0; border-left: 0; border-top: 1px solid var(--line); animation: up 0.28s var(--ease); }
@@ -559,7 +559,6 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .case-color[data-color="black"] i { background: #15171c; }
 .case-color:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 860px) { .case-color { top: auto; bottom: 3px; right: 8px; min-height: 30px; font-size: 12.5px; } .moods { top: 8px; right: 6px; } .moods button { width: 38px; } }
-@media (max-width: 350px) { .case-color { bottom: 44px; } }
 
 /* ---------- a shop's own builder ---------- */
 .shop .site-header .brand { font-size: 19px; }
@@ -576,3 +575,4 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 @media (max-width: 360px) { .builder .site-header .brand { font-size: 17px; gap: 6px; } .site-header .toggle { gap: 5px; font-size: 13px; } }
 .wiz-amt, .total .sum, .price { white-space: nowrap; }
 @media (max-width: 375px) { .shop .stage-foot { gap: 7px; font-size: 12px; } }
+@media (max-width: 350px) { .case-color { top: 50px; bottom: auto; } }

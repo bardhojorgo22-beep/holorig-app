@@ -347,3 +347,6 @@ Each entry: what I decided and why. Change any of these freely.
     NVIDIA for board power). No prices yet, so the main site hides them by default. Left out: Ryzen 5 7500F and Ryzen 7
     5800X (amd.com didn't answer), MSI and Gigabyte cards (they refuse automated reading), ASUS RX 7600 / 6600 (no board
     power printed) and PRIME B450M-A II (its page is incomplete).
+86. **Warnings in Albanian too (2026-12-27):** every warning, reason and piece of advice that one swap can cause in the
+    Albanian demo shop is translated, and a test replays all those swaps, so new English wording fails the test. What a
+    board maker says stays in its own words, marked as English. The status pill wraps next to the mood dots on phones.
