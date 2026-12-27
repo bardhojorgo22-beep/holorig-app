@@ -154,6 +154,8 @@ const COMMON = new Set("geforce radeon rtx rx gtx amd intel nvidia gaming graphi
 /** A model number: "5070", "b650m", "7500f". Not a size ("32gb", "850w"); the normaliser writes "8600G" as "8600gb". */
 const isCode = (t: string) => /\d{3}/.test(t) && !/^(\d{1,3}(w|mm|gb|tb)|\d{4}(w|mm))$/.test(t);
 const CHIP_MAKERS = ["amd", "intel", "nvidia"];
+/** Brands small shops sell that may not be in our catalog: a line naming one never means another brand's part. */
+const OTHER_BRANDS = /\b(crucial|g[. ]?skill|adata|xpg|patriot|lexar|hynix|apacer|goodram|zotac|palit|gainward|inno3d|pny|biostar|seasonic|aerocool|zalman|fsp|chieftec|antec|xilence|gamemax|evga|toshiba|intenso|verbatim)\b/i;
 /**
  * Parts a line we couldn't match might mean, best first, for a person to choose from. A part only counts when it shares
  * a word that says something (a model number or line name), and never when both name a different chip or brand.
@@ -163,8 +165,10 @@ export function suggestParts(name: string, cat: Catalog, limit = 6): Part[] {
   const strong = (t: string) => !COMMON.has(t) && t.length > 1;
   const codes = [...have].filter((t) => isCode(t));
   const norm = ` ${normalise(name)} `;
+  const other = OTHER_BRANDS.exec(name)?.[1].toLowerCase().replace(/[. ]/g, "");
   const brandOf = (p: Part) => p.brand.toLowerCase().replace(/[^a-z .]/g, "").trim();
   const named = new Set(cat.all().map(brandOf).filter((b) => !CHIP_MAKERS.includes(b) && norm.includes(` ${b} `)));
+  if (other && !cat.all().some((p) => brandOf(p).replace(/[. ]/g, "") === other)) return [];
   const scored = cat.all().filter((p) => !p.discontinued).map((p) => {
     const words = keyOf(p).words;
     const shared = [...have].filter((t) => words.has(t));

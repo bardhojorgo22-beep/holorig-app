@@ -89,6 +89,10 @@ describe("price lists", () => {
     expect(findPart(s[0].id, cat)).toBe(s[0]);
   });
   it("understands how shops write CPU names", () => expect(findPart("Ryzen 7 9800X3D BOX", cat)?.id).toBe("amd-ryzen-7-9800x3d"));
+  it("never offers another brand's part for a brand we don't have", () => {
+    for (const n of ["Crucial P3 Plus 1TB", "G.Skill Trident Z5 RGB 32GB DDR5 6000 CL30", "Zotac GeForce RTX 5070 Twin Edge 12GB"]) expect(suggestParts(n, cat), n).toEqual([]);
+    expect(suggestParts("GeForce RTX 5070 12GB", cat).length).toBeGreaterThan(1);
+  });
   it.each([["i5 12400F tray", "intel-core-i5-12400f"], ["Intel i3-12100F", "intel-core-i3-12100f"], ["CPU Intel Core i5-13400F 2.5GHz LGA1700", "intel-core-i5-13400f"], ["ASUS DUAL-RTX4060-O8G", "asus-dual-geforce-rtx-4060-8gb-oc"], ["Sapphire Pulse RX 6600 8GB", "sapphire-pulse-radeon-rx-6600-8gb"], ["MB ASUS PRIME A520M-K", "asus-prime-a520m-k"]])("knows %s", (n, id) => expect(findPart(n, cat)?.id).toBe(id));
   it("reports what it doesn't know instead of guessing", () => {
     const r = readPriceList("Product;Price\nAMD Ryzen 7 9800X3D;500\nAMD Ryzen 7 9800X3D;480\nGeForce RTX 9999;700\nMouse pad", cat);
