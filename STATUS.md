@@ -1,5 +1,15 @@
 # Status
 
+**2026-12-27 (night run):** branch `earn-v1` (contains `photo-mode`), **waiting for Joani's yes before merging to main**.
+Preview: https://earn-v1.holorig-app.pages.dev. Plan and messages: `docs/EARN.md`. Why things are as they are: DECISIONS 78-95.
+- A builder PC shops can put on their site or share as a link, in English and Albanian: own prices, order by WhatsApp or e-mail,
+  printed offer, extras, Excel or Google Sheet prices, demo links. `/fit/` checks a card, cooler or power supply against a case.
+- 397 parts (the 32 new ones have no prices, so the main site hides them).
+- **Fixed here, still broken on the live site:** `/builder/` doesn't start when the browser blocks storage, and Enter on a part's
+  remove button opens the picker instead.
+- Not tried: a real shop, a real Google Sheet, a real iPhone, a screen reader. Nobody but the author has read the Albanian.
+- Needed from Joani: a public contact for `data/contact.json`. Without it a shop has no way to reach Joani.
+
 **2026-12-26 (late):** everything up to `fresh-prices` is merged and live (`e8ec596`). On branch `photo-mode`, waiting for Joani to try it: a Photo button (path-traced studio picture, WebGPU browsers), a mirrored floor and studio light in the live 3D view (DECISIONS 75), full screen resolution (DECISIONS 76), and new share and starter-build pictures (DECISIONS 74). The research pack's prices are NOT in: every shop page tried refused our reader. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
