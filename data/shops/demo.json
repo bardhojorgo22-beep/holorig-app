@@ -1,0 +1,378 @@
+{
+ "id": "demo",
+ "name": "Demo PC Shop",
+ "currency": "USD",
+ "updated": "2026-12-27",
+ "demo": true,
+ "price_note": "Example prices, not real offers",
+ "parts": {
+  "intel-core-ultra-5-225f": {
+   "price": 129.99
+  },
+  "amd-ryzen-5-5600x": {
+   "price": 179
+  },
+  "amd-ryzen-7-7800x3d": {
+   "price": 389
+  },
+  "amd-ryzen-7-9800x3d": {
+   "price": 444
+  },
+  "amd-ryzen-9-9950x": {
+   "price": 499
+  },
+  "amd-ryzen-5-5500f": {
+   "price": 89.99
+  },
+  "amd-ryzen-5-7600x": {
+   "price": 169
+  },
+  "intel-core-ultra-5-250kf-plus": {
+   "price": 199.99
+  },
+  "amd-ryzen-5-8600g": {
+   "price": 229.99
+  },
+  "intel-core-ultra-5-245k": {
+   "price": 239.99
+  },
+  "amd-ryzen-5-9600": {
+   "price": 249.99
+  },
+  "intel-core-ultra-7-270k-plus": {
+   "price": 309.99
+  },
+  "intel-core-i7-14700k": {
+   "price": 390.99
+  },
+  "intel-core-ultra-9-285k": {
+   "price": 629.99
+  },
+  "cooler-master-hyper-212-black": {
+   "price": 19.99
+  },
+  "thermalright-peerless-assassin-120-se": {
+   "price": 49.99
+  },
+  "arctic-liquid-freezer-iii-360": {
+   "price": 129.99
+  },
+  "arctic-freezer-36": {
+   "price": 34.99
+  },
+  "be-quiet-pure-rock-3": {
+   "price": 37.9
+  },
+  "noctua-nh-l9a-am5": {
+   "price": 49.99
+  },
+  "noctua-nh-u12s-redux": {
+   "price": 59.99
+  },
+  "noctua-nh-l12s": {
+   "price": 74.99
+  },
+  "be-quiet-dark-rock-pro-5": {
+   "price": 84.99
+  },
+  "corsair-nautilus-240-rs-argb": {
+   "price": 99
+  },
+  "noctua-nh-u12a": {
+   "price": 129.99
+  },
+  "be-quiet-light-loop-360": {
+   "price": 154.9
+  },
+  "noctua-nh-d15-g2": {
+   "price": 169.99
+  },
+  "corsair-icue-link-titan-360-rx-rgb": {
+   "price": 199.99
+  },
+  "asus-prime-b550m-k-wifi": {
+   "price": 89.99
+  },
+  "gigabyte-b860m-d3hp": {
+   "price": 129.99
+  },
+  "asus-rog-strix-b860-i-gaming-wifi": {
+   "price": 229.99
+  },
+  "asrock-x870-steel-legend-wifi": {
+   "price": 242.99
+  },
+  "msi-a520m-a-pro": {
+   "price": 72.99
+  },
+  "gigabyte-a620m-s2h": {
+   "price": 90.99
+  },
+  "gigabyte-b650m-k": {
+   "price": 109.99
+  },
+  "asus-tuf-gaming-b550-plus-wifi-ii": {
+   "price": 119.99
+  },
+  "asrock-b760m-pro-rs-wifi": {
+   "price": 139.99
+  },
+  "msi-mag-b550-tomahawk-wifi": {
+   "price": 163.49
+  },
+  "msi-mpg-b650i-edge-wifi": {
+   "price": 195.99
+  },
+  "gigabyte-x870e-aorus-elite-wifi7": {
+   "price": 272.99
+  },
+  "asus-rog-strix-z890-e-gaming-wifi": {
+   "price": 329.99
+  },
+  "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb": {
+   "price": 109.99
+  },
+  "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36": {
+   "price": 249.99
+  },
+  "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38": {
+   "price": 489.99
+  },
+  "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40": {
+   "price": 1079.99
+  },
+  "corsair-vengeance-lpx-ddr4-16gb-3200-cl16-cmk16gx4m2e3200c16": {
+   "price": 149.99
+  },
+  "teamgroup-t-force-vulcan-z-ddr4-16gb-3600-cl18-tlzgd416g3600hc18jdc01": {
+   "price": 159.99
+  },
+  "kingston-fury-beast-ddr4-16gb-3200-cl16-kf432c16bbk2-16": {
+   "price": 239.99
+  },
+  "corsair-vengeance-lpx-ddr4-32gb-3200-cl16-cmk32gx4m2e3200c16": {
+   "price": 269.99
+  },
+  "teamgroup-t-force-delta-rgb-ddr5-16gb-6000-cl38-ff3d516g6000hc38adc01": {
+   "price": 279.99
+  },
+  "corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30": {
+   "price": 643.99
+  },
+  "corsair-vengeance-rgb-ddr5-32gb-6000-cl30-expo-cmh32gx5m2b6000z30k": {
+   "price": 657.99
+  },
+  "teamgroup-t-force-delta-rgb-ddr5-32gb-7200-cl34-white-ff4d532g7200hc34adc01": {
+   "price": 679.99
+  },
+  "corsair-vengeance-ddr5-64gb-6000-cl40-cmk64gx5m2d6000z40": {
+   "price": 999.99
+  },
+  "corsair-vengeance-ddr5-64gb-6000-cl30-cmk64gx5m2b6000z30": {
+   "price": 1274.99
+  },
+  "asrock-intel-arc-b570-challenger-10gb-oc": {
+   "price": 249.99
+  },
+  "asrock-intel-arc-b580-challenger-12gb-oc": {
+   "price": 379.99
+  },
+  "nvidia-geforce-rtx-5070-founders-edition": {
+   "price": 549.99
+  },
+  "nvidia-geforce-rtx-5080-founders-edition": {
+   "price": 999.99
+  },
+  "nvidia-geforce-rtx-5090-founders-edition": {
+   "price": 1999.99
+  },
+  "gigabyte-geforce-rtx-5060-windforce-oc-8g": {
+   "price": 499.99
+  },
+  "msi-geforce-rtx-5060-8g-ventus-2x-oc": {
+   "price": 529.99
+  },
+  "asrock-radeon-rx-9060-xt-challenger-16gb-oc": {
+   "price": 709.99
+  },
+  "gigabyte-geforce-rtx-5060-ti-gaming-oc-16g": {
+   "price": 819.99
+  },
+  "gigabyte-geforce-rtx-5060-ti-windforce-oc-16g": {
+   "price": 829.99
+  },
+  "msi-geforce-rtx-5060-ti-16g-ventus-2x-oc-plus": {
+   "price": 849.99
+  },
+  "xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition": {
+   "price": 1199.99
+  },
+  "sapphire-nitro-plus-radeon-rx-9070-xt-16gb": {
+   "price": 1299.99
+  },
+  "powercolor-red-devil-radeon-rx-9070-xt-16gb": {
+   "price": 1399.99
+  },
+  "sandisk-optimus-5100-500gb": {
+   "price": 109.99
+  },
+  "sandisk-optimus-5100-1tb": {
+   "price": 180.02
+  },
+  "sandisk-optimus-5100-2tb": {
+   "price": 349.99
+  },
+  "samsung-990-pro-2tb": {
+   "price": 379.74
+  },
+  "seagate-barracuda-2tb": {
+   "price": 129.99
+  },
+  "kingston-nv3-500gb": {
+   "price": 137.99
+  },
+  "kingston-nv3-1tb": {
+   "price": 179.84
+  },
+  "kingston-a400-960gb": {
+   "price": 189.99
+  },
+  "wd-red-plus-4tb": {
+   "price": 209.99
+  },
+  "sandisk-wd-black-sn7100-1tb": {
+   "price": 229.99
+  },
+  "samsung-990-pro-1tb": {
+   "price": 269.99
+  },
+  "kingston-nv3-2tb": {
+   "price": 399
+  },
+  "sandisk-wd-black-sn850x-2tb": {
+   "price": 419.99
+  },
+  "asrock-pro-650g": {
+   "price": 44.99
+  },
+  "corsair-rm750e-2025": {
+   "price": 89.99
+  },
+  "corsair-rm1000e-2025": {
+   "price": 139.99
+  },
+  "corsair-sf750-2024": {
+   "price": 159.99
+  },
+  "nzxt-c1200-gold-atx-3-1": {
+   "price": 199.99
+  },
+  "asrock-challenger-cl-750g": {
+   "price": 49.99
+  },
+  "montech-century-ii-650w": {
+   "price": 67.9
+  },
+  "corsair-cx650m-2025": {
+   "price": 69.99
+  },
+  "montech-century-ii-750w": {
+   "price": 79.9
+  },
+  "corsair-cx750m-2025": {
+   "price": 79.99
+  },
+  "msi-mag-a750gl-pcie5": {
+   "price": 99.99
+  },
+  "corsair-rm850e-2025": {
+   "price": 109.99
+  },
+  "nzxt-c850-gold-atx-3-1": {
+   "price": 124.99
+  },
+  "be-quiet-power-zone-2-1000w": {
+   "price": 174.99
+  },
+  "phanteks-eclipse-g370a-black": {
+   "price": 49.99
+  },
+  "cooler-master-q300l-v3": {
+   "price": 52.99
+  },
+  "lian-li-lancool-207": {
+   "price": 99.99
+  },
+  "corsair-frame-4000d-rs-black": {
+   "price": 114.99
+  },
+  "lian-li-lancool-217": {
+   "price": 149.99
+  },
+  "fractal-design-terra": {
+   "price": 212.5
+  },
+  "phanteks-xt-pro-silent": {
+   "price": 54.99
+  },
+  "phanteks-xt-pro": {
+   "price": 59.99
+  },
+  "montech-air-903-base": {
+   "price": 65
+  },
+  "cooler-master-qube-540": {
+   "price": 77.99
+  },
+  "phanteks-xt-pro-ultra": {
+   "price": 79.99
+  },
+  "nzxt-h6-flow": {
+   "price": 89.99
+  },
+  "montech-king-95-pro": {
+   "price": 124.9
+  },
+  "lian-li-o11-dynamic-evo-xl": {
+   "price": 270.99
+  },
+  "arctic-p12-pro": {
+   "price": 9.99
+  },
+  "be-quiet-pure-wings-3-120mm-pwm": {
+   "price": 11.9
+  },
+  "noctua-nf-p12-redux-1700-pwm": {
+   "price": 16.99
+  },
+  "corsair-rs140": {
+   "price": 19.99
+  },
+  "corsair-icue-link-rx120-rgb": {
+   "price": 23.99
+  },
+  "noctua-nf-a14-pwm": {
+   "price": 24.95
+  },
+  "be-quiet-silent-wings-4-120mm-pwm": {
+   "price": 24.99
+  },
+  "noctua-nf-a12x25-g2-pwm": {
+   "price": 34.99
+  }
+ },
+ "extras": [
+  {
+   "name": "Assembly and testing",
+   "price": 40
+  },
+  {
+   "name": "24\" 144 Hz monitor",
+   "price": 160
+  },
+  {
+   "name": "Windows 11 Home",
+   "price": 139
+  }
+ ]
+}

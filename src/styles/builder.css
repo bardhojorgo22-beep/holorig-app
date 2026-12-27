@@ -522,3 +522,45 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .more-notes { text-decoration: underline; text-underline-offset: 3px; }
 /* no 3D: its buttons would do nothing and cover the caption */
 .stage:has(.skeleton.picture) :is(.stage-tools, .stage-hint, .stage-foot) { display: none; }
+
+/* ---------- a shop's own builder ---------- */
+.shop .site-header .brand { font-size: 19px; }
+.demo-tag { font-size: 12.5px; font-weight: 650; padding: 5px 10px; border-radius: 99px; background: var(--warn-bg, rgba(245, 158, 11, 0.16)); color: var(--text); margin-left: 12px; white-space: nowrap; }
+.total .send { width: 100%; margin: 10px 0 8px; }
+@media (max-width: 860px) {
+  .shop .total .send { margin: 0; min-width: 0; white-space: normal; line-height: 1.2; }
+  .shop .total .actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+  .shop .stage-foot { gap: 10px; }
+  .shop .stage-foot .by { display: none; }
+}
+.shop-missing { max-width: 520px; margin: 18vh auto; padding: 0 20px; text-align: center; }
+@media (max-width: 480px) { .shop .site-header .brand { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .demo-tag { margin-left: 6px; padding: 4px 8px; font-size: 11.5px; } .shop .site-header .brand { flex: 0 1 auto; min-width: 0; display: block; } }
+@media (max-width: 360px) { .shop .site-header .brand { font-size: 17px; gap: 6px; } .shop .site-header .toggle { gap: 5px; font-size: 13px; } }
+.shop :is(.wiz-amt, .total .sum, .price) { white-space: nowrap; }
+.shop .status-pill .dot { flex: none; }
+@media (max-width: 860px) { .shop .status-pill { line-height: 1.25; text-align: left; border-radius: 20px; max-width: calc(100% - 20px); } }
+@media (max-width: 480px) { .shop .row .name { -webkit-line-clamp: 4; } } /* "Thermalright Peerless…" doesn't say which one */
+@media (max-width: 375px) { .shop .stage-foot { gap: 7px; font-size: 12px; } }
+
+/* ---------- printed offer (src/ui/offer.ts) */
+.offer { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body:has(#offer) > :not(#offer) { display: none !important; }
+  html:has(#offer), body:has(#offer) { background: #fff; height: auto; overflow: visible; }
+  .offer { display: block; color: #111; background: #fff; font-size: 11pt; line-height: 1.4; }
+  .offer header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2pt solid #111; padding-bottom: 8pt; }
+  .offer h1 { font-size: 20pt; margin: 0; } .offer header p { margin: 0; } .offer .when { text-align: right; }
+  .offer .who { display: flex; gap: 8pt; margin: 12pt 0; } .offer .who span { flex: 1; border-bottom: 0.75pt solid #888; }
+  .offer img { display: block; max-width: 100%; height: var(--photo); margin-inline: auto !important; border-radius: 6pt; margin: 0 0 12pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .offer table { width: 100%; border-collapse: collapse; } .offer :is(th, td) { text-align: left; padding: 5pt 6pt 5pt 0; border-bottom: 0.5pt solid #bbb; vertical-align: top; }
+  .offer tr { break-inside: avoid; } .offer :is(th, td):last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+  .offer tfoot td { font-size: 14pt; font-weight: 700; border-bottom: 0; }
+  .offer .note { border: 0.75pt solid #111; border-radius: 4pt; padding: 6pt 8pt; } .offer .note ul { margin: 4pt 0 0; padding-left: 14pt; } .offer .small { font-size: 9pt; color: #444; }
+}
+
+/* ---------- a shop's extras (src/ui/shop.ts) */
+.extras { margin-top: 18px; }
+.extras p { margin: -4px 0 6px; color: var(--muted); font-size: 13.5px; }
+.extras .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.extras .opt span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .extras .opt b { white-space: nowrap; }

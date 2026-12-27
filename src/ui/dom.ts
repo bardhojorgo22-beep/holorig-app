@@ -161,10 +161,14 @@ export function dialog(html: string, cls = ""): HTMLElement {
 
 // ------------------------------------------------------------------ WebGL support (checked before three.js loads)
 /** True if the browser can make a WebGL 2 context. Checked first so a device without it gets the fallback quietly. */
+/** True when the browser draws 3D on the processor (no working graphics driver). Known after webglAvailable(). */
+export let softwareGl = false;
 export function webglAvailable(): boolean {
   try {
     const c = document.createElement("canvas");
     const gl = c.getContext("webgl2");
+    const dbg = gl?.getExtension("WEBGL_debug_renderer_info");
+    softwareGl = !!dbg && /swiftshader|llvmpipe|software|softpipe|basic render/i.test(String(gl!.getParameter(dbg.UNMASKED_RENDERER_WEBGL)));
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     return !!gl;
   } catch {

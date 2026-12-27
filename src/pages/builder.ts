@@ -4,7 +4,7 @@
  */
 import "../styles/base.css";
 import "../styles/builder.css";
-import { catalog, resolve, partName } from "../logic/catalog";
+import { catalog, fullCatalog, resolve, partName } from "../logic/catalog";
 import { evaluate, suggestFixes, withPart, Evaluation, EvalOptions, Issue } from "../logic/compat";
 import { speedOf } from "../logic/speed";
 import { CATEGORIES, Category, Build, Part, copyBuild, unconfirmedCompatFields, emptyBuild, MAX_STORAGE, MAX_RAM_KITS, MAX_FAN_PACKS } from "../logic/types";
@@ -17,26 +17,38 @@ import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild
 import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
 import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
-import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, webglAvailable, startWhenIdle } from "../ui/dom";
+import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, softwareGl, webglAvailable, startWhenIdle } from "../ui/dom";
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
+import { currentShop, moneyScale, onShopPage } from "../logic/shop";
+import { buildForMe } from "../logic/wizard";
+import { extraLines, extraTotal, shopChrome, shopMissing, shopPriceLine, showExtras } from "../ui/shop";
 
 pretendToday(location.search);
+const SHOP = currentShop();
+if (onShopPage() && !SHOP) { shopMissing(); throw new Error("no shop data"); }
+// before the catalog is made, so the whole page uses the same prices
+if (SHOP?.live) await (await import("../logic/shop-sheet")).refreshShop(SHOP, fullCatalog, new Date().toISOString().slice(0, 10));
 const cat = catalog();
+/** eBay prices never show on a shop's page. */
+const ebayPrices = (root: ParentNode) => { if (!SHOP) hydrateEbay(root); };
 const params = new URLSearchParams(location.search);
-const LOW = params.get("low") === "1";
+let LOW = params.get("low") === "1"; // a shop's page also switches it on when there is no graphics chip (boot3d)
 if (LOW) document.body.classList.add("low");
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 
 // ------------------------------------------------------------------ state
-let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") === "1" };
+/** Some browsers refuse storage (blocked cookies, some embedded pages): the builder still has to work. */
+const stored = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+const store = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch { /* not kept */ } };
+let evalOpts: EvalOptions = { wantWifi: stored("holorig.wifi") === "1" };
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
-let sffMode = localStorage.getItem("holorig.sff") === "1";
+let sffMode = stored("holorig.sff") === "1";
 type Rgb = "off" | "subtle" | "full";
 let rgbMode: Rgb = (() => {
   try { const v = localStorage.getItem("holorig.rgb"); return v === "off" || v === "full" ? v : "subtle"; } catch { return "subtle"; }
@@ -81,8 +93,20 @@ function baseBuild(): Build {
   if (preset) return presetBuild(preset, cat) ?? copyBuild(preset.build);
   if (/empty/.test(location.hash)) return emptyBuild();
   const last = lastBuild();
-  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? starterBuild(cat);
-  return starterBuild(cat);
+  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? firstBuild();
+  return firstBuild();
+}
+
+/** What the page opens with. A shop may not sell every part of our starter builds: then the first one it can make. */
+function firstBuild(): Build {
+  if (!SHOP) return starterBuild(cat);
+  const ready = availablePresets(cat);
+  if (ready.length) return (ready.find((r) => r.preset.id === "1440p") ?? ready[0]).build;
+  for (const usd of [1000, 1500, 2200, 3200, 5000]) {
+    const r = buildForMe(usd * moneyScale(), "gaming-1080", cat) ?? buildForMe(usd * moneyScale(), "office", cat);
+    if (r) return r.build;
+  }
+  return emptyBuild();
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
@@ -159,7 +183,7 @@ const soonOrGone = (p: Part, tag = "span") => (p.discontinued ? `<${tag} class="
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
   if (!q) return soonOrGone(p);
-  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
+  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${SHOP ? "" : `${esc(formatDate(q.checked))} · ${esc(q.source)}`}</span>`;
 }
 
 const UNVERIFIED_TIP = "The maker's own page didn't confirm some of the specs our compatibility check uses (for example a size or a power figure). The check uses the best value we found; double-check those before you buy.";
@@ -222,6 +246,7 @@ function renderList(flash: Category[] = []): void {
       const open = () => openPicker(c, it?.slot);
       row.addEventListener("click", open);
       row.addEventListener("keydown", (e) => {
+        if (SHOP && e.target !== row) return; // Enter on "remove" removes; it doesn't open the picker too
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
       });
       row.addEventListener("mouseenter", () => view?.select(c));
@@ -373,6 +398,7 @@ let lastTotal = -1;
 function renderTotal(): void {
   const rb = resolve(build, cat);
   const sum = priceBuild(rb, prices);
+  sum.total += extraTotal();
   const sumEl = $("#total-sum");
   const none = !sum.total && sum.unpricedCount > 0; // every price has expired: "$0" would be wrong
   sumEl.textContent = none ? "No total" : formatMoney(sum.total);
@@ -388,7 +414,7 @@ function renderTotal(): void {
   }
   lastTotal = sum.total;
   const since = sum.oldestChecked ? `, checked ${formatDate(sum.oldestChecked).replace(/, \d{4}$/, "")}+` : "";
-  $("#total-sub").innerHTML = `<a href="/about/#prices">Prices from retailers</a>${esc(since)}. <a href="/about/#ebay">eBay shown separately</a>.`;
+  $("#total-sub").innerHTML = SHOP ? shopPriceLine() : `<a href="/about/#prices">Prices from retailers</a>${esc(since)}. <a href="/about/#ebay">eBay shown separately</a>.`;
   const psuW = rb.psu?.specs.wattage_w ?? 0;
   const draw = ev.power.loadW;
   const bar = $("#power-bar");
@@ -437,7 +463,7 @@ function renderPresets(): void {
   const newest = PRESETS.map((p) => p.checked).sort().at(-1);
   const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
   note!.id = "presets-checked";
-  note!.textContent = newest ? `Starter builds last checked ${formatDate(newest)}.` : "";
+  note!.textContent = newest && !SHOP ? `Starter builds last checked ${formatDate(newest)}.` : "";
   const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
@@ -509,9 +535,9 @@ function renderCard(c: Category): void {
   const unv = p.unverified.some((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
   const priceBlock = q
     ? `<div class="pd-amount"><span class="price">${formatMoney(q.amount * qty)}</span>${qty > 1 ? `<span class="qty">${qty} × ${formatMoney(q.amount)}</span>` : ""}${inStock(p) ? "" : OOS}</div>
-       <div class="checked">Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}</div>
+       <div class="checked">${SHOP ? shopPriceLine() : `Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}`}</div>
        ${exact ? `<a class="btn primary pd-buy" href="${esc(exact.url)}" target="_blank" rel="noopener nofollow">View at ${esc(exact.store)} ${icon("external")}</a>` : ""}
-       <div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`
+       ${SHOP ? "" : `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`}`
     : p.discontinued
       ? `<div class="pd-amount">${soonOrGone(p)}</div><div class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</div>`
       : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>${p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : ""}`;
@@ -542,11 +568,11 @@ function renderCard(c: Category): void {
         <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
         <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf" title="${esc(UNVERIFIED_TIP)}">unverified</span>` : ""}</td></tr>`).join("")}</tbody></table>
         ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-        <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
+        <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. ${SHOP ? "" : `<a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a>`}</div>
       </details>
     </div>
     <div class="pd-foot actions"><button class="btn primary change" type="button">${icon("swap")} Change</button><button class="btn danger remove" type="button">Remove</button></div>`;
-  hydrateEbay(card);
+  ebayPrices(card);
   const box = card.querySelector(".issues-in-card")!;
   for (const i of issues) box.appendChild(issueEl(i, false)).classList.add("issue");
   card.querySelector(".close")!.addEventListener("click", closeCard);
@@ -708,7 +734,7 @@ function openPicker(c: Category, slot?: number): void {
       const badge = chk.sev === "error" ? `<span class="chip err">${icon("error").replace("<svg", '<svg width="13" height="13"')} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${icon("warning").replace("<svg", '<svg width="13" height="13"')} Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
         <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${speedChip(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : soonOrGone(p, "div")}
+        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? (SHOP ? "" : esc(formatDate(p.price_checked!))) : OOS}</div>` : soonOrGone(p, "div")}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);
@@ -772,7 +798,7 @@ async function copy(text: string, msg: string): Promise<void> {
 }
 
 function link(): string {
-  return shareUrl(build, location.origin);
+  return SHOP && SHOP.id !== "try" ? shareUrl(build, location.origin, location.pathname) : shareUrl(build, location.origin);
 }
 
 function exportDialog(): void {
@@ -995,12 +1021,20 @@ function bindChrome(): void {
   if (sheet) $("#copy-link").textContent = "Share";
   $("#copy-link").addEventListener("click", async () => {
     if (sheet) {
-      try { return await navigator.share({ title: "My PC build on HoloRig", url: link() }); }
+      try { return await navigator.share({ title: SHOP ? `My PC from ${SHOP.name}` : "My PC build on HoloRig", url: link() }); }
       catch (e) { if ((e as Error).name === "AbortError") return; }
     }
     copy(link(), "Link copied: anyone with it sees this build");
   });
-  $("#export").addEventListener("click", exportDialog);
+  showExtras(renderTotal);
+  shopChrome(() => {
+    const sum = priceBuild(resolve(build, cat), prices);
+    return {
+      lines: [...sum.lines.map((l) => ({ label: CATEGORY_INFO[l.part.category].label, name: partName(l.part), qty: l.qty, price: l.total !== null ? formatMoney(l.total) : "ask for the price" })), ...extraLines()],
+      total: formatMoney(sum.total + extraTotal()), link: link(), problems: ev.issues.filter((i) => i.severity === "error" && i.code !== "MISSING").map((i) => i.title),
+    };
+  }, copy, () => { try { return view?.snapshot() ?? null; } catch { return null; } });
+  document.querySelector("#export")?.addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
   $("#compare").addEventListener("click", () => openCompare(toolCtx));
@@ -1008,14 +1042,14 @@ function bindChrome(): void {
   wifi.checked = !!evalOpts.wantWifi;
   wifi.addEventListener("change", () => {
     evalOpts = { ...evalOpts, wantWifi: wifi.checked };
-    localStorage.setItem("holorig.wifi", wifi.checked ? "1" : "0");
+    store("holorig.wifi", wifi.checked ? "1" : "0");
     setBuild(build, [], { sound: false });
   });
   const sff = $<HTMLInputElement>("#sff-mode");
   sff.checked = sffMode;
   sff.addEventListener("change", () => {
     sffMode = sff.checked;
-    localStorage.setItem("holorig.sff", sffMode ? "1" : "0");
+    store("holorig.sff", sffMode ? "1" : "0");
     toast(sffMode ? `SFF mode on: the case list starts with cases of ${SFF_MAX_LITRES} L or less` : "SFF mode off");
     if (sffMode) openPicker("case");
   });
@@ -1052,9 +1086,10 @@ function bindChrome(): void {
     rgbSeg.querySelector<HTMLButtonElement>(`[data-rgb="${modes[i]}"]`)!.focus();
   });
   const low = $<HTMLAnchorElement>("#low-toggle");
+  const other = () => `${location.pathname}${LOW ? (SHOP && softwareGl ? "?low=0" : "") : "?low=1"}${location.hash}`;
   low.textContent = LOW ? "Full graphics" : "Low graphics";
-  low.href = LOW ? location.pathname + location.hash : `${location.pathname}?low=1${location.hash}`;
-  low.addEventListener("click", (e) => { e.preventDefault(); location.href = LOW ? location.pathname + location.hash : `${location.pathname}?low=1${location.hash}`; });
+  low.href = other();
+  low.addEventListener("click", (e) => { e.preventDefault(); location.href = other(); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
@@ -1081,6 +1116,11 @@ async function boot3d(): Promise<void> {
     return;
   }
   try {
+    if (SHOP && softwareGl && !params.has("low")) {
+      LOW = true;
+      document.body.classList.add("low");
+      $("#low-toggle").textContent = "Full graphics";
+    }
     if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     view = new View3D({

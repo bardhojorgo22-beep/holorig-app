@@ -33,6 +33,10 @@ for (const [dir, priority, sub] of [["builds", "0.8", "0.8"], ["guides", "0.7", 
   }
 }
 
+// PC shops: the page for shop owners is listed, the shops' own builders (noindex) are not
+if (existsSync(join(import.meta.dirname, "for-shops/index.html"))) PAGES.push({ path: "/for-shops/", file: "for-shops/index.html", priority: "0.6" }, { path: "/for-shops/sq/", file: "for-shops/sq/index.html", priority: "0.6" });
+if (existsSync(join(import.meta.dirname, "shop"))) for (const d of readdirSync(join(import.meta.dirname, "shop"))) UNLISTED.push({ path: `/shop/${d}/`, file: `shop/${d}/index.html` });
+
 function seo(): Plugin {
   return {
     name: "holorig-seo",

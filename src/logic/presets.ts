@@ -12,7 +12,7 @@ import type { Catalog } from "./catalog";
 import { catalog, resolve } from "./catalog";
 import { evaluate } from "./compat";
 import { pricedVersion } from "./priced";
-import { buyable, priceToday, shownPrice } from "./prices";
+import { buyable, priceToday, shownPrice, formatMoney } from "./prices";
 import type { Part } from "./types";
 
 export interface Preset {
@@ -210,5 +210,5 @@ export function ddr4Saving(b: Build, cat: Catalog = catalog(), today = priceToda
 /** Short note shown with a preset: "DDR4 saves ~$150 right now" for DDR4 builds, else null. */
 export function presetNote(b: Build, cat: Catalog = catalog(), today = priceToday()): string | null {
   const s = ddr4Saving(b, cat, today);
-  return s ? `DDR4 saves ~$${s.toLocaleString("en-US")} right now` : null;
+  return s ? `DDR4 saves ~${formatMoney(s)} right now` : null;
 }

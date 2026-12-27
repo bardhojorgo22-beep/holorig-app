@@ -95,6 +95,7 @@ const ids = new Map();
 let total = 0;
 const isNullAt = (p, path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), p) === null;
 
+const SHOP_ONLY = JSON.parse(readFileSync(join(root, "data/shop-parts.json"), "utf8"));
 for (const c of CATEGORIES) {
   let rows;
   try {
@@ -104,6 +105,7 @@ for (const c of CATEGORIES) {
     continue;
   }
   if (!Array.isArray(rows)) { errors.push(`${c}.json: not an array`); continue; }
+  rows = [...rows, ...SHOP_ONLY.filter((p) => p.category === c)]; // same rules for the parts only shops get
   for (const p of rows) {
     total++;
     const at = `${c}/${p.id ?? "?"}`;
