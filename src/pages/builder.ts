@@ -2,6 +2,7 @@
  * Builder page: the part list, compatibility panel, prices and sharing (plain DOM), plus the 3D view
  * (lazy-loaded). All build logic lives in src/logic; this file wires it to the page.
  */
+import { buildPicture } from "../logic/pictures";
 import "../styles/base.css";
 import "../styles/builder.css";
 import { catalog, fullCatalog, resolve, partName } from "../logic/catalog";
@@ -282,7 +283,7 @@ function showPicture(sk: HTMLElement, why: string): void {
   sk.classList.add("error", "picture");
   const p = PRESETS.find((x) => JSON.stringify(x.build) === JSON.stringify(build));
   const box = sk.querySelector<HTMLElement>(".box")!;
-  box.innerHTML = `<img src="/builds-img/${p?.id ?? "1440p"}.jpg" alt="${esc(p ? `The ${p.label} starter build` : "An example PC")}">`;
+  box.innerHTML = `<img src="${buildPicture(p?.id ?? "1440p")}" alt="${esc(p ? `The ${p.label} starter build` : "An example PC")}">`;
   sk.querySelector(".txt")!.textContent = `${why} ${p ? "This is a picture of the starter build." : "This is an example picture, not your exact build."} Everything else works.`;
 }
 

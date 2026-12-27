@@ -7,6 +7,7 @@
  * The output folders are generated (git-ignored); vite.config.ts picks every page up as a build input
  * and lists it in sitemap.xml.
  */
+import { buildPicture } from "../src/logic/pictures";
 import { hydrateEbay } from "../src/logic/ebay";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -283,7 +284,7 @@ function buildPage(p: Preset): string {
   const li = (l: string[]) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const notes = ev.issues.filter((i) => i.severity === "warning").map((i) => i.message);
   const w = ev.power;
-  const path = `/builds/${p.id}/`, img = `/builds-img/${p.id}.jpg`, alt = `The ${p.label} build drawn in 3D: ${partName(rb.case!)} with a ${partName(rb.gpu!)}`;
+  const path = `/builds/${p.id}/`, img = buildPicture(p.id), alt = `The ${p.label} build drawn in 3D: ${partName(rb.case!)} with a ${partName(rb.gpu!)}`;
   return page({
     path, title: `${c.title} | HoloRig`, description: c.description, nav: "builds", image: img, imageAlt: alt,
     body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/builds/">Builds</a></nav>
@@ -319,7 +320,7 @@ function buildsIndex(): string {
     path: "/builds/", title: "PC builds for gaming and creators, explained | HoloRig", nav: "builds",
     description: "Seven complete PC builds for different budgets, from a first gaming PC to 4K and video editing. Every part explained, checked for fit and shown in 3D.",
     body: `<h1>Builds</h1><p class="lead">Seven complete PCs, each checked for fit. Every page says why each part is there, who the build is wrong for and what to change first.</p>
-      <ul class="build-list">${PRESETS.map((p) => `<li><a href="/builds/${p.id}/"><img src="/builds-img/${p.id}.jpg" width="1200" height="630" loading="lazy" alt=""><b>${esc(BUILD_PAGES[p.id].title)}</b><span>${esc(p.blurb)}</span></a></li>`).join("")}</ul>
+      <ul class="build-list">${PRESETS.map((p) => `<li><a href="/builds/${p.id}/"><img src="${buildPicture(p.id)}" width="1200" height="630" loading="lazy" alt=""><b>${esc(BUILD_PAGES[p.id].title)}</b><span>${esc(p.blurb)}</span></a></li>`).join("")}</ul>
       <p>None of these quite right? <a href="/builder/">Open the builder</a> and press <strong>Build for me</strong>: it picks parts for your budget.</p>`,
     jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRESETS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: BUILD_PAGES[p.id].title, url: `${SITE}/builds/${p.id}/` })) }],
   });
@@ -394,7 +395,7 @@ function forShops(sq: boolean): string {
     body: `<h1>${w("A 3D PC builder for your shop", "Ndërtues PC-je në 3D për dyqanin tuaj")}</h1>
     <p class="lead">${w("Your customers build a PC from the parts you sell and send you the order on WhatsApp.", "Klientët ndërtojnë një PC me pjesët që shisni ju dhe ju dërgojnë porosinë në WhatsApp.")}</p>
     <p><a class="btn primary big" href="${demo}">${w("Try the demo shop", "Provoni dyqanin demo")}</a></p>
-    <a class="shop-shot" href="${demo}"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="${w("A PC in the 3D builder", "Një PC në ndërtuesin 3D")}"></a>
+    <a class="shop-shot" href="${demo}"><img src="${buildPicture("1440p")}" width="1200" height="630" alt="${w("A PC in the 3D builder", "Një PC në ndërtuesin 3D")}"></a>
     <h2>${w("How it works", "Si funksionon")}</h2>
     <ol class="shop-steps">
       ${step(1, w("You give your price list", "Jepni listën e çmimeve"), w("An Excel file or a few lines of text is enough.", "Mjafton një skedar Excel ose disa rreshta tekst."), w("A price list", "Një listë çmimesh"))}

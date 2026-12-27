@@ -18,8 +18,9 @@
 /sfx/*
   Cache-Control: public, max-age=2592000
 
+# Checked with the server each time, so a retaken picture shows at once.
 /builds-img/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 # A shop's builder may be shown inside that shop's own website.
 /shop/*
