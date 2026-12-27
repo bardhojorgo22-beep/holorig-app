@@ -1,0 +1,89 @@
+# How HoloRig could earn money
+
+Written 27 December 2026. Nothing here is guaranteed: HoloRig has earned nothing so far, and no shop has been asked yet.
+
+## The short version
+
+**Sell the builder to PC shops.** It's the only option that doesn't need lots of visitors or approval from an American
+company. One paying shop is the first real proof.
+
+| Way | What it needs | My view |
+|---|---|---|
+| A builder for PC shops | Talking to shops | Start here |
+| Affiliate links | Many visitors, and a programme that accepts you | Later. eBay already said no (Albania) |
+| Ads | Very many visitors | Not now: it would make the site worse for very little |
+
+## What's ready
+
+- `/for-shops/` (English) and `/for-shops/sq/` (Albanian): what it is, and a tool where a shop pastes its own prices.
+- `/shop/demo/`: a demo shop, clearly marked as one.
+- `npm run add-shop`: turns a real price list into that shop's own page in about a minute.
+- It works inside the shop's website or as a link for Instagram and WhatsApp.
+
+## Weak points to be honest about
+
+- Customers see the builder in English only.
+- We know 365 parts. A shop will sell some we don't have, and each new part needs its real specs.
+- Prices change when you run the command again, not by themselves.
+- It takes no payments. The shop confirms the order itself.
+
+## What others charge
+
+PC-builder apps for Shopify, read on 27 December 2026. None of the three lists a 3D view.
+
+| App | Price a month | Reviews |
+|---|---|---|
+| [Lærke](https://apps.shopify.com/pc-builder-2) | €17.70 to €92.20, plus 0.5–5% of orders | 0 |
+| [Miracle PC Builder](https://apps.shopify.com/pc-builder-mw) | free, or €9.30 | 1 |
+| [NetSource Configurator](https://apps.shopify.com/netsource-configurator-1) | €18.62 to €74.50 | 0 |
+
+So few reviews could mean few shops pay for this at all. That's why talking to real shops comes before building more.
+
+**A price to try (my suggestion, not tested):** the first shop gets one month free in return for honest feedback, then
+€20 to €30 a month including price updates. Raise it once two or three shops are happy.
+
+## What only you can do
+
+1. **Pick a public contact.** A separate e-mail address or WhatsApp Business number, not your private one. Tell me and
+   it goes on the page (`data/contact.json`).
+2. **List 10 shops** that build PCs. Small ones that sell through Instagram or WhatsApp are the best fit.
+3. **Show it in person if you can,** on your phone, with three of the shop's own products already in it.
+4. **Ask before you sell:** "How do customers order a custom PC today?" If it already works well for them, move on.
+5. **Before taking money,** ask an accountant what you need to register. I can't tell you that reliably.
+6. **Search Console** (`docs/SEARCH-CONSOLE.md`) and **Cloudflare Web Analytics** (Pages project, Metrics, Enable), so you
+   can see whether anyone comes.
+
+## Messages to use
+
+Not sent to anyone. Change them so they sound like you.
+
+**Albanian**
+
+> Përshëndetje! Jam Joani. Kam bërë një ndërtues PC-je në 3D ku klienti zgjedh pjesët që shisni ju, me çmimet tuaja, dhe
+> ju dërgon listën e plotë në WhatsApp. Ja një demo: https://holorig-app.pages.dev/shop/demo/
+> A mund t'jua tregoj 5 minuta me disa nga produktet tuaja? Muaji i parë është falas.
+
+**English**
+
+> Hi, I'm Joani. I made a 3D PC builder where your customers pick from the parts you sell, at your prices, and send you
+> the finished list on WhatsApp. Here's a demo: https://holorig-app.pages.dev/shop/demo/
+> Could I show you for 5 minutes with a few of your own products? The first month is free.
+
+## How to know if it works
+
+Ask 10 shops. If at least one uses it for a month and wants to keep it, carry on. If none does, write down why; that tells
+us what to change, or to stop.
+
+## Affiliate links, later
+
+- **Amazon** pays 2.5% on PC parts in the US
+  ([rates](https://affiliate-program.amazon.com/help/node/topic/GRXPHT8U84RAYDXZ)): about $12 on a $500 card. I found no
+  official page that says whether Albania is accepted. Amazon also has rules on showing its prices.
+- **Newegg, Corsair and NZXT** have programmes, but I found conflicting rates and nothing about Albania.
+- If one accepts you, tell me. The About and Privacy pages have to change before any such link goes live.
+
+## Getting paid
+
+For card payments from abroad, [Polar](https://polar.sh/docs/merchant-of-record/supported-countries) lists Albania as
+supported for sellers. For local shops, a bank transfer or cash with an invoice is simpler. Check the rules in step 5
+first.

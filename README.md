@@ -31,6 +31,18 @@ Free, no account.
   <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
 </p>
 
+## For PC shops
+
+`/for-shops/` shows a shop what the builder looks like with its own price list. A real shop gets its own page, with only
+its parts, its prices and a button that sends the finished PC to the shop:
+
+```bash
+npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=EUR --whatsapp=<number with country code>
+```
+
+That writes `data/shops/my-shop.json`, which becomes `/shop/my-shop/`. Run it again with a newer list to update prices.
+Lines it can't match are listed, never guessed. The plan behind it is in [docs/EARN.md](docs/EARN.md).
+
 ## Where the data comes from
 
 - 365 parts. Specs come from the makers' own pages, and every part links to its source. A spec we couldn't confirm is

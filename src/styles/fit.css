@@ -1,0 +1,12 @@
+/* /fit/ */
+.fit-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 22px 0; }
+.fit-form label { display: grid; gap: 6px; font-weight: 600; min-width: 0; }
+.fit-form select { font: inherit; font-weight: 400; width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: var(--panel, transparent); }
+.fit-form option, .fit-form optgroup { color: #111; }
+.fit-answer { border: 1px solid var(--line); border-left: 5px solid var(--faint); border-radius: 14px; padding: 18px 20px; min-height: 190px; }
+.fit-answer h2 { margin: 0 0 2px; }
+.fit-answer .who { color: var(--muted); margin-top: 0; }
+.fit-answer.yes { border-left-color: #22c55e; }
+.fit-answer.tight { border-left-color: var(--warn); }
+.fit-answer.no { border-left-color: var(--err); }
+#fit-out { min-height: 190px; }

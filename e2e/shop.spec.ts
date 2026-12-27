@@ -35,7 +35,7 @@ test("a shop owner pastes a price list and opens their own builder", async ({ pa
 for (const width of [320, 390, 1280]) {
   test(`shop pages don't scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/for-shops/", "/shop/demo/?low=1", "/builder/?low=1", "/about/"]) {
+    for (const path of ["/for-shops/", "/for-shops/sq/", "/fit/", "/shop/demo/?low=1", "/builder/?low=1", "/about/"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
     }

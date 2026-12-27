@@ -276,3 +276,7 @@ body:not(.show-unpriced) .part-index li.unpriced, body:not(.show-unpriced) .n-al
 .bp-h { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; }
 .bp-c { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
 .bp-p { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* fit tables on the part pages */
+.fit-table td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prose table.specs.fit-table th { width: auto; }
+.fit-more { margin: 10px 0 18px; }

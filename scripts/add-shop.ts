@@ -1,0 +1,25 @@
+/**
+ * Turns a shop's price list into its own builder page (data/shops/<id>.json -> /shop/<id>/).
+ *   npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=ALL --whatsapp=355690000000 [--email=] [--home=https://] [--note="VAT included"]
+ * Run it again with a newer list to update the prices. Lines it can't match are printed, never guessed.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { catalog, partName } from "../src/logic/catalog";
+import { readPriceList } from "../src/logic/pricelist";
+import { parseShop } from "../src/logic/shop";
+import { CATEGORIES } from "../src/logic/types";
+
+const args = process.argv.slice(2), file = args.find((a) => !a.startsWith("--"));
+const opt = (k: string) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
+const id = opt("id"), name = opt("name");
+if (!file || !id || !name) { console.error("Usage: npm run add-shop -- list.csv --id=my-shop --name=\"My Shop\" --currency=EUR --whatsapp=..."); process.exit(1); }
+const cat = catalog(), r = readPriceList(readFileSync(file, "utf8"), cat);
+const raw = { id, name, currency: opt("currency") ?? "EUR", updated: new Date().toISOString().slice(0, 10), whatsapp: opt("whatsapp"), email: opt("email"), home: opt("home"), price_note: opt("note"), parts: r.parts };
+const shop = parseShop(raw);
+if (!shop || id === "try") { console.error("✖ Not saved: check the id (a-z, 0-9, -), the name, the currency (USD, EUR, GBP, ALL) and that the list has parts we know."); process.exit(1); }
+for (const k of ["whatsapp", "email", "home"] as const) if (raw[k] && !shop[k]) { console.error(`✖ Not saved: --${k} isn't valid`); process.exit(1); }
+writeFileSync(`data/shops/${id}.json`, JSON.stringify(shop, null, 1) + "\n");
+console.log(`✔ data/shops/${id}.json: ${r.matched.length} parts. ${CATEGORIES.map((c) => `${c} ${r.matched.filter((m) => m.part.category === c).length}`).join(", ")}`);
+for (const m of r.matched) console.log(`  ${m.line}  ->  ${partName(m.part)}`);
+if (r.unmatched.length) console.log(`\n${r.unmatched.length} not matched (add the part to data/parts first, with real specs):\n  ${r.unmatched.join("\n  ")}`);
+if (!shop.whatsapp && !shop.email) console.log("\n! No WhatsApp or e-mail: customers can only copy their list.");

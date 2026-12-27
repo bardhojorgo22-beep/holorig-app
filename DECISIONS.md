@@ -326,3 +326,8 @@ Each entry: what I decided and why. Change any of these freely.
     - Shop prices don't expire after 14 days: the page shows the day the list was updated instead.
     - Only `/shop/*` may be shown inside other websites (`public/_headers`). Shop pages are noindex.
     - No contact address on the page until Joani picks one (`data/contact.json`).
+80. **"Will it fit?" (2026-12-27):** `/fit/` and the tables on the case, card and cooler pages answer what people search for,
+    using the builder's own checker (`src/logic/fit.ts`), so the pages can't disagree with it. Parts no longer sold are
+    left out.
+81. **No affiliate switch yet (2026-12-27):** no programme has accepted us, so there's nothing to switch on. Building it
+    before knowing the programme's rules (labels, wording, price display) would be guesswork.

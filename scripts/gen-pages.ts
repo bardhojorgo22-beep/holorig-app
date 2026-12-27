@@ -23,6 +23,7 @@ import { evaluate } from "../src/logic/compat";
 import { resolve } from "../src/logic/catalog";
 import { buildHash } from "../src/logic/share";
 import { parseShop } from "../src/logic/shop";
+import { fitInCase, type Fit } from "../src/logic/fit";
 
 const ROOT = join(import.meta.dirname, "..");
 const cat = catalog();
@@ -30,11 +31,11 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; script?: string; image?: string; imageAlt?: string }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; lang?: string; head?: string; script?: string; image?: string; imageAlt?: string }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${o.lang ?? "en"}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -58,7 +59,7 @@ function page(o: { path: string; title: string; description: string; body: strin
   <meta name="twitter:title" content="${t}">
   <meta name="twitter:description" content="${d}">
   <meta name="twitter:image" content="${SITE}${o.image ?? "/og.jpg"}">
-  ${ld}
+  ${ld}${o.head ?? ""}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +83,7 @@ ${o.body}
   <footer class="site-footer">
     <div class="inner">
       <a class="brand" href="/" style="font-size:18px"><span class="mark" aria-hidden="true" style="width:26px;height:26px"></span>HoloRig</a>
-      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
+      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/fit/">Will it fit?</a><a href="/for-shops/">For shops</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
     </div>
   </footer>
   <script type="module" src="${o.script ?? "/src/pages/static.ts"}"></script>
@@ -120,6 +121,18 @@ const EBAY_SCRIPT = `<script>(${hydrateEbay.toString()})(document)</script>`;
 /** Once a price is over 14 days old: the part page says "Price coming soon"; in the parts list the part becomes unpriced. */
 const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){if(e.tagName==="SPAN"){e.parentNode.classList.add("unpriced");e.remove()}else{e.innerHTML=e.getAttribute("data-stale")||${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
 
+/** Table of what fits, most room first; what doesn't fit goes under it. Parts no longer sold are left out. */
+function fitTable(rows: { q: Part; f: Fit }[], head: [string, string], href: (q: Part) => string): string {
+  const row = ({ q, f }: { q: Part; f: Fit }) => `<tr><td><a href="/parts/${q.id}/">${esc(partName(q))}</a></td><td class="n">${f.limit === null || f.size === null ? "" : head[1] === "Its limit" ? `${f.limit} mm` : `${f.size} mm`}</td><td class="n"><a href="${href(q)}">${f.spare === null ? (f.state === "no" ? "Doesn't fit" : "Fits") : f.state === "no" && f.spare >= 0 ? "Too thick or wide" : f.spare < 0 ? `${Math.round(-f.spare)} mm too big` : `${Math.round(f.spare)} mm${f.state === "tight" ? ", tight" : ""}`}</a></td></tr>`;
+  const by = (a: { f: Fit }, b: { f: Fit }) => (b.f.spare ?? 0) - (a.f.spare ?? 0);
+  const table = (list: typeof rows) => `<table class="specs fit-table"><thead><tr><th>${head[0]}</th><th>${head[1]}</th><th>Room left</th></tr></thead><tbody>${list.sort(by).map(row).join("")}</tbody></table>`;
+  const yes = rows.filter((x) => x.f.state === "yes" || x.f.state === "tight"), no = rows.filter((x) => x.f.state === "no");
+  const lots = yes.length > 12;
+  return (yes.length ? (lots ? `<details class="fit-more"><summary>Show all ${yes.length} that fit</summary>${table(yes)}</details>` : table(yes)) : "") + (no.length ? `<details class="fit-more"><summary>${no.length} that ${no.length === 1 ? "doesn't" : "don't"} fit</summary>${table(no)}</details>` : "");
+}
+const sold = <C extends Category>(c: C) => (cat.list(c) as Part<C>[]).filter((p) => !p.discontinued);
+const fitLink = (pc: string, part: string) => `/fit/?case=${pc}&amp;part=${part}`;
+
 /** Short "works with" notes from the catalog itself. */
 function worksWith(p: Part): string {
   const s = p.specs as Record<string, any>;
@@ -141,17 +154,22 @@ function worksWith(p: Part): string {
     }
     case "gpu": {
       if (s.length_mm == null) return "";
-      const cases = cat.list("case").filter((c) => c.specs.max_gpu_length_mm != null);
-      const fit = cases.filter((c) => c.specs.max_gpu_length_mm! >= s.length_mm);
-      return `<h2>Cases it fits</h2><p>At <strong>${s.length_mm} mm</strong> long, it fits ${fit.length} of the ${cases.length} cases in our list by length (the builder also checks thickness, slots and front radiators).</p>`;
+      const rows = sold("case").map((c) => ({ q: c as Part, f: fitInCase(p as Part<"gpu">, c, cat) })).filter((x) => x.f.state !== "unknown");
+      const n = rows.filter((x) => x.f.state !== "no").length;
+      return `<h2>Which cases does it fit?</h2><p>It's <strong>${s.length_mm} mm</strong> long and fits ${n} of the ${rows.length} cases in our list. A radiator at the front of the case takes some of that room, so check your full build in the builder.</p>${fitTable(rows, ["Case", "Its limit"], (q) => fitLink(q.id, p.id))}`;
     }
     case "cooler": {
-      return s.supported_sockets?.length ? `<h2>Sockets</h2><p>Mounting hardware for: ${s.supported_sockets.map(esc).join(", ")}.</p>` : "";
+      const rows = sold("case").map((c) => ({ q: c as Part, f: fitInCase(p as Part<"cooler">, c, cat) })).filter((x) => x.f.state !== "unknown");
+      const n = rows.filter((x) => x.f.state !== "no").length;
+      const cases = rows.length ? `<h2>Which cases does it fit?</h2><p>${s.height_mm ? `It's <strong>${s.height_mm} mm</strong> tall and` : "It"} fits ${n} of the ${rows.length} cases in our list.</p>${fitTable(rows, ["Case", "Its limit"], (q) => fitLink(q.id, p.id))}` : "";
+      return cases + (s.supported_sockets?.length ? `<h2>Sockets</h2><p>Mounting hardware for: ${s.supported_sockets.map(esc).join(", ")}.</p>` : "");
     }
     case "case": {
-      const gpus = cat.list("gpu").filter((g) => g.specs.length_mm != null);
-      const fit = s.max_gpu_length_mm ? gpus.filter((g) => g.specs.length_mm! <= s.max_gpu_length_mm) : [];
-      return s.max_gpu_length_mm ? `<h2>Graphics cards that fit</h2><p>Up to <strong>${s.max_gpu_length_mm} mm</strong> long: ${fit.length} of the ${gpus.length} cards in our list fit by length.</p>` : "";
+      const pc = p as Part<"case">;
+      const part = (c: "gpu" | "cooler") => (sold(c) as (Part<"gpu"> | Part<"cooler">)[]).map((q) => ({ q: q as Part, f: fitInCase(q, pc, cat) })).filter((x) => x.f.state !== "unknown");
+      const g = part("gpu"), k = part("cooler").filter((x) => x.f.spare !== null), ok = (l: typeof g) => l.filter((x) => x.f.state !== "no").length;
+      return (s.max_gpu_length_mm ? `<h2>Which graphics cards fit?</h2><p>Cards up to <strong>${s.max_gpu_length_mm} mm</strong> long. That's ${ok(g)} of the ${g.length} in our list. A radiator at the front takes some of that room.</p>${fitTable(g, ["Graphics card", "Length"], (q) => fitLink(p.id, q.id))}` : "")
+        + (s.max_cooler_height_mm && k.length ? `<h2>Which air coolers fit?</h2><p>Coolers up to <strong>${s.max_cooler_height_mm} mm</strong> tall. That's ${ok(k)} of the ${k.length} in our list.</p>${fitTable(k, ["CPU cooler", "Height"], (q) => fitLink(p.id, q.id))}` : "");
     }
     default:
       return "";
@@ -176,7 +194,11 @@ function partPage(p: Part): string {
   const fast = speedOf(p);
   const sources = [p.source_url, ...p.extra_sources].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
   const report = reportSpecUrl(p);
-  const desc = `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
+  const s = p.specs as Record<string, any>;
+  const desc = p.category === "case" && s.max_gpu_length_mm ? `Which graphics cards and coolers fit the ${name}? It takes cards up to ${s.max_gpu_length_mm} mm${s.max_cooler_height_mm ? ` and coolers up to ${s.max_cooler_height_mm} mm` : ""}. See every one with the room left over.`
+    : p.category === "gpu" && s.length_mm ? `The ${name} is ${s.length_mm} mm long. See which cases it fits, how much room is left, and its full specs.`
+    : `${name}: specs, dimensions and compatibility notes. ${info.whatItDoes} Add it to a 3D build and HoloRig checks that everything fits.`;
+  const title = p.category === "case" && s.max_gpu_length_mm ? `${name}: which graphics cards fit?` : p.category === "gpu" && s.length_mm ? `${name}: size and cases it fits` : `${name}: specs and compatibility`;
   const body = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/parts/">Parts</a> › <a href="/parts/#${p.category}">${esc(info.label)}</a></nav>
     <h1>${esc(name)}</h1>
@@ -197,7 +219,7 @@ function partPage(p: Part): string {
     ${listingUrl(p) ? `<p><a class="btn" href="${esc(listingUrl(p)!)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}
     <p>${listingUrl(p) ? "Or search other stores" : "Plain store searches"}, no affiliate links: ${partLinks(p).filter((l) => !l.exact).map((l) => `<a href="${esc(l.url)}" rel="nofollow noopener"${l.store === "eBay" ? ` data-ebay-dup="${esc(p.id)}"` : ""}>${esc(l.store)}</a>`).join(" · ")}</p>`;
   return page({
-    path: `/parts/${p.id}/`, title: `${name}: specs and compatibility | HoloRig`, description: desc, body, nav: "parts",
+    path: `/parts/${p.id}/`, title: `${title} | HoloRig`, description: desc, body, nav: "parts",
     jsonld: [crumbs([["Parts", "/parts/"], [info.label, `/parts/#${p.category}`], [name, `/parts/${p.id}/`]])],
     // discontinued / marketplace-only: kept for old links, but not for search engines (and not in sitemap.xml)
     noindex: !!p.discontinued,
@@ -321,6 +343,30 @@ function buildsIndex(): string {
   });
 }
 
+/** Will it fit? Any graphics card or cooler in any case. */
+function fitPage(): string {
+  const opts = (c: Category) => sold(c).map((p) => p as Part).sort((a, b) => partName(a).localeCompare(partName(b))).map((p) => `<option value="${p.id}">${esc(partName(p))}</option>`).join("");
+  const cases = sold("case").filter((c) => c.specs.max_gpu_length_mm).sort((a, b) => partName(a).localeCompare(partName(b)));
+  return page({
+    path: "/fit/", title: "Will it fit? Graphics card and case checker | HoloRig", script: "/src/pages/fit.ts",
+    description: "Pick a PC case and a graphics card or CPU cooler and see if they fit, with the millimetres left over.",
+    body: `<h1>Will it fit?</h1>
+    <p class="lead">Pick a case and a graphics card or cooler. We compare their measurements and tell you how much room is left.</p>
+    <div class="fit-form"><label>Case<select id="fit-case">${opts("case")}</select></label>
+    <label>Graphics card or cooler<select id="fit-part"><optgroup label="Graphics cards">${opts("gpu")}</optgroup><optgroup label="CPU coolers">${opts("cooler")}</optgroup></select></label></div>
+    <div id="fit-out" aria-live="polite"></div>
+    <h2>How to measure it yourself</h2>
+    <ul>
+      <li><strong>Graphics card:</strong> compare the card's length with the case's longest card. Leave about 10 mm so you can get it in and plug in the power cable.</li>
+      <li><strong>Front radiator:</strong> a radiator and its fans sit where a long card would go. Take their thickness off the case's limit.</li>
+      <li><strong>Air cooler:</strong> compare its height with the case's tallest cooler. If it's taller, the side panel won't close.</li>
+    </ul>
+    <h2>Longest card and tallest cooler for each case</h2>
+    <table class="specs fit-table"><thead><tr><th>Case</th><th>Longest card</th><th>Tallest cooler</th></tr></thead><tbody>${cases.map((c) => `<tr><td><a href="/parts/${c.id}/">${esc(partName(c))}</a></td><td class="n">${c.specs.max_gpu_length_mm} mm</td><td class="n">${c.specs.max_cooler_height_mm ? `${c.specs.max_cooler_height_mm} mm` : "Not given"}</td></tr>`).join("")}</tbody></table>
+    <div class="cta"><p><strong>Planning a whole PC?</strong> The builder checks everything else too, in 3D.</p><a class="btn primary" href="/builder/">Open the builder</a></div>`,
+  });
+}
+
 // ------------------------------------------------------------------ PC shops
 /**
  * A shop's builder is builder/index.html with the shop's data inside it (src/logic/shop.ts). Shown inside a shop's own
@@ -352,12 +398,13 @@ function forShops(): string {
   const example = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case"].flatMap((c) => Object.keys(demo.parts).map((id) => cat.get(id)!).filter((p) => p.category === c).slice(0, 6)).map((p) => `${partName(p)}\t${demo.parts[p.id].price}`).join("\n");
   const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
   return page({
-    path: "/for-shops/", title: "3D PC builder for your computer shop | HoloRig", script: "/src/pages/for-shops.ts",
+    path: "/for-shops/", head: ALTERNATE, title: "3D PC builder for your computer shop | HoloRig", script: "/src/pages/for-shops.ts",
     description: "Let customers build a PC from your own stock in 3D. Every build is checked for fit, and the finished list comes to your WhatsApp or e-mail.",
     body: `<h1>A 3D PC builder for your shop</h1>
     <p class="lead">Your customers build a PC from the parts you sell, at your prices, and watch it come together in 3D. Then they send you the finished list.</p>
     <p><a class="btn primary" href="/shop/demo/">Try the demo shop</a> <a class="btn" href="#try">Use my price list</a></p>
     <a class="shop-shot" href="/shop/demo/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="A PC in the 3D builder, glowing in sunset light"></a>
+    <p><a href="/for-shops/sq/" hreflang="sq" lang="sq">Shqip</a></p>
     <h2>What it does for you</h2>
     <ul class="shop-points">
       <li><b>You get complete orders</b>The whole parts list arrives in one WhatsApp message or e-mail, with a link to the PC in 3D.</li>
@@ -391,6 +438,37 @@ function forShops(): string {
   });
 }
 
+/** The same page for shops in Albania and Kosovo. The price-list tool itself is on the English page. */
+const ALTERNATE = `\n  <link rel="alternate" hreflang="en" href="${SITE}/for-shops/">\n  <link rel="alternate" hreflang="sq" href="${SITE}/for-shops/sq/">`;
+function forShopsSq(): string {
+  const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
+  return page({
+    path: "/for-shops/sq/", lang: "sq", head: ALTERNATE, title: "Ndërtues PC-je në 3D për dyqanin tënd | HoloRig", script: "/src/pages/for-shops-sq.ts",
+    description: "Klientët ndërtojnë një PC në 3D me pjesët që shet ti. Çdo PC kontrollohet nëse pjesët përshtaten, dhe lista të vjen në WhatsApp ose e-mail.",
+    body: `<h1>Ndërtues PC-je në 3D për dyqanin tënd</h1>
+    <p class="lead">Klientët ndërtojnë një PC me pjesët që shet ti, me çmimet e tua, dhe e shohin në 3D. Pastaj të dërgojnë listën e plotë.</p>
+    <p><a class="btn primary" href="/shop/demo/">Provo dyqanin demo</a> <a class="btn" href="/for-shops/#try">Provo me çmimet e tua</a></p>
+    <a class="shop-shot" href="/shop/demo/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="Një PC në ndërtuesin 3D"></a>
+    <p><a href="/for-shops/" hreflang="en" lang="en">English</a></p>
+    <h2>Çfarë fiton</h2>
+    <ul class="shop-points">
+      <li><b>Porosi të plota</b>E gjithë lista e pjesëve të vjen në një mesazh WhatsApp ose e-mail, me një link ku PC-ja shihet në 3D.</li>
+      <li><b>Më pak pjesë të gabuara</b>Kontrollon soketin, përmasat, fuqinë dhe kabllot, dhe e shpjegon çdo problem thjesht.</li>
+      <li><b>Vetëm pjesët e tua</b>Produktet, çmimet dhe emri yt. Asnjë link për dyqane të tjera.</li>
+      <li><b>Ndihmon fillestarët</b>Ata japin buxhetin dhe ai sugjeron një PC nga pjesët që shet ti.</li>
+    </ul>
+    <h2>Mirë të dihet</h2>
+    <ul>
+      <li>Çmimet mund të jenë në lekë ose në euro.</li>
+      <li>Kemi përmasat dhe specifikimet e ${cat.all().length} pjesëve. Nëse shet diçka që nuk e kemi, duhet shtuar para se të shfaqet.</li>
+      <li>Ndërtuesi për klientët është për momentin vetëm në anglisht.</li>
+      <li>Pjesët në 3D janë të ngjashme dhe me përmasat e duhura, jo foto të produktit.</li>
+      <li>Nuk merr pagesa. Çmimin dhe gjendjen i konfirmon ti me klientin.</li>
+    </ul>
+    ${ways ? `<h2>E do për dyqanin tënd?</h2><p>${ways}</p>` : ""}`,
+  });
+}
+
 const notFound = page({
   path: "/404.html", title: "Page not found | HoloRig", description: "This page doesn't exist.", noindex: true,
   body: `<h1>We can't find that page</h1><p class="lead">The link may be old, or the address has a typo.</p>
@@ -404,7 +482,7 @@ function write(rel: string, html: string): void {
 }
 
 // The two output folders are fully generated: start clean so removed parts don't leave stale pages.
-for (const d of ["parts", "guides", "builds", "shop", "for-shops"]) rmSync(join(ROOT, d), { recursive: true, force: true });
+for (const d of ["parts", "guides", "builds", "shop", "for-shops", "fit"]) rmSync(join(ROOT, d), { recursive: true, force: true });
 write("parts/index.html", partsIndex());
 for (const p of cat.all()) write(`parts/${p.id}/index.html`, partPage(p));
 write("guides/index.html", guidesIndex());
@@ -415,6 +493,8 @@ write("404.html", notFound);
 for (const s of SHOPS) write(`shop/${s.id}/index.html`, shopPage(s.id, s));
 write("shop/try/index.html", shopPage("try", { try: true }));
 write("for-shops/index.html", forShops());
+write("for-shops/sq/index.html", forShopsSq());
+write("fit/index.html", fitPage());
 // sitemap dates: only where we know when the page's content really changed
 const dates: Record<string, string> = {};
 for (const p of cat.all()) if (p.price_checked) dates[`/parts/${p.id}/`] = p.price_checked;
