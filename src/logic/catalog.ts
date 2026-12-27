@@ -5,6 +5,8 @@
 import type { Build, Category, Part, SpecsByCategory } from "./types";
 import { CATEGORIES } from "./types";
 
+import { currentShop, shopParts } from "./shop";
+
 import cpu from "../../data/parts/cpu.json";
 import cooler from "../../data/parts/cooler.json";
 import motherboard from "../../data/parts/motherboard.json";
@@ -43,13 +45,20 @@ export class Catalog {
   }
 }
 
+const ROWS = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
 let shared: Catalog | null = null;
 
-/** The site catalog (lazy singleton). */
+/** Parts only shops get (data/shop-parts.json): the shop pages carry them, so the free site neither shows nor loads them. */
+const pageParts = (): Part[] => { const e = typeof document !== "undefined" && document.getElementById?.("shop-parts"); return e ? JSON.parse(e.textContent || "[]") : []; };
+
+/** Every part a shop can sell: the site's parts and the shop-only ones (Node passes those in). */
+export const fullCatalog = (extra: Part[] = pageParts()): Catalog => new Catalog([...ROWS, ...extra]);
+
+/** The site catalog (lazy singleton); on a shop's page, that shop's parts and prices. */
 export function catalog(): Catalog {
   if (!shared) {
-    const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
-    shared = new Catalog(rows);
+    const shop = currentShop();
+    shared = new Catalog(shop ? shopParts([...ROWS, ...pageParts()], shop) : ROWS);
   }
   return shared;
 }

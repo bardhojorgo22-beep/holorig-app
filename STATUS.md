@@ -1,6 +1,8 @@
 # Status
 
-**2026-12-26:** `upgrade-v2`, `seo-v1`, `wizard-old-prices` and `calmer-builder` are merged and live (`880c6b4`). On branch `fresh-prices`, waiting for Joani to try it: Budget starter without a BIOS warning, starter parts reported out of stock replaced (DECISIONS 73). The research pack's prices are NOT in: every shop page tried refused our reader, so none could be confirmed. Most prices pass 14 days around 1-2 January. Lines below that call upgrade-v2 a waiting branch are older.
+**2026-12-27:** `shops-v1` is merged into `main` with Joani's yes: the free site has the new look (`photo-mode` is included),
+and the shop builder has its own addresses, which the free site doesn't mention (DECISIONS 79).
+`earn-v1` is not going live as it is.
 
 ## upgrade-v2 (2026-12-26): **on a branch, waiting for Joani before merging to main**
 - Install animations, one-tap repair, step-by-step build, introduction, phone pass, 365 parts, README. See REPORT.md.

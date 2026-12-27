@@ -15,20 +15,24 @@ export const globalUniforms = {
   /** Intro scan line (world y, cm). Large = nothing clipped. */
   uClipY: { value: 1e4 },
   /** ARGB strength (0 = off). Set by setRgbMode(). */
-  uRgb: { value: 0.16 },
-  /** 0 = every light one soft colour (uRgbColor), 1 = the animated rainbow. */
+  uRgb: { value: 0.5 },
+  /** 0 = lights run between the mood's two colours (uRgbColor, uRgbColor2), 1 = the animated rainbow. */
   uRgbRainbow: { value: 0 },
   uRgbColor: { value: new THREE.Color(0.62, 0.78, 1.0) },
+  uRgbColor2: { value: new THREE.Color(0.62, 0.78, 1.0) },
   /** 1 while the selective-bloom pass renders: surfaces output only their emitted light (lights, ARGB, warning tint). */
   uEmissiveOnly: { value: 0 },
+  /** 1 with post-processing: lights are twice as bright as in Low graphics, which has no glow around them. */
+  uLitBoost: { value: 0 },
 };
 
-/** RGB lighting in the viewer: off, subtle (one soft colour, default) or full (the animated rainbow). */
+/** RGB lighting in the viewer: off, subtle (the mood's two colours, default) or full (the animated rainbow). */
 export type RgbMode = "off" | "subtle" | "full";
 /** Full mode's strip level: the old look's energy. Tone mapping turns brighter LEDs white, so colour comes from saturation. */
-const FULL_RGB = 0.85;
+export const FULL_RGB = 0.85;
+export const SUBTLE_RGB = 0.5;
 export function setRgbMode(mode: RgbMode): void {
-  globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? 0.16 : FULL_RGB;
+  globalUniforms.uRgb.value = mode === "off" ? 0 : mode === "subtle" ? SUBTLE_RGB : FULL_RGB;
   globalUniforms.uRgbRainbow.value = mode === "full" ? 1 : 0;
 }
 
@@ -65,7 +69,11 @@ vec3 hrHue(float h) {
   return k * k * (3.0 - 2.0 * k);
 }`;
 
+/** What each patched material was given, so photo mode can bake the same look into plain materials (photo.ts). */
+export const patchInfo = new WeakMap<THREE.Material, PatchOptions>();
+
 export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions): void {
+  patchInfo.set(mat, o);
   const rainbow = o.rainbow !== undefined;
   const theme = !!o.theme;
   mat.onBeforeCompile = (shader) => {
@@ -76,7 +84,9 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     shader.uniforms.uRgb = globalUniforms.uRgb;
     shader.uniforms.uRgbRainbow = globalUniforms.uRgbRainbow;
     shader.uniforms.uRgbColor = globalUniforms.uRgbColor;
+    shader.uniforms.uRgbColor2 = globalUniforms.uRgbColor2;
     shader.uniforms.uEmissiveOnly = globalUniforms.uEmissiveOnly;
+    shader.uniforms.uLitBoost = globalUniforms.uLitBoost;
     shader.uniforms.uRgbPart = o.part.uRgbPart;
     shader.uniforms.uPhase = { value: o.rainbow ?? 0 };
     shader.uniforms.uRbGain = { value: o.rainbowGain ?? 1 };
@@ -100,7 +110,9 @@ uniform float uClipY;
 uniform float uRgb;
 uniform float uRgbRainbow;
 uniform vec3 uRgbColor;
+uniform vec3 uRgbColor2;
 uniform float uEmissiveOnly;
+uniform float uLitBoost;
 uniform float uRgbPart;
 uniform float uPhase;
 uniform float uRbGain;
@@ -130,8 +142,8 @@ ${RAINBOW_GLSL}
     float h = uPhase + uTime * 0.05 + (vHrWorld.x + vHrWorld.y) * 0.022;
     // full (rainbow) mode: deeper hues (pow pulls the secondary channels down), so the strips read saturated after
     // tone mapping instead of pastel; subtle and off never take this branch's colour
-    vec3 col = mix(uRgbColor, pow(hrHue(h), vec3(1.7)), uRgbRainbow);
-    // every light strip follows the viewer's RGB setting (off / one soft colour / rainbow); non-RGB parts stay dark
+    vec3 col = mix(mix(uRgbColor, uRgbColor2, 0.5 + 0.5 * sin(h * 6.2832)), pow(hrHue(h), vec3(1.7)), uRgbRainbow);
+    // every light strip follows the viewer's RGB setting (off / the mood's colours / rainbow); non-RGB parts stay dark
     totalEmissiveRadiance = mix(totalEmissiveRadiance, col * lum * uRbGain * uRgbPart * uRgb, step(0.001, lum));
   }\n`;
     }
@@ -150,7 +162,8 @@ ${RAINBOW_GLSL}
     totalEmissiveRadiance += vec3(0.75, 0.85, 1.0) * edge * 0.9;
   }
   // selective bloom: only emitted light reaches the bloom buffer (lit surfaces never glow) and the tint never does
-  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit, 0.0), 1.0); return; }\n`;
+  if (uEmissiveOnly > 0.5) { gl_FragColor = vec4(max(totalEmissiveRadiance - hrTintEmit, 0.0), 1.0); return; }
+  totalEmissiveRadiance += max(totalEmissiveRadiance - hrTintEmit, 0.0) * uLitBoost;\n`;
     frag = frag.replace("#include <emissivemap_fragment>", emit);
     shader.fragmentShader = frag;
   };

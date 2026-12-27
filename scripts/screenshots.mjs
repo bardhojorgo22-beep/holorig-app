@@ -4,7 +4,7 @@
  *   node scripts/screenshots.mjs            -> docs/screenshots/*.jpg (every page, desktop + mobile, dark + light,
  *                                              builder valid / errors / exploded / picker / wizard / compare)
  *   node scripts/screenshots.mjs --only=xyz -> just the shots whose name contains xyz
- *   node scripts/screenshots.mjs --og       -> also public/og.jpg (1200x630 share preview), public/builds-img/*.jpg and favicon PNGs
+ *   node scripts/screenshots.mjs --og       -> also the favicon PNGs (share and starter-build pictures: scripts/photos.mjs)
  *   --rgb=off|subtle|full                   -> the 3D viewer's RGB setting (default: the site default, subtle)
  *   --out=dir                               -> write the shots there instead of docs/screenshots
  * Fails if any page logs a console error.
@@ -156,29 +156,6 @@ for (const theme of ["dark", "light"]) {
 }
 
 if (OG) {
-  // the share picture (with the name and what it does) and one picture per starter build (just the PC)
-  mkdirSync("public/builds-img", { recursive: true });
-  for (const id of ["", "budget", "1080p", "1440p", "4k", "workstation", "sff", "sff-value"]) {
-    const { page, ctx } = await open(`/builder/?og=1#preset=${id || "1440p"}`, { viewport: { width: 1200, height: 630 }, wait: 1500, dpr: id ? 1.5 : 1 });
-    await page.addStyleTag({ content: ".side,.site-header,.stage-tools,.stage-foot,.stage-hint,.status-pill,.skip,.tour,.tour-scrim,.fix-bar{display:none!important} body.builder{height:630px} .app{grid-template-columns:1fr!important}" });
-    await page.evaluate((title) => {
-      window.dispatchEvent(new Event("resize"));
-      if (!title) return;
-      const t = document.createElement("div");
-      t.innerHTML = `<div style="display:flex;align-items:center;gap:16px"><span style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#5eead4,#60a5fa,#a78bfa);display:grid;place-items:center"><span style="width:30px;height:30px;border-radius:8px;background:#0d111a"></span></span><span style="font:800 54px Inter,system-ui;color:#eef2fa;letter-spacing:-1px">HoloRig</span></div><div style="font:600 34px Inter,system-ui;color:#c7d1e3;margin-top:18px;max-width:430px;line-height:1.25">Pick PC parts, see them in 3D and know they fit.</div>`;
-      t.style.cssText = "position:fixed;left:64px;top:50%;transform:translateY(-50%);z-index:99";
-      document.body.appendChild(t);
-      // shift the camera target instead of the canvas, so the 3D background fills the whole image
-      window.holorig?.view?.setViewOffset?.(-0.22);
-    }, !id);
-    await page.waitForTimeout(1500);
-    const file = id ? `public/builds-img/${id}.jpg` : "public/og.jpg";
-    // builds: the middle two thirds, so the PC fills the picture (still 1200x630 pixels)
-    await page.screenshot({ path: file, type: "jpeg", quality: 84, ...(id ? { clip: { x: 200, y: 140, width: 800, height: 420 } } : {}) });
-    console.log(`  ✓ ${file}`);
-    await ctx.close();
-  }
-
   const svg = readFileSync("public/favicon.svg", "utf8");
   for (const [name, size] of [["favicon-32.png", 32], ["apple-touch-icon.png", 180], ["icon-512.png", 512]]) {
     const c = await browser.newContext({ viewport: { width: size, height: size } });

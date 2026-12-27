@@ -1,0 +1,1735 @@
+[
+  {
+    "id": "intel-core-i3-12100f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i3-12100F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "12th Generation Intel Core i3 Processors",
+      "cores": 4,
+      "threads": 8,
+      "base_clock_ghz": 3.3,
+      "boost_clock_ghz": 4.3,
+      "tdp_w": 58,
+      "max_power_w": 89,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071512100F",
+      "family": "Core 12th Gen",
+      "max_memory_gb": null,
+      "max_memory_speed_2dpc": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/132223/intel-core-i312100f-processor-12m-cache-up-to-4-30-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "intel-core-i5-12400",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-12400",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "12th Generation Intel Core i5 Processors",
+      "cores": 6,
+      "threads": 12,
+      "base_clock_ghz": 2.5,
+      "boost_clock_ghz": 4.4,
+      "tdp_w": 65,
+      "max_power_w": 117,
+      "integrated_graphics": true,
+      "igpu_name": "Intel UHD Graphics 730",
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071512400",
+      "family": "Core 12th Gen",
+      "max_memory_gb": null,
+      "max_memory_speed_2dpc": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Intel's ordering page lists the boxed version as retired; shops may still have it.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "intel-core-i5-13400f",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i5-13400F",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "13th Generation Intel Core i5 Processors",
+      "cores": 10,
+      "threads": 16,
+      "base_clock_ghz": 2.5,
+      "boost_clock_ghz": 4.6,
+      "tdp_w": 65,
+      "max_power_w": 148,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 4800,
+      "cooler_included": true,
+      "cooler_name": "Intel Laminar RM1",
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071513400F",
+      "family": "Core 13th Gen",
+      "max_memory_gb": null,
+      "max_memory_speed_2dpc": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/230501/intel-core-i513400f-processor-20m-cache-up-to-4-60-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "Intel's ordering page lists the boxed version as retired; shops may still have it.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "intel-core-i7-14700kf",
+    "category": "cpu",
+    "brand": "Intel",
+    "model": "Core i7-14700KF",
+    "specs": {
+      "socket": "LGA1700",
+      "series": "Intel Core i7 Processors (14th gen)",
+      "cores": 20,
+      "threads": 28,
+      "base_clock_ghz": 3.4,
+      "boost_clock_ghz": 5.6,
+      "tdp_w": 125,
+      "max_power_w": 253,
+      "integrated_graphics": false,
+      "igpu_name": null,
+      "memory_types": [
+        "DDR4",
+        "DDR5"
+      ],
+      "max_memory_speed_ddr4": 3200,
+      "max_memory_speed_ddr5": 5600,
+      "cooler_included": false,
+      "cooler_name": null,
+      "pcie_version": "PCIe 5.0",
+      "part_number": "BX8071514700KF",
+      "family": "Core 14th Gen",
+      "max_memory_gb": null,
+      "max_memory_speed_2dpc": null
+    },
+    "dimensions": {},
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.intel.com/content/www/us/en/products/sku/236789/intel-core-i7-processor-14700kf-33m-cache-up-to-5-60-ghz/specifications.html",
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/products/sku/236789/intel-core-i7-processor-14700kf-33m-cache-up-to-5-60-ghz/ordering.html",
+      "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
+    ],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag200",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG200",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700"
+      ],
+      "height_mm": 133,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 100,
+      "fan_count": 1,
+      "fan_size_mm": 92,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG200-BKNNMN-G"
+    },
+    "dimensions": {
+      "height_mm": 133,
+      "width_mm": 77,
+      "depth_mm": 119
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG200-Single-Tower-CPU-Cooler/2022/16203.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag400",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG400",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 150,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG400-BKNNMN-G-1"
+    },
+    "dimensions": {
+      "height_mm": 150,
+      "width_mm": 92,
+      "depth_mm": 125
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15898.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag400-led",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG400 LED",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 150,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG400-BKLNMC-G-1"
+    },
+    "dimensions": {
+      "height_mm": 150,
+      "width_mm": 92,
+      "depth_mm": 125
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-LED-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15899.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "6-colour LED fan, not adjustable RGB.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag620",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG620",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 157,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 260,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG620-BKNNMN-G-1"
+    },
+    "dimensions": {
+      "height_mm": 157,
+      "width_mm": 136,
+      "depth_mm": 129
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG620-Dual-Tower-CPU-Cooler-1851-1700-AM5/2024/15900.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-hyper-212-spectrum-v3",
+    "category": "cooler",
+    "brand": "Cooler Master",
+    "model": "Hyper 212 Spectrum V3",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 152,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "RR-S4NA-17PA-R1"
+    },
+    "dimensions": {
+      "height_mm": 152,
+      "width_mm": 73,
+      "depth_mm": 124
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-us/products/hyper-212-spectrum-v3.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.tdp_rating_w"
+    ],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "asus-prime-h610m-k-d4",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME H610M-K D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "H610",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 3200,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": true,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "SATA6G_4 is unavailable when a SATA drive is installed in the M.2 slot.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI, 1x D-Sub (VGA)",
+      "lane_sharing_rules": [
+        {
+          "when_used": "M.2",
+          "affects": "SATA6G_4",
+          "effect": "disabled",
+          "only_sata_drive": true
+        }
+      ],
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 234,
+      "depth_mm": 203
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-k-d4/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-b760m-k-d4",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME B760M-K D4",
+    "specs": {
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5333,
+      "m2_slots": [
+        {
+          "name": "M.2_1",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        },
+        {
+          "name": "M.2_2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "Chipset",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "Two extra PCIe 4.0 x1 slots from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "2.5GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Core 14th Gen",
+        "Core 13th Gen",
+        "Core 12th Gen",
+        "Pentium Gold / Celeron (12th Gen)"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI, 1x VGA",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 244,
+      "depth_mm": 211
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-k-d4/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-a520m-k",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME A520M-K",
+    "specs": {
+      "socket": "AM4",
+      "chipset": "A520",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR4",
+      "dimm_slots": 2,
+      "max_memory_gb": 64,
+      "max_memory_speed_mts": 5100,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 3,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": true,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 3,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "Two extra PCIe 3.0 x1 slots from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Ryzen 5000",
+        "Ryzen 5000G",
+        "Ryzen 4000G",
+        "Ryzen 3000",
+        "Ryzen 3000G"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI 2.1, 1x D-Sub (VGA)",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 226,
+      "depth_mm": 221
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a520m-k/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-prime-a620m-k",
+    "category": "motherboard",
+    "brand": "ASUS",
+    "model": "PRIME A620M-K",
+    "specs": {
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "Micro-ATX",
+      "memory_type": "DDR5",
+      "dimm_slots": 2,
+      "max_memory_gb": 96,
+      "max_memory_speed_mts": 7200,
+      "m2_slots": [
+        {
+          "name": "M.2",
+          "pcie_gen": 4,
+          "lanes": 4,
+          "source": "CPU",
+          "sizes": "2242/2260/2280",
+          "sata": null,
+          "unavailable_with": null,
+          "location": null
+        }
+      ],
+      "sata_ports": 4,
+      "pcie_x16_slots": [
+        {
+          "name": "PCIEX16",
+          "pcie_gen": 4,
+          "electrical_lanes": 16,
+          "source": "CPU"
+        }
+      ],
+      "lane_sharing_notes": [
+        "The spec page gives no lane-sharing note.",
+        "The graphics slot runs x16 with Ryzen 9000/7000 and x8 or x4 with Ryzen 8000.",
+        "ASUS says this board supports CPUs up to 120 W.",
+        "One extra PCIe 3.0 x1 slot from the chipset."
+      ],
+      "wifi": null,
+      "bluetooth": null,
+      "lan": "1GbE (Realtek)",
+      "bios_flashback": null,
+      "cpu_support": [
+        "Ryzen 9000",
+        "Ryzen 8000",
+        "Ryzen 7000"
+      ],
+      "bios_update_notes": null,
+      "usb_c_front_header": null,
+      "part_number": null,
+      "video_outputs": "1x HDMI 2.1, 1x VGA",
+      "lane_sharing_rules": null,
+      "cudimm_support": null,
+      "first_bios_cpus": null
+    },
+    "dimensions": {
+      "width_mm": 226,
+      "depth_mm": 221
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-a620m-k/techspec/",
+    "extra_sources": [],
+    "unverified": [
+      "specs.bios_flashback",
+      "specs.bios_update_notes",
+      "specs.usb_c_front_header",
+      "specs.part_number",
+      "specs.lane_sharing_notes"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "The spec page mentions no Wi-Fi, no BIOS FlashBack and no front USB-C header. PCIEX16 is used as a label for the graphics slot."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 115,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060-O8G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-evo-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 EVO OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 115,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060-O8G-EVO",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g-evo/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4060-ti-8gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4060 Ti OC Edition 8GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4060 Ti",
+      "board_partner": "ASUS",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 227.2,
+      "slot_thickness": 2.5,
+      "fan_count": null,
+      "board_power_w": 165,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1a",
+      "part_number": "DUAL-RTX4060TI-O8G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 227.2,
+      "width_mm": 123.24,
+      "thickness_mm": 49.6
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060ti-o8g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count",
+      "specs.board_power_w"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one. NVIDIA prints '165 or 160' W for the 16 GB and 8 GB cards together; the higher one is used."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-3060-v2-12gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 3060 V2 OC Edition 12GB GDDR6",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 3060",
+      "board_partner": "ASUS",
+      "vram_gb": 12,
+      "vram_type": "GDDR6",
+      "length_mm": 200,
+      "slot_thickness": 2,
+      "fan_count": null,
+      "board_power_w": 170,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1",
+      "part_number": "DUAL-RTX3060-O12G-V2",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 200,
+      "width_mm": 123,
+      "thickness_mm": 38
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx3060-o12g-v2/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+    ],
+    "unverified": [
+      "specs.fan_count",
+      "specs.board_power_w"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "asus-dual-geforce-rtx-4070-12gb-oc",
+    "category": "gpu",
+    "brand": "ASUS",
+    "model": "Dual GeForce RTX 4070 OC Edition 12GB GDDR6X",
+    "specs": {
+      "chip_maker": "NVIDIA",
+      "chip": "GeForce RTX 4070",
+      "board_partner": "ASUS",
+      "vram_gb": 12,
+      "vram_type": "GDDR6X",
+      "length_mm": 267.01,
+      "slot_thickness": 2.56,
+      "fan_count": null,
+      "board_power_w": 200,
+      "recommended_psu_w": 650,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0",
+      "factory_oc": true,
+      "outputs": "3x DisplayPort 1.4a, 1x HDMI 2.1",
+      "part_number": "DUAL-RTX4070-O12G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 267.01,
+      "width_mm": 133.94,
+      "thickness_mm": 51.13
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4070-o12g/techspec/",
+    "extra_sources": [
+      "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"
+    ],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "Board power is NVIDIA's figure for this chip (Founders Edition or reference design); ASUS doesn't print one."
+  },
+  {
+    "id": "sapphire-pulse-radeon-rx-7600-8gb",
+    "category": "gpu",
+    "brand": "Sapphire",
+    "model": "PULSE Radeon RX 7600 8GB",
+    "specs": {
+      "chip_maker": "AMD",
+      "chip": "Radeon RX 7600",
+      "board_partner": "Sapphire",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 240,
+      "slot_thickness": 2,
+      "fan_count": 2,
+      "board_power_w": 185,
+      "recommended_psu_w": 550,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0 x8",
+      "factory_oc": null,
+      "outputs": "3x DisplayPort 1.4, 1x HDMI",
+      "part_number": "11324-01-20G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 240,
+      "width_mm": 107.1,
+      "thickness_mm": 44.07
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7600-8g-gddr6",
+    "extra_sources": [],
+    "unverified": [
+      "specs.factory_oc"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "PSU is Sapphire's minimum."
+  },
+  {
+    "id": "sapphire-pulse-radeon-rx-6600-8gb",
+    "category": "gpu",
+    "brand": "Sapphire",
+    "model": "PULSE Radeon RX 6600 8GB",
+    "specs": {
+      "chip_maker": "AMD",
+      "chip": "Radeon RX 6600",
+      "board_partner": "Sapphire",
+      "vram_gb": 8,
+      "vram_type": "GDDR6",
+      "length_mm": 193,
+      "slot_thickness": 2,
+      "fan_count": 2,
+      "board_power_w": 140,
+      "recommended_psu_w": 500,
+      "power_connectors": [
+        "1x 8-pin PCIe"
+      ],
+      "pcie_interface": "PCIe 4.0 x8",
+      "factory_oc": null,
+      "outputs": "3x DisplayPort 1.4, 1x HDMI",
+      "part_number": "11310-01-20G",
+      "pcie_8pin_needed": 1,
+      "pcie_6pin_needed": 0,
+      "connector_16pin_needed": 0,
+      "adapter_8pin_count": null,
+      "connector_16pin_watts": null
+    },
+    "dimensions": {
+      "length_mm": 193,
+      "width_mm": 120.05,
+      "thickness_mm": 40.05
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-6600-8g-gddr6",
+    "extra_sources": [],
+    "unverified": [
+      "specs.factory_oc"
+    ],
+    "in_stock": null,
+    "price_note": "No shop price read yet.",
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null,
+    "notes": "PSU is Sapphire's minimum. A 'Lite' version (11310-04-20G) has one DisplayPort."
+  },
+  {
+    "id": "deepcool-pk550d",
+    "category": "psu",
+    "brand": "DeepCool",
+    "model": "PK550D",
+    "specs": {
+      "wattage_w": 550,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": null,
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 2.x",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": null,
+      "part_number": "R-PK550D-FA0B-EU",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": 1
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PK550D-80-PLUS-Bronze-Power-Supply/2022/15621.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.wattage_w",
+      "specs.modular",
+      "specs.warranty_years"
+    ],
+    "notes": "DeepCool's page gives the wattage only in the product name.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-pk650d",
+    "category": "psu",
+    "brand": "DeepCool",
+    "model": "PK650D",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": null,
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 2.x",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": null,
+      "part_number": "R-PK650D-FA0B-EU",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": 2
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PK650D-80-PLUS-Bronze-Power-Supply/2022/15619.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.wattage_w",
+      "specs.modular",
+      "specs.warranty_years"
+    ],
+    "notes": "DeepCool's page gives the wattage only in the product name.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-pl650d-v2",
+    "category": "psu",
+    "brand": "DeepCool",
+    "model": "PL650D (ATX 3.1)",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": "Silver",
+      "modular": "none",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "R-PL650D-FC0B-EU-V2",
+      "connector_16pin_watts": 300,
+      "pcie_8pin_cables": 2
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PL650D-V2-ATX3.1-Direct-Power-Supply/2024/19091.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.wattage_w"
+    ],
+    "notes": "DeepCool's page gives the wattage only in the product name.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-pl750d-v2",
+    "category": "psu",
+    "brand": "DeepCool",
+    "model": "PL750D (ATX 3.1)",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": "Silver",
+      "modular": "none",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.1",
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "R-PL750D-FC0B-EU-V2",
+      "connector_16pin_watts": 450,
+      "pcie_8pin_cables": 2
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PL750D-V2-ATX3.1-Direct-Power-Supply/2024/19092.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.wattage_w"
+    ],
+    "notes": "DeepCool's page gives the wattage only in the product name.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-pn750d",
+    "category": "psu",
+    "brand": "DeepCool",
+    "model": "PN750D",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Gold",
+      "cybenetics": "Gold",
+      "modular": "none",
+      "pcie_8pin_count": 3,
+      "connector_12v2x6_count": 1,
+      "connector_16pin_type": "12V-2x6",
+      "atx_version": "ATX 3.1",
+      "pcie_version": "PCIe 5.0",
+      "fan_mm": 120,
+      "warranty_years": 10,
+      "part_number": "R-PN750D-FC0B-EU",
+      "connector_16pin_watts": 450,
+      "pcie_8pin_cables": 3
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/PowerSupplyUnits/powersupplyunits/PN750D-ATX3.1-Direct-Power-Supply/2024/17961.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.wattage_w"
+    ],
+    "notes": "DeepCool's page gives the wattage only in the product name.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-mwe-bronze-550-v3",
+    "category": "psu",
+    "brand": "Cooler Master",
+    "model": "MWE Bronze 550 V3",
+    "specs": {
+      "wattage_w": 550,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": "none",
+      "pcie_8pin_count": 2,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "MPE-5501-ACAAW-3B",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/mwe-bronze-550-v3.html",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-mwe-bronze-650-v3",
+    "category": "psu",
+    "brand": "Cooler Master",
+    "model": "MWE Bronze 650 V3",
+    "specs": {
+      "wattage_w": 650,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": "none",
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "MPE-6501-ACAAW-3B",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/mwe-bronze-650-v3.html",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-mwe-bronze-750-v3",
+    "category": "psu",
+    "brand": "Cooler Master",
+    "model": "MWE Bronze 750 V3",
+    "specs": {
+      "wattage_w": 750,
+      "form_factor": "ATX",
+      "efficiency": "80 PLUS Bronze",
+      "cybenetics": null,
+      "modular": "none",
+      "pcie_8pin_count": 4,
+      "connector_12v2x6_count": 0,
+      "connector_16pin_type": null,
+      "atx_version": "ATX 3.1",
+      "pcie_version": null,
+      "fan_mm": 120,
+      "warranty_years": 5,
+      "part_number": "MPE-7501-ACAAW-3B",
+      "connector_16pin_watts": null,
+      "pcie_8pin_cables": null
+    },
+    "dimensions": {
+      "depth_mm": 140,
+      "width_mm": 150,
+      "height_mm": 86
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-global/products/mwe-bronze-750-v3.html",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-cc560-v2-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CC560 V2, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm LED front, 1x 120mm LED rear",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "R-CC560-BKGAA4-G-2",
+      "volume_l": 44.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 432,
+      "width_mm": 215,
+      "height_mm": 483
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive. The page's text mentions E-ATX but its spec table doesn't, so we don't list it.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-cc560-mesh-v2-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CC560 MESH V2, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm ARGB front, 1x 120mm ARGB rear",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "R-CC560-BKAMA4-G-2",
+      "volume_l": 44.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 432,
+      "width_mm": 215,
+      "height_mm": 483
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CC560-MESH-V2-Mid-Tower-Airflow-Case/2024/19088.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ch560-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CH560, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 380,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm ARGB front, 1x 120mm ARGB rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "R-CH560-BKAPE4-G-1",
+      "volume_l": 49.6,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 458,
+      "width_mm": 230,
+      "height_mm": 471
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CH560-New-Generation-of-Airflow-Case/2023/17101.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive. With a 360 mm radiator on top, the rear fan can be 120 mm at most.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-matrexx-55-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "MATREXX 55, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": null,
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "DP-ATX-MATREXX55",
+      "volume_l": 44.4,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 440,
+      "width_mm": 210,
+      "height_mm": 480
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/2021/11957.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "No fans included. The two 3.5\" bays can hold 2.5\" drives instead.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  }
+]

@@ -468,6 +468,11 @@ describe("IGPU-NEEDED", () => {
   it("errors with no graphics card and no graphics in the CPU", () => {
     fires("IGPU-NEEDED", "error", run({ gpu: null, cpu: mk("amd-ryzen-7-9800x3d", { specs: { integrated_graphics: false } }) }));
   });
+  it("is only one more part to add while others are missing, and so is the cooler", () => {
+    const ev = run({ gpu: null, cooler: null, motherboard: null, cpu: mk("amd-ryzen-7-9800x3d", { specs: { integrated_graphics: false, cooler_included: false } }) });
+    expect(ev.issues.filter((i) => i.severity === "error")).toEqual([]);
+    expect(find(ev, "MISSING")?.parts).toEqual(["motherboard", "cooler", "gpu"]);
+  });
 });
 describe("IGPU-BOARD-OUTPUT", () => {
   it("warns when the board has no display outputs for the CPU's graphics", () => {

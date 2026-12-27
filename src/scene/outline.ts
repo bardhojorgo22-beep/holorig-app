@@ -66,6 +66,11 @@ export class SilhouetteOutlinePass extends Pass {
     return this.enabled ? this.selected.length : 0;
   }
 
+  /** Line width in drawn pixels (the stage scales it with the resolution). */
+  setWidth(px: number): void {
+    this.mat.uniforms.uWidth.value = px;
+  }
+
   setSize(w: number, h: number): void {
     this.mask.setSize(w, h);
     this.mat.uniforms.uTexel.value.set(1 / w, 1 / h);

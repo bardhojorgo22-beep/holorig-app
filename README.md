@@ -15,7 +15,12 @@ Free, no account.
   real thing.
 - **Start from something.** Use a starter build, or answer a few questions and let **Build for me** choose.
 - **Take it apart.** Explode the PC, tap a part and read its specs.
+- **Set the mood.** Four lights to show it in: Dusk, Aurora, Ember and Studio. The case comes in white or black.
+- **Take a photo.** One button turns the build into a studio picture with real shadows, reflections and light from the
+  RGB strips. It's worked out on your own graphics chip and nothing is uploaded. (Browsers with WebGPU.)
 - **Share it.** The link holds the whole build, so it reopens exactly as you left it. Nothing is stored on a server.
+
+![A studio photo of a build, its RGB strips mirrored in the floor](docs/readme/photo.jpg)
 
 | A part that doesn't fit | Step by step |
 |---|---|
@@ -25,6 +30,19 @@ Free, no account.
   <img src="docs/readme/phone.jpg" width="240" alt="The builder on a phone">
   <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
 </p>
+
+## For PC shops
+
+The free builder is for everyone. Separately, `/for-shops/` shows a PC shop the same builder with its own price list. A real
+shop gets its own page with only its parts, its prices and a button that sends the finished PC to the shop:
+
+```bash
+npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=EUR --whatsapp=<number with country code>
+```
+
+That writes `data/shops/my-shop.json`, which becomes `/shop/my-shop/`. To update prices, run it again with the newer list and
+`--id`: the rest stays. Lines it can't match are listed, never guessed. Shops can also sell 32 parts that the free site doesn't
+list (`data/shop-parts.json`). The plan behind it is in [docs/EARN.md](docs/EARN.md).
 
 ## Where the data comes from
 

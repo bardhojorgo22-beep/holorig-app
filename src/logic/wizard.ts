@@ -15,13 +15,14 @@ import { evaluate } from "./compat";
 import { estimatePower } from "./power";
 import { classOf, CLASS_LABEL } from "./classes";
 import { ageDays, buyable, inStock, priceHiddenReason, priceToday, shownPrice } from "./prices";
+import { currentShop, moneyScale } from "./shop";
 import type { Build, Category, Part } from "./types";
 import { emptyBuild } from "./types";
 
 export type UseCase = "gaming-1080" | "gaming-1440" | "gaming-4k" | "streaming" | "editing" | "office";
 
 export const USE_CASES: { id: UseCase; label: string; blurb: string }[] = [
-  { id: "gaming-1080", label: "Gaming at 1080p", blurb: "Most monitors; the best value per dollar." },
+  { id: "gaming-1080", label: "Gaming at 1080p", blurb: currentShop() ? "Most monitors; the most for your money." : "Most monitors; the best value per dollar." },
   { id: "gaming-1440", label: "Gaming at 1440p", blurb: "Sharper, high-refresh monitors." },
   { id: "gaming-4k", label: "Gaming at 4K", blurb: "Big screens and the highest settings." },
   { id: "streaming", label: "Gaming + streaming", blurb: "Play and stream at the same time: more CPU cores." },
@@ -127,7 +128,7 @@ export function betaBiosModels(cat: Catalog): string[] {
 /** When nothing fits: the smallest of a few higher budgets that works, or null. */
 export function suggestBudget(budgetUsd: number, use: UseCase, cat: Catalog): number | null {
   for (const step of [250, 500, 1000, 1500]) {
-    const b = Math.ceil((budgetUsd + step) / 50) * 50;
+    const k = moneyScale(), b = Math.ceil((budgetUsd + step * k) / (50 * k)) * 50 * k;
     if (buildForMe(b, use, cat)) return b;
   }
   return null;

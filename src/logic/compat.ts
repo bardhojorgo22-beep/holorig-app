@@ -1156,6 +1156,11 @@ export function checkBuild(rb: ResolvedBuild, opts: EvalOptions = {}): { issues:
   const drives: DriveSlot[] = [];
   const power = estimatePower(rb);
   const missing = REQUIRED.filter(({ cat }) => (cat === "storage" ? rb.storage.length === 0 : !rb[cat as Exclude<Category, "storage">]));
+  // A CPU that needs a cooler or a graphics card: while other parts are still to come, that's one more to add. Once
+  // everything else is there it's a fault, with a one-tap fix (COOL-STOCK, IGPU-NEEDED).
+  const early = missing.length > 0 && rb.cpu;
+  if (early && !rb.cooler && rb.cpu!.specs.cooler_included === false) missing.push({ cat: "cooler", label: "a CPU cooler" });
+  if (early && !rb.gpu && !rb.cpu!.specs.integrated_graphics) missing.push({ cat: "gpu", label: "a graphics card" });
   if (missing.length) {
     out.add({
       code: "MISSING", severity: "info", title: missing.length === 1 ? `Add ${missing[0].label}` : `${missing.length} parts to go`,
@@ -1172,7 +1177,8 @@ export function checkBuild(rb: ResolvedBuild, opts: EvalOptions = {}): { issues:
   miscRules(rb, out, opts);
   pairingHint(rb, out);
   const rank = { error: 0, warning: 1, info: 2 } as const;
-  const issues = out.issues.map((x, i) => ({ x, i })).sort((a, b) => rank[a.x.severity] - rank[b.x.severity] || a.i - b.i).map((v) => v.x);
+  const later = (x: Issue) => early && x.severity === "error" && (x.code === "COOL-STOCK" || x.code === "IGPU-NEEDED");
+  const issues = out.issues.filter((x) => !later(x)).map((x, i) => ({ x, i })).sort((a, b) => rank[a.x.severity] - rank[b.x.severity] || a.i - b.i).map((v) => v.x);
   return { issues, clearances, drives, radiator, power };
 }
 

@@ -9,12 +9,18 @@ import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
-import { wantsLite } from "./lite";
+import { slowNet, wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
+import { FLOOR_Y } from "./stage";
+import type { Photo, PhotoStage } from "./photo";
+import { moodOf, type MoodId } from "./moods";
+import type { CaseColor } from "./parts";
 
 export interface View3DOptions {
   host: HTMLElement;
   low: boolean;
+  /** No graphics chip: every picture is slow, so changes are cuts and nothing is drawn while nothing changes. */
+  soft?: boolean;
   hero?: boolean;
   base: string;
   showFps?: boolean;
@@ -46,11 +52,12 @@ export class View3D {
   private introT = -1;
   private v = new THREE.Vector3();
   /** prefers-reduced-motion: no intro sweep, explode / swaps / camera moves cut to the end, no auto-rotate, fans still. */
-  readonly reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  readonly reducedMotion: boolean;
 
   constructor(opts: View3DOptions) {
     this.opts = opts;
-    this.stage = new Stage(opts.host, { low: opts.low, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
+    this.reducedMotion = !!opts.soft || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.stage = new Stage(opts.host, { low: opts.low, soft: opts.soft, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;
@@ -88,6 +95,10 @@ export class View3D {
     // the home page fades in over a still picture of the same PC (home.ts), so there it has to start out whole
     const whole = this.reducedMotion || !!this.opts.hero;
     this.introT = whole ? -1 : 0;
+    if (!whole) {
+      const c = this.stage.controls, off = this.stage.camera.position.clone().sub(c.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP, 0.55);
+      this.stage.camera.position.copy(c.target).add(off);
+    }
     if (whole) globalUniforms.uClipY.value = 1e4;
     this.stage.setBaseLevel(whole ? 1 : 0);
     if (this.opts.hero && !this.reducedMotion) this.act = 1.2;
@@ -95,6 +106,7 @@ export class View3D {
     // pause rendering when the canvas is off screen or the tab is hidden
     new IntersectionObserver((e) => (this.visible = e[0]?.isIntersecting ?? true)).observe(this.opts.host);
     this.start();
+    void this.sharpen();
   }
 
   private start(): void {
@@ -104,14 +116,56 @@ export class View3D {
     const loop = (now: number) => {
       const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
-      if (this.visible && !document.hidden) {
+      if (this.visible && !document.hidden && !this.photo) {
         this.tick(dt);
-        this.stage.render();
-        this.countFps(dt);
+        this.stage.setMoving(this.isMoving(now));
+        // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery
+        if (this.isMoving(now) || now - this.drawn > (this.opts.soft ? 1500 : 30)) {
+          this.countFps(this.drawn ? Math.min(0.25, (now - this.drawn) / 1000) : dt);
+          this.drawn = now;
+          this.stage.render();
+        }
       }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+
+  /** Intro: the camera swings in from the front while the PC appears. Stops as soon as someone takes hold of it. */
+  private glided = 0;
+  private glide(e: number): void {
+    if (this.down) this.glided = 1;
+    const step = (e - this.glided) * -0.55;
+    if (step >= 0) return;
+    this.glided = e;
+    const c = this.stage.controls, off = this.stage.camera.position.clone().sub(c.target).applyAxisAngle(THREE.Object3D.DEFAULT_UP, step);
+    this.stage.camera.position.copy(c.target).add(off);
+  }
+
+  private drawn = 0;
+  private lastMove = 0;
+  private lastCam = new THREE.Matrix4();
+  /** Is the camera or a part on the move, or was it a moment ago? */
+  private isMoving(now: number): boolean {
+    const m = this.stage.camera.matrixWorld.elements, l = this.lastCam.elements;
+    if (!this.settled() || m.some((x, i) => Math.abs(x - l[i]) > 0.002)) {
+      this.lastMove = now;
+      this.lastCam.copy(this.stage.camera.matrixWorld);
+    }
+    return now - this.lastMove < 250;
+  }
+
+  /** Phones start with small textures and simple models; bring in the full ones once everything is running. */
+  private async sharpen(): Promise<void> {
+    if (!wantsLite() || this.opts.low || slowNet()) return;
+    await new Promise((r) => setTimeout(r, 1500));
+    try {
+      const swap = await this.rig.fullModels(this.opts.base);
+      while (!this.settled() || this.photo) await new Promise((r) => setTimeout(r, 200));
+      await swap();
+    } catch (e) {
+      console.warn("full models:", e); // the small ones stay
+    }
   }
 
   private tick(dt: number): void {
@@ -123,6 +177,7 @@ export class View3D {
       const s = Math.max(0, (this.introT - 0.3) / 1.3);
       const e = s >= 1 ? 1 : 1 - Math.pow(1 - s, 3);
       globalUniforms.uClipY.value = -11 + e * 26;
+      this.glide(1 - Math.pow(1 - Math.min(1, this.introT / 1.6), 3));
       if (s >= 1) {
         globalUniforms.uClipY.value = 1e4;
         this.introT = -1;
@@ -172,10 +227,12 @@ export class View3D {
   }
 
   /** Rolling 2-second frame-rate windows: drives the quality watchdog and the measurement hook (window.holorig.fps). */
-  private win = { t: 0, n: 0, cool: 0 };
+  private win = { t: 0, n: 0, cool: 0, still: false };
   lastFps = 0;
   private watchdog(dt: number): void {
     if (this.introT >= 0) return; // the intro compiles and reveals; don't judge it
+    const still = performance.now() - this.lastMove >= 250;
+    if (still !== this.win.still) { this.win.still = still; this.win.t = this.win.n = 0; return; } // judge them apart
     this.win.t += dt;
     this.win.n++;
     this.win.cool = Math.max(0, this.win.cool - dt);
@@ -183,7 +240,11 @@ export class View3D {
     this.lastFps = this.win.n / this.win.t;
     this.win.t = 0;
     this.win.n = 0;
-    if (!this.opts.pinQuality && this.lastFps < 55 && this.win.cool === 0 && this.stage.stepDown()) this.win.cool = 3;
+    if (still) {
+      if (!this.opts.pinQuality && this.lastFps < 18) this.stage.dropStill();
+      return;
+    }
+    if (!this.opts.pinQuality && this.lastFps < 50 && this.win.cool === 0 && this.stage.stepDown()) this.win.cool = 3;
   }
 
   private countFps(dt: number): void {
@@ -233,6 +294,7 @@ export class View3D {
 
   /** Sync the 3D build. Returns the categories whose part visibly changed. */
   sync(rb: ResolvedBuild, popCats: Category[] = []): void {
+    this.closePhoto();
     const changed = this.rig.sync(rb, true);
     if (!this.rig.ready) return;
     for (const c of popCats) {
@@ -309,11 +371,24 @@ export class View3D {
 
   /** RGB lighting: off, subtle (one soft colour; the default) or full (the animated rainbow). */
   setRgb(mode: RgbMode): void {
+    this.closePhoto();
     this.rgb = mode;
     setRgbMode(mode);
+    this.stage.setLampMode(mode);
     this.stage.setRgbFull(mode === "full");
   }
   rgb: RgbMode = "subtle";
+
+  /** The light the PC is shown in (moods.ts). */
+  setMood(id: MoodId, instant = false): void {
+    this.closePhoto();
+    this.stage.setMood(moodOf(id), instant || this.reducedMotion);
+  }
+
+  setCaseColor(color: CaseColor): void {
+    this.closePhoto();
+    this.rig.factory.setColor(color, this.stage.pcRoot);
+  }
 
   /** Step-by-step build: which categories are in the PC so far (null = all of them). */
   setStaged(cats: Category[] | null, animate = true): void {
@@ -333,6 +408,7 @@ export class View3D {
   }
 
   explodeTo(to: number): void {
+    this.closePhoto();
     this.rig.explodeTo(to);
     this.lift();
     // step back so the spread-out parts and their labels fit, and come closer again afterwards
@@ -353,6 +429,53 @@ export class View3D {
     this.stage.camera.position.copy(HOME_DIR);
     this.lift();
     this.stage.frame(this.rig.isExploded() ? FAR : NEAR);
+  }
+
+  /** Path-traced picture of what is on screen (photo.ts, its own download). The live view waits underneath. */
+  private photo: Photo | null = null;
+  private photoClosed: ((failed: boolean) => void) | null = null;
+  async openPhoto(o: { onProgress: (s: PhotoStage, f: number) => void; onClosed: (failed: boolean) => void; samples?: number; clean?: boolean }): Promise<Photo | null> {
+    this.closePhoto();
+    const closed = (this.photoClosed = o.onClosed);
+    const gone = () => this.photoClosed !== closed;
+    const fail = (e: unknown) => {
+      if (gone()) return;
+      console.warn("photo mode:", e);
+      this.closePhoto(true);
+    };
+    try {
+      const { Photo } = await import("./photo");
+      // parts still on their way in finish first
+      while (!gone() && !this.settled()) await new Promise((r) => setTimeout(r, 100));
+      if (gone()) return null;
+      const h = this.opts.host, w = Math.max(1, h.clientWidth), ht = Math.max(1, h.clientHeight);
+      // at least 1440 pixels on the short side (unless the view is very long and thin)
+      const ratio = Math.min(1440 / Math.min(w, ht), Math.sqrt(3.2e6 / (w * ht)));
+      const photo = new Photo({
+        root: this.stage.pcRoot, camera: this.stage.camera, floorY: FLOOR_Y, width: w, height: ht, pixelRatio: ratio,
+        hdrUrl: this.stage.hdrUrl!, focus: this.stage.controls.target.clone(), samples: o.samples, clean: o.clean, light: this.stage.lightNow(),
+        onProgress: o.onProgress, onError: fail,
+      });
+      this.photo = photo;
+      photo.canvas.className = "photo";
+      photo.canvas.setAttribute("role", "img");
+      photo.canvas.setAttribute("aria-label", "Photo of the PC build");
+      h.appendChild(photo.canvas);
+      await photo.start();
+      return gone() ? null : photo;
+    } catch (e) {
+      fail(e);
+      return null;
+    }
+  }
+
+  /** Back to the live view. Any change to the build does this too: the photo would show the wrong PC. */
+  closePhoto(failed = false): void {
+    this.photo?.close();
+    this.photo = null;
+    const cb = this.photoClosed;
+    this.photoClosed = null;
+    cb?.(failed);
   }
 
   /** Render one frame now and return it as a data URL (screenshots / share previews). */

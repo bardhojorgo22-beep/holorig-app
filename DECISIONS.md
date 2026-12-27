@@ -270,3 +270,60 @@ Each entry: what I decided and why. Change any of these freely.
     - Research prices not used: Newegg, B&H, Central Computers, Micro Center, Best Buy and Adorama refused our page
       reader on 2026-12-26. Two maker stores differ from the shop prices: Samsung 990 PRO 2TB $639.99 (B&H $379.74 on
       18 Dec), Hyper 212 Black $26.99 (Central Computers $19.99 on 18 Dec). The 18 Dec shop prices were kept.
+74. **Photo mode (2026-12-26):** a Photo button renders the PC on screen with real light transport (path tracing).
+    - `src/scene/photo.ts` copies the live meshes into a studio scene and bakes in what our shader patches do (theme
+      colour, RGB). The live view is never changed. Library: three-gpu-pathtracer 0.0.31 (MIT), which needs WebGPU.
+      Without WebGPU, or with only a software renderer, the button isn't shown.
+    - 64 samples, then `clean.ts`: our own edge-aware filter (wavelet, guided by the surface colour and direction the
+      tracer provides). Intel's denoiser was not used: it needs an extra model file.
+    - Triangles whose glow texture is black are split off, because each one counted as a lamp. In a test at 16 samples,
+      turning those glow textures off cut the grain on the back panel by about a quarter (44.8 to 34.0).
+    - Its code (about 1.1 MB, not compressed) downloads only on the first press. The ordinary 3D download grew by about
+      1 %. `vite.config.ts` claims the shared three.js code first; `e2e/photo.spec.ts` fails if photo code leaks in.
+    - Time on this laptop's Intel Iris Xe: about 35 s at 1225x1045, about 20 s at phone size (emulated on the laptop,
+      not a real phone).
+    - `npm run photos` makes the share picture and the starter-build pictures with it.
+75. **Studio look in the live 3D view (2026-12-26):** the floor grid is gone; the floor mirrors the PC, sharper where it
+    touches and softer further out, and the backdrop and light follow photo mode.
+    - The mirror is a second camera under the floor at half resolution. Not in Low graphics; the frame-rate watchdog
+      drops it at its last step. Phone-size views also get 4 samples per pixel (clean light strips and edges).
+    - Tried and dropped: shadows from the lamp inside the case (barely visible, about 4 fps) and 4 samples per pixel on
+      desktop (72 -> 44 fps on this laptop's Iris Xe).
+76. **Full resolution (2026-12-26):** Joani's phone showed blocky 3D. Four causes, all fixed:
+    - The 3D was drawn at 1.5 pixels per CSS pixel. Now a still picture uses every pixel the screen has (at least 2 per
+      CSS pixel, up to about 4K in all): 585x658 -> 1170x1317 on a 390 px wide 3x phone, 1225x1045 -> 1960x1672 on a
+      1440x900 desktop. While something moves, big views drop to about 1.6 million pixels.
+    - The bloom pass's output includes its low-resolution input, so every light was drawn twice, once in coarse steps.
+      Only the blurred part is added now; `uLitBoost` keeps the lights as bright as before.
+    - Phones kept the light models (256 px textures, a third of the triangles). They still start with them, then swap in
+      the full ones (about 1.8 MB) unless the browser reports a slow connection or data saver.
+    - Light strips were too thin for one pixel at phone size.
+    - A still picture is redrawn about 30 times a second, not 60-120, to save battery. The watchdog now judges moving and
+      still separately.
+    - Measured on this laptop's Iris Xe, turning the PC: phone size 75-80 fps, desktop 57-62 fps (live site: 128 and 84-89).
+    - Photos are at least 1440 pixels on the short side, with 48 samples instead of 64.
+77. **Moods (2026-12-26):** Joani found the studio look sharp but bland. The PC is now shown in one of four lights, picked
+    with dots in the top right corner and remembered: Dusk (default), Aurora, Ember, Studio (the neutral one).
+    - A mood is data (`src/scene/moods.ts`): backdrop, four lamps around the PC, two inside it, light-strip colours,
+      floor. The live view and photo mode use the same numbers.
+    - The two lamps inside the case do most of the work: a white case only looks good when it glows. They follow the RGB
+      switch: plain light when it's off, turning colours in Full.
+    - Saturation is raised by 28 % before tone mapping, which washes colour out.
+    - The camera swings in while the PC appears (not with reduced motion). The ring under the PC only shows in Low
+      graphics now; it cut through the reflection.
+    - Open question: in long automated runs that also took photos, 4 page loads crashed (the page itself, no error
+      message). 86 further loads in the same setup, 31 of them with a photo, had none. Cause unknown.
+78. **White or black case (2026-12-26):** Joani wanted to choose. White stays the default; the button under the mood dots
+    switches the case, its panels and the fans, and is remembered. "Black" is a dark grey: true black hid the detail
+    inside. The 3D case is one generic model, so its colour says nothing about the case you picked.
+79. **Free site and shop version (2026-12-27, Joani):** branch `shops-v1`.
+    - The free site gets the new look (75-78) and never mentions shops: no link, no wording. Shop pages are reached by their
+      own address and don't show the free site's menu.
+    - Shared code changes behaviour for a shop only when the page belongs to one (`currentShop()`).
+    - The 32 parts only shops get live in `data/shop-parts.json` and are written into the shop pages, so the free site neither
+      lists nor downloads them. `check-data` applies the same rules to them. "Will it fit?" stays on `earn-v1`.
+    - The builder starts when storage is blocked. A first CPU isn't "Won't fit" while other parts are still to come. Enter on a
+      part's remove button only removes it. Computers without a graphics chip get the light 3D view (`?low=0` overrides).
+    - `/for-shops/` was rewritten to be understood quickly: three steps with pictures (`scripts/shop-shots.mjs`), one main
+      button, details under questions. Customers in a shop get a three-line guide instead of the four cards.
+    - The privacy page is unchanged. What happens to a price list and an order is said on `/for-shops/`.

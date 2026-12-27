@@ -52,10 +52,13 @@
         <div class="txt">Loading the 3D parts…<div class="bar"><i></i></div></div>
       </div>
       <button class="status-pill glass" id="status-pill" type="button"></button>
+      <div class="moods" id="moods" role="radiogroup" aria-label="Lighting mood"></div>
+      <button type="button" class="case-color" id="case-color" title="Switch the 3D case between white and black"><i></i><span></span></button>
       <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
       <div class="stage-tools">
         <button class="btn primary" id="watch-build" type="button">Watch it get built</button>
         <button class="btn" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
+        <button class="btn" id="photo" type="button" hidden></button>
         <button class="btn" id="reset-view" type="button">Reset view</button>
         <div class="seg" id="rgb-mode" role="radiogroup" aria-label="RGB lighting"><span class="seg-label" aria-hidden="true">RGB</span><button type="button" role="radio" aria-checked="false" data-rgb="off">Off</button><button type="button" role="radio" aria-checked="true" data-rgb="subtle">Subtle</button><button type="button" role="radio" aria-checked="false" data-rgb="full">Full</button></div>
       </div>
@@ -69,6 +72,7 @@
         <h2>Compatibility</h2>
         <div class="issues" id="issues" aria-live="polite"></div>
         <h2>Parts</h2>
+        <span id="row-change" hidden>, change</span>
         <div class="part-list" id="part-list"></div>
         <h2>Fit &amp; power</h2>
         <div class="clearances" id="clearances" hidden></div>
