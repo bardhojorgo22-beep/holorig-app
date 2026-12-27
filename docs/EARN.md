@@ -82,6 +82,9 @@ Not sent to anyone. Change them so they sound like you.
 > the finished list on WhatsApp. Here's a demo: https://holorig-app.pages.dev/shop/demo/
 > Could I show you for 5 minutes with a few of your own products? The first month is free.
 
+**A clip to send with it:** two 28-second videos, in Albanian and English, are in `C:\Users\HP\Videos\HoloRig`.
+`scripts/clip.mjs` makes them again after a design change.
+
 ## How to know if it works
 
 Ask 10 shops. If at least one uses it for a month and wants to keep it, carry on. If none does, write down why; that tells

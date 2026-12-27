@@ -255,7 +255,7 @@ const PATTERNS: [RegExp, (...m: string[]) => string][] = [
   [/^Pick a power supply with at least (\d+) PCIe 8-pin cables?\.$/, (n) => `Zgjidh një ushqyes me të paktën ${n} kabllo PCIe 8-pin.`],
   [/^Pick a (DDR\d) kit\.$/, (x) => `Zgjidh një RAM ${x}.`],
   [/^Pick an M\.2 (\S+) drive\.$/, (x) => `Zgjidh një disk M.2 ${x}.`],
-  [/^and (\d+) more$/, (n) => `dhe ${n} të tjera`],
+  [/^and (\d+) more$/, (n) => (n === "1" ? "dhe 1 tjetër" : `dhe ${n} të tjera`)],
   [/^Changing the (.+) fixes (?:all of it|it)$/, (x) => `Rregullohet duke ndryshuar: ${cats(x)}`],
   [/^Fixed\. New (.+)\.$/, (x) => `U rregullua. Të reja: ${cats(x)}.`],
   [/^((?:Adds|Saves|Same price)[^.]*(?:\.\d+[^.]*)?\.) (Keeps your .+)$/, (a, b) => `${sq(a)} ${sq(b)}`],
