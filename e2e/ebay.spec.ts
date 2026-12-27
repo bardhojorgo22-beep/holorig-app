@@ -32,7 +32,11 @@ test("builder part panel: retailer price first, then one compact eBay line with 
   // one eBay link, not two: the eBay store search is gone once the listing shows
   await expect(card.locator('a[href*="ebay.com"]')).toHaveCount(1);
   // the build total still uses the retailer price
-  await expect(page.locator("#total-sum")).toContainText("$2,261.93");
+  // (added up from the list, because the starter build swaps parts as their prices expire)
+  const rows = await page.locator("#part-list .row .price").allTextContents();
+  const sum = rows.reduce((n, t) => n + Number(t.replace(/[^0-9.]/g, "")), 0);
+  expect(rows.length).toBeGreaterThan(6);
+  expect(Number((await page.locator("#total-sum").textContent())!.replace(/[^0-9.]/g, ""))).toBeCloseTo(sum, 2);
 });
 
 test("no confident match: no eBay box at all", async ({ page }) => {

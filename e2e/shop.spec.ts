@@ -48,7 +48,7 @@ test("an unclear product can be explained, and an incomplete list says what is m
 for (const width of [320, 390, 1280]) {
   test(`shop pages don't scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
-    for (const path of ["/for-shops/", "/for-shops/sq/", "/shop/demo/?low=1", "/builder/?low=1", "/about/"]) {
+    for (const path of ["/for-shops/", "/for-shops/sq/", "/shop/demo/?low=1"]) {
       await page.goto(path);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
     }

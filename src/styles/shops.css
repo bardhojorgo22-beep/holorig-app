@@ -26,3 +26,5 @@
 .try-ask option { color: #111; }
 .demo-link { display: block; width: 100%; margin-top: 10px; }
 .try-extra { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+/* very narrow phones: the menu has the builder link, and the theme follows the phone */
+@media (max-width: 360px) { .site-header > .btn.primary, .site-header > .theme-btn { display: none; } }
