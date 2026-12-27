@@ -136,6 +136,9 @@ function keyOf(p: Part) {
   return k;
 }
 
+/** "MATREXX 55 MESH" is another product than "MATREXX 55", and a V3 isn't a V2: words that must be in our name too. */
+const VERSION = /\b(mesh|mini|lite|elite|v[2-9])\b/gi;
+
 /** The one catalog part a name stands for, or null when none or several fit equally well. */
 export function findPart(name: string, cat: Catalog): Part | null {
   const own = cat.get(name.trim());
@@ -148,7 +151,8 @@ export function findPart(name: string, cat: Catalog): Part | null {
   // the full check needs every model word in the line, so parts without them can be skipped cheaply
   const norm = normalise(n) as string;
   const hits = cat.all().filter((p) => keyOf(p).id.every((w) => norm.includes(w)) && rejectReason(p, n) === null);
-  return hits.length === 1 ? hits[0] : null;
+  if (hits.length !== 1) return null;
+  return (n.match(VERSION) ?? []).every((v) => new RegExp(`\\b${v}\\b`, "i").test(keyOf(hits[0]).full)) ? hits[0] : null;
 }
 
 const COMMON = new Set("geforce radeon rtx rx gtx amd intel nvidia gaming graphics card ddr4 ddr5 wifi black white rgb argb edition pc case cpu cooler ssd nvme m.2 ram memory kit gb atx".split(" "));
@@ -177,7 +181,9 @@ export function suggestParts(name: string, cat: Catalog, limit = 6): Part[] {
     // "RTX 5070 Ti" must not offer a 5060, nor "850W" a 750 W unit
     const clash = (named.size > 0 && !named.has(brandOf(p))) || (codes.length > 0 && numbers.length > 0 && !codes.some((c) => numbers.includes(c)))
       || ["ti", "xt", "super"].some((v) => p.category === "gpu" && norm.includes(` ${v} `) !== words.has(v));
-    const score = clash || shared.filter(strong).length < (codes.length ? 1 : 2) ? 0 : shared.length / Math.sqrt(have.size * words.size) + (words.has(p.brand.toLowerCase().split(" ")[0]) && have.has(p.brand.toLowerCase().split(" ")[0]) ? 0.2 : 0);
+    // the brand alone says nothing: a DeepCool power supply isn't a DeepCool case
+    const says = shared.filter((t) => strong(t) && !brandOf(p).split(" ").includes(t)).length;
+    const score = clash || !says || shared.filter(strong).length < (codes.length ? 1 : 2) ? 0 : shared.length / Math.sqrt(have.size * words.size) + (words.has(p.brand.toLowerCase().split(" ")[0]) && have.has(p.brand.toLowerCase().split(" ")[0]) ? 0.2 : 0);
     return { p, score };
   }).filter((x) => x.score >= 0.3).sort((a, b) => b.score - a.score);
   // one line is one kind of part: the best match says which

@@ -94,6 +94,11 @@ describe("price lists", () => {
     expect(suggestParts("GeForce RTX 5070 12GB", cat).length).toBeGreaterThan(1);
   });
   it.each([["i5 12400F tray", "intel-core-i5-12400f"], ["Intel i3-12100F", "intel-core-i3-12100f"], ["CPU Intel Core i5-13400F 2.5GHz LGA1700", "intel-core-i5-13400f"], ["ASUS DUAL-RTX4060-O8G", "asus-dual-geforce-rtx-4060-8gb-oc"], ["Sapphire Pulse RX 6600 8GB", "sapphire-pulse-radeon-rx-6600-8gb"], ["MB ASUS PRIME A520M-K", "asus-prime-a520m-k"]])("knows %s", (n, id) => expect(findPart(n, cat)?.id).toBe(id));
+  it.each([["DeepCool PK650D 650W 80+ Bronze", "deepcool-pk650d"], ["Cooler Master MWE 650 Bronze V3", "cooler-master-mwe-bronze-650-v3"], ["DeepCool CC560 V2", "deepcool-cc560-v2-black"], ["Matrexx 55 Deepcool", "deepcool-matrexx-55-black"]])("knows %s", (n, id) => expect(findPart(n, cat)?.id).toBe(id));
+  it("doesn't take another version for the one we know", () => {
+    for (const n of ["DeepCool MATREXX 55 MESH", "DeepCool MATREXX 55 V3", "Cooler Master MWE 650 Bronze V2", "DeepCool PK750D"]) expect(findPart(n, cat), n).toBeNull();
+    expect(suggestParts("DeepCool PK750D", cat).map((p) => p.id)).toEqual([]);
+  });
   it("reports what it doesn't know instead of guessing", () => {
     const r = readPriceList("Product;Price\nAMD Ryzen 7 9800X3D;500\nAMD Ryzen 7 9800X3D;480\nGeForce RTX 9999;700\nMouse pad", cat);
     expect(r.parts).toEqual({ "amd-ryzen-7-9800x3d": { price: 480 } });

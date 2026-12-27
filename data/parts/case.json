@@ -3300,5 +3300,297 @@
     "notes": "Glass front and side panel; fans: top 3x120, bottom 3x120, rear 1x120 (no front/side mounts). Top radiator up to 410 x 130 x 38 mm. Storage is combo: 1x 3.5 (or 2x 2.5 via bracket) + 2x 2.5 (or 1x 3.5).",
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-cc560-v2-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CC560 V2, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm LED front, 1x 120mm LED rear",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "R-CC560-BKGAA4-G-2",
+      "volume_l": 44.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 432,
+      "width_mm": 215,
+      "height_mm": 483
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CC560-V2-Mid-Tower-Airflow-Case/2023/17782.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive. The page's text mentions E-ATX but its spec table doesn't, so we don't list it.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-cc560-mesh-v2-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CC560 MESH V2, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 120mm ARGB front, 1x 120mm ARGB rear",
+      "fan_mounts": 8,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "R-CC560-BKAMA4-G-2",
+      "volume_l": 44.9,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 432,
+      "width_mm": 215,
+      "height_mm": 483
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CC560-MESH-V2-Mid-Tower-Airflow-Case/2024/19088.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ch560-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "CH560, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 380,
+      "max_cooler_height_mm": 175,
+      "radiator_support": {
+        "front": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240,
+          280,
+          360
+        ],
+        "rear": [
+          120,
+          140
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": "3x 140mm ARGB front, 1x 120mm ARGB rear",
+      "fan_mounts": 9,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": true,
+      "side_panel": "tempered glass",
+      "part_number": "R-CH560-BKAPE4-G-1",
+      "volume_l": 49.6,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 458,
+      "width_mm": 230,
+      "height_mm": 471
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/CH560-New-Generation-of-Airflow-Case/2023/17101.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "One 3.5\" bay can hold a third 2.5\" drive. With a 360 mm radiator on top, the rear fan can be 120 mm at most.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-matrexx-55-black",
+    "category": "case",
+    "brand": "DeepCool",
+    "model": "MATREXX 55, Black",
+    "specs": {
+      "type": "Mid Tower",
+      "motherboard_support": [
+        "Mini-ITX",
+        "Micro-ATX",
+        "ATX",
+        "E-ATX"
+      ],
+      "max_gpu_length_mm": 370,
+      "max_cooler_height_mm": 165,
+      "radiator_support": {
+        "front": [
+          120,
+          240,
+          360
+        ],
+        "top": [
+          120,
+          140,
+          240
+        ],
+        "rear": [
+          120
+        ],
+        "side": [],
+        "bottom": []
+      },
+      "psu_form_factor": [
+        "ATX"
+      ],
+      "max_psu_length_mm": 170,
+      "expansion_slots": 7,
+      "included_fans": null,
+      "fan_mounts": 6,
+      "drive_bays": {
+        "3.5": 2,
+        "2.5": 2
+      },
+      "front_usb_c": false,
+      "side_panel": "tempered glass",
+      "part_number": "DP-ATX-MATREXX55",
+      "volume_l": 44.4,
+      "max_gpu_thickness_mm": null,
+      "max_gpu_width_mm": null,
+      "max_gpu_length_with_front_rad_mm": null,
+      "radiator_max_thickness_mm": null
+    },
+    "dimensions": {
+      "length_mm": 440,
+      "width_mm": 210,
+      "height_mm": 480
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cases/2021/11957.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "No fans included. The two 3.5\" bays can hold 2.5\" drives instead.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

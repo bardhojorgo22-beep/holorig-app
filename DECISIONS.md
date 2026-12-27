@@ -368,3 +368,8 @@ Each entry: what I decided and why. Change any of these freely.
 92. **Other browser engines (2026-12-27):** home, builder, Albanian demo shop, shop page and fit checker were opened in Playwright's
     WebKit 27.2 and Firefox 162 at phone and desktop size: all loaded, the 3D ran, no errors, no sideways scroll. The Photo
     button is hidden in WebKit there (no WebGPU). Safari on a real iPhone is still untested.
+93. **12 more budget parts (2026-12-27):** eight DeepCool and Cooler Master power supplies and four DeepCool cases, from the makers'
+    pages, without prices. DeepCool gives the wattage only in the product name, so it is marked unverified. Its connector table
+    counts plugs per cable times cables ("x 2 | X1" is one cable with two plugs), which its own text confirms on the PL series.
+    Crucial's site refuses automated reading, so we still have no Crucial parts. The price tool no longer takes another version
+    (MESH, V3) for the one we know, or offers a part that only shares the brand.
