@@ -15,6 +15,7 @@
     "price-report": "vite-node scripts/price-report.ts",
     "build-data": "node scripts/build-data.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "photos": "node scripts/photos.mjs",
     "lite-models": "node scripts/lite-models.mjs",
     "optimize-models": "node scripts/optimize-models.mjs",
     "probe3d": "node scripts/probe3d.mjs - gpu",
@@ -24,7 +25,9 @@
     "ebay-match-report": "node scripts/ebay-match-report.mjs"
   },
   "dependencies": {
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1"
   },
   "devDependencies": {
     "@gltf-transform/cli": "^4.5.1",

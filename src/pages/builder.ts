@@ -21,9 +21,11 @@ import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isM
 import { openWizard, openCompare, ToolCtx } from "../ui/tools";
 import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
+import { canTakePhotos, photoOpen, takePhoto } from "../ui/photo";
 import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
+import { MOODS, moodOf, type MoodId } from "../scene/moods";
 import { currentShop, moneyScale, onShopPage } from "../logic/shop";
 import { buildForMe } from "../logic/wizard";
 import { extraLines, extraTotal, shopChrome, shopMissing, shopPriceLine, showExtras } from "../ui/shop";
@@ -37,7 +39,7 @@ const cat = catalog();
 /** eBay prices never show on a shop's page. */
 const ebayPrices = (root: ParentNode) => { if (!SHOP) hydrateEbay(root); };
 const params = new URLSearchParams(location.search);
-let LOW = params.get("low") === "1"; // a shop's page also switches it on when there is no graphics chip (boot3d)
+let LOW = params.get("low") === "1"; // also switched on when there is no graphics chip (boot3d)
 if (LOW) document.body.classList.add("low");
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -50,6 +52,8 @@ let evalOpts: EvalOptions = { wantWifi: stored("holorig.wifi") === "1" };
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
 let sffMode = stored("holorig.sff") === "1";
 type Rgb = "off" | "subtle" | "full";
+let caseColor: "white" | "black" = (() => { try { return localStorage.getItem("holorig.case") === "black" ? "black" : "white"; } catch { return "white"; } })();
+let mood: MoodId = (() => { try { return moodOf(localStorage.getItem("holorig.mood")).id; } catch { return moodOf(null).id; } })();
 let rgbMode: Rgb = (() => {
   try { const v = localStorage.getItem("holorig.rgb"); return v === "off" || v === "full" ? v : "subtle"; } catch { return "subtle"; }
 })();
@@ -207,22 +211,21 @@ function renderList(flash: Category[] = []): void {
     const rows = items.length ? items : [null];
     rows.forEach((it, idx) => {
       const row = el("div", `row${it ? "" : " empty"}${sev ? " " + sev : ""}${selected === c ? " sel" : ""}${flash.includes(c) ? " flash" : ""}`);
-      row.tabIndex = 0;
-      row.setAttribute("role", "button");
+      // a filled row holds buttons of its own, so there its name is the button; an empty row is one big button
+      if (!it) { row.tabIndex = 0; row.setAttribute("role", "button"); }
       row.dataset.cat = c;
       const catLabel = c === "storage" && items.length > 1 ? `${info.label} ${idx + 1}` : info.label;
       const sevIcon = sev ? icon(sev === "error" ? "error" : "warning") : "";
       if (it) {
         const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fan" ? MAX_FAN_PACKS : 0;
         const slotInfo = c === "storage" ? ev.drives.find((d) => d.driveId === it.part.id) : null;
-        // the name comes from the visible text (plus a hidden "change" hint), so voice control and screen readers agree
+        // the button is named by its visible text, so voice control and screen readers agree; "change" is its description
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
-          <div class="mid"><div class="cat">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
-            <div class="name">${esc(partName(it.part))}</div><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
+          <div class="mid"><div class="cat" id="row-${c}-${idx}">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
+            <button type="button" class="name" aria-describedby="row-${c}-${idx} row-change">${esc(partName(it.part))}</button><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slotInfo?.slot ? `<span class="chip slot">${slotInfo.slot === "SATA" ? "SATA port" : `in ${esc(slotInfo.slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" aria-label="Quantity"><button data-q="-1" aria-label="One fewer">−</button><span>${it.qty}</span><button data-q="1" aria-label="One more">+</button></span>` : ""}</div>
-          <span class="sr-only">, change</span>
           <button class="x" aria-label="Remove ${esc(info.label)}">${icon("close")}</button>`;
         row.querySelector(".x")!.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -245,8 +248,7 @@ function renderList(flash: Category[] = []): void {
       }
       const open = () => openPicker(c, it?.slot);
       row.addEventListener("click", open);
-      row.addEventListener("keydown", (e) => {
-        if (SHOP && e.target !== row) return; // Enter on "remove" removes; it doesn't open the picker too
+      if (!it) row.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
       });
       row.addEventListener("mouseenter", () => view?.select(c));
@@ -1065,8 +1067,46 @@ function bindChrome(): void {
   });
   $("#reset-view").addEventListener("click", () => view?.resetView());
   $("#watch-build").addEventListener("click", watchBuild);
+  const shot = $<HTMLButtonElement>("#photo");
+  shot.innerHTML = `${icon("camera")} Photo`;
+  shot.title = "Take a studio photo of this build";
+  shot.addEventListener("click", () => { if (view) { closeCard(); void takePhoto(view, shot); } });
   $("#show-tour").addEventListener("click", () => { startTour(tourActs, true); $("#tour").scrollIntoView({ behavior: "smooth", block: "start" }); });
   // RGB lighting in the viewer: off / subtle (default, one soft colour) / full (rainbow); remembered
+  const moods = $("#moods");
+  moods.innerHTML = MOODS.map((m) => `<button type="button" role="radio" data-mood="${m.id}" aria-label="${m.name}" title="${m.name} light"><i style="--a:#${m.lamp[0].toString(16).padStart(6, "0")};--b:#${m.wall[0].toString(16).padStart(6, "0")}"></i></button>`).join("");
+  const showMood = () => moods.querySelectorAll<HTMLButtonElement>("[data-mood]").forEach((b) => { const on = b.dataset.mood === mood; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+  const pickMood = (id: MoodId) => {
+    mood = id;
+    try { localStorage.setItem("holorig.mood", id); } catch { /* ignore */ }
+    showMood();
+    view?.setMood(id);
+  };
+  showMood();
+  moods.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-mood]");
+    if (b) pickMood(b.dataset.mood as MoodId);
+  });
+  moods.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const i = (MOODS.findIndex((m) => m.id === mood) + step + MOODS.length) % MOODS.length;
+    pickMood(MOODS[i].id);
+    moods.querySelector<HTMLButtonElement>(`[data-mood="${mood}"]`)!.focus();
+  });
+  const caseBtn = $("#case-color");
+  const showCase = () => {
+    caseBtn.dataset.color = caseColor;
+    caseBtn.querySelector("span")!.textContent = caseColor === "white" ? "White case" : "Black case";
+  };
+  showCase();
+  caseBtn.addEventListener("click", () => {
+    caseColor = caseColor === "white" ? "black" : "white";
+    try { localStorage.setItem("holorig.case", caseColor); } catch { /* ignore */ }
+    showCase();
+    view?.setCaseColor(caseColor);
+  });
   const rgbSeg = $("#rgb-mode");
   const showRgb = () => rgbSeg.querySelectorAll<HTMLButtonElement>("[data-rgb]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.rgb === rgbMode)));
   showRgb();
@@ -1086,7 +1126,7 @@ function bindChrome(): void {
     rgbSeg.querySelector<HTMLButtonElement>(`[data-rgb="${modes[i]}"]`)!.focus();
   });
   const low = $<HTMLAnchorElement>("#low-toggle");
-  const other = () => `${location.pathname}${LOW ? (SHOP && softwareGl ? "?low=0" : "") : "?low=1"}${location.hash}`;
+  const other = () => `${location.pathname}${LOW ? (softwareGl ? "?low=0" : "") : "?low=1"}${location.hash}`;
   low.textContent = LOW ? "Full graphics" : "Low graphics";
   low.href = other();
   low.addEventListener("click", (e) => { e.preventDefault(); location.href = other(); });
@@ -1094,6 +1134,7 @@ function bindChrome(): void {
     if (e.key === "Escape") {
       if (document.querySelector(".dialog")) closeDialog();
       else if (assembling()) stopAssembly();
+      else if (photoOpen()) view?.closePhoto();
       else if (pickerState) closePicker();
       else closeCard();
     }
@@ -1116,7 +1157,8 @@ async function boot3d(): Promise<void> {
     return;
   }
   try {
-    if (SHOP && softwareGl && !params.has("low")) {
+    const soft = softwareGl && !params.has("low");
+    if (soft) {
       LOW = true;
       document.body.classList.add("low");
       $("#low-toggle").textContent = "Full graphics";
@@ -1126,6 +1168,7 @@ async function boot3d(): Promise<void> {
     view = new View3D({
       host: $("#canvas-host"),
       low: LOW,
+      soft,
       base: import.meta.env.BASE_URL,
       showFps: params.get("fps") === "1",
       pinQuality: params.get("q") === "high",
@@ -1134,10 +1177,13 @@ async function boot3d(): Promise<void> {
       onLabels: updateLabels,
     });
     view.setRadiatorMount(ev.radiator?.mount ?? null);
+    view.setMood(mood, true);
+    view.setCaseColor(caseColor);
     view.setRgb(rgbMode);
     await view.load(resolve(build, cat));
     view.setIssues(ev.issues);
     sk.classList.add("done");
+    void canTakePhotos().then((yes) => { $("#photo").hidden = !yes; });
     (window as unknown as Record<string, unknown>).holorig = { view, get build() { return build; }, setBuild: (b: Build) => setBuild(b, CATEGORIES.slice(), { sound: false }) };
     document.body.dataset.ready = "1";
   } catch (err) {

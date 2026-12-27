@@ -88,6 +88,35 @@ export class PcRig {
     await this.factory.load(base, onProgress);
   }
 
+  /** Download the full models; the returned function swaps them in, one part per frame so nothing stutters. */
+  async fullModels(base: string): Promise<() => Promise<void>> {
+    const models = await this.factory.load(base, undefined, true);
+    const textures = new Set<THREE.Texture>();
+    for (const g of models.values()) g.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      if (m) for (const v of Object.values(m)) if (v instanceof THREE.Texture) textures.add(v);
+    });
+    for (const t of textures) {
+      this.stage.renderer.initTexture(t);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    return async () => {
+      this.factory.use(models);
+      for (const k of KINDS) {
+        const pv = this.parts.get(k)!;
+        this.factory.rebuild(pv, pv.size.clone(), pv.opts);
+        this.trackGlass();
+        this.stage.refreshOutline();
+        this.stage.requestShadow();
+        this.layout();
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      this.sharp = true;
+    };
+  }
+  /** The full models are in (tests). */
+  sharp = false;
+
   /** Looks from the data, plus where a top radiator fits under this case's lid. */
   private looksFor(rb: ResolvedBuild): ReturnType<typeof computeLooks> {
     const looks = computeLooks(rb, this.radiatorMount);

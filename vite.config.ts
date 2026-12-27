@@ -65,7 +65,15 @@ export default defineConfig({
     rollupOptions: {
       input: Object.fromEntries([...PAGES, ...UNLISTED].map((p) => [p.file.replace(/\/?index\.html$/, "").replace(/\//g, "_") || "home", resolve(import.meta.dirname, p.file)])),
       output: {
-        manualChunks: (id) => (id.includes("node_modules/three") ? "three" : id.includes("/data/parts/") || id.includes("/src/logic/") ? "catalog" : undefined),
+        // photo mode (three's WebGPU build and the path tracer) must stay out of what every 3D visitor downloads, so
+        // the shared three.js code is claimed first (e2e/photo.spec.ts checks it)
+        codeSplitting: {
+          groups: [
+            { name: "three", test: /node_modules[\\/]three[\\/](?!build[\\/]three\.(webgpu|tsl))/, priority: 3 },
+            { name: "photo", test: /node_modules[\\/](three-gpu-pathtracer|three-mesh-bvh|three)[\\/]/, priority: 2 },
+            { name: "catalog", test: /[\\/]data[\\/]parts[\\/]|[\\/]src[\\/]logic[\\/]/, priority: 1 },
+          ],
+        },
       },
     },
   },

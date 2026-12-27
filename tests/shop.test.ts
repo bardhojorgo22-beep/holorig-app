@@ -170,7 +170,7 @@ describe("the free site and the shop version", () => {
     expect(cat.all().length).toBe(siteCat.all().length + shopOnly.length);
   });
   it("speaks to shop owners formally in Albanian", () => {
-    const gen = readFileSync("scripts/gen-pages.ts", "utf8"), page = gen.slice(gen.indexOf("function tryForm"), gen.indexOf("const notFound")) + readFileSync("src/pages/for-shops.ts", "utf8");
+    const gen = readFileSync("scripts/gen-pages.ts", "utf8"), page = gen.slice(gen.indexOf("function tryForm"), gen.indexOf("const notFound = page(")) + readFileSync("src/pages/for-shops.ts", "utf8");
     expect(page.match(/(?<![\p{L}])(ti|tënde?|jote|yt|e tua|shet|fiton|provo|zgjidh|përdor|kopjo|ngjit|shkruaj|ruaj|kërko)(?![\p{L}])/giu)).toBeNull();
   });
 });

@@ -7,9 +7,9 @@
 const EXACT: { [en: string]: string } = {
   // frame
   "Skip to the part list": "Kalo te lista e pjesëve", ", not a real shop": ", jo dyqan i vërtetë", "Beginner": "Fillestar", "mode": "",
-  "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen",
+  "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen", "White case": "Kasë e bardhë", "Black case": "Kasë e zezë",
   "Drag to spin · scroll to zoom · click a part for its specs": "Tërhiqe për ta rrotulluar · kliko një pjesë për detaje",
-  "Watch it get built": "Shiko si montohet", "Explode": "Ndaj pjesët", "Assemble": "Bashko pjesët", "Reset view": "Rikthe pamjen",
+  "Watch it get built": "Shiko si montohet", "Explode": "Ndaj pjesët", "Assemble": "Bashko pjesët", "Photo": "Foto", "Reset view": "Rikthe pamjen",
   "Off": "Fikur", "Subtle": "Lehtë", "Full": "Plot", "3D builder by": "Ndërtuesi 3D nga", "3D model credits": "Autorët e modeleve 3D", "Low graphics": "Grafikë e ulët", "Full graphics": "Grafikë e plotë",
   // first visit
   "New to this? Start here.": "Hera e parë? Fillo këtu.", "Next": "Tjetra", "Skip": "Kapërce", "Close": "Mbyll",
@@ -17,6 +17,7 @@ const EXACT: { [en: string]: string } = {
   "Swap anything you like": "Ndrysho çfarë të duash", "Tap a part to see others. A green tick means it fits what you have.": "Prek një pjesë për të parë të tjerat. Shenja e gjelbër do të thotë që përshtatet.",
   "You can't break it": "Nuk e prish dot", "Pick something that doesn't fit and we say why, in plain words, and offer to fix it.": "Nëse zgjedh diçka që nuk përshtatet, të themi pse, thjesht, dhe të ofrojmë ta rregullojmë.",
   "See how it goes together": "Shiko si montohet", "Watch your exact PC being built, step by step. Or tell us your budget and we pick the parts.": "Shiko PC-në tënde të montohet hap pas hapi. Ose na thuaj buxhetin dhe i zgjedhim ne pjesët.",
+  "How it works": "Si funksionon", "Tap a part to change it.": "Prek një pjesë për ta ndryshuar.", "The green light means everything fits.": "Drita e gjelbër do të thotë që gjithçka përputhet.",
   "Show me around": "Më trego si funksionon",
   // sections
   "Start from a build": "Fillo nga një PC gati", "Build for me": "Zgjidhe ti për mua", "Budget": "Buxheti", "1080p gaming": "Lojëra 1080p", "1440p gaming": "Lojëra 1440p", "4K gaming": "Lojëra 4K",
@@ -232,6 +233,7 @@ const PATTERNS: [RegExp, (...m: string[]) => string][] = [
   [/^(\d+) of (\d+)$/, (a, b) => `${a} nga ${b}`], [/^Step (\d+) of (\d+)\.$/, (a, b) => `Hapi ${a} nga ${b}.`],
   [/^Show (\d+) notes? \(nothing to fix\)$/, (n) => `Shfaq ${n} shënim${n === "1" ? "" : "e"} (asgjë për të rregulluar)`],
   [/^Prices from (.+), updated (\w{3} \d+, \d{4})\.(.*)$/, (s, d, rest) => `Çmimet nga ${s}, përditësuar më ${date(d)}.${rest}`],
+  [/^Press “Send to (.+)”\. The shop confirms the price and stock\.$/, (s) => `Shtyp “Dërgo te ${s}”. Dyqani konfirmon çmimin dhe gjendjen.`],
   [/^Send to (.+)$/, (s) => `Dërgo te ${s}`], [/^Send this PC to (.+)$/, (s) => `Dërgo këtë PC te ${s}`],
   [/^(\d+) problems? to fix(?: · (\d+) heads-ups?)?$/, (n, w) => `${n} problem${n === "1" ? "" : "e"} për të rregulluar${w ? ` · ${w} vërejtje` : ""}`],
   [/^(\d+) parts? to go(?: · (\d+) heads-ups?)?$/, (n, w) => `Edhe ${n} pjesë${w ? ` · ${w} vërejtje` : ""}`], [/^Compatible · (\d+) heads-ups?$/, (n) => `Përputhen · ${n} vërejtje`],

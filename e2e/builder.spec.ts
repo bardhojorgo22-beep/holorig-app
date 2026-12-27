@@ -200,3 +200,18 @@ test("parts list hides unpriced parts behind the switch; an unpriced part page s
   await expect(page.locator(".price-row")).toContainText("Price coming soon");
   await expect(page.locator("body")).not.toContainText(/check price:/i);
 });
+
+test("a part can be changed and removed with the keyboard alone", async ({ page }) => {
+  await page.goto("/builder/?low=1");
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  const row = page.locator('.row[data-cat="gpu"]');
+  await row.locator("button.name").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".prow").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".prow")).toHaveCount(0);
+  await row.locator(".x").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('.row[data-cat="gpu"].empty')).toHaveCount(1);
+  await expect(page.locator(".prow")).toHaveCount(0);
+});

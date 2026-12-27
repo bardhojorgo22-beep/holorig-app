@@ -63,3 +63,68 @@ test("?low=1 runs the light renderer", async ({ page }) => {
   await openBuilder(page, "#preset=1440p", "low=1");
   expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.stage.low)).toBe(true);
 });
+
+test("the floor mirrors the PC, and Low graphics turns that off", async ({ page }) => {
+  type Mirror = { holorig: { view: { stage: { mirror: unknown; floorMat: { uniforms: { uMirrorOn: { value: number } } } } } } };
+  const on = () => page.evaluate(() => { const s = (window as unknown as Mirror).holorig.view.stage; return [!!s.mirror, s.floorMat.uniforms.uMirrorOn.value]; });
+  await page.goto("/builder/?q=high#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  expect(await on()).toEqual([true, 1]);
+  await page.goto("/builder/?low=1#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  expect(await on()).toEqual([false, 0]);
+});
+
+test("phones: drawn at the screen's own resolution, and the full models follow the light ones", async ({ browser }) => {
+  type V = { holorig: { view: { settled(): boolean; rig: { sharp: boolean } } } };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto("/builder/#preset=1440p");
+  await page.waitForFunction(() => document.body.dataset.ready === "1" && (window as unknown as V).holorig.view.settled(), null, { timeout: 60_000 });
+  await page.waitForFunction(() => (window as unknown as V).holorig.view.rig.sharp, null, { timeout: 30_000 });
+  // give a slow test computer's quality watchdog no say: only the still picture counts
+  await expect.poll(() => page.evaluate(() => { const c = document.querySelector<HTMLCanvasElement>(".stage canvas")!; return c.width / c.clientWidth; }), { timeout: 10_000 }).toBeGreaterThan(2.9);
+  await ctx.close();
+});
+
+test("moods: a dot changes the light, and the choice is remembered", async ({ page }) => {
+  type V = { holorig: { view: { settled(): boolean; stage: { lightNow(): { lamp: { color: { getHex(): number } } } } } } };
+  const ready = () => page.waitForFunction(() => document.body.dataset.ready === "1" && (window as unknown as V).holorig.view.settled(), null, { timeout: 60_000 });
+  const lamp = () => page.evaluate(() => (window as unknown as V).holorig.view.stage.lightNow().lamp.color.getHex());
+  await page.goto("/builder/#preset=1440p");
+  await ready();
+  await expect(page.locator('[data-mood="dusk"]')).toHaveAttribute("aria-checked", "true");
+  const dusk = await lamp();
+  await page.click('[data-mood="ember"]');
+  await expect.poll(lamp).toBe(0xff8a2e);
+  expect(dusk).not.toBe(0xff8a2e);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('[data-mood="studio"]')).toBeFocused();
+  await page.reload();
+  await ready();
+  await expect(page.locator('[data-mood="studio"]')).toHaveAttribute("aria-checked", "true");
+});
+
+test("case colour: white by default, black on a tap, remembered", async ({ page }) => {
+  await page.goto("/builder/#preset=1440p");
+  const btn = page.locator("#case-color");
+  const ready = () => page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  // the brightest painted case panel in the 3D scene
+  const shell = () => page.evaluate(() => {
+    let max = 0;
+    type O = { traverse(f: (o: { material?: { userData?: { shell?: unknown }; color: { r: number } } }) => void): void };
+    (window as unknown as { holorig: { view: { stage: { pcRoot: O } } } }).holorig.view.stage.pcRoot.traverse((o) => { if (o.material?.userData?.shell) max = Math.max(max, o.material.color.r); });
+    return max;
+  });
+  await ready();
+  await expect(btn).toHaveText("White case");
+  expect(await shell()).toBeGreaterThan(0.5);
+  await btn.click();
+  await expect(btn).toHaveText("Black case");
+  expect(await shell()).toBeLessThan(0.2);
+  expect(await shell()).toBeGreaterThan(0);
+  await page.reload();
+  await ready();
+  await expect(btn).toHaveText("Black case");
+  expect(await shell()).toBeLessThan(0.2);
+});

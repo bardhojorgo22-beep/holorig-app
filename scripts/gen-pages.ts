@@ -30,7 +30,7 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; lang?: string; head?: string; script?: string; image?: string; imageAlt?: string }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; lang?: string; plain?: { other: string; otherName: string; privacy: string }; head?: string; script?: string; image?: string; imageAlt?: string }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
@@ -62,7 +62,11 @@ function page(o: { path: string; title: string; description: string; body: strin
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+${o.plain ? `  <header class="site-header">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>HoloRig</span>
+    <span class="header-spacer"></span>
+    <a class="btn small" href="${o.plain.other}">${o.plain.otherName}</a>
+  </header>` : `  <header class="site-header">
     <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>HoloRig</a>
     <nav class="site-nav" aria-label="Main">
       <a href="/builder/">Builder</a>
@@ -75,16 +79,16 @@ function page(o: { path: string; title: string; description: string; body: strin
     <span class="header-spacer"></span>
     <a class="btn small primary" href="/builder/">Open builder</a>
     <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </header>
+  </header>`}
   <main id="main" class="prose${o.nav === "parts" ? " wide" : ""}">
 ${o.body}
   </main>
-  <footer class="site-footer">
+${o.plain ? `  <footer class="site-footer"><div class="inner"><span>HoloRig</span><nav aria-label="Footer"><a href="/privacy/">${o.plain.privacy}</a></nav></div></footer>` : `  <footer class="site-footer">
     <div class="inner">
       <a class="brand" href="/" style="font-size:18px"><span class="mark" aria-hidden="true" style="width:26px;height:26px"></span>HoloRig</a>
-      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/for-shops/">For shops</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
+      <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
     </div>
-  </footer>
+  </footer>`}
   <script type="module" src="${o.script ?? "/src/pages/static.ts"}"></script>
 ${STALE_SCRIPT}
 </body>
@@ -365,85 +369,51 @@ function tryForm(demoId: string, sq: boolean): string {
   const example = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case"].flatMap((c) => Object.keys(demo.parts).map((id) => shopCat.get(id)!).filter((p) => p.category === c).slice(0, 6)).map((p) => `${partName(p)}\t${demo.parts[p.id].price}`).join("\n");
   return `<form id="try-form">
       <label>${w("Price list", "Lista e çmimeve")}<textarea id="try-list" required spellcheck="false" placeholder="AMD Ryzen 5 9600X    ${w("199.99", "20.000")}&#10;Corsair RM850e    ${w("129.99", "13.000")}"></textarea></label>
-      <div class="two"><label>${w("Shop name", "Emri i dyqanit")}<input id="try-name" maxlength="60" autocomplete="organization" placeholder="${w("My shop", "Dyqani im")}"></label>
-      <label>${w("Currency", "Monedha")}<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL"${on(sq)}>${w("Lek (ALL)", "Lekë (ALL)")}</option><option value="USD">${w("US dollar ($)", "Dollar ($)")}</option><option value="GBP">${w("Pound (£)", "Paund (£)")}</option></select></label>
-      <label>${w("WhatsApp (optional)", "WhatsApp (jo e detyrueshme)")}<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
-      <label>${w("Your customers read", "Gjuha e klientëve")}<select id="try-lang"><option value="en">${w("English", "Anglisht")}</option><option value="sq"${on(sq)}>${w("Albanian (Shqip)", "Shqip")}</option></select></label></div>
       <label>${w("Or choose an Excel or CSV file", "Ose zgjidhni një skedar Excel ose CSV")}<input id="try-file" type="file" accept=".xlsx,.csv,.txt,.tsv,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      <label>${w("Shop name", "Emri i dyqanit")}<input id="try-name" maxlength="60" autocomplete="organization" placeholder="${w("My shop", "Dyqani im")}"></label>
+      <details><summary>${w("More choices: currency, language, WhatsApp", "Më shumë: monedha, gjuha, WhatsApp")}</summary><div class="two"><label>${w("Currency", "Monedha")}<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL"${on(sq)}>${w("Lek (ALL)", "Lekë (ALL)")}</option><option value="USD">${w("US dollar ($)", "Dollar ($)")}</option><option value="GBP">${w("Pound (£)", "Paund (£)")}</option></select></label>
+      <label>${w("WhatsApp (optional)", "WhatsApp (jo e detyrueshme)")}<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
+      <label>${w("Your customers read", "Gjuha e klientëve")}<select id="try-lang"><option value="en">${w("English", "Anglisht")}</option><option value="sq"${on(sq)}>${w("Albanian (Shqip)", "Shqip")}</option></select></label></div></details>
       <div class="row"><button class="btn primary" type="submit">${w("Make my builder", "Krijoni ndërtuesin tuaj")}</button><button class="btn" type="button" id="try-example" data-currency="${demo.currency}">${w("Use an example list", "Përdorni një listë shembull")}</button></div>
     </form>
     <div id="try-out" aria-live="polite"></div>
     ${shopPartsTag(SHOP_ONLY)}<pre id="example-list" hidden>${esc(example)}</pre>`;
 }
-function forShops(): string {
-  const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
-  return page({
-    path: "/for-shops/", head: ALTERNATE, title: "3D PC builder for your computer shop | HoloRig", script: "/src/pages/for-shops.ts",
-    description: "Let customers build a PC from your own stock in 3D. Every build is checked for fit, and the finished list comes to your WhatsApp or e-mail.",
-    body: `<h1>A 3D PC builder for your shop</h1>
-    <p class="lead">Your customers build a PC from the parts you sell, at your prices, and watch it come together in 3D. Then they send you the finished list.</p>
-    <p><a class="btn primary" href="/shop/demo/">Try the demo shop</a> <a class="btn" href="#try">Use my price list</a></p>
-    <a class="shop-shot" href="/shop/demo/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="A PC in the 3D builder"></a>
-    <p><a href="/for-shops/sq/" hreflang="sq" lang="sq">Shqip</a></p>
-    <h2>What it does for you</h2>
-    <ul class="shop-points">
-      <li><b>You get complete orders</b>The whole parts list arrives in one WhatsApp message or e-mail, with a link to the PC in 3D. You can also print it as an offer.</li>
-      <li><b>Fewer wrong parts</b>It checks sockets, sizes, power and cables, and explains any problem in plain words.</li>
-      <li><b>Only your parts</b>Your products, your prices, your name. No links to other stores.</li>
-      <li><b>Helps beginners decide</b>They give a budget and it suggests a PC from your stock.</li>
-      <li><b>Sell the rest too</b>Offer a monitor, Windows or your assembly fee as an extra. It goes into the same total and order.</li>
-    </ul>
-    <h2 id="try">See it with your own prices</h2>
-    <p>Paste a few lines from your price list: a product name and a price on each line. You can copy the columns straight from Excel, or choose the file. If there is a stock column, we read that too. Your list stays in this browser.</p>
-    ${tryForm("demo", false)}
-    <h2>Good to know</h2>
-    <ul>
-      <li>We have measurements and specs for ${shopCat.all().length} parts. If you sell something we don't have, it needs adding before it shows up.</li>
-      <li>It works on your own website (one line of code) or as a link you can share.</li>
-      <li>The 3D parts are lookalikes with the right sizes, not photos of the exact products.</li>
-      <li>We don't receive the orders. The list goes from your customer straight to you.</li>
-      <li>It doesn't take payments. You confirm the price and stock with the customer yourself.</li>
-    </ul>
-    <h2>Put it on your site</h2>
-    <p>Once your shop has its own page, this one line shows it on your website (it has to start with https://):</p>
-    <pre class="code"><code>&lt;iframe src="%SITE_URL%/shop/demo/" title="Build your PC" style="width:100%;height:850px;border:0" allow="web-share; clipboard-write"&gt;&lt;/iframe&gt;</code></pre>
-    ${ways ? `<h2>Want it for your shop?</h2><p>${ways}</p>` : ""}`,
-  });
-}
-
-/** The same page for shops in Albania and Kosovo. */
+/** The page for shop owners. One layout, two languages; `w(English, Albanian)`. */
 const ALTERNATE = `\n  <link rel="alternate" hreflang="en" href="${SITE}/for-shops/">\n  <link rel="alternate" hreflang="sq" href="${SITE}/for-shops/sq/">`;
-function forShopsSq(): string {
+function forShops(sq: boolean): string {
+  const w = (en: string, al: string) => (sq ? al : en), L = sq ? "sq" : "en", demo = sq ? "/shop/demo-sq/" : "/shop/demo/";
   const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
+  const step = (n: number, title: string, text: string, alt: string) => `<li><img src="/shop-img/${L}-${n}.jpg" width="780" height="900" loading="lazy" alt="${alt}"><b>${n}. ${title}</b><span>${text}</span></li>`;
+  const ask = (q: string, a: string) => `<details><summary>${q}</summary><p>${a}</p></details>`;
   return page({
-    path: "/for-shops/sq/", lang: "sq", head: ALTERNATE, title: "Ndërtues PC-je në 3D për dyqanin tuaj | HoloRig", script: "/src/pages/for-shops.ts",
-    description: "Klientët ndërtojnë një PC në 3D me pjesët që shisni ju. Çdo PC kontrollohet nëse pjesët përshtaten, dhe lista ju vjen në WhatsApp ose e-mail.",
-    body: `<h1>Ndërtues PC-je në 3D për dyqanin tuaj</h1>
-    <p class="lead">Klientët ndërtojnë një PC me pjesët që shisni ju, me çmimet tuaja, dhe e shohin në 3D. Pastaj ju dërgojnë listën e plotë.</p>
-    <p><a class="btn primary" href="/shop/demo-sq/">Provoni dyqanin demo</a> <a class="btn" href="#try">Provoni me çmimet tuaja</a></p>
-    <a class="shop-shot" href="/shop/demo-sq/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="Një PC në ndërtuesin 3D"></a>
-    <p><a href="/for-shops/" hreflang="en" lang="en">English</a></p>
-    <h2>Çfarë fitoni</h2>
-    <ul class="shop-points">
-      <li><b>Porosi të plota</b>E gjithë lista e pjesëve ju vjen në një mesazh WhatsApp ose e-mail, me një link ku PC-ja shihet në 3D. Mund ta printoni edhe si ofertë.</li>
-      <li><b>Më pak pjesë të gabuara</b>Kontrollon soketin, përmasat, fuqinë dhe kabllot, dhe e shpjegon çdo problem thjesht.</li>
-      <li><b>Vetëm pjesët tuaja</b>Produktet, çmimet dhe emri juaj. Asnjë link për dyqane të tjera.</li>
-      <li><b>Ndihmon fillestarët</b>Ata japin buxhetin dhe ndërtuesi sugjeron një PC nga pjesët që shisni ju.</li>
-      <li><b>Shisni edhe gjërat e tjera</b>Ofroni monitorin, Windows-in ose montimin si shtesë. Hyjnë në të njëjtin total dhe në të njëjtën porosi.</li>
-    </ul>
-    <h2 id="try">Provojeni me çmimet tuaja</h2>
-    <p>Ngjisni disa rreshta nga lista juaj: emri i produktit dhe çmimi në çdo rresht. Mund t'i kopjoni kolonat direkt nga Excel-i, ose të zgjidhni skedarin. Nëse ka një kolonë për gjendjen, e lexojmë edhe atë. Lista mbetet në këtë shfletues.</p>
-    ${tryForm("demo-sq", true)}
-    <h2>Mirë të dihet</h2>
-    <ul>
-      <li>Çmimet mund të jenë në lekë ose në euro.</li>
-      <li>Kemi përmasat dhe specifikimet e ${shopCat.all().length} pjesëve. Nëse shisni diçka që nuk e kemi, duhet shtuar para se të shfaqet.</li>
-      <li>Klientët e shohin ndërtuesin në shqip. Vetëm shënimet e vetë prodhuesve mbeten në anglisht.</li>
-      <li>Pjesët në 3D janë të ngjashme dhe me përmasat e duhura, jo foto të produktit.</li>
-      <li>Ne nuk i marrim porositë. Lista shkon nga klienti direkt te ju.</li>
-      <li>Nuk merr pagesa. Çmimin dhe gjendjen i konfirmoni ju me klientin.</li>
-    </ul>
-    ${ways ? `<h2>E doni për dyqanin tuaj?</h2><p>${ways}</p>` : ""}`,
+    path: sq ? "/for-shops/sq/" : "/for-shops/", lang: L, head: ALTERNATE, script: "/src/pages/for-shops.ts",
+    plain: { other: sq ? "/for-shops/" : "/for-shops/sq/", otherName: w("Shqip", "English"), privacy: w("Privacy", "Privatësia (anglisht)") },
+    title: w("3D PC builder for your computer shop | HoloRig", "Ndërtues PC-je në 3D për dyqanin tuaj | HoloRig"),
+    description: w("Customers build a PC from the parts you sell, in 3D, and send you the order on WhatsApp or e-mail.", "Klientët ndërtojnë një PC në 3D me pjesët që shisni ju dhe ju dërgojnë porosinë në WhatsApp ose e-mail."),
+    body: `<h1>${w("A 3D PC builder for your shop", "Ndërtues PC-je në 3D për dyqanin tuaj")}</h1>
+    <p class="lead">${w("Your customers build a PC from the parts you sell and send you the order on WhatsApp.", "Klientët ndërtojnë një PC me pjesët që shisni ju dhe ju dërgojnë porosinë në WhatsApp.")}</p>
+    <p><a class="btn primary big" href="${demo}">${w("Try the demo shop", "Provoni dyqanin demo")}</a></p>
+    <a class="shop-shot" href="${demo}"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="${w("A PC in the 3D builder", "Një PC në ndërtuesin 3D")}"></a>
+    <h2>${w("How it works", "Si funksionon")}</h2>
+    <ol class="shop-steps">
+      ${step(1, w("You give your price list", "Jepni listën e çmimeve"), w("An Excel file or a few lines of text is enough.", "Mjafton një skedar Excel ose disa rreshta tekst."), w("A price list", "Një listë çmimesh"))}
+      ${step(2, w("The customer builds a PC", "Klienti ndërton PC-në"), w("With your parts and your prices. If something doesn't fit, they see why and how to fix it.", "Me pjesët dhe çmimet tuaja. Nëse diçka nuk përshtatet, i tregon pse dhe si rregullohet."), w("The 3D builder on a phone", "Ndërtuesi 3D në telefon"))}
+      ${step(3, w("You get the whole order", "Ju merrni porosinë e plotë"), w("On WhatsApp or by e-mail. You confirm the price and stock, and take payment as you do now.", "Në WhatsApp ose me e-mail. Ju konfirmoni çmimin dhe gjendjen, dhe pagesën e merrni si zakonisht."), w("The finished order as a message", "Porosia e gatshme si mesazh"))}
+    </ol>
+    <h2 id="try">${w("Try it with your own prices", "Provojeni me çmimet tuaja")}</h2>
+    <p>${w("Paste some lines from your price list, or choose the file. It stays in this browser: we don't receive it.", "Ngjisni disa rreshta nga lista juaj e çmimeve, ose zgjidhni skedarin. Lista mbetet në këtë shfletues: ne nuk e marrim.")}</p>
+    ${tryForm(sq ? "demo-sq" : "demo", sq)}
+    <h2>${w("Questions", "Pyetje")}</h2>
+    <div class="shop-faq">
+      ${ask(w("What if you don't have a product I sell?", "Po nëse shisni diçka që nuk e kemi?"), w(`We have sizes and specs for ${shopCat.all().length} parts. Anything else has to be added before customers can pick it.`, `Kemi përmasat dhe specifikimet e ${shopCat.all().length} pjesëve. Pjesët e tjera duhen shtuar para se t'i zgjedhin klientët.`))}
+      ${ask(w("Can I sell a monitor, Windows or assembly too?", "Shisni edhe gjërat e tjera?"), w("Yes. The customer adds them as extras, in the same order and total.", "Po. Ofroni monitorin, Windows-in ose montimin si shtesë. Hyjnë në të njëjtin total dhe në të njëjtën porosi."))}
+      ${ask(w("What if the customer knows nothing about PCs?", "Po nëse klienti nuk di shumë për PC-të?"), w("They give a budget and the builder suggests a PC from the parts you sell.", "Jep buxhetin dhe ndërtuesi sugjeron një PC nga pjesët që shisni ju."))}
+      ${ask(w("Does it take payments?", "A merr pagesa?"), w("No. The order goes from your customer straight to you, not to us. You can also print it as an offer.", "Jo. Porosia shkon nga klienti direkt te ju, jo te ne. Mund ta printoni edhe si ofertë."))}
+      ${ask(w("Are these photos of the real products?", "A janë foto të produkteve?"), w("No. They are 3D lookalikes with the right sizes.", "Jo. Janë modele 3D të ngjashme, me përmasat e duhura."))}
+      ${ask(w("Can it go on my website?", "A mund ta vendos në faqen time?"), w("Yes, with one line of code, if your address starts with https://. Or share it as a link on Instagram and WhatsApp.", "Po, me një rresht kodi, nëse adresa juaj fillon me https://. Ose shpërndajeni si link në Instagram dhe WhatsApp."))}
+    </div>
+    ${ways ? `<h2>${w("Want it for your shop?", "E doni për dyqanin tuaj?")}</h2><p>${ways}</p>` : ""}`,
   });
 }
 
@@ -472,8 +442,8 @@ write("404.html", notFound);
 for (const { sheet, ...s } of SHOPS) write(`shop/${s.id}/index.html`, shopPage(s.id, { ...s, live: sheet ? true : undefined }));
 write("functions/_lib/shop-sheets.json", JSON.stringify(Object.fromEntries(SHOPS.filter((s) => s.sheet).map((s) => [s.id, s.sheet]))) + "\n");
 write("shop/try/index.html", shopPage("try", { try: true }));
-write("for-shops/index.html", forShops());
-write("for-shops/sq/index.html", forShopsSq());
+write("for-shops/index.html", forShops(false));
+write("for-shops/sq/index.html", forShops(true));
 // sitemap dates: only where we know when the page's content really changed
 const dates: Record<string, string> = {};
 for (const p of cat.all()) if (p.price_checked) dates[`/parts/${p.id}/`] = p.price_checked;

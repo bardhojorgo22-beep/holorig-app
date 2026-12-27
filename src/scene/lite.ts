@@ -4,11 +4,16 @@
  */
 type Net = { saveData?: boolean; effectiveType?: string };
 
+/** Data saver on, or a slow connection: stay with the light set. */
+export function slowNet(): boolean {
+  const net = (navigator as unknown as { connection?: Net }).connection;
+  return !!net?.saveData || /2g|3g/.test(net?.effectiveType ?? "");
+}
+
 /** Phones, data saver and slow connections get the light set; ?q=high always gets the full one. */
 export function wantsLite(): boolean {
   if (typeof DecompressionStream === "undefined" || new URLSearchParams(location.search).get("q") === "high") return false;
-  const net = (navigator as unknown as { connection?: Net }).connection;
-  return matchMedia("(max-width: 860px)").matches || !!net?.saveData || /2g|3g/.test(net?.effectiveType ?? "");
+  return matchMedia("(max-width: 860px)").matches || slowNet();
 }
 
 let pack: Promise<Map<string, ArrayBuffer> | null> | null = null;

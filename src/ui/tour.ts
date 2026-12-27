@@ -2,6 +2,7 @@
  * First visit: four short cards at the top of the part list. They sit in the page, not over it, so nothing is blocked
  * and you can ignore them. Skip, finish or load a shared link and they don't come back ("Show me around" brings them back).
  */
+import { currentShop } from "../logic/shop";
 import { el, esc } from "./dom";
 
 const KEY = "holorig.tour";
@@ -23,6 +24,11 @@ export function startTour(acts: { buildForMe: () => void; watch: () => void }, f
   box.id = "tour";
   box.setAttribute("aria-label", "Quick introduction");
   document.querySelector(".side-scroll")!.prepend(box);
+  const shop = currentShop();
+  if (shop) { // a customer came to buy: the whole idea in three lines
+    box.innerHTML = `<h3>How it works</h3><ol><li>Tap a part to change it.</li><li>The green light means everything fits.</li><li>Press “Send to ${esc(shop.name)}”. The shop confirms the price and stock.</li></ol>
+      <div class="tour-b"><button class="btn primary" type="button" data-t="wiz">Build for me</button><button class="linkish" type="button" data-t="skip">Close</button></div>`;
+  }
   let at = 0;
   const clear = () => document.querySelectorAll(".tour-target").forEach((x) => x.classList.remove("tour-target"));
   const close = () => { clear(); finish(); box.remove(); };
@@ -41,5 +47,5 @@ export function startTour(acts: { buildForMe: () => void; watch: () => void }, f
     if (t === "act") { close(); cards[at].action!.run(); }
     if (t === "wiz") { close(); acts.buildForMe(); }
   });
-  paint();
+  if (!shop) paint();
 }

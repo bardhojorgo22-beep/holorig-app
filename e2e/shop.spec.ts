@@ -35,6 +35,7 @@ test("a shop owner pastes a price list and opens their own builder", async ({ pa
 test("an unclear product can be explained, and an incomplete list says what is missing", async ({ page }) => {
   await page.goto("/for-shops/");
   await page.locator("#try-list").fill("Ryzen 7 9800X3D BOX;52.000\nGeForce RTX 5070 Ti;95.000");
+  await page.locator("#try-form details summary").click();
   await page.locator("#try-currency").selectOption("ALL");
   await page.locator('#try-form button[type="submit"]').click();
   await expect(page.locator("#try-out h3")).toHaveText("We recognised 1 of 2 products");
@@ -120,6 +121,7 @@ test("a demo link opens the shop's prices in another browser, marked as a demo",
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/for-shops/sq/");
   await page.locator("#try-name").fill("Dyqani Test");
+  await page.locator("#try-form details summary").click();
   await page.locator("#try-phone").fill("355690000000");
   await page.locator("#try-example").click();
   await page.locator("[data-link]").click();
