@@ -128,6 +128,8 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   if (swapped || JSON.stringify(build) !== JSON.stringify(next)) {
     if (opts.history !== false) { past.push(copyBuild(build)); past.splice(0, past.length - 50); future.length = 0; }
   }
+  // another CPU or board can need another socket or memory: filters picked for the old one would hide what fits
+  if (partIds(build, "cpu") !== partIds(next, "cpu") || partIds(build, "motherboard") !== partIds(next, "motherboard")) for (const c of ["cpu", "motherboard", "ram", "cooler"] as const) if (c !== changed[0]) keptFilters.delete(c);
   build = next;
   ev = evaluate(build, cat, evalOpts);
   lastChanged = changed[0] ?? lastChanged;
@@ -160,7 +162,7 @@ function stepHistory(from: Build[], to: Build[]): void {
 const resolvesTo = (b: Build, c: Category): boolean => { const v = partIds(b, c); return Array.isArray(v) ? v.length > 0 : !!v; };
 const undo = () => stepHistory(past, future), redo = () => stepHistory(future, past);
 const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
-const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed) };
+const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed), before: () => past.at(-1) ?? null };
 
 // ------------------------------------------------------------------ part list
 function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
@@ -414,9 +416,15 @@ function renderStatus(): void {
   pill.className = `status-pill glass ${ev.status}`;
   pill.innerHTML = `<span class="dot"></span>${esc(verdict())}`;
   // something still to choose: one button takes you straight to it
-  const next = ev.issues.find((i) => i.code === "MISSING")?.parts[0], b = $<HTMLButtonElement>("#next-part");
+  const next = ev.issues.find((i) => i.code === "MISSING")?.parts[0]
+    ?? (ev.issues.some((i) => i.code === "IGPU-NEEDED" && i.severity === "error") ? "gpu" : ev.issues.some((i) => i.code === "COOL-STOCK" && i.severity === "error") && !build.cooler ? "cooler" : undefined), b = $<HTMLButtonElement>("#next-part");
   b.hidden = !next;
   if (next) { b.dataset.cat = next; b.textContent = `Next: ${inText(CATEGORY_INFO[next].label)}`; }
+  // nothing in the PC: nothing to pull apart, watch or photograph
+  const none = !CATEGORIES.some((c) => partsIn(c).length), ex = $<HTMLButtonElement>("#explode");
+  if (none && ex.getAttribute("aria-pressed") === "true") ex.click();
+  for (const id of ["#explode", "#watch-build", "#photo"]) $<HTMLButtonElement>(id).disabled = none;
+  $("#power-txt").hidden = none;
   $<HTMLButtonElement>("#undo").disabled = !past.length;
   $<HTMLButtonElement>("#redo").disabled = !future.length;
 }
@@ -492,7 +500,7 @@ function renderPresets(): void {
   const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
   note!.id = "presets-checked";
   note!.textContent = newest && !SHOP ? `Starter builds last checked ${formatDate(newest)}.` : "";
-  const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
+  const wiz = el("button", "btn small primary", "Build for me");
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
   for (const { preset: p, build: pb } of offered) {
@@ -501,6 +509,7 @@ function renderPresets(): void {
     const pnote = presetNote(pb, cat);
     b.title = `${p.blurb}${pnote ? ` ${pnote}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => {
+      keptFilters.clear();
       setBuild(copyBuild(pb), CATEGORIES.slice());
       toast(`${p.label} build loaded${pnote ? ` · ${pnote}` : ""}`);
     });
@@ -509,8 +518,8 @@ function renderPresets(): void {
   const none = el("button", "btn small ghost", "Start empty");
   none.id = "start-empty";
   none.title = "Take every part out and choose them yourself";
-  none.addEventListener("click", () => { closeCard(); setBuild(emptyBuild(), CATEGORIES.slice(), { sound: false }); });
-  box.appendChild(none);
+  none.addEventListener("click", () => { closeCard(); keptFilters.clear(); setBuild(emptyBuild(), CATEGORIES.slice(), { sound: false }); });
+  wiz.after(none); // near the start of the row, so phones show it without scrolling sideways
 }
 
 function renderAll(flash: Category[] = []): void {
@@ -924,7 +933,7 @@ function myBuildsDialog(): void {
 const toolCtx: ToolCtx = {
   cat,
   current: () => build,
-  apply: (b, label) => { setBuild(b, CATEGORIES.slice()); toast(label); },
+  apply: (b, label) => { keptFilters.clear(); setBuild(b, CATEGORIES.slice()); toast(label); },
 };
 
 // ------------------------------------------------------------------ explode labels
@@ -939,6 +948,35 @@ addEventListener("resize", () => { for (const e of labelEls.values()) delete e.d
 let blockedCache: Rect[] = [];
 let blockedAt = 0;
 
+/** Which side of the PC a label is on, kept while its part is near the middle so it doesn't flip back and forth. */
+const labelSide = new Map<Category, -1 | 1>();
+
+/**
+ * Wide stages: a column of labels on each side of the pulled-apart PC, with a line to each part, so no label covers a
+ * part. Null when there isn't room for that (zoomed in, a low window): then each label looks for a spot near its part.
+ */
+function besideThePc(items: { cat: Category; x: number; y: number; visible: boolean }[], W: number, H: number, M: number, blocked: Rect[]): Map<Category, Rect> | null {
+  const vis = items.filter((i) => i.visible && i.x > 0 && i.x < W && i.y > 0 && i.y < H);
+  if (vis.length < 2 || vis.length < items.length) return null;
+  const top = Math.max(M, ...blocked.filter((b) => b.y + b.h < H / 2).map((b) => b.y + b.h + 8));
+  const end = Math.min(H - M, ...blocked.filter((b) => b.y > H / 2).map((b) => b.y - 8));
+  const xs = vis.map((i) => i.x), x0 = Math.min(...xs), x1 = Math.max(...xs), mid = (x0 + x1) / 2;
+  const pad = Math.max(56, (x1 - x0) * 0.17), out = new Map<Category, Rect>();
+  for (const i of vis) if (Math.abs(i.x - mid) > 24 || !labelSide.has(i.cat)) labelSide.set(i.cat, i.x < mid ? -1 : 1);
+  for (const side of [-1, 1] as const) {
+    const col = vis.filter((i) => labelSide.get(i.cat) === side).sort((a, b) => a.y - b.y);
+    const size = (c: Category) => ({ w: +labelEls.get(c)!.dataset.w!, h: +labelEls.get(c)!.dataset.hh! });
+    let y = top;
+    const rows = col.map((i) => { const { w, h } = size(i.cat); const r = { x: side < 0 ? Math.max(M, x0 - pad - w) : Math.min(W - M - w, x1 + pad), y: Math.max(y, i.y - h / 2), w, h }; y = r.y + h + 8; return r; });
+    let floor = end;
+    for (const r of [...rows].reverse()) { r.y = Math.min(r.y, floor - r.h); floor = r.y - 8; }
+    if (rows.length && rows[0].y < top) return null;
+    col.forEach((i, k) => out.set(i.cat, rows[k]));
+  }
+  const all = [...out.values()];
+  return all.some((a, k) => all.slice(k + 1).some((b) => hits(a, b)) || blocked.some((b) => hits(a, b, 2))) ? null : out;
+}
+
 /**
  * Explode labels, laid out so they never overlap each other, the stage buttons or the edges, at any angle or size.
  * Each label tries spots around its part (closest first, the last frame's spot before the others); a label that
@@ -952,7 +990,7 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   if (!on && labelsHidden) return;
   labelsHidden = !on;
   const W = host.clientWidth, H = host.clientHeight;
-  const compact = W < 640;
+  const compact = W < 1100, columns = W >= 640; // names only where there is room beside the PC
   host.classList.toggle("compact", compact);
   if (!leaderSvg) {
     leaderSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -981,7 +1019,11 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   const M = 6; // margin from the stage edges
   // parts inside the case first (they're the ones people look for), the case last; then top to bottom
   const order = [...items].sort((a, b) => (a.cat === "case" ? 1 : 0) - (b.cat === "case" ? 1 : 0) || a.y - b.y);
-  for (const it of order) {
+  // measure first (sizes are cached), then find each label its place
+  const inPc = order.filter((it) => partsIn(it.cat).length);
+  let sides: Map<Category, Rect> | null = null;
+  const arrows = columns || matchMedia("(pointer: fine)").matches;
+  for (const it of inPc) {
     seen.add(it.cat);
     let e = labelEls.get(it.cat);
     if (!e) {
@@ -994,14 +1036,20 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
     const p = partsIn(it.cat)[0]?.part;
     const sev = severityFor(it.cat);
     const label = CATEGORY_INFO[it.cat].label;
-    const html = `<div><b>${esc(label)}</b>${compact ? "" : `<span>${p ? esc(partName(p)) : ""}</span>`}</div>${compact ? "" : `<button type="button" class="sw" title="Change ${esc(inText(label))}" aria-label="Change ${esc(inText(label))}">${icon("swap")}</button>`}`;
+    const html = `<div><b>${esc(label)}</b>${compact ? "" : `<span>${p ? esc(partName(p)) : ""}</span>`}</div>${!arrows ? "" : `<button type="button" class="sw" title="Change ${esc(inText(label))}" aria-label="Change ${esc(inText(label))}">${icon("swap")}</button>`}`;
     if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; delete e.dataset.w; }
     const cls = `label3d${it.cat === selected ? " sel" : ""}${sev === "error" ? " err" : sev === "warning" ? " warn" : ""}`;
     if (e.className !== cls) e.className = cls;
-    if (!e.dataset.w) { e.dataset.w = String(e.offsetWidth || 160); e.dataset.hh = String(e.offsetHeight || 40); }
+    // a shop page translates the label just after it's written: measure again when its text has changed
+    const txt = e.textContent ?? "";
+    if (!e.dataset.w || e.dataset.t !== txt) { e.dataset.t = txt; e.dataset.w = String(e.offsetWidth || 160); e.dataset.hh = String(e.offsetHeight || 40); }
+  }
+  if (on && columns) sides = besideThePc(inPc, W, H, M, blocked);
+  for (const it of inPc) {
+    const e = labelEls.get(it.cat)!, sev = severityFor(it.cat);
     const w = +e.dataset.w!, h = +e.dataset.hh!;
-    let best: Rect | null = null;
-    if (on && it.visible && it.x > -w && it.x < W + w && it.y > -h && it.y < H + h) {
+    let best: Rect | null = sides?.get(it.cat) ?? null;
+    if (!sides && on && it.visible && it.x > -w && it.x < W + w && it.y > -h && it.y < H + h) {
       // candidate offsets of the label's top-left from the anchor: above (default), below, the sides, then further out
       const gap = 14, cands: [number, number][] = [];
       const prev = labelOffset.get(it.cat);

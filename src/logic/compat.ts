@@ -10,6 +10,7 @@
  * Three helper ids are not in the doc: MISSING (build incomplete), UNKNOWN (data not on file, can't check)
  * and PAIRING (the rough-guide CPU/GPU class hint; never FPS or a percentage).
  */
+import { CATEGORIES } from "./types";
 import type { Catalog, ResolvedBuild } from "./catalog";
 import { resolve, partName } from "./catalog";
 import type { Build, Category, LaneRule, M2Slot, Part, RadPosition } from "./types";
@@ -1158,9 +1159,12 @@ export function checkBuild(rb: ResolvedBuild, opts: EvalOptions = {}): { issues:
   const missing = REQUIRED.filter(({ cat }) => (cat === "storage" ? rb.storage.length === 0 : !rb[cat as Exclude<Category, "storage">]));
   // A CPU that needs a cooler or a graphics card: while other parts are still to come, that's one more to add. Once
   // everything else is there it's a fault, with a one-tap fix (COOL-STOCK, IGPU-NEEDED).
-  const early = missing.length > 0 && rb.cpu;
-  if (early && !rb.cooler && rb.cpu!.specs.cooler_included === false) missing.push({ cat: "cooler", label: "a CPU cooler" });
-  if (early && !rb.gpu && !rb.cpu!.specs.integrated_graphics) missing.push({ cat: "gpu", label: "a graphics card" });
+  // No CPU yet: count both, so the number only goes down as you pick (some CPUs then save you one of them).
+  const early = missing.length > 0;
+  if (early && !rb.cooler && (!rb.cpu || rb.cpu.specs.cooler_included === false)) missing.push({ cat: "cooler", label: "a CPU cooler" });
+  if (early && !rb.gpu && !rb.cpu?.specs.integrated_graphics) missing.push({ cat: "gpu", label: "a graphics card" });
+  // the order of the parts list
+  missing.sort((a, b) => CATEGORIES.indexOf(a.cat) - CATEGORIES.indexOf(b.cat));
   if (missing.length) {
     out.add({
       code: "MISSING", severity: "info", title: missing.length === 1 ? `Add ${missing[0].label}` : `${missing.length} parts to go`,

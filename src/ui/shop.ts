@@ -30,7 +30,7 @@ export function shopChrome(order: () => { lines: OrderLine[]; total: string; lin
   if (!SHOP) return;
   document.body.classList.add("shop");
   if (SHOP.lang === "sq") void import("./sq").then((m) => { say = m.sq; m.translatePage(); document.title = `Ndërto PC-në tënde | ${SHOP.name}`; }).catch(() => { /* a bad connection: the page stays in English */ });
-  document.title = `Build your PC | ${SHOP.name}`;
+  else document.title = `Build your PC | ${SHOP.name}`;
   const brand = document.querySelector<HTMLAnchorElement>(".site-header .brand")!;
   brand.textContent = SHOP.name;
   brand.dataset.asis = ""; // a name is never translated

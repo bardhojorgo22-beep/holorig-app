@@ -606,7 +606,8 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .extras .opt span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .extras .opt b { white-space: nowrap; }
 
 /* ---------- convenience: undo, next part, filters that stay, swap from the exploded view ---------- */
-.parts-head { display: flex; align-items: center; gap: 4px; margin: 14px 4px 8px; }
+/* stays at the top while you scroll the parts, so Undo is always there */
+.parts-head { display: flex; align-items: center; gap: 4px; margin: 8px -16px 2px; padding: 6px 20px; position: sticky; top: -16px; z-index: 5; background: var(--panel-top); }
 .parts-head h2 { margin: 0 auto 0 0; }
 .parts-head .btn:disabled { opacity: 0.4; cursor: default; }
 .next-part { position: absolute; top: 66px; left: 16px; z-index: 6; }
@@ -623,8 +624,15 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .presets { flex-wrap: wrap; overflow: visible; }
 }
 @media (max-width: 860px) {
+  .parts-head { top: var(--header-h); }
   .next-part { top: 60px; left: 12px; min-height: 40px; }
   .clear-f { min-height: 44px; }
   /* Explode and Assemble are the same button: it stays under your thumb */
   .stage-tools #explode { order: -1; }
 }
+.stage-tools .btn:disabled { opacity: 0.45; cursor: default; }
+.fix-bar .fb-b { flex-wrap: wrap; }
+/* a narrow sidebar: the price's date and shop go under each other instead of over the specs */
+@media (min-width: 861px) and (max-width: 1240px) { .row .date { white-space: normal; max-width: 86px; line-height: 1.3; } }
+#power-txt[hidden] { display: none; }
+.total { z-index: 6; } /* over the parts heading, which also sticks */

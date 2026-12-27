@@ -74,3 +74,63 @@ test("start empty, follow Next, then undo and redo the whole way", async ({ page
   expect(await buildNow(page)).toBe(picked);
   await expect(page.locator("#redo")).toBeDisabled();
 });
+
+test("Next leads all the way to a PC that works, and the count goes down with every pick", async ({ page }) => {
+  await openBuilder(page, "#preset=budget");
+  await page.locator("#start-empty").click();
+  const next = page.locator("#next-part"), pill = page.locator("#status-pill");
+  let left = Number((await pill.innerText()).match(/\d+/)![0]);
+  for (let i = 0; i < 9 && (await next.isVisible()); i++) {
+    await next.click();
+    await page.locator(".picker .prow").first().click();
+    await page.waitForTimeout(200);
+    const now = Number((await pill.innerText()).match(/(\d+) parts? to go/)?.[1] ?? 0);
+    expect(now).toBeLessThan(left);
+    left = now;
+  }
+  await expect(next).toBeHidden();
+  await expect(pill).toContainText("Compatible");
+});
+
+test("Start empty puts the PC back together, with no labels, and forgets the filters", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  await openList(page, "ram");
+  await showFilters(page);
+  await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
+  await page.keyboard.press("Escape");
+  await page.locator("#explode").click();
+  await page.waitForTimeout(800);
+  await page.locator("#start-empty").click();
+  await expect(page.locator("#explode")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#explode")).toBeDisabled();
+  await expect(page.locator("#labels .label3d[data-shown]")).toHaveCount(0);
+  await expect(page.locator("#power-txt")).toBeHidden();
+  await openList(page, "ram");
+  await expect(page.locator(".fchip[aria-pressed='true']")).toHaveCount(0);
+});
+
+test("memory that doesn't fit: putting the old memory back comes first", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  const first = await buildNow(page);
+  await openList(page, "ram");
+  await showFilters(page);
+  await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
+  await page.locator(".picker .prow").first().click();
+  const bar = page.locator("#fix-bar");
+  await expect(bar.locator(".btn").first()).toHaveText("Put back my old memory");
+  await expect(bar).toContainText("Change the CPU and motherboard instead");
+  await bar.locator(".btn").first().click();
+  expect(await buildNow(page)).toBe(first);
+  await expect(page.locator("#status-pill")).toContainText("Compatible");
+});
+
+test("a shop in Albanian: every label stays inside the 3D view", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
+  await page.goto("/shop/demo-sq/");
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  await page.locator("#explode").click();
+  await page.waitForFunction(() => (window as unknown as Hook).holorig.view.settled(), null, { timeout: 60_000 });
+  await page.waitForTimeout(600);
+  const out = await page.evaluate(() => { const s = document.querySelector("#labels")!.getBoundingClientRect(); return [...document.querySelectorAll("#labels .label3d[data-shown]")].filter((e) => { const r = e.getBoundingClientRect(); return r.right > s.right + 0.5 || r.left < s.left - 0.5; }).map((e) => e.textContent); });
+  expect(out).toEqual([]);
+});

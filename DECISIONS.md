@@ -334,3 +334,9 @@ Each entry: what I decided and why. Change any of these freely.
       leave nothing are dimmed. Filters and "Show compatible only" are kept while the page is open, with Clear filters.
     - Undo and Redo (also Ctrl+Z), Start empty, and a "Next: ..." button while required parts are missing.
     - Starter builds wrap onto several lines on a wide screen instead of being cut off.
+81. **After Jarvis's review of `easier-v1` (2026-12-27):** each point was reproduced first.
+    - The parts still needed include a cooler and a graphics card until a CPU makes one unnecessary, so the count only goes
+      down and Next leads to a PC that works.
+    - When keeping a pick would mean changing several other parts, undoing the pick is offered first.
+    - Start empty and starter builds clear the filters; a new CPU or board clears those of the parts that depend on it.
+    - Exploded labels sit in a column on each side of the PC, names only on stages under 1100px, so they don't cover parts.
