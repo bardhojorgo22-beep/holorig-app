@@ -389,3 +389,6 @@ Each entry: what I decided and why. Change any of these freely.
     thousands are only read for lek: "RM850e 850 120 €" has to stay 120 €. "39k" and a price before the name are still not read.
 98. **Link previews (2026-12-27):** shop pages carried HoloRig's English title and text, so an Albanian shop's link looked wrong in
     WhatsApp. They now show the shop's name in its language. `/shop/try/` serves every demo link, so its text is in both languages.
+99. **First pick isn't a fault (2026-12-27):** on an empty build most CPUs said "Won't fit", because no cooler or graphics card was
+    there yet. While other required parts are missing, those two now count as parts still to add. With everything else in place
+    they're errors with a one-tap fix, as before.
