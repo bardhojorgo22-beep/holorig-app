@@ -38,7 +38,7 @@ $<HTMLInputElement>("#try-file").addEventListener("change", async (e) => {
 const SQ = document.documentElement.lang === "sq";
 /** Part kinds in Albanian come from the builder's own word list. */
 let say = (s: string): string => s;
-const words: Promise<void> = SQ ? import("../ui/sq").then((m) => { say = m.sq; }) : Promise.resolve();
+const words: Promise<void> = SQ ? import("../ui/sq").then((m) => { say = m.sq; }).catch(() => { /* a bad connection: part kinds stay English */ }) : Promise.resolve();
 const T = SQ ? {
   shop: "Dyqani im", big: "Skedari është mbi 2 MB. Ruaj vetëm pjesët e PC-ve si CSV dhe provo sërish.",
   excel: "Nuk e hapëm dot këtë skedar Excel. Në Excel zgjidh File, Save As, pastaj CSV. Ose kopjo kolonat dhe ngjiti këtu.",
