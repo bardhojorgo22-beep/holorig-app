@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { Catalog, partName } from "../src/logic/catalog";
-import { findPart, readPrice, readPriceList, splitLine } from "../src/logic/pricelist";
+import { findPart, readPrice, readPriceList, splitLine, suggestParts } from "../src/logic/pricelist";
 import { formatMoney, partLinks, shownPrice } from "../src/logic/prices";
 import { mailUrl, orderText, parseShop, setShop, shopParts, whatsappUrl, type Shop } from "../src/logic/shop";
 import { cat } from "./helpers";
@@ -52,7 +52,7 @@ describe("a shop's catalog", () => {
     setShop(shop());
     expect(formatMoney(1299)).toContain("€");
     setShop(shop({ currency: "ALL" }));
-    expect(formatMoney(45000)).toMatch(/45.000/);
+    expect(formatMoney(45000)).toBe("45,000 L");
   });
 });
 
@@ -75,6 +75,16 @@ describe("price lists", () => {
   it("finds every part by its own full name, and never a different one", () => {
     const wrong = cat.all().filter((p) => { const f = findPart(partName(p), cat); return f && partName(f) !== partName(p); });
     expect(wrong.map(partName)).toEqual([]);
+  });
+  it("offers the likely parts for an unclear line, and only the same chip", () => {
+    const s = suggestParts("GeForce RTX 5070 Ti", cat);
+    expect(s.length).toBeGreaterThan(0);
+    expect(s.every((p) => /5070 Ti/i.test(partName(p)))).toBe(true);
+    expect(suggestParts("Ryzen 5 7500F", cat)).toEqual([]);
+    expect(suggestParts("MSI B850 GAMING PLUS WIFI", cat).every((p) => p.brand === "MSI")).toBe(true);
+    expect(suggestParts("Kingston Fury Beast 32GB DDR5 6000", cat).every((p) => p.category === "ram")).toBe(true);
+    expect(suggestParts("Logitech G502 mouse", cat)).toEqual([]);
+    expect(findPart(s[0].id, cat)).toBe(s[0]);
   });
   it("understands how shops write CPU names", () => expect(findPart("Ryzen 7 9800X3D BOX", cat)?.id).toBe("amd-ryzen-7-9800x3d"));
   it("reports what it doesn't know instead of guessing", () => {

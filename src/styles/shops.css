@@ -18,3 +18,9 @@
 #try-out ul { max-height: 260px; overflow: auto; }
 .code { overflow-x: auto; max-width: 100%; }
 .code code { white-space: pre-wrap; word-break: break-word; display: block; padding: 12px 14px; }
+#try-out { scroll-margin-top: 80px; }
+.try-ask { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 12px; margin: 14px 0; }
+.try-ask h4 { margin: 0; font-size: 17px; }
+.try-ask label { display: grid; gap: 5px; font-size: 15px; overflow-wrap: anywhere; min-width: 0; }
+.try-ask select { font: inherit; width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: var(--panel, transparent); }
+.try-ask option { color: #111; }

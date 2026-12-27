@@ -32,6 +32,19 @@ test("a shop owner pastes a price list and opens their own builder", async ({ pa
   await expect(page.locator("#status-pill")).toContainText("Compatible");
 });
 
+test("an unclear product can be explained, and an incomplete list says what is missing", async ({ page }) => {
+  await page.goto("/for-shops/");
+  await page.locator("#try-list").fill("Ryzen 7 9800X3D BOX;52.000\nGeForce RTX 5070 Ti;95.000");
+  await page.locator("#try-currency").selectOption("ALL");
+  await page.locator('#try-form button[type="submit"]').click();
+  await expect(page.locator("#try-out h3")).toHaveText("We recognised 1 of 2 products");
+  await page.locator(".try-ask select").selectOption({ index: 1 });
+  await expect(page.locator("#try-out h3")).toHaveText("We recognised 2 of 2 products");
+  await expect(page.locator("#try-out")).toContainText("95,000 L");
+  await expect(page.locator(".try-bad")).toContainText("motherboard");
+  await expect(page.locator("#try-out a.primary")).toHaveCount(0);
+});
+
 for (const width of [320, 390, 1280]) {
   test(`shop pages don't scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });

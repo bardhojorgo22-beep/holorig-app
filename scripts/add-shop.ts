@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { catalog, partName } from "../src/logic/catalog";
-import { readPriceList } from "../src/logic/pricelist";
+import { readPriceList, splitLine, suggestParts } from "../src/logic/pricelist";
 import { parseShop } from "../src/logic/shop";
 import { CATEGORIES } from "../src/logic/types";
 
@@ -21,5 +21,6 @@ for (const k of ["whatsapp", "email", "home"] as const) if (raw[k] && !shop[k]) 
 writeFileSync(`data/shops/${id}.json`, JSON.stringify(shop, null, 1) + "\n");
 console.log(`✔ data/shops/${id}.json: ${r.matched.length} parts. ${CATEGORIES.map((c) => `${c} ${r.matched.filter((m) => m.part.category === c).length}`).join(", ")}`);
 for (const m of r.matched) console.log(`  ${m.line}  ->  ${partName(m.part)}`);
-if (r.unmatched.length) console.log(`\n${r.unmatched.length} not matched (add the part to data/parts first, with real specs):\n  ${r.unmatched.join("\n  ")}`);
+if (r.unmatched.length) console.log(`\n${r.unmatched.length} not matched. If one of the ids under a line is right, put it in place of the name and run this again:`);
+for (const l of r.unmatched) console.log(`  ${l}${suggestParts(splitLine(l).name, cat, 4).map((p) => `\n      ${p.id}`).join("") || "\n      (we don't have it: add it to data/parts first, with real specs)"}`);
 if (!shop.whatsapp && !shop.email) console.log("\n! No WhatsApp or e-mail: customers can only copy their list.");

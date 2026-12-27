@@ -8,7 +8,7 @@ import { partName } from "./catalog";
 import type { Part } from "./types";
 import type { ShopPart } from "./shop";
 // @ts-expect-error plain JS shared with the Pages Function
-import { mainMpn, rejectReason } from "../../functions/_lib/ebay-match.js";
+import { mainMpn, normalise, rejectReason, tokens } from "../../functions/_lib/ebay-match.js";
 
 export interface PriceListResult {
   parts: { [partId: string]: ShopPart };
@@ -57,6 +57,8 @@ function withBrand(name: string): string {
 
 /** The one catalog part a name stands for, or null when none or several fit equally well. */
 export function findPart(name: string, cat: Catalog): Part | null {
+  const own = cat.get(name.trim());
+  if (own) return own; // our own part id: how scripts/add-shop.ts is told which part an unclear line is
   const n = withBrand(name), flat = n.toLowerCase().replace(/[^a-z0-9]/g, "");
   const byMpn = cat.all().filter((p) => { const m = mainMpn(p); return m && m.length >= 7 && flat.includes(m.toLowerCase().replace(/[^a-z0-9]/g, "")); });
   if (byMpn.length === 1) return byMpn[0];
@@ -64,6 +66,35 @@ export function findPart(name: string, cat: Catalog): Part | null {
   if (exact) return exact;
   const hits = cat.all().filter((p) => rejectReason(p, n) === null);
   return hits.length === 1 ? hits[0] : null;
+}
+
+const COMMON = new Set("geforce radeon rtx rx gtx amd intel nvidia gaming graphics card ddr4 ddr5 wifi black white rgb argb edition pc case cpu cooler ssd nvme m.2 ram memory kit gb atx".split(" "));
+/** A model number: "5070", "b650m", "7500f". Not a size ("32gb", "850w"); the normaliser writes "8600G" as "8600gb". */
+const isCode = (t: string) => /\d{3}/.test(t) && !/^(\d{1,3}(w|mm|gb|tb)|\d{4}(w|mm))$/.test(t);
+const CHIP_MAKERS = ["amd", "intel", "nvidia"];
+/**
+ * Parts a line we couldn't match might mean, best first, for a person to choose from. A part only counts when it shares
+ * a word that says something (a model number or line name), and never when both name a different chip or brand.
+ */
+export function suggestParts(name: string, cat: Catalog, limit = 6): Part[] {
+  const have = new Set<string>(tokens(withBrand(name)));
+  const strong = (t: string) => !COMMON.has(t) && t.length > 1;
+  const codes = [...have].filter((t) => isCode(t));
+  const norm = ` ${normalise(name)} `;
+  const brandOf = (p: Part) => p.brand.toLowerCase().replace(/[^a-z .]/g, "").trim();
+  const named = new Set(cat.all().map(brandOf).filter((b) => !CHIP_MAKERS.includes(b) && norm.includes(` ${b} `)));
+  const scored = cat.all().filter((p) => !p.discontinued).map((p) => {
+    const words = new Set<string>(tokens(partName(p)));
+    const shared = [...have].filter((t) => words.has(t));
+    const numbers = [...words].filter((t) => isCode(t));
+    // "RTX 5070 Ti" must not offer a 5060, nor "850W" a 750 W unit
+    const clash = (named.size > 0 && !named.has(brandOf(p))) || (codes.length > 0 && numbers.length > 0 && !codes.some((c) => numbers.includes(c)))
+      || ["ti", "xt", "super"].some((v) => p.category === "gpu" && norm.includes(` ${v} `) !== words.has(v));
+    const score = clash || shared.filter(strong).length < (codes.length ? 1 : 2) ? 0 : shared.length / Math.sqrt(have.size * words.size) + (words.has(p.brand.toLowerCase().split(" ")[0]) && have.has(p.brand.toLowerCase().split(" ")[0]) ? 0.2 : 0);
+    return { p, score };
+  }).filter((x) => x.score >= 0.3).sort((a, b) => b.score - a.score);
+  // one line is one kind of part: the best match says which
+  return scored.filter((x) => x.p.category === scored[0].p.category).slice(0, limit).map((x) => x.p);
 }
 
 export function readPriceList(textIn: string, cat: Catalog): PriceListResult {

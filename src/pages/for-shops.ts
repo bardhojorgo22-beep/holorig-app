@@ -4,7 +4,7 @@ import "../styles/shops.css";
 import { installMenu, esc } from "../ui/dom";
 import { catalog, partName } from "../logic/catalog";
 import { formatMoney } from "../logic/prices";
-import { readPriceList } from "../logic/pricelist";
+import { readPriceList, splitLine, suggestParts } from "../logic/pricelist";
 import { CATEGORY_INFO } from "../ui/describe";
 import { parseShop, TRY_KEY, type ShopCurrency } from "../logic/shop";
 import { CATEGORIES } from "../logic/types";
@@ -28,11 +28,17 @@ $<HTMLInputElement>("#try-file").addEventListener("change", async (e) => {
   list.value = await f.text();
 });
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const r = readPriceList(list.value, cat), c = cur.value as ShopCurrency;
-  const name = $<HTMLInputElement>("#try-name").value.trim() || "My shop";
-  if (!r.matched.length) {
+/** Lines the shop owner has explained: "this one is that part". */
+const chosen = new Map<string, string>();
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+function draw(scroll: boolean): void {
+  const c = cur.value as ShopCurrency, name = $<HTMLInputElement>("#try-name").value.trim() || "My shop";
+  // a chosen line is read again as "part id<tab>price"
+  const r = readPriceList(list.value.split(/\r?\n/).map((l) => { const id = chosen.get(l.trim()); return id ? `${id}\t${splitLine(l).price}` : l; }).join("\n"), cat);
+  const maybe = r.unmatched.slice(0, 200).map((line) => ({ line, options: suggestParts(splitLine(line).name, cat) }));
+  const ask = maybe.filter((m) => m.options.length), unknown = maybe.filter((m) => !m.options.length);
+  if (!r.matched.length && !ask.length) {
     out.innerHTML = `<p class="try-bad"><b>We didn't recognise any parts.</b> Put one product per line, with its full name and its price at the end, for example: AMD Ryzen 5 9600X 199.99</p>`;
     return;
   }
@@ -41,12 +47,19 @@ form.addEventListener("submit", (e) => {
   const shop = parseShop({ id: "try", name, currency: c, updated: new Date().toISOString().slice(0, 10), parts: r.parts, whatsapp: $<HTMLInputElement>("#try-phone").value });
   let saved = false;
   try { localStorage.setItem(TRY_KEY, JSON.stringify(shop)); localStorage.removeItem("holorig.last.v1.try"); saved = !!shop; } catch { /* storage blocked */ }
-  const total = r.matched.length + r.unmatched.length;
-  out.innerHTML = `<h3>We recognised ${r.matched.length} of ${total} products</h3>
+  const phone = $<HTMLInputElement>("#try-phone").value.trim();
+  out.innerHTML = `<h3>We recognised ${r.matched.length} of ${plural(r.matched.length + r.unmatched.length, "product")}</h3>
     <p class="try-counts">${counts.filter(([, n]) => n).map(([k, n]) => `<span><b>${n}</b> ${esc(CATEGORY_INFO[k].label)}</span>`).join("")}</p>
-    ${missing.length ? `<p class="try-bad">To show a complete PC, the list also needs: ${missing.map((k) => esc(CATEGORY_INFO[k].label)).join(", ")}.</p>` : ""}
-    ${saved ? `<p><a class="btn primary" href="/shop/try/">Open ${esc(name)}'s builder</a></p><p class="note">Saved in this browser only. We don't receive your list.</p>` : `<p class="try-bad">This browser blocks storage, so we can't open the builder. Try a normal (not private) window.</p>`}
-    <details><summary>Recognised products</summary><ul>${r.matched.map((m) => `<li>${esc(partName(m.part))}: ${esc(formatMoney(m.price, c))}</li>`).join("")}</ul></details>
-    ${r.unmatched.length ? `<details><summary>${r.unmatched.length} we don't know yet</summary><p>We only show a part once we have its real measurements and specs, so nothing is guessed.</p><ul>${r.unmatched.slice(0, 200).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></details>` : ""}`;
-  out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+    ${ask.length ? `<div class="try-ask"><h4>Which ones are these?</h4>${ask.map((m) => `<label>${esc(m.line)}<select data-line="${esc(m.line)}"><option value="">Choose, or leave it out</option>${m.options.map((p) => `<option value="${esc(p.id)}">${esc(partName(p))}</option>`).join("")}</select></label>`).join("")}</div>` : ""}
+    ${phone && shop && !shop.whatsapp ? `<p class="try-bad">That WhatsApp number doesn't look right. Start with the country code, for example 355.</p>` : ""}
+    ${missing.length ? `<p class="try-bad">To make a complete PC, the list also needs: ${missing.map((k) => esc(CATEGORY_INFO[k].label.toLowerCase().replace("cpu", "CPU"))).join(", ")}.</p>`
+      : saved ? `<p><a class="btn primary" href="/shop/try/">Open ${esc(name)}'s builder</a></p><p class="note">Saved in this browser only. We don't receive your list.</p>` : `<p class="try-bad">This browser blocks storage, so we can't open the builder. Try a normal (not private) window.</p>`}
+    <details><summary>${plural(r.matched.length, "recognised product")}</summary><ul>${r.matched.map((m) => `<li>${esc(partName(m.part))}: ${esc(formatMoney(m.price, c))}</li>`).join("")}</ul></details>
+    ${unknown.length ? `<details><summary>${unknown.length} we don't have yet</summary><p>We only show a part once we have its real measurements and specs.</p><ul>${unknown.map((m) => `<li>${esc(m.line)}</li>`).join("")}</ul></details>` : ""}`;
+  if (scroll) out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+form.addEventListener("submit", (e) => { e.preventDefault(); chosen.clear(); draw(true); });
+out.addEventListener("change", (e) => {
+  const s = e.target as HTMLSelectElement;
+  if (s.dataset.line && s.value) { chosen.set(s.dataset.line, s.value); draw(false); out.querySelector<HTMLElement>(".try-ask select, a.primary")?.focus({ preventScroll: true }); }
 });

@@ -192,6 +192,7 @@ export function priceBuild(rb: ResolvedBuild, provider: PriceProvider, currency:
 }
 
 export function formatMoney(n: number, currency: Currency = shopCurrency()): string {
+  if (currency === "ALL") return `${Math.round(n).toLocaleString("en-US")} L`; // how prices in lek are written in shops
   return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n);
 }
 
