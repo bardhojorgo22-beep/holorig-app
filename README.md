@@ -26,6 +26,19 @@ Free, no account.
   <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
 </p>
 
+## For PC shops
+
+The free builder is for everyone. Separately, `/for-shops/` shows a PC shop the same builder with its own price list. A real
+shop gets its own page with only its parts, its prices and a button that sends the finished PC to the shop:
+
+```bash
+npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=EUR --whatsapp=<number with country code>
+```
+
+That writes `data/shops/my-shop.json`, which becomes `/shop/my-shop/`. To update prices, run it again with the newer list and
+`--id`: the rest stays. Lines it can't match are listed, never guessed. Shops can also sell 32 parts that the free site doesn't
+list (`data/shop-parts.json`). The plan behind it is in [docs/EARN.md](docs/EARN.md).
+
 ## Where the data comes from
 
 - 365 parts. Specs come from the makers' own pages, and every part links to its source. A spec we couldn't confirm is

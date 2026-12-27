@@ -25,7 +25,7 @@ company. One paying shop is the first real proof.
 
 - The Albanian version covers what customers normally see. Only what board makers say themselves stays in English. I wrote it
   and nobody has checked it yet: **please read it before you show it to a shop.**
-- We know 397 parts. A shop will sell some we don't have, and each new part needs its real specs.
+- Shops can choose from 397 parts (365 on the free site and 32 only for shops). A shop will sell some we don't have, and each new part needs its real specs.
 - Prices change when you run the command again, or by themselves if the shop keeps them in a Google Sheet (below). I tested
   that with made-up sheets, not yet with a real one.
 - It takes no payments. The shop confirms the order itself.
@@ -93,8 +93,8 @@ site the box stays empty, so give that shop the link instead.
 **Extras:** a shop can also offer a monitor, Windows or its assembly fee. On `/for-shops/`, tick them under the products we
 don't know. For a real shop page, put them in a small file, one `name;price` per line, and add `--extras=extras.csv` to `add-shop`.
 
-**A clip to send with it:** two 28-second videos, in Albanian and English, are in `C:\Users\HP\Videos\HoloRig`.
-`scripts/clip.mjs` makes them again after a design change.
+**The clips:** two 28-second videos are in `C:\Users\HP\Videos\HoloRig`. They show the sunset lighting from the branch that isn't
+going live, so **don't send them** until they are filmed again with the look of the live site.
 
 ## How to know if it works
 

@@ -270,3 +270,12 @@ Each entry: what I decided and why. Change any of these freely.
     - Research prices not used: Newegg, B&H, Central Computers, Micro Center, Best Buy and Adorama refused our page
       reader on 2026-12-26. Two maker stores differ from the shop prices: Samsung 990 PRO 2TB $639.99 (B&H $379.74 on
       18 Dec), Hyper 212 Black $26.99 (Central Computers $19.99 on 18 Dec). The 18 Dec shop prices were kept.
+74. **The shop version is separate from the free site (2026-12-27, Joani's decision):** branch `shops-v1`, off `main`.
+    - It brings over only `/shop/`, `/for-shops/` and what they need. The new lighting, photo mode, "Will it fit?" and the row
+      changes stay on `photo-mode` / `earn-v1`.
+    - Shared code changes behaviour only when the page belongs to a shop (`currentShop()`). The exceptions Joani asked for: the
+      builder starts when storage is blocked, a first CPU isn't "Won't fit" while other parts are still to come, and a small
+      "For shops" link in the footer.
+    - The 32 parts only shops get live in `data/shop-parts.json` and are written into the shop pages, so the free site neither
+      lists nor downloads them. `check-data` applies the same rules to them.
+    - The privacy page is unchanged. What happens to a price list and an order is said on `/for-shops/` instead.
