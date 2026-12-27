@@ -538,6 +538,10 @@ export class Stage {
    */
   async warmUp(): Promise<void> {
     const r = this.renderer;
+    // When another tab keeps the graphics chip busy, "ready" may not come for a very long time (seen: over 25 s with
+    // everything downloaded). After 3 s in total, draw anyway: a hitch is better than a loading screen that stays.
+    const until = performance.now() + 3000;
+    const compile = (what: THREE.Scene): Promise<unknown> => Promise.race([r.compileAsync(what, this.camera), new Promise((d) => setTimeout(d, Math.max(0, until - performance.now())))]);
     // upload textures one at a time between tasks instead of all inside the first frame
     const texs = new Set<THREE.Texture>();
     this.scene.traverse((o) => {
@@ -550,13 +554,13 @@ export class Stage {
       await new Promise((d) => setTimeout(d, 0));
     }
     if (!this.composer) {
-      await r.compileAsync(this.scene, this.camera);
+      await compile(this.scene);
       return;
     }
     // with post-processing the scene is drawn into half-float targets (a different program variant than the screen),
     const sceneRt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     r.setRenderTarget(sceneRt);
-    await r.compileAsync(this.scene, this.camera);
+    await compile(this.scene);
     r.setRenderTarget(null);
     sceneRt.dispose();
     const mats = new Set<THREE.Material>();
@@ -585,9 +589,9 @@ export class Stage {
     const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
     const prev = r.getRenderTarget();
     r.setRenderTarget(rt);
-    await r.compileAsync(tmp, this.camera);
+    await compile(tmp);
     r.setRenderTarget(null);
-    await r.compileAsync(tmp, this.camera);
+    await compile(tmp);
     r.setRenderTarget(prev);
     rt.dispose();
     geo.dispose();

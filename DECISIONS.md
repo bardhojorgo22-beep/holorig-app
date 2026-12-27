@@ -331,3 +331,10 @@ Each entry: what I decided and why. Change any of these freely.
     left out.
 81. **No affiliate switch yet (2026-12-27):** no programme has accepted us, so there's nothing to switch on. Building it
     before knowing the programme's rules (labels, wording, price display) would be guesswork.
+82. **Shop pages in Albanian (2026-12-27):** the first shops Joani can visit are in Albania. `"lang": "sq"` in a shop's file
+    loads `src/ui/sq.ts`, which swaps each English text as it appears. That keeps one builder instead of two, and a text
+    without a translation stays English. Tests cover the part names, starter builds and every "Build for me" reason. The
+    checker's long explanations aren't translated.
+83. **Loading no longer waits forever for shaders (2026-12-27):** with a second 3D page open, the browser could keep saying
+    "not ready yet" for over 25 s although everything was downloaded, so the loading picture stayed. It happened in 4 of
+    8 rounds. `Stage.warmUp` now waits 3 s in total and then draws. After that, 13 of 13 rounds loaded (9 with a 5 s limit, 4 with 3 s).
