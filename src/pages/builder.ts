@@ -26,9 +26,16 @@ import { startTour } from "../ui/tour";
 import type { View3D } from "../scene/view3d";
 import { litePack, wantsLite } from "../scene/lite";
 import { MOODS, moodOf, type MoodId } from "../scene/moods";
+import { currentShop, moneyScale, onShopPage } from "../logic/shop";
+import { buildForMe } from "../logic/wizard";
+import { shopChrome, shopMissing, shopPriceLine } from "../ui/shop";
 
 pretendToday(location.search);
+const SHOP = currentShop();
+if (onShopPage() && !SHOP) { shopMissing(); throw new Error("no shop data"); }
 const cat = catalog();
+/** eBay prices never show on a shop's page. */
+const ebayPrices = (root: ParentNode) => { if (!SHOP) hydrateEbay(root); };
 const params = new URLSearchParams(location.search);
 const LOW = params.get("low") === "1";
 if (LOW) document.body.classList.add("low");
@@ -85,8 +92,20 @@ function baseBuild(): Build {
   if (preset) return presetBuild(preset, cat) ?? copyBuild(preset.build);
   if (/empty/.test(location.hash)) return emptyBuild();
   const last = lastBuild();
-  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? starterBuild(cat);
-  return starterBuild(cat);
+  if (last) return buildFromHash("#b=" + encodeBuild(last), cat) ?? firstBuild();
+  return firstBuild();
+}
+
+/** What the page opens with. A shop may not sell every part of our starter builds: then the first one it can make. */
+function firstBuild(): Build {
+  if (!SHOP) return starterBuild(cat);
+  const ready = availablePresets(cat);
+  if (ready.length) return (ready.find((r) => r.preset.id === "1440p") ?? ready[0]).build;
+  for (const usd of [1000, 1500, 2200, 3200, 5000]) {
+    const r = buildForMe(usd * moneyScale(), "gaming-1080", cat) ?? buildForMe(usd * moneyScale(), "office", cat);
+    if (r) return r.build;
+  }
+  return emptyBuild();
 }
 
 function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
@@ -163,7 +182,7 @@ const soonOrGone = (p: Part, tag = "span") => (p.discontinued ? `<${tag} class="
 function priceHtml(p: Part, qty = 1): string {
   const q = prices.quote(p, "USD");
   if (!q) return soonOrGone(p);
-  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${esc(formatDate(q.checked))} · ${esc(q.source)}</span>`;
+  return `<span class="price">${formatMoney(q.amount * qty)}</span><span class="date">${inStock(p) ? "" : OOS}${SHOP ? "" : `${esc(formatDate(q.checked))} · ${esc(q.source)}`}</span>`;
 }
 
 const UNVERIFIED_TIP = "The maker's own page didn't confirm some of the specs our compatibility check uses (for example a size or a power figure). The check uses the best value we found; double-check those before you buy.";
@@ -392,7 +411,7 @@ function renderTotal(): void {
   }
   lastTotal = sum.total;
   const since = sum.oldestChecked ? `, checked ${formatDate(sum.oldestChecked).replace(/, \d{4}$/, "")}+` : "";
-  $("#total-sub").innerHTML = `<a href="/about/#prices">Prices from retailers</a>${esc(since)}. <a href="/about/#ebay">eBay shown separately</a>.`;
+  $("#total-sub").innerHTML = SHOP ? shopPriceLine() : `<a href="/about/#prices">Prices from retailers</a>${esc(since)}. <a href="/about/#ebay">eBay shown separately</a>.`;
   const psuW = rb.psu?.specs.wattage_w ?? 0;
   const draw = ev.power.loadW;
   const bar = $("#power-bar");
@@ -441,7 +460,7 @@ function renderPresets(): void {
   const newest = PRESETS.map((p) => p.checked).sort().at(-1);
   const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
   note!.id = "presets-checked";
-  note!.textContent = newest ? `Starter builds last checked ${formatDate(newest)}.` : "";
+  note!.textContent = newest && !SHOP ? `Starter builds last checked ${formatDate(newest)}.` : "";
   const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
@@ -513,9 +532,9 @@ function renderCard(c: Category): void {
   const unv = p.unverified.some((x) => x.startsWith("specs.") || x.startsWith("dimensions."));
   const priceBlock = q
     ? `<div class="pd-amount"><span class="price">${formatMoney(q.amount * qty)}</span>${qty > 1 ? `<span class="qty">${qty} × ${formatMoney(q.amount)}</span>` : ""}${inStock(p) ? "" : OOS}</div>
-       <div class="checked">Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}</div>
+       <div class="checked">${SHOP ? shopPriceLine() : `Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${inStock(p) ? "" : " (out of stock then)"}`}</div>
        ${exact ? `<a class="btn primary pd-buy" href="${esc(exact.url)}" target="_blank" rel="noopener nofollow">View at ${esc(exact.store)} ${icon("external")}</a>` : ""}
-       <div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`
+       ${SHOP ? "" : `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`}`
     : p.discontinued
       ? `<div class="pd-amount">${soonOrGone(p)}</div><div class="checked">${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now." : "The shops we use no longer sell it new."}</div>`
       : `<div class="pd-amount">${SOON}</div><div class="checked">We're checking current prices for this part.</div>${p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : ""}`;
@@ -546,11 +565,11 @@ function renderCard(c: Category): void {
         <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
         <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th>${term(s.label, s.term)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf" title="${esc(UNVERIFIED_TIP)}">unverified</span>` : ""}</td></tr>`).join("")}</tbody></table>
         ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
-        <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. <a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a></div>
+        <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. ${SHOP ? "" : `<a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a>`}</div>
       </details>
     </div>
     <div class="pd-foot actions"><button class="btn primary change" type="button">${icon("swap")} Change</button><button class="btn danger remove" type="button">Remove</button></div>`;
-  hydrateEbay(card);
+  ebayPrices(card);
   const box = card.querySelector(".issues-in-card")!;
   for (const i of issues) box.appendChild(issueEl(i, false)).classList.add("issue");
   card.querySelector(".close")!.addEventListener("click", closeCard);
@@ -712,7 +731,7 @@ function openPicker(c: Category, slot?: number): void {
       const badge = chk.sev === "error" ? `<span class="chip err">${icon("error").replace("<svg", '<svg width="13" height="13"')} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${icon("warning").replace("<svg", '<svg width="13" height="13"')} Fits, with a heads-up</span>` : `<span class="chip ok">${icon("check").replace("<svg", '<svg width="13" height="13"')} Fits</span>`;
       row.innerHTML = `
         <div><div class="n">${esc(partName(p))}</div><div class="specs">${badge}${speedChip(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}</div>
-        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? esc(formatDate(p.price_checked!)) : OOS}</div>` : soonOrGone(p, "div")}
+        <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? (SHOP ? "" : esc(formatDate(p.price_checked!))) : OOS}</div>` : soonOrGone(p, "div")}
           <span class="btn small ${currentIds.has(p.id) ? "on" : "primary"} pick">${currentIds.has(p.id) ? "Current" : "Pick"}</span></div>`;
       row.addEventListener("click", () => {
         const nb = c === "storage" && (slot === undefined || slot >= build.storage.length) ? { ...copyBuild(build), storage: [...build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(build, c, p.id, slot ?? 0);
@@ -776,7 +795,7 @@ async function copy(text: string, msg: string): Promise<void> {
 }
 
 function link(): string {
-  return shareUrl(build, location.origin);
+  return SHOP && SHOP.id !== "try" ? shareUrl(build, location.origin, location.pathname) : shareUrl(build, location.origin);
 }
 
 function exportDialog(): void {
@@ -999,12 +1018,19 @@ function bindChrome(): void {
   if (sheet) $("#copy-link").textContent = "Share";
   $("#copy-link").addEventListener("click", async () => {
     if (sheet) {
-      try { return await navigator.share({ title: "My PC build on HoloRig", url: link() }); }
+      try { return await navigator.share({ title: SHOP ? `My PC from ${SHOP.name}` : "My PC build on HoloRig", url: link() }); }
       catch (e) { if ((e as Error).name === "AbortError") return; }
     }
     copy(link(), "Link copied: anyone with it sees this build");
   });
-  $("#export").addEventListener("click", exportDialog);
+  shopChrome(() => {
+    const sum = priceBuild(resolve(build, cat), prices);
+    return {
+      lines: sum.lines.map((l) => ({ label: CATEGORY_INFO[l.part.category].label, name: partName(l.part), qty: l.qty, price: l.total !== null ? formatMoney(l.total) : "ask for the price" })),
+      total: formatMoney(sum.total), link: link(), problems: ev.issues.filter((i) => i.severity === "error" && i.code !== "MISSING").map((i) => i.title),
+    };
+  }, copy);
+  document.querySelector("#export")?.addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);
   $("#compare").addEventListener("click", () => openCompare(toolCtx));

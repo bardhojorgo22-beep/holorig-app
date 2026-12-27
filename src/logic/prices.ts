@@ -7,8 +7,9 @@
 import type { Part } from "./types";
 import type { ResolvedBuild } from "./catalog";
 import { partName } from "./catalog";
+import { currency as shopCurrency, currentShop, type ShopCurrency } from "./shop";
 
-export type Currency = "USD" | "EUR";
+export type Currency = ShopCurrency;
 
 export interface PriceQuote {
   amount: number;
@@ -61,7 +62,7 @@ export function listingUrl(part: Part): string | null {
 
 /** The exact listing (price_url) first when there is one, then plain store searches (never affiliate-tagged). */
 export function partLinks(part: Part): StoreLink[] {
-  const search = storeSearchLinks(part);
+  const search = currentShop() ? [] : storeSearchLinks(part); // a shop's page never sends its customer elsewhere
   const url = listingUrl(part);
   if (!url) return search;
   const exact: StoreLink = { store: storeName(part), url, exact: true };
@@ -103,6 +104,7 @@ export function ageDays(checked: string, today = priceToday()): number {
 /** Why a part shows "Check price" instead of a number, or null when the price can be shown. */
 export function priceHiddenReason(part: Part, today = priceToday()): "none" | "stale" | "api-only" | null {
   if (part.price_usd === null || !part.price_checked) return "none";
+  if (currentShop()) return null; // the shop's own price list: it decides when that is out of date
   if (part.price_source && API_ONLY_STORES.includes(part.price_source)) return "api-only";
   if (ageDays(part.price_checked, today) > STALE_DAYS) return "stale";
   return null;
@@ -129,7 +131,7 @@ export function buyable(part: Part, today = priceToday()): boolean {
 }
 
 /** "$1,234" or "$1,234 + 2 unpriced": the build total with unpriced parts counted next to the number (never "$0"). */
-export function totalText(total: number, unpriced: number, currency: Currency = "USD"): string {
+export function totalText(total: number, unpriced: number, currency: Currency = shopCurrency()): string {
   if (!total && unpriced) return "No current prices";
   return formatMoney(total, currency) + (unpriced ? ` + ${unpriced} unpriced` : "");
 }
@@ -189,7 +191,7 @@ export function priceBuild(rb: ResolvedBuild, provider: PriceProvider, currency:
   return { lines, total, pricedCount: priced.length, unpricedCount: lines.length - priced.length, oldestChecked: dates[0] ?? null };
 }
 
-export function formatMoney(n: number, currency: Currency = "USD"): string {
+export function formatMoney(n: number, currency: Currency = shopCurrency()): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency, maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n);
 }
 

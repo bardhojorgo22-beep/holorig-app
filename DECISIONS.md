@@ -316,3 +316,13 @@ Each entry: what I decided and why. Change any of these freely.
 78. **White or black case (2026-12-26):** Joani wanted to choose. White stays the default; the button under the mood dots
     switches the case, its panels and the fans, and is remembered. "Black" is a dark grey: true black hid the detail
     inside. The 3D case is one generic model, so its colour says nothing about the case you picked.
+79. **A builder for PC shops (2026-12-27):** Joani wants HoloRig to earn money, and eBay's partner programme turned Albania
+    down (68). Selling the builder to shops doesn't depend on any affiliate programme.
+    - `data/shops/<id>.json` becomes `/shop/<id>/`: the shop's parts, prices, currency and name, no links to other stores,
+      and "Send to the shop" (WhatsApp, e-mail or copy). It takes no payments and stores no orders.
+    - `/for-shops/` lets a shop paste its price list and open its own builder. The list stays in that browser
+      (localStorage). Lines are matched with the strict eBay title matcher; unclear ones are listed, never guessed.
+    - The demo shop is labelled as a demo and uses our reference prices as examples.
+    - Shop prices don't expire after 14 days: the page shows the day the list was updated instead.
+    - Only `/shop/*` may be shown inside other websites (`public/_headers`). Shop pages are noindex.
+    - No contact address on the page until Joani picks one (`data/contact.json`).

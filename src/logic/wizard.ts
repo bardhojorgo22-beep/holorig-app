@@ -15,6 +15,7 @@ import { evaluate } from "./compat";
 import { estimatePower } from "./power";
 import { classOf, CLASS_LABEL } from "./classes";
 import { ageDays, buyable, inStock, priceHiddenReason, priceToday, shownPrice } from "./prices";
+import { moneyScale } from "./shop";
 import type { Build, Category, Part } from "./types";
 import { emptyBuild } from "./types";
 
@@ -127,7 +128,7 @@ export function betaBiosModels(cat: Catalog): string[] {
 /** When nothing fits: the smallest of a few higher budgets that works, or null. */
 export function suggestBudget(budgetUsd: number, use: UseCase, cat: Catalog): number | null {
   for (const step of [250, 500, 1000, 1500]) {
-    const b = Math.ceil((budgetUsd + step) / 50) * 50;
+    const k = moneyScale(), b = Math.ceil((budgetUsd + step * k) / (50 * k)) * 50 * k;
     if (buildForMe(b, use, cat)) return b;
   }
   return null;

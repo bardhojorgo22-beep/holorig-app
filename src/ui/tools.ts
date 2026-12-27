@@ -7,6 +7,7 @@ import { compareBuilds } from "../logic/compare";
 import { ageDays, formatDate, formatMoney, listingUrl, shownPrice, storeName, totalText } from "../logic/prices";
 import { availablePresets } from "../logic/presets";
 import { listSaved } from "../logic/saved";
+import { currency, currentShop, moneyScale } from "../logic/shop";
 import type { Build, Category, Part } from "../logic/types";
 import { CATEGORY_INFO } from "./describe";
 import { icon } from "./icons";
@@ -44,14 +45,16 @@ function oldPriceHtml(r: OldPriceResult, budget: number, cat: Catalog): string {
 }
 
 let lastUse: UseCase = "gaming-1440";
-let lastBudget = 2000;
+/** Budgets are bigger numbers in some shop currencies. */
+const K = moneyScale();
+let lastBudget = 2000 * K;
 
 export function openWizard(ctx: ToolCtx): void {
   const d = dialog(`<h2>Build for me</h2>
     <p>Tell us your budget and what the PC is for. We'll pick a complete, compatible build from our parts list and say why each part is there.</p>
     <div class="wiz">
       <label class="wiz-budget"><span>Budget</span>
-        <input type="range" min="600" max="6000" step="50" value="${lastBudget}" aria-label="Budget in US dollars">
+        <input type="range" min="${600 * K}" max="${6000 * K}" step="${50 * K}" value="${lastBudget}" aria-label="Budget in ${currency()}">
         <b class="wiz-amt">${formatMoney(lastBudget)}</b></label>
       <div class="wiz-uses" role="radiogroup" aria-label="What is it for?">
         ${USE_CASES.map((u) => `<button type="button" class="wiz-use" role="radio" aria-checked="${u.id === lastUse}" data-use="${u.id}"><b>${esc(u.label)}</b><span>${esc(u.blurb)}</span></button>`).join("")}
@@ -101,7 +104,7 @@ export function openWizard(ctx: ToolCtx): void {
         <div class="wiz-total"><span>Total</span><b>${esc(totalText(r.totalUsd, r.unpriced))}</b></div>
         ${r.note ? `<p class="wiz-note">${esc(r.note)}</p>` : ""}
         <ul class="wiz-picks">${r.picks.map((p) => { const part = partOf(p.category, p.partId); return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}${part && shownPrice(part) !== null ? ` <span class="p">${formatMoney(shownPrice(part)!)}</span>` : ""}</div><div class="w">${esc(p.why)}</div></div></li>`; }).join("")}</ul>
-        <p class="wiz-fine">Picked from our parts list using reference prices with check dates. A rough guide, not a benchmark.</p>
+        <p class="wiz-fine">${currentShop() ? `Picked from what ${esc(currentShop()!.name)} sells, at its own prices.` : "Picked from our parts list using reference prices with check dates."} A rough guide, not a benchmark.</p>
       </div>`;
       use(r.build);
       void rb;

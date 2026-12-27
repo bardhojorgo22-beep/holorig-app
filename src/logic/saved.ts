@@ -1,6 +1,7 @@
 /** Saved builds in localStorage (this browser only; never sent anywhere). */
 import type { Build } from "./types";
 import { copyBuild } from "./types";
+import { currentShop } from "./shop";
 
 export interface SavedBuild {
   id: string;
@@ -10,7 +11,8 @@ export interface SavedBuild {
 }
 
 const KEY = "holorig.builds.v1";
-const LAST = "holorig.last.v1";
+/** Each shop's page remembers its own last build. */
+const LAST = "holorig.last.v1" + (currentShop() ? `.${currentShop()!.id}` : "");
 
 export interface KV {
   getItem(k: string): string | null;

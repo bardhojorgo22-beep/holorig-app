@@ -8,7 +8,7 @@
  * and lists it in sitemap.xml.
  */
 import { hydrateEbay } from "../src/logic/ebay";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { catalog, partName } from "../src/logic/catalog";
 import { formatDate, formatMoney, inStock, listingUrl, partLinks, shownPrice, STALE_DAYS } from "../src/logic/prices";
@@ -22,6 +22,7 @@ import { PRESETS, type Preset } from "../src/logic/presets";
 import { evaluate } from "../src/logic/compat";
 import { resolve } from "../src/logic/catalog";
 import { buildHash } from "../src/logic/share";
+import { parseShop } from "../src/logic/shop";
 
 const ROOT = join(import.meta.dirname, "..");
 const cat = catalog();
@@ -29,7 +30,7 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; image?: string; imageAlt?: string }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; script?: string; image?: string; imageAlt?: string }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
@@ -84,7 +85,7 @@ ${o.body}
       <nav aria-label="Footer"><a href="/builder/">Builder</a><a href="/parts/">Parts</a><a href="/builds/">Builds</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/credits/">Credits &amp; 3D model licences</a><a href="/privacy/">Privacy</a><a href="${REPO}" rel="noopener">Source on GitHub</a></nav>
     </div>
   </footer>
-  <script type="module" src="/src/pages/static.ts"></script>
+  <script type="module" src="${o.script ?? "/src/pages/static.ts"}"></script>
 ${STALE_SCRIPT}
 </body>
 </html>
@@ -320,6 +321,76 @@ function buildsIndex(): string {
   });
 }
 
+// ------------------------------------------------------------------ PC shops
+/**
+ * A shop's builder is builder/index.html with the shop's data inside it (src/logic/shop.ts). Shown inside a shop's own
+ * site, the browser may block storage: then settings are kept in memory for the visit.
+ */
+const MEMORY_STORE = `<script>(function(){try{localStorage.getItem("x")}catch(e){var m={};Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}})()</script>`;
+function shopPage(id: string, data: object): string {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  let html = readFileSync(join(ROOT, "builder/index.html"), "utf8");
+  const put = (from: RegExp, to: string) => { if (!from.test(html)) throw new Error(`builder/index.html changed: ${from}`); html = html.replace(from, () => to); };
+  put(/<link rel="canonical"[^>]*>/, `<meta name="robots" content="noindex">\n  ${MEMORY_STORE}`);
+  put(/<title>[^<]*<\/title>/, `<title>Build your PC</title>`);
+  html = html.replaceAll("%SITE_URL%/builder/", `%SITE_URL%/shop/${id}/`);
+  put(/ {2}<script type="module"/, `  <script type="application/json" id="shop-data">${json}</script>\n  <script type="module"`);
+  return html;
+}
+const SHOPS = readdirSync(join(ROOT, "data/shops")).filter((f) => f.endsWith(".json")).map((f) => {
+  const shop = parseShop(JSON.parse(readFileSync(join(ROOT, "data/shops", f), "utf8")));
+  if (!shop || `${shop.id}.json` !== f || shop.id === "try") throw new Error(`data/shops/${f} is not a valid shop file`);
+  const unknown = Object.keys(shop.parts).filter((p) => !cat.get(p));
+  if (unknown.length) throw new Error(`data/shops/${f}: unknown parts ${unknown.join(", ")}`);
+  return shop;
+});
+
+/** How a shop reaches us. Empty until Joani picks a public address (docs/EARN.md); then the page shows it. */
+const CONTACT = JSON.parse(readFileSync(join(ROOT, "data/contact.json"), "utf8")) as { email: string | null; whatsapp: string | null };
+function forShops(): string {
+  const demo = SHOPS.find((s) => s.id === "demo")!;
+  const example = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case"].flatMap((c) => Object.keys(demo.parts).map((id) => cat.get(id)!).filter((p) => p.category === c).slice(0, 6)).map((p) => `${partName(p)}\t${demo.parts[p.id].price}`).join("\n");
+  const ways = [CONTACT.whatsapp ? `<a class="btn primary" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>` : "", CONTACT.email ? `<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>` : ""].join(" ").trim();
+  return page({
+    path: "/for-shops/", title: "3D PC builder for your computer shop | HoloRig", script: "/src/pages/for-shops.ts",
+    description: "Let customers build a PC from your own stock in 3D. Every build is checked for fit, and the finished list comes to your WhatsApp or e-mail.",
+    body: `<h1>A 3D PC builder for your shop</h1>
+    <p class="lead">Your customers build a PC from the parts you sell, at your prices, and watch it come together in 3D. Then they send you the finished list.</p>
+    <p><a class="btn primary" href="/shop/demo/">Try the demo shop</a> <a class="btn" href="#try">Use my price list</a></p>
+    <a class="shop-shot" href="/shop/demo/"><img src="/builds-img/1440p.jpg" width="1200" height="630" alt="A PC in the 3D builder, glowing in sunset light"></a>
+    <h2>What it does for you</h2>
+    <ul class="shop-points">
+      <li><b>You get complete orders</b>The whole parts list arrives in one WhatsApp message or e-mail, with a link to the PC in 3D.</li>
+      <li><b>Fewer wrong parts</b>It checks sockets, sizes, power and cables, and explains any problem in plain words.</li>
+      <li><b>Only your parts</b>Your products, your prices, your name. No links to other stores.</li>
+      <li><b>Helps beginners decide</b>They give a budget and it suggests a PC from your stock.</li>
+    </ul>
+    <h2 id="try">See it with your own prices</h2>
+    <p>Paste a few lines from your price list: a product name and a price on each line. Copying two columns from Excel works. Your list stays in this browser.</p>
+    <form id="try-form">
+      <label>Price list<textarea id="try-list" required spellcheck="false" placeholder="AMD Ryzen 5 9600X    199.99&#10;Corsair RM850e    129.99"></textarea></label>
+      <div class="two"><label>Shop name<input id="try-name" maxlength="60" autocomplete="organization" placeholder="My shop"></label>
+      <label>Currency<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL">Lek (ALL)</option><option value="USD">US dollar ($)</option><option value="GBP">Pound (£)</option></select></label>
+      <label>WhatsApp number (optional)<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label></div>
+      <label>Or choose a CSV file<input id="try-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+      <div class="row"><button class="btn primary" type="submit">Make my builder</button><button class="btn" type="button" id="try-example">Use an example list</button></div>
+    </form>
+    <div id="try-out" aria-live="polite"></div>
+    <pre id="example-list" hidden>${esc(example)}</pre>
+    <h2>Good to know</h2>
+    <ul>
+      <li>We have measurements and specs for ${cat.all().length} parts. If you sell something we don't have, it needs adding before it shows up.</li>
+      <li>It works on your own website (one line of code) or as a link you can share.</li>
+      <li>The 3D parts are lookalikes with the right sizes, not photos of the exact products.</li>
+      <li>It doesn't take payments. You confirm the price and stock with the customer yourself.</li>
+    </ul>
+    <h2>Put it on your site</h2>
+    <p>Once your shop has its own page, this one line shows it on your website:</p>
+    <pre class="code"><code>&lt;iframe src="%SITE_URL%/shop/demo/" title="Build your PC" style="width:100%;height:850px;border:0" allow="web-share; clipboard-write"&gt;&lt;/iframe&gt;</code></pre>
+    ${ways ? `<h2>Want it for your shop?</h2><p>${ways}</p>` : ""}`,
+  });
+}
+
 const notFound = page({
   path: "/404.html", title: "Page not found | HoloRig", description: "This page doesn't exist.", noindex: true,
   body: `<h1>We can't find that page</h1><p class="lead">The link may be old, or the address has a typo.</p>
@@ -333,7 +404,7 @@ function write(rel: string, html: string): void {
 }
 
 // The two output folders are fully generated: start clean so removed parts don't leave stale pages.
-for (const d of ["parts", "guides", "builds"]) rmSync(join(ROOT, d), { recursive: true, force: true });
+for (const d of ["parts", "guides", "builds", "shop", "for-shops"]) rmSync(join(ROOT, d), { recursive: true, force: true });
 write("parts/index.html", partsIndex());
 for (const p of cat.all()) write(`parts/${p.id}/index.html`, partPage(p));
 write("guides/index.html", guidesIndex());
@@ -341,6 +412,9 @@ for (const g of GUIDES) write(`guides/${g.slug}/index.html`, guidePage(g));
 write("builds/index.html", buildsIndex());
 for (const p of PRESETS) write(`builds/${p.id}/index.html`, buildPage(p));
 write("404.html", notFound);
+for (const s of SHOPS) write(`shop/${s.id}/index.html`, shopPage(s.id, s));
+write("shop/try/index.html", shopPage("try", { try: true }));
+write("for-shops/index.html", forShops());
 // sitemap dates: only where we know when the page's content really changed
 const dates: Record<string, string> = {};
 for (const p of cat.all()) if (p.price_checked) dates[`/parts/${p.id}/`] = p.price_checked;

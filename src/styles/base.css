@@ -201,6 +201,8 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
   .menu-btn { display: inline-flex !important; }
 }
 .menu-btn { display: none; }
+/* very narrow phones: the menu has the builder link, and the theme follows the phone */
+@media (max-width: 360px) { .site-header > .btn.primary, .site-header > .theme-btn { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

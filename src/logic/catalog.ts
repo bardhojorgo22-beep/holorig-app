@@ -5,6 +5,8 @@
 import type { Build, Category, Part, SpecsByCategory } from "./types";
 import { CATEGORIES } from "./types";
 
+import { currentShop, shopParts } from "./shop";
+
 import cpu from "../../data/parts/cpu.json";
 import cooler from "../../data/parts/cooler.json";
 import motherboard from "../../data/parts/motherboard.json";
@@ -45,11 +47,12 @@ export class Catalog {
 
 let shared: Catalog | null = null;
 
-/** The site catalog (lazy singleton). */
+/** The site catalog (lazy singleton); on a shop's page, that shop's parts and prices. */
 export function catalog(): Catalog {
   if (!shared) {
     const rows = [cpu, cooler, motherboard, ram, gpu, storage, psu, pcCase, fan].flat() as unknown as Part[];
-    shared = new Catalog(rows);
+    const shop = currentShop();
+    shared = new Catalog(shop ? shopParts(rows, shop) : rows);
   }
   return shared;
 }
