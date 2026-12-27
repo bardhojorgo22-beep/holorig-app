@@ -365,3 +365,6 @@ Each entry: what I decided and why. Change any of these freely.
 91. **Extras in a shop's builder (2026-12-27):** things with nothing to check (monitor, Windows, assembly) are a tick list with
     the shop's own names and prices. They count in the total, the order and the printed offer, and the page says they are not
     part of the compatibility check. They aren't kept in a shared build link.
+92. **Other browser engines (2026-12-27):** home, builder, Albanian demo shop, shop page and fit checker were opened in Playwright's
+    WebKit 27.2 and Firefox 162 at phone and desktop size: all loaded, the 3D ran, no errors, no sideways scroll. The Photo
+    button is hidden in WebKit there (no WebGPU). Safari on a real iPhone is still untested.

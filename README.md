@@ -40,7 +40,7 @@ its parts, its prices and a button that sends the finished PC to the shop:
 npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=EUR --whatsapp=<number with country code>
 ```
 
-That writes `data/shops/my-shop.json`, which becomes `/shop/my-shop/`. Run it again with a newer list to update prices.
+That writes `data/shops/my-shop.json`, which becomes `/shop/my-shop/`. To update prices, run it again with the newer list and `--id`: the rest stays.
 Lines it can't match are listed, never guessed. The plan behind it is in [docs/EARN.md](docs/EARN.md).
 
 ## Where the data comes from

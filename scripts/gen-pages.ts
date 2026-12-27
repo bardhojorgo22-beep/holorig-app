@@ -425,9 +425,10 @@ function forShops(): string {
       <li><b>Fewer wrong parts</b>It checks sockets, sizes, power and cables, and explains any problem in plain words.</li>
       <li><b>Only your parts</b>Your products, your prices, your name. No links to other stores.</li>
       <li><b>Helps beginners decide</b>They give a budget and it suggests a PC from your stock.</li>
+      <li><b>Sell the rest too</b>Offer a monitor, Windows or your assembly fee as an extra. It goes into the same total and order.</li>
     </ul>
     <h2 id="try">See it with your own prices</h2>
-    <p>Paste a few lines from your price list: a product name and a price on each line. You can copy the columns straight from Excel. If there is a stock column, we read that too. Your list stays in this browser.</p>
+    <p>Paste a few lines from your price list: a product name and a price on each line. You can copy the columns straight from Excel, or choose the file. If there is a stock column, we read that too. Your list stays in this browser.</p>
     ${tryForm("demo", false)}
     <h2>Good to know</h2>
     <ul>
@@ -461,9 +462,10 @@ function forShopsSq(): string {
       <li><b>Më pak pjesë të gabuara</b>Kontrollon soketin, përmasat, fuqinë dhe kabllot, dhe e shpjegon çdo problem thjesht.</li>
       <li><b>Vetëm pjesët e tua</b>Produktet, çmimet dhe emri yt. Asnjë link për dyqane të tjera.</li>
       <li><b>Ndihmon fillestarët</b>Ata japin buxhetin dhe ai sugjeron një PC nga pjesët që shet ti.</li>
+      <li><b>Shit edhe pjesën tjetër</b>Ofro monitorin, Windows-in ose montimin si shtesë. Hyjnë në të njëjtin total dhe në të njëjtën porosi.</li>
     </ul>
     <h2 id="try">Provoje me çmimet e tua</h2>
-    <p>Ngjit disa rreshta nga lista jote: emri i produktit dhe çmimi në çdo rresht. Mund t'i kopjosh kolonat direkt nga Excel-i. Nëse ka një kolonë për gjendjen, e lexojmë edhe atë. Lista mbetet në këtë shfletues.</p>
+    <p>Ngjit disa rreshta nga lista jote: emri i produktit dhe çmimi në çdo rresht. Mund t'i kopjosh kolonat direkt nga Excel-i, ose të zgjedhësh skedarin. Nëse ka një kolonë për gjendjen, e lexojmë edhe atë. Lista mbetet në këtë shfletues.</p>
     ${tryForm("demo-sq", true)}
     <h2>Mirë të dihet</h2>
     <ul>

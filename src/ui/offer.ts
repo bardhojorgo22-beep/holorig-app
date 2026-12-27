@@ -22,6 +22,9 @@ export async function printOffer(shop: Shop, o: Offer, picture: string | null, s
     <p class="small">${shop.price_note ? `${esc(shop.price_note)}. ` : ""}${say("The shop confirms the price and stock.")} ${picture ? say("The picture is a 3D model; the real parts can look different.") : ""}</p>`);
   s.id = "offer";
   s.dataset.asis = "";
+  // a long list gets a smaller picture, so it still fits one A4 page
+  const rows = o.lines.length + (o.problems.length ? o.problems.length + 2 : 0);
+  s.style.setProperty("--photo", `${Math.max(35, 82 - 8 * Math.max(0, rows - 10))}mm`);
   document.body.append(s);
   await s.querySelector("img")?.decode().catch(() => s.querySelector("img")?.remove());
   window.print();

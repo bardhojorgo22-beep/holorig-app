@@ -587,7 +587,7 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .offer header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2pt solid #111; padding-bottom: 8pt; }
   .offer h1 { font-size: 20pt; margin: 0; } .offer header p { margin: 0; } .offer .when { text-align: right; }
   .offer .who { display: flex; gap: 8pt; margin: 12pt 0; } .offer .who span { flex: 1; border-bottom: 0.75pt solid #888; }
-  .offer img { display: block; max-width: 100%; height: 82mm; margin-inline: auto !important; border-radius: 6pt; margin: 0 0 12pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .offer img { display: block; max-width: 100%; height: var(--photo); margin-inline: auto !important; border-radius: 6pt; margin: 0 0 12pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .offer table { width: 100%; border-collapse: collapse; } .offer :is(th, td) { text-align: left; padding: 5pt 6pt 5pt 0; border-bottom: 0.5pt solid #bbb; vertical-align: top; }
   .offer tr { break-inside: avoid; } .offer :is(th, td):last-child { text-align: right; white-space: nowrap; padding-right: 0; }
   .offer tfoot td { font-size: 14pt; font-weight: 700; border-bottom: 0; }

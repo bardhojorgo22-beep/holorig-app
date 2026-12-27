@@ -68,7 +68,8 @@ So few reviews could mean few shops pay for this at all. That's why talking to r
 
 ## Messages to use
 
-Not sent to anyone. Change them so they sound like you.
+Not sent to anyone. Change them so they sound like you. **The demo links in them only work after this branch is merged into
+`main`.** Open them yourself before you send anything.
 
 **Albanian**
 
