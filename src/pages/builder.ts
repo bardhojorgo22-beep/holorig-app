@@ -45,9 +45,12 @@ if (LOW) document.body.classList.add("low");
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
 
 // ------------------------------------------------------------------ state
-let evalOpts: EvalOptions = { wantWifi: localStorage.getItem("holorig.wifi") === "1" };
+/** Some browsers refuse storage (blocked cookies, some embedded pages): the builder still has to work. */
+const stored = (k: string): string | null => { try { return localStorage.getItem(k); } catch { return null; } };
+const store = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch { /* not kept */ } };
+let evalOpts: EvalOptions = { wantWifi: stored("holorig.wifi") === "1" };
 /** SFF mode: the case picker shows small cases first (by litres) and pickers show the case's limits up front. */
-let sffMode = localStorage.getItem("holorig.sff") === "1";
+let sffMode = stored("holorig.sff") === "1";
 type Rgb = "off" | "subtle" | "full";
 let caseColor: "white" | "black" = (() => { try { return localStorage.getItem("holorig.case") === "black" ? "black" : "white"; } catch { return "white"; } })();
 let mood: MoodId = (() => { try { return moodOf(localStorage.getItem("holorig.mood")).id; } catch { return moodOf(null).id; } })();
@@ -1042,14 +1045,14 @@ function bindChrome(): void {
   wifi.checked = !!evalOpts.wantWifi;
   wifi.addEventListener("change", () => {
     evalOpts = { ...evalOpts, wantWifi: wifi.checked };
-    localStorage.setItem("holorig.wifi", wifi.checked ? "1" : "0");
+    store("holorig.wifi", wifi.checked ? "1" : "0");
     setBuild(build, [], { sound: false });
   });
   const sff = $<HTMLInputElement>("#sff-mode");
   sff.checked = sffMode;
   sff.addEventListener("change", () => {
     sffMode = sff.checked;
-    localStorage.setItem("holorig.sff", sffMode ? "1" : "0");
+    store("holorig.sff", sffMode ? "1" : "0");
     toast(sffMode ? `SFF mode on: the case list starts with cases of ${SFF_MAX_LITRES} L or less` : "SFF mode off");
     if (sffMode) openPicker("case");
   });

@@ -373,3 +373,6 @@ Each entry: what I decided and why. Change any of these freely.
     counts plugs per cable times cables ("x 2 | X1" is one cable with two plugs), which its own text confirms on the PL series.
     Crucial's site refuses automated reading, so we still have no Crucial parts. The price tool no longer takes another version
     (MESH, V3) for the one we know, or offers a part that only shares the brand. Then five budget coolers the same way (397).
+94. **No browser storage (2026-12-27):** with every cookie blocked, `/builder/` never started, on the live site too: two settings
+    were read without a guard. Fixed, and `e2e/no-storage.spec.ts` opens the main pages that way. The shop builder was also
+    tried inside another website's page in Chromium, WebKit and Firefox: it loads, fits, and hands the order to that site.
