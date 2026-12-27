@@ -23,7 +23,7 @@ company. One paying shop is the first real proof.
 
 ## Weak points to be honest about
 
-- The Albanian version covers what customers normally see. Long technical explanations are still in English. I wrote it
+- The Albanian version covers what customers normally see. Only what board makers say themselves stays in English. I wrote it
   and nobody has checked it yet: **please read it before you show it to a shop.**
 - We know 380 parts. A shop will sell some we don't have, and each new part needs its real specs.
 - Prices change when you run the command again, not by themselves.

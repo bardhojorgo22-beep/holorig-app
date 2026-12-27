@@ -421,7 +421,7 @@ function forShops(): string {
     <p><a href="/for-shops/sq/" hreflang="sq" lang="sq">Shqip</a></p>
     <h2>What it does for you</h2>
     <ul class="shop-points">
-      <li><b>You get complete orders</b>The whole parts list arrives in one WhatsApp message or e-mail, with a link to the PC in 3D.</li>
+      <li><b>You get complete orders</b>The whole parts list arrives in one WhatsApp message or e-mail, with a link to the PC in 3D. You can also print it as an offer.</li>
       <li><b>Fewer wrong parts</b>It checks sockets, sizes, power and cables, and explains any problem in plain words.</li>
       <li><b>Only your parts</b>Your products, your prices, your name. No links to other stores.</li>
       <li><b>Helps beginners decide</b>They give a budget and it suggests a PC from your stock.</li>
@@ -457,7 +457,7 @@ function forShopsSq(): string {
     <p><a href="/for-shops/" hreflang="en" lang="en">English</a></p>
     <h2>Çfarë fiton</h2>
     <ul class="shop-points">
-      <li><b>Porosi të plota</b>E gjithë lista e pjesëve të vjen në një mesazh WhatsApp ose e-mail, me një link ku PC-ja shihet në 3D.</li>
+      <li><b>Porosi të plota</b>E gjithë lista e pjesëve të vjen në një mesazh WhatsApp ose e-mail, me një link ku PC-ja shihet në 3D. Mund ta printosh edhe si ofertë.</li>
       <li><b>Më pak pjesë të gabuara</b>Kontrollon soketin, përmasat, fuqinë dhe kabllot, dhe e shpjegon çdo problem thjesht.</li>
       <li><b>Vetëm pjesët e tua</b>Produktet, çmimet dhe emri yt. Asnjë link për dyqane të tjera.</li>
       <li><b>Ndihmon fillestarët</b>Ata japin buxhetin dhe ai sugjeron një PC nga pjesët që shet ti.</li>
@@ -469,7 +469,7 @@ function forShopsSq(): string {
     <ul>
       <li>Çmimet mund të jenë në lekë ose në euro.</li>
       <li>Kemi përmasat dhe specifikimet e ${cat.all().length} pjesëve. Nëse shet diçka që nuk e kemi, duhet shtuar para se të shfaqet.</li>
-      <li>Klientët e shohin ndërtuesin në shqip. Disa shpjegime teknike janë ende në anglisht.</li>
+      <li>Klientët e shohin ndërtuesin në shqip. Vetëm shënimet e vetë prodhuesve mbeten në anglisht.</li>
       <li>Pjesët në 3D janë të ngjashme dhe me përmasat e duhura, jo foto të produktit.</li>
       <li>Nuk merr pagesa. Çmimin dhe gjendjen i konfirmon ti me klientin.</li>
     </ul>

@@ -88,6 +88,17 @@ const EXACT: { [en: string]: string } = {
   "Needs an SFX-to-ATX bracket": "Duhet mbajtëse SFX në ATX", "BIOS Flashback: you can update without a CPU": "BIOS Flashback: përditësohet edhe pa CPU", "No BIOS Flashback on this board": "Kjo pllakë s'ka BIOS Flashback", "Update the BIOS for this CPU's stability fix": "Përditëso BIOS-in për stabilitetin e kësaj CPU-je",
   "Low-profile cooler on a high-power CPU": "Ftohës i ulët për një CPU të fuqishme", "Small board, high-power CPU": "Pllakë e vogël, CPU e fuqishme", "Drive is too long for the M.2 slots": "Disku është shumë i gjatë për slotet M.2", "Fewer PCIe lanes with Ryzen 8000": "Më pak linja PCIe me Ryzen 8000",
   "A620 boards: EXPO only on some models": "Pllakat A620: EXPO vetëm në disa modele", "Front radiator: tubes at the bottom": "Radiatori përpara: tubat poshtë", "May need a BIOS update for Ryzen 5000": "Mund të kërkojë përditësim BIOS-i për Ryzen 5000", 'Not enough 3.5" drive bays': 'S\'ka mjaft vende për disqe 3.5"',
+  // the printed offer
+  "Print offer": "Printo ofertën",
+  "PC offer": "Ofertë për PC",
+  "Demo: not a real shop or offer.": "Demo: jo dyqan apo ofertë e vërtetë.",
+  "Customer:": "Klienti:",
+  "Product": "Produkti",
+  "Part": "Pjesa",
+  "Price": "Çmimi",
+  "Check before buying:": "Kontrollo para blerjes:",
+  "The shop confirms the price and stock.": "Çmimin dhe gjendjen i konfirmon dyqani.",
+  "The picture is a 3D model; the real parts can look different.": "Fotoja është një model 3D; pjesët e vërteta mund të duken ndryshe.",
   // why it matters, and what to do
   "Windows 11 setup checks for it.": "Instalimi i Windows 11 e kontrollon.",
   "If setup complains, enable fTPM/PTT in the BIOS.": "Nëse instalimi ankohet, aktivizo fTPM/PTT në BIOS.",
@@ -228,6 +239,7 @@ const PATTERNS: [RegExp, (...m: string[]) => string][] = [
   [/^Tower air cooler, ([\d.]+) mm tall$/, (n) => `Ftohës me ajër, ${n} mm i lartë`], [/^Board, memory and basics (\d+) W, (\d+) drives? (\d+) W$/, (a, n, w) => `Pllaka, RAM-i e të tjera ${a} W, ${n} disk${n === "1" ? "" : "qe"} ${w} W`],
   [/^Values marked “unverified” weren't confirmed on the maker's page.*$/, () => "Vlerat “e pakonfirmuar” nuk u gjetën në faqen e prodhuesit. Kontrolloji para se të blesh."],
   // why it matters, what to do, the fix bar and the picker
+  [/^([A-Z][a-z]{2} \d{1,2}, \d{4})$/, (d) => date(d)],
   [/^(?:PSU (\d+) W · )?recommended (\d+) W\+$/, (p, n) => `${p ? `Ushqyesi ${p} W · ` : ""}rekomandohen ${n} W+`],
   [/^(Check the BIOS version .+? first\.|Update the BIOS before installing the CPU.*?\.) (This board .+)$/, (a, b) => `${sq(a)} ${sq(b)}`],
   [/^Pick a card under ([\d.]+) mm, or a bigger case\.$/, (n) => `Zgjidh një kartë nën ${n} mm, ose një kasë më të madhe.`],

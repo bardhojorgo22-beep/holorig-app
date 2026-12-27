@@ -79,3 +79,21 @@ test("the Albanian page makes a builder from a list with a stock column", async 
   await expect(page.locator("html")).toHaveAttribute("lang", "sq");
   await expect(page.locator("#total-sum")).toHaveText(/^\d{2,3},\d{3} L$/);
 });
+
+test("a customer's PC prints as a one-page offer, without the rest of the page", async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => { document.body.dataset.printed = "1"; }; });
+  await page.goto("/shop/demo-sq/?low=1");
+  await ready(page);
+  const total = (await page.locator("#total-sum").textContent())!;
+  await page.locator(".send").click();
+  await page.locator(".dialog .print").click();
+  await expect(page.locator("body")).toHaveAttribute("data-printed", "1");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("#offer h1")).toHaveText("Dyqani Demo");
+  await expect(page.locator("#offer tfoot")).toContainText(total);
+  await expect(page.locator("#offer .when")).not.toContainText(/[A-Z][a-z]{2} \d+, /);
+  await expect(page.locator("#offer tbody tr")).toHaveCount(8);
+  await expect(page.locator("#offer img")).toBeVisible();
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".dialog")).toBeHidden();
+});

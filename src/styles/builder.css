@@ -576,3 +576,20 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
 .wiz-amt, .total .sum, .price { white-space: nowrap; }
 @media (max-width: 375px) { .shop .stage-foot { gap: 7px; font-size: 12px; } }
 @media (max-width: 350px) { .case-color { top: 50px; bottom: auto; } }
+
+/* ---------- printed offer (src/ui/offer.ts) */
+.offer { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body:has(#offer) > :not(#offer) { display: none !important; }
+  html:has(#offer), body:has(#offer) { background: #fff; height: auto; overflow: visible; }
+  .offer { display: block; color: #111; background: #fff; font-size: 11pt; line-height: 1.4; }
+  .offer header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2pt solid #111; padding-bottom: 8pt; }
+  .offer h1 { font-size: 20pt; margin: 0; } .offer header p { margin: 0; } .offer .when { text-align: right; }
+  .offer .who { display: flex; gap: 8pt; margin: 12pt 0; } .offer .who span { flex: 1; border-bottom: 0.75pt solid #888; }
+  .offer img { display: block; max-width: 100%; height: 82mm; margin-inline: auto !important; border-radius: 6pt; margin: 0 0 12pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .offer table { width: 100%; border-collapse: collapse; } .offer :is(th, td) { text-align: left; padding: 5pt 6pt 5pt 0; border-bottom: 0.5pt solid #bbb; vertical-align: top; }
+  .offer tr { break-inside: avoid; } .offer :is(th, td):last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+  .offer tfoot td { font-size: 14pt; font-weight: 700; border-bottom: 0; }
+  .offer .note { border: 0.75pt solid #111; border-radius: 4pt; padding: 6pt 8pt; } .offer .note ul { margin: 4pt 0 0; padding-left: 14pt; } .offer .small { font-size: 9pt; color: #444; }
+}

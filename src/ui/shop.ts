@@ -3,13 +3,14 @@ import { currentShop, mailUrl, orderText, whatsappUrl, type OrderLine } from "..
 import { formatDate } from "../logic/prices";
 import { dialog, el, esc } from "./dom";
 import { icon } from "./icons";
+import { printOffer } from "./offer";
 
 const SHOP = currentShop();
 /** The shop's language, for text that isn't on the page (the order message). */
 let say = (s: string): string => s;
 
 /** Header, title and buttons. `order` is asked for the message when the button is pressed. */
-export function shopChrome(order: () => { lines: OrderLine[]; total: string; link: string; problems: string[] }, copy: (t: string, done: string) => void): void {
+export function shopChrome(order: () => { lines: OrderLine[]; total: string; link: string; problems: string[] }, copy: (t: string, done: string) => void, picture: () => string | null): void {
   if (!SHOP) return;
   document.body.classList.add("shop");
   if (SHOP.lang === "sq") void import("./sq").then((m) => { say = m.sq; m.translatePage(); document.title = `Ndërto PC-në tënde | ${SHOP.name}`; });
@@ -39,9 +40,10 @@ export function shopChrome(order: () => { lines: OrderLine[]; total: string; lin
     const d = dialog(`<h2>Send this PC to ${esc(SHOP.name)}</h2>
       <p>${wa || mail ? "They get this list and can confirm the price and stock. You can change the text before you send it." : SHOP.demo ? "This is a demo, so nothing is sent. In a real shop, this opens WhatsApp or e-mail with the list below." : "Copy this list and send it to the shop."}</p>
       <textarea readonly aria-label="Your PC as a message">${esc(msg)}</textarea>
-      <div class="row-btns"><button class="btn close">Close</button><button class="btn copy">${icon("text")} Copy text</button>
+      <div class="row-btns"><button class="btn close">Close</button><button class="btn copy">${icon("text")} Copy text</button><button class="btn print">Print offer</button>
       ${mail ? `<a class="btn" href="${esc(mail)}">E-mail</a>` : ""}${wa ? `<a class="btn primary" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>`);
     d.querySelector(".copy")!.addEventListener("click", () => copy(msg, "Copied"));
+    d.querySelector(".print")!.addEventListener("click", () => void printOffer(SHOP, o, picture(), say));
   });
 }
 

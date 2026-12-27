@@ -1029,7 +1029,7 @@ function bindChrome(): void {
       lines: sum.lines.map((l) => ({ label: CATEGORY_INFO[l.part.category].label, name: partName(l.part), qty: l.qty, price: l.total !== null ? formatMoney(l.total) : "ask for the price" })),
       total: formatMoney(sum.total), link: link(), problems: ev.issues.filter((i) => i.severity === "error" && i.code !== "MISSING").map((i) => i.title),
     };
-  }, copy);
+  }, copy, () => { try { return view?.snapshot() ?? null; } catch { return null; } });
   document.querySelector("#export")?.addEventListener("click", exportDialog);
   $("#save").addEventListener("click", saveDialog);
   $("#my-builds").addEventListener("click", myBuildsDialog);

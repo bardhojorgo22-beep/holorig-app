@@ -350,3 +350,6 @@ Each entry: what I decided and why. Change any of these freely.
 86. **Warnings in Albanian too (2026-12-27):** every warning, reason and piece of advice that one swap can cause in the
     Albanian demo shop is translated, and a test replays all those swaps, so new English wording fails the test. What a
     board maker says stays in its own words, marked as English. The status pill wraps next to the mood dots on phones.
+87. **Printed offer (2026-12-27):** "Send to the shop" also prints a one-page offer (shop name, picture from the 3D view,
+    parts, prices, total, problems), for customers at the counter. It uses the browser's own print window, so it also
+    saves as a PDF. The demo shops say on the sheet that it isn't a real offer.
