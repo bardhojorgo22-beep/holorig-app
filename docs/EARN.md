@@ -25,7 +25,7 @@ company. One paying shop is the first real proof.
 
 - The Albanian version covers what customers normally see. Only what board makers say themselves stays in English. I wrote it
   and nobody has checked it yet: **please read it before you show it to a shop.**
-- We know 392 parts. A shop will sell some we don't have, and each new part needs its real specs.
+- We know 397 parts. A shop will sell some we don't have, and each new part needs its real specs.
 - Prices change when you run the command again, or by themselves if the shop keeps them in a Google Sheet (below). I tested
   that with made-up sheets, not yet with a real one.
 - It takes no payments. The shop confirms the order itself.

@@ -1342,5 +1342,219 @@
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag200",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG200",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700"
+      ],
+      "height_mm": 133,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 100,
+      "fan_count": 1,
+      "fan_size_mm": 92,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG200-BKNNMN-G"
+    },
+    "dimensions": {
+      "height_mm": 133,
+      "width_mm": 77,
+      "depth_mm": 119
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AG200-Single-Tower-CPU-Cooler/2022/16203.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag400",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG400",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 150,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG400-BKNNMN-G-1"
+    },
+    "dimensions": {
+      "height_mm": 150,
+      "width_mm": 92,
+      "depth_mm": 125
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15898.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag400-led",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG400 LED",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 150,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 220,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG400-BKLNMC-G-1"
+    },
+    "dimensions": {
+      "height_mm": 150,
+      "width_mm": 92,
+      "depth_mm": 125
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG400-LED-Single-Tower-CPU-Cooler-1851-1700-AM5/2024/15899.shtml",
+    "extra_sources": [],
+    "unverified": [],
+    "notes": "6-colour LED fan, not adjustable RGB.",
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "deepcool-ag620",
+    "category": "cooler",
+    "brand": "DeepCool",
+    "model": "AG620",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 157,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": 260,
+      "fan_count": null,
+      "fan_size_mm": 120,
+      "rgb": false,
+      "ram_clearance_mm": null,
+      "part_number": "R-AG620-BKNNMN-G-1"
+    },
+    "dimensions": {
+      "height_mm": 157,
+      "width_mm": 136,
+      "depth_mm": 129
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/GAMMAXX-AG620-Dual-Tower-CPU-Cooler-1851-1700-AM5/2024/15900.shtml",
+    "extra_sources": [],
+    "unverified": [
+      "specs.fan_count"
+    ],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
+  },
+  {
+    "id": "cooler-master-hyper-212-spectrum-v3",
+    "category": "cooler",
+    "brand": "Cooler Master",
+    "model": "Hyper 212 Spectrum V3",
+    "specs": {
+      "type": "air",
+      "low_profile": false,
+      "supported_sockets": [
+        "AM5",
+        "AM4",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "height_mm": 152,
+      "radiator_mm": null,
+      "radiator_thickness_mm": null,
+      "tdp_rating_w": null,
+      "fan_count": 1,
+      "fan_size_mm": 120,
+      "rgb": true,
+      "ram_clearance_mm": null,
+      "part_number": "RR-S4NA-17PA-R1"
+    },
+    "dimensions": {
+      "height_mm": 152,
+      "width_mm": 73,
+      "depth_mm": 124
+    },
+    "price_usd": null,
+    "price_checked": null,
+    "price_source": null,
+    "price_url": null,
+    "source_url": "https://www.coolermaster.com/en-us/products/hyper-212-spectrum-v3.html",
+    "extra_sources": [],
+    "unverified": [
+      "specs.tdp_rating_w"
+    ],
+    "in_stock": null,
+    "price_note": null,
+    "price_read_on": null,
+    "discontinued": false,
+    "discontinued_reason": null
   }
 ]

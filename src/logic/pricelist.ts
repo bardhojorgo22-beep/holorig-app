@@ -174,7 +174,8 @@ export function suggestParts(name: string, cat: Catalog, limit = 6): Part[] {
   const brandOf = (p: Part) => p.brand.toLowerCase().replace(/[^a-z .]/g, "").trim();
   const named = new Set(cat.all().map(brandOf).filter((b) => !CHIP_MAKERS.includes(b) && norm.includes(` ${b} `)));
   if (other && !cat.all().some((p) => brandOf(p).replace(/[. ]/g, "") === other)) return [];
-  const scored = cat.all().filter((p) => !p.discontinued).map((p) => {
+  // parts big shops stopped selling stay in: a small shop may still have them
+  const scored = cat.all().map((p) => {
     const words = keyOf(p).words;
     const shared = [...have].filter((t) => words.has(t));
     const numbers = [...words].filter((t) => isCode(t));

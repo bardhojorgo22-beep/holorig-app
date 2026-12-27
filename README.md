@@ -45,7 +45,7 @@ Lines it can't match are listed, never guessed. The plan behind it is in [docs/E
 
 ## Where the data comes from
 
-- 392 parts. Specs come from the makers' own pages, and every part links to its source. A spec we couldn't confirm is
+- 397 parts. Specs come from the makers' own pages, and every part links to its source. A spec we couldn't confirm is
   left empty and marked unverified, not guessed.
 - Prices are read from store pages and show the date they were checked. After 14 days a price is hidden until someone
   checks it again. eBay prices are looked up separately and never counted in the total.

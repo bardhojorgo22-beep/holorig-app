@@ -372,4 +372,4 @@ Each entry: what I decided and why. Change any of these freely.
     pages, without prices. DeepCool gives the wattage only in the product name, so it is marked unverified. Its connector table
     counts plugs per cable times cables ("x 2 | X1" is one cable with two plugs), which its own text confirms on the PL series.
     Crucial's site refuses automated reading, so we still have no Crucial parts. The price tool no longer takes another version
-    (MESH, V3) for the one we know, or offers a part that only shares the brand.
+    (MESH, V3) for the one we know, or offers a part that only shares the brand. Then five budget coolers the same way (397).
