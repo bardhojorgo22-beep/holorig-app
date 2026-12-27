@@ -115,3 +115,29 @@ for (const [what, rows, first] of [["uses the prices in the shop's sheet", 999, 
     await expect(page.locator(".dialog textarea")).toHaveValue(new RegExp(`7800X3D \\(${first.toLocaleString("en-US")} L\\)`));
   });
 }
+
+test("a demo link opens the shop's prices in another browser, marked as a demo", async ({ page, browser, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/for-shops/sq/");
+  await page.locator("#try-name").fill("Dyqani Test");
+  await page.locator("#try-phone").fill("355690000000");
+  await page.locator("#try-example").click();
+  await page.locator("[data-link]").click();
+  await expect(page.locator("[data-link]")).toHaveText("U kopjua");
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  expect(link.length).toBeLessThan(4000);
+  const other = await (await browser.newContext()).newPage();
+  await other.goto(link);
+  await other.waitForURL("**/shop/try/**");
+  await ready(other);
+  await expect(other.locator(".site-header .brand")).toHaveText("Dyqani Test");
+  await expect(other.locator(".demo-tag")).toBeVisible();
+  await expect(other.locator("#total-sum")).toContainText("L");
+  await other.locator(".send").click();
+  await expect(other.locator(".dialog textarea")).toHaveValue(/Dyqani Test/);
+  await expect(other.locator(".dialog textarea")).not.toHaveValue(/https?:/);
+  await expect(other.locator('.dialog a[href*="wa.me"]')).toHaveCount(0);
+  await expect(other.locator("#copy-link")).toBeHidden();
+  await other.goto("/for-shops/#demo=broken");
+  await expect(other.locator("#try-out .try-bad")).toContainText("isn't complete");
+});

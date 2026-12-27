@@ -76,6 +76,9 @@ export function shopParts(all: Part[], shop: Shop): Part[] {
   });
 }
 
+/** A demo opened from a link (src/logic/shop-link.ts) lives in its tab only, so it never replaces your own list. */
+const fromLink = (): string | null => { try { return sessionStorage.getItem(TRY_KEY); } catch { return null; } };
+
 let current: Shop | null | undefined;
 /** On a shop page at all, even if its data couldn't be read. */
 export const onShopPage = (): boolean => typeof document !== "undefined" && !!document.getElementById?.("shop-data");
@@ -86,7 +89,7 @@ export function currentShop(): Shop | null {
   if (!onShopPage()) return current;
   try {
     const v = JSON.parse(document.getElementById("shop-data")!.textContent || "null");
-    current = parseShop(v?.try ? JSON.parse(localStorage.getItem(TRY_KEY) || "null") : v);
+    current = parseShop(v?.try ? JSON.parse(fromLink() || localStorage.getItem(TRY_KEY) || "null") : v);
   } catch { /* broken data: null */ }
   return current;
 }
@@ -103,14 +106,14 @@ export function orderText(shop: Shop, lines: OrderLine[], total: string, link: s
     ...lines.map((l) => `- ${l.label}: ${l.name}${l.qty > 1 ? ` x${l.qty}` : ""} (${l.price})`), "",
     `Totali: ${total}`,
     ...(problems.length ? ["", "Ndërtuesi paralajmëroi për:", ...problems.map((p) => `- ${p}`)] : []),
-    "", `Shihe në 3D: ${link}`,
+    ...(link ? ["", `Shihe në 3D: ${link}`] : []),
   ].join("\n");
   return [
     `Hi ${shop.name}, I'd like this PC:`, "",
     ...lines.map((l) => `- ${l.label}: ${l.name}${l.qty > 1 ? ` x${l.qty}` : ""} (${l.price})`), "",
     `Total: ${total}`,
     ...(problems.length ? ["", "The builder warned about:", ...problems.map((p) => `- ${p}`)] : []),
-    "", `See it in 3D: ${link}`,
+    ...(link ? ["", `See it in 3D: ${link}`] : []),
   ].join("\n");
 }
 export const whatsappUrl = (shop: Shop, msg: string) => (shop.whatsapp ? `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(msg)}` : null);

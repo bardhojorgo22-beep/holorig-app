@@ -280,3 +280,4 @@ body:not(.show-unpriced) .part-index li.unpriced, body:not(.show-unpriced) .n-al
 .fit-table td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .prose table.specs.fit-table th { width: auto; }
 .fit-more { margin: 10px 0 18px; }
+.btn[hidden] { display: none; }

@@ -88,7 +88,9 @@ const EXACT: { [en: string]: string } = {
   "Needs an SFX-to-ATX bracket": "Duhet mbajtëse SFX në ATX", "BIOS Flashback: you can update without a CPU": "BIOS Flashback: përditësohet edhe pa CPU", "No BIOS Flashback on this board": "Kjo pllakë s'ka BIOS Flashback", "Update the BIOS for this CPU's stability fix": "Përditëso BIOS-in për stabilitetin e kësaj CPU-je",
   "Low-profile cooler on a high-power CPU": "Ftohës i ulët për një CPU të fuqishme", "Small board, high-power CPU": "Pllakë e vogël, CPU e fuqishme", "Drive is too long for the M.2 slots": "Disku është shumë i gjatë për slotet M.2", "Fewer PCIe lanes with Ryzen 8000": "Më pak linja PCIe me Ryzen 8000",
   "A620 boards: EXPO only on some models": "Pllakat A620: EXPO vetëm në disa modele", "Front radiator: tubes at the bottom": "Radiatori përpara: tubat poshtë", "May need a BIOS update for Ryzen 5000": "Mund të kërkojë përditësim BIOS-i për Ryzen 5000", 'Not enough 3.5" drive bays': 'S\'ka mjaft vende për disqe 3.5"',
-  // the printed offer
+  // the printed offer, demo links
+  "Demo: not an offer from the shop.": "Demo: jo ofertë nga dyqani.",
+  ", made from a price list": ", nga një listë çmimesh",
   "Print offer": "Printo ofertën",
   "PC offer": "Ofertë për PC",
   "Demo: not a real shop or offer.": "Demo: jo dyqan apo ofertë e vërtetë.",

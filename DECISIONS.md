@@ -356,3 +356,6 @@ Each entry: what I decided and why. Change any of these freely.
 88. **Prices from the shop's own sheet (2026-12-27):** a shop can keep its prices in a published Google Sheet. The server
     fetches it (address only from data/shops, 5 minutes cache), the page applies it before the catalog is built, so every
     total agrees. A missing, broken or much shorter sheet changes nothing. Not tried with a real sheet yet.
+89. **Demo links (2026-12-27):** a pasted price list can be sent as a link. The data sits after "#", so our server never gets
+    it. Contacts and web addresses are removed both when a link is made and when one is opened, and it always says demo, so
+    a link can't collect orders in a shop's name. Unpacking stops at 200 KB.

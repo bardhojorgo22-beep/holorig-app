@@ -12,7 +12,7 @@ export async function printOffer(shop: Shop, o: Offer, picture: string | null, s
   const s = el("section", "offer", `
     <header><div><h1>${esc(shop.name)}</h1>${contact ? `<p>${esc(contact)}</p>` : ""}</div>
       <p class="when"><b>${say("PC offer")}</b><br>${esc(say(formatDate(priceToday())))}</p></header>
-    ${shop.demo ? `<p class="note"><b>${say("Demo: not a real shop or offer.")}</b></p>` : ""}
+    ${shop.demo ? `<p class="note"><b>${say(shop.id === "try" ? "Demo: not an offer from the shop." : "Demo: not a real shop or offer.")}</b></p>` : ""}
     <p class="who">${say("Customer:")} <span></span></p>
     ${picture ? `<img src="${esc(picture)}" alt="">` : ""}
     <table><thead><tr><th>${say("Part")}</th><th>${say("Product")}</th><th>${say("Price")}</th></tr></thead>

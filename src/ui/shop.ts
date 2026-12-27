@@ -21,9 +21,10 @@ export function shopChrome(order: () => { lines: OrderLine[]; total: string; lin
   if (SHOP.home) brand.href = SHOP.home; else brand.removeAttribute("href");
   document.querySelector(".site-nav")?.remove();
   document.querySelector(".site-header .menu-btn")?.remove();
-  if (SHOP.demo) document.querySelector(".header-spacer")!.insertAdjacentHTML("beforebegin", `<span class="demo-tag">Demo<span class="hide-sm">, not a real shop</span></span>`);
+  if (SHOP.demo) document.querySelector(".header-spacer")!.insertAdjacentHTML("beforebegin", `<span class="demo-tag">Demo<span class="hide-sm">${SHOP.id === "try" ? ", made from a price list" : ", not a real shop"}</span></span>`);
   document.querySelector(".stage-foot")!.insertAdjacentHTML("afterbegin", `<a href="/" target="_blank" rel="noopener"><span class="by">3D builder by </span>HoloRig</a>`);
   document.querySelector("#export")?.remove(); // made for Reddit posts
+  if (SHOP.id === "try") document.querySelector<HTMLElement>("#copy-link")!.hidden = true; // the prices are only in this browser: nobody else could open the link
   const actions = document.querySelector(".total .actions")!;
   const send = el("button", "btn primary send", `${icon("check")} Send to ${esc(SHOP.name)}`);
   send.setAttribute("type", "button");
@@ -31,6 +32,7 @@ export function shopChrome(order: () => { lines: OrderLine[]; total: string; lin
   actions.querySelector(".primary")?.classList.remove("primary");
   send.addEventListener("click", () => {
     const o = order();
+    if (SHOP.id === "try") o.link = "";
     o.lines = o.lines.map((l) => ({ ...l, label: say(l.label), price: say(l.price) }));
     o.problems = o.problems.map(say);
     const msg = orderText(SHOP, o.lines, o.total, o.link, o.problems);

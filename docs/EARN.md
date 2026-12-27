@@ -82,6 +82,10 @@ Not sent to anyone. Change them so they sound like you.
 > the finished list on WhatsApp. Here's a demo: https://holorig-app.pages.dev/shop/demo/
 > Could I show you for 5 minutes with a few of your own products? The first month is free.
 
+**A demo with their own prices:** on `/for-shops/` (or `/for-shops/sq/`) paste some of the shop's products and prices, press
+"Copy a demo link" and send it. They open it on their phone and see their own shop in 3D. It is always marked as a demo and
+has no contact details in it. Ask before you use a shop's name and prices.
+
 **A clip to send with it:** two 28-second videos, in Albanian and English, are in `C:\Users\HP\Videos\HoloRig`.
 `scripts/clip.mjs` makes them again after a design change.
 
