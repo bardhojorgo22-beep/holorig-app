@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { catalog, partName } from "../src/logic/catalog";
 import { decodeList, readPriceList, suggestParts } from "../src/logic/pricelist";
+import { bestSheet, isXlsx, readXlsx } from "../src/logic/xlsx";
 import { parseShop } from "../src/logic/shop";
 import { CATEGORIES } from "../src/logic/types";
 
@@ -13,7 +14,8 @@ const args = process.argv.slice(2), file = args.find((a) => !a.startsWith("--"))
 const opt = (k: string) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const id = opt("id"), name = opt("name");
 if (!file || !id || !name) { console.error("Usage: npm run add-shop -- list.csv --id=my-shop --name=\"My Shop\" --currency=EUR --whatsapp=..."); process.exit(1); }
-const cat = catalog(), r = readPriceList(decodeList(readFileSync(file)), cat);
+const cat = catalog(), bytes = new Uint8Array(readFileSync(file));
+const r = readPriceList(isXlsx(bytes) ? bestSheet(await readXlsx(bytes), (t) => readPriceList(t, cat).matched.length) : decodeList(bytes), cat);
 const raw = { id, name, currency: opt("currency") ?? "EUR", updated: new Date().toISOString().slice(0, 10), whatsapp: opt("whatsapp"), email: opt("email"), home: opt("home"), price_note: opt("note"), lang: opt("lang"), sheet: opt("sheet"), parts: r.parts };
 const shop = parseShop(raw);
 if (!shop || id === "try") { console.error("✖ Not saved: check the id (a-z, 0-9, -), the name, the currency (USD, EUR, GBP, ALL) and that the list has parts we know."); process.exit(1); }

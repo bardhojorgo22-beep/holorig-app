@@ -359,3 +359,6 @@ Each entry: what I decided and why. Change any of these freely.
 89. **Demo links (2026-12-27):** a pasted price list can be sent as a link. The data sits after "#", so our server never gets
     it. Contacts and web addresses are removed both when a link is made and when one is opened, and it always says demo, so
     a link can't collect orders in a shop's name. Unpacking stops at 200 KB.
+90. **Excel files (2026-12-27):** the price tool and `add-shop` read .xlsx directly with a small reader of our own (no
+    library, 5 KB), in the browser. It uses the sheet with the most products it knows and never reads hidden sheets, which may hold
+    buying prices. Numbers are cut to two decimals so 12.345 can't become 12,345. Old .xls and locked files get instructions.

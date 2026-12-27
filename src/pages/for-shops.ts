@@ -5,6 +5,7 @@ import { installMenu, esc } from "../ui/dom";
 import { catalog, partName } from "../logic/catalog";
 import { formatMoney } from "../logic/prices";
 import { decodeList, readPriceList, suggestParts } from "../logic/pricelist";
+import { bestSheet, isXlsx, readXlsx } from "../logic/xlsx";
 import { CATEGORY_INFO } from "../ui/describe";
 import { parseShop, TRY_KEY, type Shop, type ShopCurrency } from "../logic/shop";
 import { packShop, unpackShop } from "../logic/shop-link";
@@ -27,8 +28,11 @@ $<HTMLInputElement>("#try-file").addEventListener("change", async (e) => {
   if (!f) return;
   if (f.size > 2_000_000) { out.innerHTML = `<p class="try-bad">${T.big}</p>`; return; }
   const bytes = new Uint8Array(await f.arrayBuffer());
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) { out.innerHTML = `<p class="try-bad">${T.excel}</p>`; return; }
-  list.value = decodeList(bytes);
+  // the older .xls, and workbooks with a password
+  if (bytes[0] === 0xd0 && bytes[1] === 0xcf) { out.innerHTML = `<p class="try-bad">${T.excel}</p>`; return; }
+  try { list.value = isXlsx(bytes) ? bestSheet(await readXlsx(bytes), (t) => readPriceList(t, cat).matched.length) : decodeList(bytes); }
+  catch { out.innerHTML = `<p class="try-bad">${T.excel}</p>`; return; }
+  if (list.value.trim()) form.requestSubmit(); else out.innerHTML = `<p class="try-bad">${T.none}</p>`;
 });
 
 const SQ = document.documentElement.lang === "sq";
@@ -37,7 +41,7 @@ let say = (s: string): string => s;
 const words: Promise<void> = SQ ? import("../ui/sq").then((m) => { say = m.sq; }) : Promise.resolve();
 const T = SQ ? {
   shop: "Dyqani im", big: "Skedari është mbi 2 MB. Ruaj vetëm pjesët e PC-ve si CSV dhe provo sërish.",
-  excel: "Ky është skedar Excel. Në Excel zgjidh File, Save As, pastaj CSV. Ose kopjo kolonat dhe ngjiti këtu.",
+  excel: "Nuk e hapëm dot këtë skedar Excel. Në Excel zgjidh File, Save As, pastaj CSV. Ose kopjo kolonat dhe ngjiti këtu.",
   none: "<b>Nuk njohëm asnjë pjesë.</b> Shkruaj një produkt për rresht, me emrin e plotë dhe çmimin në fund, për shembull: AMD Ryzen 5 9600X 20.000",
   found: (n: number, of: number) => `Njohëm ${n} nga ${of} produkte`, which: "Cilat janë këto?", choose: "Zgjidh, ose lëre jashtë",
   phone: "Numri i WhatsApp-it nuk duket i saktë. Fillo me kodin e shtetit, për shembull 355.", needs: "Për një PC të plotë, listës i duhen edhe:",
@@ -47,7 +51,7 @@ const T = SQ ? {
   unknown: (n: number) => `${n} që nuk i kemi ende`, why: "Një pjesë shfaqet vetëm kur kemi përmasat dhe specifikimet e saj të vërteta.",
 } : {
   shop: "My shop", big: "That file is over 2 MB. Save just the PC parts as CSV and try again.",
-  excel: "That's an Excel workbook. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.",
+  excel: "We couldn't open this Excel file. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.",
   none: "<b>We didn't recognise any parts.</b> Put one product per line, with its full name and its price at the end, for example: AMD Ryzen 5 9600X 199.99",
   found: (n: number, of: number) => `We recognised ${n} of ${of} product${of === 1 ? "" : "s"}`, which: "Which ones are these?", choose: "Choose, or leave it out",
   phone: "That WhatsApp number doesn't look right. Start with the country code, for example 355.", needs: "To make a complete PC, the list also needs:",

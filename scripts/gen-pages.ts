@@ -403,7 +403,7 @@ function tryForm(demoId: string, sq: boolean): string {
       <label>${w("Currency", "Monedha")}<select id="try-currency"><option value="EUR">Euro (€)</option><option value="ALL"${on(sq)}>${w("Lek (ALL)", "Lekë (ALL)")}</option><option value="USD">${w("US dollar ($)", "Dollar ($)")}</option><option value="GBP">${w("Pound (£)", "Paund (£)")}</option></select></label>
       <label>${w("WhatsApp (optional)", "WhatsApp (jo e detyrueshme)")}<input id="try-phone" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="355 6X XXX XXXX"></label>
       <label>${w("Your customers read", "Klientët lexojnë")}<select id="try-lang"><option value="en">${w("English", "Anglisht")}</option><option value="sq"${on(sq)}>${w("Albanian (Shqip)", "Shqip")}</option></select></label></div>
-      <label>${w("Or choose a CSV file", "Ose zgjidh një skedar CSV")}<input id="try-file" type="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></label>
+      <label>${w("Or choose an Excel or CSV file", "Ose zgjidh një skedar Excel ose CSV")}<input id="try-file" type="file" accept=".xlsx,.csv,.txt,.tsv,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
       <div class="row"><button class="btn primary" type="submit">${w("Make my builder", "Krijo ndërtuesin tim")}</button><button class="btn" type="button" id="try-example" data-currency="${demo.currency}">${w("Use an example list", "Përdor një listë shembull")}</button></div>
     </form>
     <div id="try-out" aria-live="polite"></div>
