@@ -1,6 +1,6 @@
 /** What changes on a shop's page: its name on top, its prices, and "Send to the shop" instead of links to stores. */
 import { currentShop, mailUrl, orderText, whatsappUrl, type OrderLine } from "../logic/shop";
-import { formatDate } from "../logic/prices";
+import { formatDate, formatMoney } from "../logic/prices";
 import { dialog, el, esc } from "./dom";
 import { icon } from "./icons";
 import { printOffer } from "./offer";
@@ -8,6 +8,22 @@ import { printOffer } from "./offer";
 const SHOP = currentShop();
 /** The shop's language, for text that isn't on the page (the order message). */
 let say = (s: string): string => s;
+
+const picked = new Set<number>();
+/** What the customer ticked, as order lines, and what it adds up to. */
+export const extraLines = (): OrderLine[] => [...picked].sort((a, b) => a - b).map((i) => ({ label: "Extra", name: SHOP!.extras![i].name, qty: 1, price: formatMoney(SHOP!.extras![i].price) }));
+export const extraTotal = (): number => [...picked].reduce((n, i) => n + SHOP!.extras![i].price, 0);
+/** The tick list under the parts. */
+export function showExtras(changed: () => void): void {
+  if (!SHOP?.extras) return;
+  const box = el("div", "extras", `<h2>Extras</h2><p>Not part of the compatibility check.</p>${SHOP.extras.map((e, i) => `<label class="opt"><input type="checkbox" value="${i}"><span data-asis>${esc(e.name)}</span><b data-asis>${esc(formatMoney(e.price))}</b></label>`).join("")}`);
+  document.querySelector("#part-list")!.after(box);
+  box.addEventListener("change", (ev) => {
+    const c = ev.target as HTMLInputElement;
+    if (c.checked) picked.add(+c.value); else picked.delete(+c.value);
+    changed();
+  });
+}
 
 /** Header, title and buttons. `order` is asked for the message when the button is pressed. */
 export function shopChrome(order: () => { lines: OrderLine[]; total: string; link: string; problems: string[] }, copy: (t: string, done: string) => void, picture: () => string | null): void {

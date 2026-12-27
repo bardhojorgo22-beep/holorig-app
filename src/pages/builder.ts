@@ -28,7 +28,7 @@ import { litePack, wantsLite } from "../scene/lite";
 import { MOODS, moodOf, type MoodId } from "../scene/moods";
 import { currentShop, moneyScale, onShopPage } from "../logic/shop";
 import { buildForMe } from "../logic/wizard";
-import { shopChrome, shopMissing, shopPriceLine } from "../ui/shop";
+import { extraLines, extraTotal, shopChrome, shopMissing, shopPriceLine, showExtras } from "../ui/shop";
 
 pretendToday(location.search);
 const SHOP = currentShop();
@@ -398,6 +398,7 @@ let lastTotal = -1;
 function renderTotal(): void {
   const rb = resolve(build, cat);
   const sum = priceBuild(rb, prices);
+  sum.total += extraTotal();
   const sumEl = $("#total-sum");
   const none = !sum.total && sum.unpricedCount > 0; // every price has expired: "$0" would be wrong
   sumEl.textContent = none ? "No total" : formatMoney(sum.total);
@@ -1025,11 +1026,12 @@ function bindChrome(): void {
     }
     copy(link(), "Link copied: anyone with it sees this build");
   });
+  showExtras(renderTotal);
   shopChrome(() => {
     const sum = priceBuild(resolve(build, cat), prices);
     return {
-      lines: sum.lines.map((l) => ({ label: CATEGORY_INFO[l.part.category].label, name: partName(l.part), qty: l.qty, price: l.total !== null ? formatMoney(l.total) : "ask for the price" })),
-      total: formatMoney(sum.total), link: link(), problems: ev.issues.filter((i) => i.severity === "error" && i.code !== "MISSING").map((i) => i.title),
+      lines: [...sum.lines.map((l) => ({ label: CATEGORY_INFO[l.part.category].label, name: partName(l.part), qty: l.qty, price: l.total !== null ? formatMoney(l.total) : "ask for the price" })), ...extraLines()],
+      total: formatMoney(sum.total + extraTotal()), link: link(), problems: ev.issues.filter((i) => i.severity === "error" && i.code !== "MISSING").map((i) => i.title),
     };
   }, copy, () => { try { return view?.snapshot() ?? null; } catch { return null; } });
   document.querySelector("#export")?.addEventListener("click", exportDialog);

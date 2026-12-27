@@ -1,11 +1,12 @@
 /**
  * Turns a shop's price list into its own builder page (data/shops/<id>.json -> /shop/<id>/).
- *   npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=ALL --whatsapp=355690000000 [--email=] [--home=https://] [--note="VAT included"] [--lang=sq] [--sheet=<published CSV address>]
+ *   npm run add-shop -- list.csv --id=my-shop --name="My Shop" --currency=ALL --whatsapp=355690000000 [--email=] [--home=https://] [--note="VAT included"] [--lang=sq] [--sheet=<published CSV address>] [--extras=extras.csv]
+ * --extras: things to add that have nothing to check (monitor, Windows, assembly), one "name;price" per line.
  * Run it again with a newer list to update the prices. Lines it can't match are printed, never guessed.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { catalog, partName } from "../src/logic/catalog";
-import { decodeList, readPriceList, suggestParts } from "../src/logic/pricelist";
+import { decodeList, readPriceList, readRows, suggestParts } from "../src/logic/pricelist";
 import { bestSheet, isXlsx, readXlsx } from "../src/logic/xlsx";
 import { parseShop } from "../src/logic/shop";
 import { CATEGORIES } from "../src/logic/types";
@@ -16,7 +17,8 @@ const id = opt("id"), name = opt("name");
 if (!file || !id || !name) { console.error("Usage: npm run add-shop -- list.csv --id=my-shop --name=\"My Shop\" --currency=EUR --whatsapp=..."); process.exit(1); }
 const cat = catalog(), bytes = new Uint8Array(readFileSync(file));
 const r = readPriceList(isXlsx(bytes) ? bestSheet(await readXlsx(bytes), (t) => readPriceList(t, cat).matched.length) : decodeList(bytes), cat);
-const raw = { id, name, currency: opt("currency") ?? "EUR", updated: new Date().toISOString().slice(0, 10), whatsapp: opt("whatsapp"), email: opt("email"), home: opt("home"), price_note: opt("note"), lang: opt("lang"), sheet: opt("sheet"), parts: r.parts };
+const extras = opt("extras") ? readRows(decodeList(readFileSync(opt("extras")!))).filter((x) => x.price).map((x) => ({ name: x.name, price: x.price })) : undefined;
+const raw = { id, name, currency: opt("currency") ?? "EUR", updated: new Date().toISOString().slice(0, 10), whatsapp: opt("whatsapp"), email: opt("email"), home: opt("home"), price_note: opt("note"), lang: opt("lang"), sheet: opt("sheet"), extras, parts: r.parts };
 const shop = parseShop(raw);
 if (!shop || id === "try") { console.error("✖ Not saved: check the id (a-z, 0-9, -), the name, the currency (USD, EUR, GBP, ALL) and that the list has parts we know."); process.exit(1); }
 for (const k of ["whatsapp", "email", "home", "sheet"] as const) if (raw[k] && !shop[k]) { console.error(`✖ Not saved: --${k} isn't valid`); process.exit(1); }

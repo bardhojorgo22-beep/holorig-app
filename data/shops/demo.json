@@ -360,5 +360,19 @@
   "noctua-nf-a12x25-g2-pwm": {
    "price": 34.99
   }
- }
+ },
+ "extras": [
+  {
+   "name": "Assembly and testing",
+   "price": 40
+  },
+  {
+   "name": "24\" 144 Hz monitor",
+   "price": 160
+  },
+  {
+   "name": "Windows 11 Home",
+   "price": 139
+  }
+ ]
 }

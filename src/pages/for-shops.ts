@@ -7,7 +7,7 @@ import { formatMoney } from "../logic/prices";
 import { decodeList, readPriceList, suggestParts } from "../logic/pricelist";
 import { bestSheet, isXlsx, readXlsx } from "../logic/xlsx";
 import { CATEGORY_INFO } from "../ui/describe";
-import { parseShop, TRY_KEY, type Shop, type ShopCurrency } from "../logic/shop";
+import { MAX_EXTRAS, parseShop, TRY_KEY, type Shop, type ShopCurrency } from "../logic/shop";
 import { packShop, unpackShop } from "../logic/shop-link";
 import { CATEGORIES } from "../logic/types";
 
@@ -48,7 +48,7 @@ const T = SQ ? {
   open: (s: string) => `Hap ndërtuesin: ${s}`, local: "Ruhet vetëm në këtë shfletues. Ne nuk e marrim listën tënde.",
   blocked: "Ky shfletues e bllokon ruajtjen. Provo në një dritare normale (jo private).", list: (n: number) => `${n} produkte që njohëm`, out: "s'ka gjendje",
   link: "Kopjo linkun e demos", copied: "U kopjua", linkNote: "Kushdo që ka linkun i sheh këto çmime. Del si demo, pa numrin e WhatsApp-it.", noLink: "Nuk e bëmë dot linkun. Provo me një listë më të shkurtër.", badLink: "Ky link demoje nuk është i plotë. Kërko ta dërgojnë sërish.",
-  unknown: (n: number) => `${n} që nuk i kemi ende`, why: "Një pjesë shfaqet vetëm kur kemi përmasat dhe specifikimet e saj të vërteta.",
+  unknown: (n: number) => `${n} që nuk i kemi ende`, why: "Një pjesë shfaqet vetëm kur kemi përmasat dhe specifikimet e saj të vërteta. Monitorin, Windows-in ose montimin mund t'i ofrosh si shtesa: shënoji këtu. Shtesat nuk kontrollohen për përputhshmëri.",
 } : {
   shop: "My shop", big: "That file is over 2 MB. Save just the PC parts as CSV and try again.",
   excel: "We couldn't open this Excel file. In Excel, choose File, Save As, and pick CSV. Or copy the columns and paste them here.",
@@ -58,11 +58,13 @@ const T = SQ ? {
   open: (s: string) => `Open ${s}'s builder`, local: "Saved in this browser only. We don't receive your list.",
   blocked: "This browser blocks storage, so we can't open the builder. Try a normal (not private) window.", list: (n: number) => `${n} recognised product${n === 1 ? "" : "s"}`, out: "out of stock",
   link: "Copy a demo link", copied: "Copied", linkNote: "Anyone with the link can see these prices. It opens as a demo, without the WhatsApp number.", noLink: "We couldn't make the link. Try a shorter list.", badLink: "This demo link isn't complete. Ask for it to be sent again.",
-  unknown: (n: number) => `${n} we don't have yet`, why: "We only show a part once we have its real measurements and specs.",
+  unknown: (n: number) => `${n} we don't have yet`, why: "We only show a part once we have its real measurements and specs. A monitor, Windows or your assembly fee can be offered as an extra: tick it here. Extras aren't checked for fit.",
 };
 
 /** Lines the shop owner has explained: "this one is that part". */
 const chosen = new Map<string, string>();
+/** Lines the shop owner wants to offer as extras. */
+const extras = new Set<string>();
 let made: Shop | null = null;
 
 /** /for-shops/#demo=...: open the demo someone sent. */
@@ -94,7 +96,7 @@ function draw(scroll: boolean): void {
   }
   const counts = CATEGORIES.map((k) => [k, r.matched.filter((m) => m.part.category === k).length] as const);
   const missing = NEEDED.filter((k) => !counts.find(([x]) => x === k)![1]);
-  const shop = parseShop({ id: "try", name, currency: c, updated: new Date().toISOString().slice(0, 10), parts: r.parts, whatsapp: $<HTMLInputElement>("#try-phone").value, lang: $<HTMLSelectElement>("#try-lang").value });
+  const shop = parseShop({ id: "try", name, currency: c, updated: new Date().toISOString().slice(0, 10), parts: r.parts, extras: r.unmatched.filter((l) => extras.has(l)).map((l) => ({ name: r.names.get(l), price: r.prices.get(l) })), whatsapp: $<HTMLInputElement>("#try-phone").value, lang: $<HTMLSelectElement>("#try-lang").value });
   let saved = false;
   made = shop;
   try { sessionStorage.removeItem(TRY_KEY); localStorage.setItem(TRY_KEY, JSON.stringify(shop)); localStorage.removeItem("holorig.last.v1.try"); saved = !!shop; } catch { /* storage blocked */ }
@@ -106,10 +108,10 @@ function draw(scroll: boolean): void {
     ${missing.length ? `<p class="try-bad">${T.needs} ${missing.map((k) => esc(say(CATEGORY_INFO[k].label).toLowerCase().replace("cpu", "CPU").replace("ram", "RAM"))).join(", ")}.</p>`
       : saved ? `<p><a class="btn primary" href="/shop/try/">${T.open(esc(name))}</a> <button class="btn" type="button" data-link>${T.link}</button></p><p class="note">${T.local} ${T.linkNote}</p>` : `<p class="try-bad">${T.blocked}</p>`}
     <details><summary>${T.list(r.matched.length)}</summary><ul>${r.matched.map((m) => `<li>${esc(partName(m.part))}: ${esc(formatMoney(m.price, c))}${r.parts[m.part.id].stock === false ? ` (${T.out})` : ""}</li>`).join("")}</ul></details>
-    ${unknown.length ? `<details><summary>${T.unknown(unknown.length)}</summary><p>${T.why}</p><ul>${unknown.map((m) => `<li>${esc(m.line)}</li>`).join("")}</ul></details>` : ""}`;
+    ${unknown.length ? `<details class="try-unknown"${extras.size ? " open" : ""}><summary>${T.unknown(unknown.length)}</summary><p>${T.why}</p>${unknown.map((m) => `<label class="try-extra"><input type="checkbox" data-extra="${esc(m.line)}"${extras.has(m.line) ? " checked" : ""}> ${esc(r.names.get(m.line)!)}: ${esc(formatMoney(r.prices.get(m.line)!, c))}</label>`).join("")}</details>` : ""}`;
   if (scroll) out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
-form.addEventListener("submit", (e) => { e.preventDefault(); chosen.clear(); void words.then(() => draw(true)); });
+form.addEventListener("submit", (e) => { e.preventDefault(); chosen.clear(); extras.clear(); void words.then(() => draw(true)); });
 out.addEventListener("click", async (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-link]");
   if (!b || !made) return;
@@ -119,6 +121,12 @@ out.addEventListener("click", async (e) => {
   catch { b.insertAdjacentHTML("afterend", `<input class="demo-link" readonly aria-label="${T.link}" value="${esc(url)}">`); b.parentElement!.querySelector<HTMLInputElement>(".demo-link")!.select(); }
 });
 out.addEventListener("change", (e) => {
+  const x = (e.target as HTMLInputElement).dataset.extra;
+  if (x !== undefined) {
+    if (!(e.target as HTMLInputElement).checked) extras.delete(x); else if (extras.size < MAX_EXTRAS) extras.add(x);
+    draw(false);
+    return [...out.querySelectorAll<HTMLInputElement>("[data-extra]")].find((i) => i.dataset.extra === x)?.focus({ preventScroll: true });
+  }
   const s = e.target as HTMLSelectElement;
   if (s.dataset.line && s.value) { chosen.set(s.dataset.line, s.value); draw(false); out.querySelector<HTMLElement>(".try-ask select, a.primary")?.focus({ preventScroll: true }); }
 });

@@ -17,6 +17,7 @@ export interface PriceListResult {
   unmatched: string[];
   /** The product name in each unmatched line, without its price and stock columns. */
   names: Map<string, string>;
+  prices: Map<string, number>;
   /** Lines without a readable price (headings, blank columns). */
   noPrice: string[];
 }
@@ -185,14 +186,14 @@ export function suggestParts(name: string, cat: Catalog, limit = 6): Part[] {
 
 /** `chosen`: line -> part id, for lines a person has explained. */
 export function readPriceList(textIn: string, cat: Catalog, chosen?: Map<string, string>): PriceListResult {
-  const out: PriceListResult = { parts: {}, matched: [], unmatched: [], names: new Map(), noPrice: [] };
+  const out: PriceListResult = { parts: {}, matched: [], unmatched: [], names: new Map(), prices: new Map(), noPrice: [] };
   const byName = new Map<string, Part | null>();
   for (const { line, name, price, stock } of readRows(textIn)) {
     if (price === null) { out.noPrice.push(line); continue; }
     const said = chosen?.get(line);
     if (!said && !byName.has(name)) byName.set(name, findPart(name, cat));
     const part = said ? cat.get(said) : byName.get(name);
-    if (!part) { out.unmatched.push(line); out.names.set(line, name); continue; }
+    if (!part) { out.unmatched.push(line); out.names.set(line, name); out.prices.set(line, price); continue; }
     // the same part twice: the one in stock, then the cheaper one
     const had = out.parts[part.id];
     if (had && (had.stock !== false) === (stock !== false) ? had.price <= price : had && stock === false) continue;

@@ -9,6 +9,7 @@ const MAX_TEXT = 200_000, MAX_LINK = 20_000;
 
 const demoOf = (s: Shop): Shop => ({
   id: "try", name: s.name, currency: s.currency, updated: s.updated, lang: s.lang, demo: true,
+  ...(s.extras ? { extras: s.extras } : {}),
   parts: Object.fromEntries(Object.entries(s.parts).map(([id, p]) => [id, { price: p.price, ...(p.stock === false ? { stock: false } : {}) }])),
 });
 

@@ -141,3 +141,30 @@ test("a demo link opens the shop's prices in another browser, marked as a demo",
   await other.goto("/for-shops/#demo=broken");
   await expect(other.locator("#try-out .try-bad")).toContainText("isn't complete");
 });
+
+test("extras count in the total, the order and the offer", async ({ page }) => {
+  await page.goto("/shop/demo-sq/?low=1");
+  await ready(page);
+  const total = async () => Number((await page.locator("#total-sum").textContent())!.replace(/\D/g, ""));
+  const before = await total();
+  await page.locator(".extras label", { hasText: "Montimi" }).click();
+  expect(await total()).toBe(before + 3000);
+  await page.locator(".send").click();
+  const text = page.locator(".dialog textarea");
+  await expect(text).toHaveValue(/- Shtesë: Montimi dhe testimi \(3,000 L\)/);
+  await expect(text).toHaveValue(new RegExp(`Totali: ${(before + 3000).toLocaleString("en-US")} L`));
+});
+
+test("a shop owner offers something we don't know as an extra", async ({ page }) => {
+  await page.goto("/for-shops/");
+  await page.locator("#try-example").click();
+  await expect(page.locator("#try-out h3")).toBeVisible();
+  await page.locator("#try-list").evaluate((e: HTMLTextAreaElement) => { e.value += "\nOffice <b>chair</b>\t99.50"; });
+  await page.locator('#try-form button[type="submit"]').click();
+  await page.locator(".try-unknown summary").click();
+  await page.locator(".try-extra").click();
+  await expect(page.locator(".try-extra input")).toBeChecked();
+  await page.locator("#try-out a.primary").click();
+  await ready(page);
+  await expect(page.locator(".extras label")).toHaveText(["Office <b>chair</b>$99.50"]);
+});

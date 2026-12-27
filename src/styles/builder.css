@@ -593,3 +593,9 @@ body.beginner .term { border-bottom-color: rgba(94, 234, 212, 0.7); cursor: help
   .offer tfoot td { font-size: 14pt; font-weight: 700; border-bottom: 0; }
   .offer .note { border: 0.75pt solid #111; border-radius: 4pt; padding: 6pt 8pt; } .offer .note ul { margin: 4pt 0 0; padding-left: 14pt; } .offer .small { font-size: 9pt; color: #444; }
 }
+
+/* ---------- a shop's extras (src/ui/shop.ts) */
+.extras { margin-top: 18px; }
+.extras p { margin: -4px 0 6px; color: var(--muted); font-size: 13.5px; }
+.extras .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.extras .opt span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .extras .opt b { white-space: nowrap; }

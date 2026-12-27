@@ -362,3 +362,6 @@ Each entry: what I decided and why. Change any of these freely.
 90. **Excel files (2026-12-27):** the price tool and `add-shop` read .xlsx directly with a small reader of our own (no
     library, 5 KB), in the browser. It uses the sheet with the most products it knows and never reads hidden sheets, which may hold
     buying prices. Numbers are cut to two decimals so 12.345 can't become 12,345. Old .xls and locked files get instructions.
+91. **Extras in a shop's builder (2026-12-27):** things with nothing to check (monitor, Windows, assembly) are a tick list with
+    the shop's own names and prices. They count in the total, the order and the printed offer, and the page says they are not
+    part of the compatibility check. They aren't kept in a shared build link.

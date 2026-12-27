@@ -5,12 +5,12 @@ import { parseShop } from "../src/logic/shop";
 import { cat } from "./helpers";
 
 const b64 = async (s: string) => Buffer.from(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()).toString("base64url");
-const raw = { id: "try", name: "Dyqani Çelës <b>", currency: "ALL", lang: "sq", updated: "2026-01-02", whatsapp: "355690000000", email: "a@b.al", home: "https://x.test", price_note: "Paguaj këtu", sheet: "https://docs.google.com/spreadsheets/d/e/x/pub?output=csv", parts: { "amd-ryzen-5-5600x": { price: 18000, url: "https://x.test/p" }, "corsair-rm750e-2025": { price: 9000, stock: false } } };
+const raw = { id: "try", name: "Dyqani Çelës <b>", currency: "ALL", lang: "sq", updated: "2026-01-02", whatsapp: "355690000000", email: "a@b.al", home: "https://x.test", price_note: "Paguaj këtu", sheet: "https://docs.google.com/spreadsheets/d/e/x/pub?output=csv", extras: [{ name: "Montimi", price: 3000, url: "https://x.test" }, { name: "", price: 5 }, { name: "Falas", price: 0 }], parts: { "amd-ryzen-5-5600x": { price: 18000, url: "https://x.test/p" }, "corsair-rm750e-2025": { price: 9000, stock: false } } };
 
 describe("demo links", () => {
   it("bring back the name, prices and stock, as a demo without contacts or links", async () => {
     const s = await unpackShop((await packShop(parseShop(raw)!))!);
-    expect(s).toEqual({ id: "try", name: "Dyqani Çelës <b>", currency: "ALL", lang: "sq", updated: "2026-01-02", demo: true, parts: { "amd-ryzen-5-5600x": { price: 18000 }, "corsair-rm750e-2025": { price: 9000, stock: false } } });
+    expect(s).toEqual({ id: "try", name: "Dyqani Çelës <b>", currency: "ALL", lang: "sq", updated: "2026-01-02", demo: true, extras: [{ name: "Montimi", price: 3000 }], parts: { "amd-ryzen-5-5600x": { price: 18000 }, "corsair-rm750e-2025": { price: 9000, stock: false } } });
   });
   it("drop contacts even from a link someone wrote by hand", async () => {
     const s = (await unpackShop(await b64(JSON.stringify({ ...raw, demo: false, live: true }))))!;

@@ -1,6 +1,6 @@
 /** Fresh prices from the shop's own sheet (functions/api/shop-prices.js), put over the ones saved in the page. */
 import type { Catalog } from "./catalog";
-import { readPriceList } from "./pricelist";
+import { readPriceList, readRows } from "./pricelist";
 import type { Shop } from "./shop";
 
 /** A list this much shorter than the saved one is more likely half-edited or broken than a real clear-out. */
@@ -12,6 +12,9 @@ export function applySheet(shop: Shop, csv: string, all: Catalog, today: string)
   if (!n || n < Object.keys(shop.parts).length * MIN_SHARE) return false;
   for (const [id, p] of Object.entries(parts)) if (!p.url && shop.parts[id]?.url) p.url = shop.parts[id].url;
   shop.parts = parts;
+  // extras keep their place; the sheet can change their price
+  const rows = shop.extras ? new Map(readRows(csv).map((r) => [r.name.trim().toLowerCase(), r.price])) : null;
+  shop.extras = shop.extras?.map((e) => ({ ...e, price: rows!.get(e.name.toLowerCase()) || e.price }));
   shop.updated = today;
   return true;
 }

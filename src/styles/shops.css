@@ -25,3 +25,4 @@
 .try-ask select { font: inherit; width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); color: var(--text); background: var(--panel, transparent); }
 .try-ask option { color: #111; }
 .demo-link { display: block; width: 100%; margin-top: 10px; }
+.try-extra { display: flex; align-items: center; gap: 10px; min-height: 44px; }

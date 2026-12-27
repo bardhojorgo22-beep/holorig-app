@@ -10,6 +10,9 @@ export const CURRENCIES = ["USD", "EUR", "GBP", "ALL"] as const;
 export type ShopCurrency = (typeof CURRENCIES)[number];
 
 export interface ShopPart { price: number; stock?: boolean; url?: string }
+/** Something the customer can add that has nothing to check: a monitor, Windows, putting the PC together. */
+export interface Extra { name: string; price: number }
+
 export interface Shop {
   id: string;
   name: string;
@@ -17,6 +20,7 @@ export interface Shop {
   /** Day the price list was last updated, YYYY-MM-DD. */
   updated: string;
   parts: { [partId: string]: ShopPart };
+  extras?: Extra[];
   /** Where builds are sent: WhatsApp number with country code (digits only) and / or an e-mail address. */
   whatsapp?: string;
   email?: string;
@@ -33,6 +37,7 @@ export interface Shop {
   demo?: boolean;
 }
 
+export const MAX_EXTRAS = 30;
 export const TRY_KEY = "holorig.tryshop";
 /** Budgets and steps are written for dollars and euros; other currencies use bigger numbers. */
 const SCALE: { [k in ShopCurrency]: number } = { USD: 1, EUR: 1, GBP: 1, ALL: 100 };
@@ -57,9 +62,13 @@ export function parseShop(v: unknown): Shop | null {
     parts[pid] = { price, ...(raw.stock === false ? { stock: false } : {}), ...(web(raw.url) ? { url: web(raw.url) } : {}) };
   }
   if (!Object.keys(parts).length) return null;
+  const extras = (Array.isArray(o.extras) ? (o.extras as Partial<Extra>[]) : []).flatMap((e) => {
+    const n = text(e?.name, 80), price = Number(e?.price);
+    return n && Number.isFinite(price) && price > 0 ? [{ name: n, price }] : [];
+  }).slice(0, MAX_EXTRAS);
   const phone = text(o.whatsapp, 30)?.replace(/[\s+()-]/g, ""), mail = text(o.email, 100), sheet = text(o.sheet, 300);
   return {
-    id, name, updated, parts, currency: o.currency as ShopCurrency,
+    id, name, updated, parts, ...(extras.length ? { extras } : {}), currency: o.currency as ShopCurrency,
     whatsapp: phone && /^[1-9]\d{7,14}$/.test(phone) ? phone : undefined,
     email: mail && /^[^\s@?&"'<>]+@[^\s@?&"'<>]+\.[a-z]{2,}$/i.test(mail) ? mail : undefined,
     home: web(o.home), price_note: text(o.price_note, 80), demo: o.demo === true, lang: o.lang === "sq" ? "sq" : undefined,

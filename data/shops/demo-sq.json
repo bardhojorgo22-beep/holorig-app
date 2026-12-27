@@ -361,5 +361,19 @@
    "price": 3500
   }
  },
- "lang": "sq"
+ "lang": "sq",
+ "extras": [
+  {
+   "name": "Montimi dhe testimi",
+   "price": 3000
+  },
+  {
+   "name": "Monitor 24\" 144 Hz",
+   "price": 18000
+  },
+  {
+   "name": "Windows 11 Home",
+   "price": 14000
+  }
+ ]
 }

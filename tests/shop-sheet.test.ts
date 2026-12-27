@@ -21,6 +21,11 @@ describe("prices from the shop's sheet", () => {
     expect(s.parts[some[0].id]).toEqual({ price: 250, url: "https://x.test/p" });
     expect(s.parts[some[1].id].stock).toBe(false);
   });
+  it("can change the price of an extra, and leaves the others", () => {
+    const s = { ...shop(), extras: [{ name: "Assembly", price: 40 }, { name: "Monitor", price: 160 }] };
+    expect(applySheet(s, csv(9, 250) + '\nassembly,55,1', all, "2026-02-03")).toBe(true);
+    expect(s.extras).toEqual([{ name: "Assembly", price: 55 }, { name: "Monitor", price: 160 }]);
+  });
   it("changes nothing when the sheet is empty, cut short or not a list", () => {
     for (const bad of ["", csv(5, 1), "<html>Sorry, unable to open the file</html>", "Product,Price"]) {
       const s = shop();

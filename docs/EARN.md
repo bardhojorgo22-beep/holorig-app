@@ -86,6 +86,9 @@ Not sent to anyone. Change them so they sound like you.
 "Copy a demo link" and send it. They open it on their phone and see their own shop in 3D. It is always marked as a demo and
 has no contact details in it. Ask before you use a shop's name and prices.
 
+**Extras:** a shop can also offer a monitor, Windows or its assembly fee. On `/for-shops/`, tick them under the products we
+don't know. For a real shop page, put them in a small file, one `name;price` per line, and add `--extras=extras.csv` to `add-shop`.
+
 **A clip to send with it:** two 28-second videos, in Albanian and English, are in `C:\Users\HP\Videos\HoloRig`.
 `scripts/clip.mjs` makes them again after a design change.
 
