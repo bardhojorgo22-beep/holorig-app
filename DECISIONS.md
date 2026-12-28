@@ -379,3 +379,12 @@ Each entry: what I decided and why. Change any of these freely.
     proposed and turned down.
     - With the SanDisk 1TB at $199.99 it costs $1,152, so Joani raised its limit from $1,150 to $1,155.
     - That total uses the Gigabyte B860M D3HP at $129.99 (Newegg, 18 Dec), which can be shown until 1 January.
+
+87. **/builds/ is a showroom, not seven cards (28 Dec 2026):** one live 3D PC (the builder's own viewer, unchanged) with a row of seven,
+    cheapest first. The chosen PC's name, price, parts and "Open in builder" sit beside it.
+    - All seven sets of details are in the HTML, and the seven links with their descriptions are plain text below, so search
+      engines and visitors without a script lose nothing. Without 3D, the picture of the chosen build stays.
+    - Each build has its own light, and a case sold as black is drawn black, so no two neighbours look alike. The builder
+      still opens in the visitor's own light and case colour.
+    - The mouse wheel and an up or down swipe on the PC scroll the page; dragging sideways turns the PC.
+    - Also fixed: the 1080p page still said "No Wi-Fi" after its board changed to the ASRock B860 Challenger WiFi (85).
