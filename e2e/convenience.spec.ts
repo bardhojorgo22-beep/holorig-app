@@ -134,3 +134,49 @@ test("a shop in Albanian: every label stays inside the 3D view", async ({ page }
   const out = await page.evaluate(() => { const s = document.querySelector("#labels")!.getBoundingClientRect(); return [...document.querySelectorAll("#labels .label3d[data-shown]")].filter((e) => { const r = e.getBoundingClientRect(); return r.right > s.right + 0.5 || r.left < s.left - 0.5; }).map((e) => e.textContent); });
   expect(out).toEqual([]);
 });
+
+test("a CPU without graphics (Ryzen 5 5500F): the count drops, and Next asks for a graphics card before the end", async ({ page }) => {
+  await openBuilder(page, "#preset=budget");
+  await page.locator("#start-empty").click();
+  const next = page.locator("#next-part"), pill = page.locator("#status-pill"), asked: string[] = [];
+  await expect(pill).toHaveText(/8 parts to go/);
+  await next.click();
+  await page.locator(".picker .prow", { hasText: "5500F" }).first().click();
+  await expect(pill).toHaveText(/6 parts to go/); // its cooler is in the box
+  for (let i = 0; i < 8 && (await next.isVisible()); i++) {
+    asked.push(await next.innerText());
+    await next.click();
+    await page.locator(".picker .prow").first().click();
+    await page.waitForTimeout(200);
+    await expect(pill).not.toContainText("problem");
+  }
+  expect(asked).toContain("Next: graphics card");
+  await expect(pill).toContainText("Compatible");
+});
+
+test("memory that doesn't fit, with no old memory to go back to: memory that fits comes first", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  const row = page.locator('#part-list .row[data-cat="ram"]').first();
+  await row.hover();
+  await row.locator(".x").click();
+  await openList(page, "ram");
+  await showFilters(page);
+  await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
+  await page.locator(".picker .prow").first().click();
+  const fix = page.locator("#fix-bar .btn").first();
+  await expect(fix).toHaveText("Use memory that fits");
+  await fix.click();
+  await expect(row).toContainText("DDR5");
+  await expect(page.locator("#status-pill")).toContainText("Compatible");
+});
+
+test("a starter build also forgets the filters", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  await openList(page, "ram");
+  await showFilters(page);
+  await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await openList(page, "ram");
+  await expect(page.locator(".fchip[aria-pressed='true']")).toHaveCount(0);
+});

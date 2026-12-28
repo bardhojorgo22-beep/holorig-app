@@ -1,5 +1,9 @@
 # HoloRig
 
+**Learn to build a PC by trying it.** HoloRig is for people building their first one. Pick real parts and watch them go
+together in 3D. When something doesn't fit, you see where, read why in plain English, and fix it, before you've spent
+any money.
+
 Plan a real PC build in 3D. Pick parts, see them go into the case, and read in plain English whether everything fits.
 Free, no account.
 
