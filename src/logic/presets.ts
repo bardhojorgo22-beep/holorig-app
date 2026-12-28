@@ -130,13 +130,13 @@ export const PRESETS: Preset[] = [
   {
     id: "sff-value",
     label: "Small & affordable",
-    blurb: "A cheap, compact gaming PC: a 34-litre Micro-ATX case (no Mini-ITX or SFX premium), a 6-core Ryzen 5 5600X, a 10 GB Intel Arc B570, 16 GB of DDR4, Wi-Fi and a 1 TB SSD.",
-    checked: "2026-12-28",
+    blurb: "A cheap, compact gaming PC: a 34-litre Micro-ATX case (no Mini-ITX or SFX premium), a 10-core Core Ultra 5 225F, a 10 GB Intel Arc B570, 16 GB of DDR5 and a 1 TB SSD.",
+    checked: "2026-12-18",
     build: {
-      cpu: "amd-ryzen-5-5600x",
+      cpu: "intel-core-ultra-5-225f",
       cooler: "cooler-master-hyper-212-black",
-      motherboard: "asus-prime-b550m-k-wifi",
-      ram: { id: "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb", qty: 1 },
+      motherboard: "gigabyte-b860m-d3hp",
+      ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 },
       gpu: "asrock-intel-arc-b570-challenger-10gb-oc",
       storage: ["sandisk-optimus-5100-1tb"],
       psu: "asrock-pro-650g",

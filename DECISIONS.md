@@ -375,9 +375,7 @@ Each entry: what I decided and why. Change any of these freely.
     - 1080p is now $1,284, so its test limit is $1,290. "Small & affordable" still has the Gigabyte board: a swap is
       proposed to Joani, not made.
 
-86. **Small & affordable moves to AM4 (proposed 28 Dec 2026, waits for Joani's yes):** Ryzen 5 5600X, ASUS PRIME B550M-K WIFI and
-    PNY DDR4 16GB instead of Core Ultra 5 225F, Gigabyte B860M D3HP and Corsair DDR5 16GB.
-    - With the SanDisk 1TB at $199.99 the old parts cost $1,152, over the $1,150 limit, and the Gigabyte board has no
-      current price. No other small Intel board that takes DDR5 has one, except the ROG B860-I, which Joani says is sold out.
-    - $974, every price from 27-28 December, no errors or warnings. It is close to the Budget starter: same CPU, board,
-      memory and graphics card, with twice the storage, a smaller case and a bigger cooler.
+86. **Small & affordable keeps its Intel parts (Joani, 28 Dec 2026):** a move to AM4 (Ryzen 5 5600X, ASUS B550M-K WIFI, $974) was
+    proposed and turned down.
+    - With the SanDisk 1TB at $199.99 it costs $1,152, so Joani raised its limit from $1,150 to $1,155.
+    - That total uses the Gigabyte B860M D3HP at $129.99 (Newegg, 18 Dec), which can be shown until 1 January.
