@@ -4,16 +4,18 @@ import type { Page } from "@playwright/test";
 
 type Hook = { holorig?: { view: { settled(): boolean; rig: { isExploded(): boolean; rb: { cpu: { id: string }; case: { id: string } } }; stage: { controls: { getAzimuthalAngle(): number } } } } };
 const ready = (page: Page) => page.waitForFunction(() => document.body.dataset.ready === "1" && ((window as unknown as Hook).holorig?.view.settled() ?? true), null, { timeout: 60_000 });
+/** The blend to this build is over and nothing is left lying over the PC. */
+const shows = async (page: Page, id: string) => { await expect(page.locator("#show-stage")).toHaveAttribute("data-shows", id); await expect(page.locator("#show-ghost")).toBeHidden(); };
 const inView = (page: Page) => page.evaluate(() => { const b = (window as unknown as Hook).holorig!.view.rig.rb; return [b.cpu.id, b.case.id]; });
 const IDS = ["budget", "sff-value", "1080p", "sff", "1440p", "4k", "workstation"];
 
 test("choosing a build swaps the PC, its name, price, parts and builder link", async ({ page }) => {
   await page.goto("/builds/?low=1");
   await ready(page);
-  await expect(page.locator("canvas")).toHaveCount(1);
+  await expect(page.locator("#show-canvas canvas")).toHaveCount(1);
   expect(await inView(page)).toEqual(["amd-ryzen-7-7800x3d", "lian-li-lancool-207"]);
   await page.click("#tab-sff");
-  await expect(page.locator(".show-panel:visible")).toHaveCount(1);
+  await expect(page.locator(".show-panel:visible")).toHaveCount(1); // the old words are gone once they have faded
   const p = page.locator("#build-sff");
   await expect(p.locator("h2")).toHaveText("Small form factor");
   await expect(p.locator(".cost")).toContainText(/\$[\d,]+\.\d\d|being rechecked/);
@@ -31,11 +33,86 @@ test("fast taps end on the last one chosen, also while the 3D is loading", async
   await page.goto("/builds/?low=1");
   for (const id of ["4k", "budget", "workstation"]) await page.click(`#tab-${id}`);
   await ready(page);
+  await shows(page, "workstation");
   expect((await inView(page))[0]).toBe("amd-ryzen-9-9950x");
   for (const id of ["sff", "1440p", "budget"]) await page.click(`#tab-${id}`);
-  await ready(page);
+  await shows(page, "budget");
   expect((await inView(page))[0]).toBe("amd-ryzen-5-5600x");
+  await expect(page.locator(".show-panel:visible")).toHaveCount(1);
   await expect(page.locator(".show-panel:visible h2")).toHaveText("Budget");
+});
+
+test("a swap keeps the angle you turned it to, and steps back from a part", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const cam = () => page.evaluate(() => { const c = (window as unknown as { holorig: { view: { stage: { controls: { getAzimuthalAngle(): number; getPolarAngle(): number; getDistance(): number } } } } }).holorig.view.stage.controls; return [c.getAzimuthalAngle(), c.getPolarAngle(), c.getDistance()]; });
+  const box = (await page.locator("#show-stage").boundingBox())!;
+  await page.mouse.move(box.x + 500, box.y + 250);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 700, box.y + 300, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(600);
+  let was = await cam();
+  await expect.poll(async () => { const now = await cam(), d = Math.abs(now[0] - was[0]); was = now; return d; }, { intervals: [200] }).toBeLessThan(0.0005); // it glides to a stop
+  await page.click("#tab-sff");
+  await shows(page, "sff");
+  const after = await cam();
+  for (const i of [0, 1, 2]) expect(after[i]).toBeCloseTo(was[i], 2);
+  await page.click('#build-sff .pt[data-cat="gpu"]');
+  await expect.poll(async () => (await cam())[2]).toBeLessThan(was[2] - 5);
+  await page.click("#tab-4k");
+  await shows(page, "4k");
+  const back = await cam();
+  expect(back[0]).toBeCloseTo(was[0], 1);
+  expect(back[2]).toBeCloseTo(was[2], 0);
+  await expect(page.locator("#show-spot")).toBeHidden();
+});
+
+test("the last picture covers the PC until the next one is drawn, then fades within about half a second", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  await page.click("#tab-4k"); // the first swap prepares some things
+  await shows(page, "4k");
+  const seen = await page.evaluate(async () => {
+    const ghost = document.querySelector<HTMLCanvasElement>("#show-ghost")!, rig = (window as unknown as Hook).holorig!.view.rig;
+    const log: { on: boolean; o: number; cpu: string }[] = [];
+    document.querySelector<HTMLElement>("#tab-budget")!.click();
+    const t0 = performance.now();
+    while (performance.now() - t0 < 5000) {
+      log.push({ on: !ghost.hidden, o: Number(getComputedStyle(ghost).opacity), cpu: rig.rb.cpu.id });
+      if (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows === "budget") break;
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    // the copy really holds a picture, not an empty canvas
+    const px = ghost.getContext("2d")!.getImageData(0, 0, ghost.width, ghost.height).data;
+    let sum = 0;
+    for (let i = 0; i < px.length; i += 400) sum += px[i] + px[i + 1] + px[i + 2];
+    return { log, lit: sum / (px.length / 400) };
+  });
+  const cover = seen.log.filter((x) => x.on);
+  expect(seen.lit).toBeGreaterThan(30);
+  expect(cover[0].o).toBeGreaterThan(0.9); // covered before the new PC can be seen
+  expect(seen.log.filter((x) => !x.on && x.cpu === "amd-ryzen-5-5600x").length).toBeLessThanOrEqual(1);
+  for (let i = 1; i < cover.length; i++) expect(cover[i].o).toBeLessThanOrEqual(cover[i - 1].o + 0.001); // never jumps back
+  expect(cover.some((x) => x.o > 0.1 && x.o < 0.9)).toBe(true);
+});
+
+test("tapping through quickly: the words stay readable and end at full strength", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const faint = await page.evaluate(async () => {
+    const seen: number[] = [];
+    for (const id of ["4k", "budget", "workstation", "sff", "1080p", "budget"]) {
+      document.querySelector<HTMLElement>(`#tab-${id}`)!.click();
+      await new Promise((r) => setTimeout(r, 110));
+      seen.push(Number(getComputedStyle(document.querySelector(".show-panel:not([hidden])")!).opacity));
+    }
+    return seen;
+  });
+  for (const o of faint.slice(1)) expect(o).toBeGreaterThan(0.3);
+  await shows(page, "budget");
+  await expect(page.locator("#build-budget")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".show-panel:visible")).toHaveCount(1);
 });
 
 test("explode, put together, and find a part in the PC", async ({ page }) => {

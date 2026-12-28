@@ -388,3 +388,9 @@ Each entry: what I decided and why. Change any of these freely.
       still opens in the visitor's own light and case colour.
     - The mouse wheel and an up or down swipe on the PC scroll the page; dragging sideways turns the PC.
     - Also fixed: the 1080p page still said "No Wi-Fi" after its board changed to the ASRock B860 Challenger WiFi (85).
+
+88. **Builds blend into each other on /builds/ (28 Dec 2026):** the last picture stays on top while the next PC is built and drawn
+    under it, then fades out in half a second. So case, parts and light change as one, from the angle the visitor turned to.
+    - A tap during a blend lets that blend finish at four times the speed first; builds tapped in between are skipped.
+    - The page holds on to the 3D shaders: building the same ones again for every PC was most of the wait.
+    - All of it is in `src/pages/builds.ts`; the builder's viewer is unchanged.

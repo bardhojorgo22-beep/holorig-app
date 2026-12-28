@@ -346,6 +346,7 @@ function buildsIndex(): string {
       <div class="show-stage" id="show-stage">
         <img id="show-pic" src="${buildPicture(FIRST)}" width="1200" height="630" fetchpriority="high" alt="${esc(first.alt)}">
         <div class="show-canvas" id="show-canvas"></div>
+        <canvas class="show-ghost" id="show-ghost" aria-hidden="true" hidden></canvas>
         <p class="show-spot" id="show-spot" role="status" hidden></p>
         <div class="show-tools"><button type="button" class="btn" id="show-explode" aria-pressed="false" hidden>Explode</button><p id="show-hint" hidden>Drag to turn it</p><p id="show-note" hidden></p></div>
       </div>
