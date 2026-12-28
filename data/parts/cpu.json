@@ -436,17 +436,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 389,
-    "price_checked": "2026-12-12",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-7-7800x3d-ryzen-7-7000-series-raphael-zen-4-socket-am5/p/N82E16819113793",
+    "price_usd": 375.92,
+    "price_checked": "2026-12-28",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/100-100000910WOF-AMD-S6972455",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock, ships in 2-3 days",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
