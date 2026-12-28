@@ -50,6 +50,6 @@ test("a card the power supply is too small for: one tap swaps the power supply, 
   await page.getByRole("button", { name: "Swap the power supply" }).click();
   await expect(page.locator(".verdict")).toHaveText(/^\s*Compatible\s*$/);
   await expect(page.locator('.row[data-cat="gpu"]')).toContainText("RTX 5080");
-  await page.getByRole("button", { name: "Undo" }).click();
+  await page.locator("#fix-bar").getByRole("button", { name: "Undo" }).click();
   await expect(page.locator('.row[data-cat="psu"]')).toContainText("RM750e");
 });

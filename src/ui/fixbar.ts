@@ -4,7 +4,7 @@
  */
 import type { Build, Category } from "../logic/types";
 import type { Catalog } from "../logic/catalog";
-import { psuSwap, withPart, type Evaluation } from "../logic/compat";
+import { evaluate, psuSwap, withPart, type Evaluation } from "../logic/compat";
 import { partName } from "../logic/catalog";
 import { formatMoney, shownPrice } from "../logic/prices";
 import { repairBuild } from "../logic/repair";
@@ -12,7 +12,7 @@ import { CATEGORY_INFO } from "./describe";
 import { icon } from "./icons";
 import { el, esc } from "./dom";
 
-export interface FixBarCtx { cat: Catalog; get(): { build: Build; ev: Evaluation }; apply(b: Build, changed: Category[]): void }
+export interface FixBarCtx { cat: Catalog; get(): { build: Build; ev: Evaluation }; apply(b: Build, changed: Category[]): void; /** The build before the last change. */ before?(): Build | null }
 
 const nameOf = (cat: Catalog, id: string | null) => { const p = id ? cat.get(id) : undefined; return p ? partName(p) : ""; };
 const money = (d: number | null) => (d === null ? "" : Math.abs(d) < 0.5 ? "Same price." : d > 0 ? `Adds ${formatMoney(d)}.` : `Saves ${formatMoney(-d)}.`);
@@ -51,20 +51,28 @@ export function showPsuBar(ctx: FixBarCtx): void {
   });
 }
 
+const idOf = (b: Build, c: Category): string | null => (c === "ram" || c === "fan" ? b[c]?.id ?? null : c === "storage" ? b.storage.at(-1) ?? null : b[c]);
+const smaller = (r: ReturnType<typeof repairBuild>, than: number): Build | null => (r && r.swaps.length < than ? r.build : null);
+
 /** Call after a pick. `keep` is the part just chosen: the fix never replaces it. */
 export function showFixBar(ctx: FixBarCtx, keep: Category | null): void {
   const { build, ev } = ctx.get();
   const errors = ev.issues.filter((i) => i.severity === "error");
   if (!errors.length) return hideFixBar();
   const fix = repairBuild(build, ctx.cat, keep) ?? repairBuild(build, ctx.cat, null);
+  // keeping the pick means changing several other parts: undoing the pick is the smaller step, so offer that first
+  const old = ctx.before?.() ?? null, back = keep && old && old[keep] && !evaluate(old, ctx.cat).errorCount ? old : null;
+  const other = keep && fix && fix.swaps.length > 1 ? back ?? smaller(repairBuild(build, ctx.cat, null), fix.swaps.length) : null;
   const kept = keep && fix && !fix.swaps.some((s) => s.category === keep) ? ` Keeps your ${label(keep)}.` : "";
   const plan = fix
     ? `<ul>${fix.swaps.map((s) => `<li><span>${esc(CATEGORY_INFO[s.category].label)}</span> ${esc(nameOf(ctx.cat, s.to))}</li>`).join("")}</ul><p>${esc(`${money(fix.delta)}${kept}`.trim())}</p>`
     : "<p>You can keep building and come back to this.</p>";
   const b = bar(`<div class="fb-t">${icon("error")}<b>${esc(errors[0].title)}</b>${errors.length > 1 ? `<span>and ${errors.length - 1} more</span>` : ""}</div>
+    ${other ? `<p>${esc(nameOf(ctx.cat, idOf(other, keep!)))}</p>` : ""}
     ${fix ? `<details><summary>Changing the ${esc(list(fix.swaps.map((s) => label(s.category))))} fixes ${errors.length > 1 ? "all of it" : "it"}</summary>${plan}</details>` : plan}
-    <div class="fb-b">${fix ? `<button class="btn primary" type="button" data-fix>Fix it for me</button>` : ""}<button class="btn" type="button" data-keep>Keep going</button></div>`, "bad");
+    <div class="fb-b">${other ? `<button class="btn primary" type="button" data-back>${esc(back ? `Put back my old ${label(keep!)}` : `Use ${label(keep!)} that fits`)}</button><button class="btn" type="button" data-fix>${esc(`Change the ${list(fix!.swaps.map((s) => label(s.category)))} instead`)}</button>` : fix ? `<button class="btn primary" type="button" data-fix>Fix it for me</button>` : ""}<button class="btn" type="button" data-keep>Keep going</button></div>`, "bad");
   b.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
+  b.querySelector("[data-back]")?.addEventListener("click", () => ctx.apply(other!, [keep!]));
   b.querySelector("[data-fix]")?.addEventListener("click", () => {
     ctx.apply(fix!.build, fix!.swaps.map((s) => s.category));
     const done = bar(`<div class="fb-t">${icon("check")}<b>Fixed. New ${esc(list(fix!.swaps.map((s) => label(s.category))))}.</b></div>

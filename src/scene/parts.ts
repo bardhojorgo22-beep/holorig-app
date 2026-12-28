@@ -7,6 +7,7 @@
  * Axes as in the Lens: x right (case front = +X), y up, z toward the viewer. Units: cm (the PC is a
  * roughly half-scale desk model, like the Lens).
  */
+import { BAY_DRIVE, M2_SIZE, shroudTop } from "./drives";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -114,6 +115,9 @@ export function disposeVisual(g: THREE.Object3D): void {
   g.parent?.remove(g);
   disposeTree(g);
 }
+
+/** One drive of the Storage part: `n` counts within its kind (M.2 slot, or place in the bay). */
+export interface DriveNode { g: THREE.Group; m2: boolean; n: number }
 
 export interface PartVisual {
   kind: PartKind;
@@ -460,26 +464,40 @@ export class PartFactory {
   }
 
   // ------------------------------------------------------------- storage: M.2 sticks and/or 2.5" drives
+  /** Each drive is a group of its own; the rig puts them in their places (visual.userData.drives). */
   private buildDrives(pv: PartVisual, drives: ("m2" | "2.5")[]): void {
     const u = pv.uniforms;
-    let m2 = 0, sata = 0;
-    const g = new Geo();
     const shell = solidMaterial(u, 0x2c2f35, 0.4, 0.6);
     const label = solidMaterial(u, 0x111214, 0.6, 0);
+    const pcb = solidMaterial(u, 0x101820, 0.6, 0.1);
+    const gold = solidMaterial(u, 0xd8b25a, 0.35, 0.8);
+    const { length: L, width: W, thick: T } = M2_SIZE;
+    const nodes: DriveNode[] = [];
+    let m2 = 0, bay = 0;
     for (const d of drives.slice(0, 4)) {
+      const g = new Geo();
+      const node = new THREE.Group();
       if (d === "m2") {
-        const h = this.place(pv.visual, "Storage", new THREE.Vector3(0, -m2 * 1.15, 0), undefined, new THREE.Vector3(1, 1, 1));
+        // origin = the plugged-in end; the stick runs to the left of it, its label facing out
+        const k = L / DEFAULT_PART_SIZE_CM.Storage[0];
+        const h = this.place(node, "Storage", new THREE.Vector3(-L / 2, 0, T / 2 + 0.006), undefined, new THREE.Vector3(k, k, k));
         this.restyle(h, "Storage", "Storage", SPECS.Storage, pv);
-        m2++;
+        g.box(pcb, -L, -W / 2, -T / 2, -0.12, W / 2, T / 2);
+        g.box(gold, -0.12, -W / 2 + 0.05, -T / 2, 0.04, W / 2 - 0.05, T / 2);
       } else {
-        // 2.5" SATA SSD (~half scale: 5 x 3.5 x 0.35 cm) lying flat on the PSU shroud, stacked
-        const y = 2.25 + sata * 0.45;
-        g.cbox(shell, -3.3, y, -3.0, 0.2, y + 0.35, 2.0, 0.06);
-        g.box(label, -2.9, y + 0.351, -2.5, -0.2, y + 0.36, 1.5);
-        sata++;
+        // a 2.5" drive lying flat in its bay; origin = the middle of its underside
+        const [w, h, l] = BAY_DRIVE;
+        g.cbox(shell, -w / 2, 0, -l / 2, w / 2, h, l / 2, 0.06);
+        g.box(label, -w / 2 + 0.4, h + 0.001, -l / 2 + 0.5, w / 2 - 0.4, h + 0.01, l / 2 - 0.5);
       }
+      node.add(g.build(d === "m2" ? "M2_Drive" : "SATA_Drive"));
+      node.name = d === "m2" ? `M2_${m2}` : `Bay_${bay}`;
+      nodes.push({ g: node, m2: d === "m2", n: d === "m2" ? m2++ : bay++ });
+      pv.visual.add(node);
     }
-    if (sata) pv.visual.add(g.build("SATA_Drives"));
+    // the first one gives the part its place (label, camera): an M.2 stick if there is one
+    nodes.sort((a, b) => Number(b.m2) - Number(a.m2) || a.n - b.n);
+    pv.visual.userData.drives = nodes;
   }
 
   // ------------------------------------------------------------- case fans (count + RGB follow the picked fans)
@@ -514,7 +532,7 @@ export class PartFactory {
     const rgb = (ph: number) => stripMaterial(u, ph);
 
     const shell = new Geo();
-    const ys = -h + 4.7 * sy;
+    const ys = shroudTop(H);
     const xs1 = w - 2.3 * sx;
     const xs0 = -w + 0.45;
     shell.box(PAINT_PERF_FINE, xs0, ys - 0.3, -d + 0.35, xs1 - 0.3, ys, d - 1.0);

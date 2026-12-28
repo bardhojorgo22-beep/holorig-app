@@ -1,5 +1,9 @@
 # HoloRig
 
+**Learn to build a PC by trying it.** HoloRig is for people building their first one. Pick real parts and watch them go
+together in 3D. When something doesn't fit, you see where, read why in plain English, and fix it, before you've spent
+any money.
+
 Plan a real PC build in 3D. Pick parts, see them go into the case, and read in plain English whether everything fits.
 Free, no account.
 
@@ -24,11 +28,11 @@ Free, no account.
 
 | A part that doesn't fit | Step by step |
 |---|---|
-| ![Two problems found, with a Fix it for me button](docs/readme/fix.jpg) | ![Step 6 of 9: click in the memory](docs/readme/steps.jpg) |
+| ![Two problems found, with a button that puts the old CPU back](docs/readme/fix.jpg) | ![Step 7 of 9: click in the memory](docs/readme/steps.jpg) |
 
 <p>
   <img src="docs/readme/phone.jpg" width="240" alt="The builder on a phone">
-  <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
+  <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: slide the drive into its slot on the motherboard">
 </p>
 
 ## For PC shops

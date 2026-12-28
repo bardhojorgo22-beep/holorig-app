@@ -17,7 +17,7 @@ const ASSEMBLED: Record<PartKind, Vec3> = {
   RAM: [6, 5.5, -3],
   GPU: [1.5, -1, -1.75],
   PSU: [-5.5, -7.6, -0.5],
-  Storage: [5.5, -7.5, 0.5],
+  Storage: [3.95, -5.3, 0], // the 2.5" bay; M.2 sticks sit on the board (drives.ts)
 };
 
 // Browser exploded view: case and board recede, parts fan out to both sides with room for labels.
@@ -89,9 +89,10 @@ export function assembledLocal(kind: PartKind, cs: CaseScale = [1, 1, 1]): Vec3 
   return [a[0] * cs[0], a[1] * cs[1], a[2] * cs[2]];
 }
 
-export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 1, 1]): Vec3 {
-  const a = assembledLocal(kind, cs);
-  const e = EXPLODED[kind];
+/** `seat`: where the part sits when it isn't the default place; `spread`: shift of its exploded spot (several drives). */
+export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 1, 1], seat?: Vec3, spread: Vec3 = [0, 0, 0]): Vec3 {
+  const a = seat ?? assembledLocal(kind, cs);
+  const e = EXPLODED[kind].map((v, i) => v + spread[i]);
   const p = staggerProgress(kind, amount);
   // two overlapping moves: out along the install direction first, then over to the exploded spot
   const [dir, dist] = PULL[kind] ?? [[0, 0, 1], 0];

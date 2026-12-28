@@ -327,3 +327,24 @@ Each entry: what I decided and why. Change any of these freely.
     - `/for-shops/` was rewritten to be understood quickly: three steps with pictures (`scripts/shop-shots.mjs`), one main
       button, details under questions. Customers in a shop get a three-line guide instead of the four cards.
     - The privacy page is unchanged. What happens to a price list and an order is said on `/for-shops/`.
+80. **More convenient (2026-12-27, from a friend of Joani's who tried it):** branch `easier-v1`.
+    - Pulled apart, opening a part no longer moves the camera, so the others stay in view. On a wide screen each label has
+      arrows that open that part's list directly. Esc puts the PC back together. On phones the button stays in one place.
+    - Memory can be filtered by speed and capacity (drives by capacity), and sorted fastest first. Filter buttons that would
+      leave nothing are dimmed. Filters and "Show compatible only" are kept while the page is open, with Clear filters.
+    - Undo and Redo (also Ctrl+Z), Start empty, and a "Next: ..." button while required parts are missing.
+    - Starter builds wrap onto several lines on a wide screen instead of being cut off.
+81. **After Jarvis's review of `easier-v1` (2026-12-27):** each point was reproduced first.
+    - The parts still needed include a cooler and a graphics card until a CPU makes one unnecessary, so the count only goes
+      down and Next leads to a PC that works.
+    - When keeping a pick would mean changing several other parts, undoing the pick is offered first.
+    - Start empty and starter builds clear the filters; a new CPU or board clears those of the parts that depend on it.
+    - Exploded labels sit in a column on each side of the PC, names only on stages under 1100px, so they don't cover parts.
+82. **Drives where they belong (2026-12-28):** M.2 sticks were drawn on the case floor. They now sit on the motherboard.
+    - `src/scene/drives.ts` holds four M.2 places measured on the board model, the first being its real connector between
+      the CPU and the top long slot. They move and scale with the board. Which slot a stick is drawn in is for show; the
+      compatibility check still works from each board's own slot list.
+    - 2.5" and 3.5" drives lie on the power supply cover, at its real height in every case size.
+    - An M.2 stick slides in at an angle and is then pressed flat. In "Watch it get built" the camera moves in for it, and it
+      goes in before the cooler, which can hide the slot on a small board. SATA drives still come after the memory.
+    - When a big cooler hangs over the slot, it's held aside while the stick is swapped.

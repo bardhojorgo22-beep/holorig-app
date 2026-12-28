@@ -3,7 +3,7 @@
  * (part list, prices, checks) is usable before three.js and the models arrive.
  */
 import * as THREE from "three";
-import { Stage, HOME_DIR } from "./stage";
+import { Stage, HOME_DIR, MIN_DISTANCE } from "./stage";
 import { PcRig, KIND_OF, CATEGORY_OF, KINDS } from "./rig";
 import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
@@ -338,14 +338,15 @@ export class View3D {
   }
 
   /** Camera eases toward a picked part (part card open), and back home when it closes. Dragging cancels it. */
-  private camTween: { t: number; dur: number; fromT: THREE.Vector3; toT: THREE.Vector3; fromD: number; toD: number } | null = null;
+  private camTween: { t: number; dur: number; fromT: THREE.Vector3; toT: THREE.Vector3; fromD: number; toD: number; fromDir?: THREE.Vector3; toDir?: THREE.Vector3 } | null = null;
   private static HOME = new THREE.Vector3(0, -0.5, 0);
   focus(cat: Category | null): void {
-    if (this.opts.hero) return;
+    // pulled apart you look at all the parts at once: opening one must not push the others out of view
+    if (this.opts.hero || this.rig.isExploded()) return;
     const c = this.stage.controls;
     const dist = this.stage.camera.position.distanceTo(c.target);
     let toT = View3D.HOME.clone();
-    let toD = this.stage.distanceFor(this.rig.isExploded() ? FAR : NEAR);
+    let toD = this.stage.distanceFor(NEAR);
     if (cat) {
       const p = this.rig.center(KIND_OF[cat], new THREE.Vector3());
       if (!p) return;
@@ -356,6 +357,21 @@ export class View3D {
     this.camTween = { t: 0, dur: this.reducedMotion ? 0.001 : 0.6, fromT: c.target.clone(), toT, fromD: dist, toD };
   }
 
+  /** Step-by-step build: a close look at the M.2 slot from the front and a little above, and back home afterwards. */
+  private close = false;
+  closeUp(on: boolean): void {
+    const c = this.stage.controls;
+    const p = on && this.rig.m2InView() ? this.rig.center("Storage", new THREE.Vector3()) : null;
+    if (!p && !this.close) return;
+    this.close = !!p;
+    if (p) c.minDistance = 10;
+    const cam = this.stage.camera.position;
+    this.camTween = {
+      t: 0, dur: this.reducedMotion ? 0.001 : 0.8, fromT: c.target.clone(), toT: p ?? View3D.HOME.clone(), fromD: cam.distanceTo(c.target), toD: this.stage.distanceFor(p ? 4.4 : NEAR),
+      fromDir: cam.clone().sub(c.target).normalize(), toDir: (p ? new THREE.Vector3(0.12, 0.3, 1) : HOME_DIR.clone()).normalize(),
+    };
+  }
+
   private stepCamera(dt: number): void {
     const tw = this.camTween;
     if (!tw) return;
@@ -363,10 +379,10 @@ export class View3D {
     const x = tw.t / tw.dur;
     const e = 1 - Math.pow(1 - x, 3);
     const c = this.stage.controls;
-    const dir = this.stage.camera.position.clone().sub(c.target).normalize();
+    const dir = tw.fromDir ? tw.fromDir.clone().lerp(tw.toDir!, e).normalize() : this.stage.camera.position.clone().sub(c.target).normalize();
     c.target.lerpVectors(tw.fromT, tw.toT, e);
     this.stage.camera.position.copy(c.target).addScaledVector(dir, tw.fromD + (tw.toD - tw.fromD) * e);
-    if (x >= 1) this.camTween = null;
+    if (x >= 1) { this.camTween = null; if (!this.close) c.minDistance = MIN_DISTANCE; }
   }
 
   /** RGB lighting: off, subtle (one soft colour; the default) or full (the animated rainbow). */
@@ -425,6 +441,8 @@ export class View3D {
 
   resetView(): void {
     this.camTween = null;
+    this.close = false;
+    this.stage.controls.minDistance = MIN_DISTANCE;
     this.stage.controls.target.copy(View3D.HOME);
     this.stage.camera.position.copy(HOME_DIR);
     this.lift();

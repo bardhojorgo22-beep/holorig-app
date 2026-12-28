@@ -15,7 +15,7 @@ import { hydrateEbay } from "../logic/ebay";
 import { pretendToday, defaultPriceProvider as prices, formatDate, formatMoney, inStock, isPriced, priceBuild, shownPrice } from "../logic/prices";
 import { reportSpecUrl } from "../ui/report";
 import { listSaved, saveBuild, deleteSaved, renameSaved, rememberLast, lastBuild } from "../logic/saved";
-import { applyFilters, defaultFilters, facets, Filters, sortOptions } from "../logic/filter";
+import { applyFilters, defaultFilters, facets, Filters, sortOptions, activeFilters, type ChipKey } from "../logic/filter";
 import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, softwareGl, webglAvailable, startWhenIdle } from "../ui/dom";
@@ -67,6 +67,11 @@ let view: View3D | null = null;
 let showAllNotes = false;
 /** "Show unpriced parts" (picker and fix-it suggestions): off by default, remembered for this visit only. */
 let showUnpriced = false;
+/** "Show compatible only" and each list's filters: kept while you're on the page, so reopening a list doesn't start over. */
+let compatibleOnly = false;
+const keptFilters = new Map<Category, Filters>();
+/** Earlier and undone builds, newest last. */
+const past: Build[] = [], future: Build[] = [];
 
 /** "#add=<part id>" (from a part page): put that part into the last build (or the starter build). */
 let addedOnLoad: Part | null = null;
@@ -114,12 +119,17 @@ function firstBuild(): Build {
   return emptyBuild();
 }
 
-function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean } = {}): void {
+function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean; history?: boolean } = {}): void {
   stopAssembly();
   document.querySelector(".side")?.classList.add("live");
   if (noView) queueMicrotask(() => showPicture($("#skeleton"), noView));
   const before = ev;
   const swapped = CATEGORIES.some((c) => JSON.stringify(partIds(build, c)) !== JSON.stringify(partIds(next, c)));
+  if (swapped || JSON.stringify(build) !== JSON.stringify(next)) {
+    if (opts.history !== false) { past.push(copyBuild(build)); past.splice(0, past.length - 50); future.length = 0; }
+  }
+  // another CPU or board can need another socket or memory: filters picked for the old one would hide what fits
+  if (partIds(build, "cpu") !== partIds(next, "cpu") || partIds(build, "motherboard") !== partIds(next, "motherboard")) for (const c of ["cpu", "motherboard", "ram", "cooler"] as const) if (c !== changed[0]) keptFilters.delete(c);
   build = next;
   ev = evaluate(build, cat, evalOpts);
   lastChanged = changed[0] ?? lastChanged;
@@ -140,8 +150,19 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   else if (changed.length) showPsuBar(fixCtx);
   else hideFixBar();
 }
+/** One step back (or forward again) through the builds of this visit. */
+function stepHistory(from: Build[], to: Build[]): void {
+  const b = from.pop();
+  if (!b) return;
+  to.push(copyBuild(build));
+  const changed = CATEGORIES.filter((c) => JSON.stringify(partIds(build, c)) !== JSON.stringify(partIds(b, c)));
+  if (selected && !resolvesTo(b, selected)) closeCard();
+  setBuild(b, changed, { history: false });
+}
+const resolvesTo = (b: Build, c: Category): boolean => { const v = partIds(b, c); return Array.isArray(v) ? v.length > 0 : !!v; };
+const undo = () => stepHistory(past, future), redo = () => stepHistory(future, past);
 const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
-const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed) };
+const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed), before: () => past.at(-1) ?? null };
 
 // ------------------------------------------------------------------ part list
 function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
@@ -394,6 +415,18 @@ function renderStatus(): void {
   const pill = $("#status-pill");
   pill.className = `status-pill glass ${ev.status}`;
   pill.innerHTML = `<span class="dot"></span>${esc(verdict())}`;
+  // something still to choose: one button takes you straight to it
+  const next = ev.issues.find((i) => i.code === "MISSING")?.parts[0]
+    ?? (ev.issues.some((i) => i.code === "IGPU-NEEDED" && i.severity === "error") ? "gpu" : ev.issues.some((i) => i.code === "COOL-STOCK" && i.severity === "error") && !build.cooler ? "cooler" : undefined), b = $<HTMLButtonElement>("#next-part");
+  b.hidden = !next;
+  if (next) { b.dataset.cat = next; b.textContent = `Next: ${inText(CATEGORY_INFO[next].label)}`; }
+  // nothing in the PC: nothing to pull apart, watch or photograph
+  const none = !CATEGORIES.some((c) => partsIn(c).length), ex = $<HTMLButtonElement>("#explode");
+  if (none && ex.getAttribute("aria-pressed") === "true") ex.click();
+  for (const id of ["#explode", "#watch-build", "#photo"]) $<HTMLButtonElement>(id).disabled = none;
+  $("#power-txt").hidden = none;
+  $<HTMLButtonElement>("#undo").disabled = !past.length;
+  $<HTMLButtonElement>("#redo").disabled = !future.length;
 }
 
 // ------------------------------------------------------------------ totals
@@ -467,7 +500,7 @@ function renderPresets(): void {
   const note = document.querySelector("#presets-checked") ?? box.insertAdjacentElement("afterend", el("p", "presets-checked"));
   note!.id = "presets-checked";
   note!.textContent = newest && !SHOP ? `Starter builds last checked ${formatDate(newest)}.` : "";
-  const wiz = el("button", "btn small primary", `${icon("check")} Build for me`);
+  const wiz = el("button", "btn small primary", "Build for me");
   wiz.addEventListener("click", () => openWizard(toolCtx));
   box.appendChild(wiz);
   for (const { preset: p, build: pb } of offered) {
@@ -476,11 +509,17 @@ function renderPresets(): void {
     const pnote = presetNote(pb, cat);
     b.title = `${p.blurb}${pnote ? ` ${pnote}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => {
+      keptFilters.clear();
       setBuild(copyBuild(pb), CATEGORIES.slice());
       toast(`${p.label} build loaded${pnote ? ` · ${pnote}` : ""}`);
     });
     box.appendChild(b);
   }
+  const none = el("button", "btn small ghost", "Start empty");
+  none.id = "start-empty";
+  none.title = "Take every part out and choose them yourself";
+  none.addEventListener("click", () => { closeCard(); keptFilters.clear(); setBuild(emptyBuild(), CATEGORIES.slice(), { sound: false }); });
+  wiz.after(none); // near the start of the row, so phones show it without scrolling sideways
 }
 
 function renderAll(flash: Category[] = []): void {
@@ -611,7 +650,7 @@ function showCard(c: Category | null): void {
  * only" (off by default) is there for people who want a shorter list. Unpriced parts are a separate matter (missing
  * data, not compatibility) and stay behind "Show unpriced parts".
  */
-let pickerState: { c: Category; slot?: number; f: Filters; compatibleOnly: boolean } | null = null;
+let pickerState: { c: Category; slot?: number; f: Filters } | null = null;
 
 function closePicker(): void {
   document.querySelector(".picker")?.remove();
@@ -672,6 +711,7 @@ function limitsBanner(c: Category): string {
   return `<div class="limits">${icon("case")} Your case: ${esc(bits.join(" · "))}</div>`;
 }
 
+const NUMERIC = new Set<ChipKey>(["vram", "speeds", "sizes"]);
 /** A label inside a sentence: "memory", but still "CPU". */
 const inText = (label: string) => (/^[A-Z]{2}/.test(label) ? label : label.toLowerCase());
 
@@ -680,7 +720,8 @@ function openPicker(c: Category, slot?: number): void {
   const info = CATEGORY_INFO[c];
   // with only a handful of current prices, hiding the rest would leave next to nothing to choose from
   const showAll = showUnpriced || (cat.list(c) as Part[]).filter((p) => shownPrice(p) !== null).length < 5;
-  pickerState = { c, slot, f: { ...defaultFilters(), hideUnpriced: !showAll }, compatibleOnly: false };
+  const kept = keptFilters.get(c);
+  pickerState = { c, slot, f: { ...(kept ?? defaultFilters()), q: "", maxLitres: null, hideUnpriced: !showAll } };
   if (sffMode && c === "case") pickerState.f = { ...pickerState.f, maxLitres: SFF_MAX_LITRES, sort: "litres" };
   const all = cat.list(c) as Part[];
   const fc = facets(all, c);
@@ -690,23 +731,26 @@ function openPicker(c: Category, slot?: number): void {
   pk.setAttribute("role", "dialog");
   pk.setAttribute("aria-modal", "true");
   pk.setAttribute("aria-label", `Choose ${info.label}`);
-  const chipGroup = (label: string, key: "brands" | "sockets" | "memory" | "forms", values: string[]) =>
-    values.length > 1 ? `<div class="grp" data-key="${key}"><span>${label}</span>${values.map((v) => `<button class="fchip" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>` : "";
+  const chipGroup = (label: string, key: ChipKey, values: (string | number)[], show = (v: string | number) => String(v)) =>
+    values.length > 1 ? `<div class="grp" data-key="${key}"><span>${label}</span>${values.map((v) => `<button class="fchip" type="button" aria-pressed="false" data-v="${esc(String(v))}">${esc(show(v))}</button>`).join("")}</div>` : "";
   pk.innerHTML = `
     <header>
       <div class="top"><h2>${icon(c)}Choose ${esc(inText(info.label))}</h2><button class="btn small ghost close" aria-label="Close">${icon("close")}</button></div>
       <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(/^[A-Z]{2}/.test(info.label) ? info.label : info.label.toLowerCase())}…" aria-label="Search"></div><button class="btn f-toggle" type="button" aria-expanded="false">Filters</button></div>
       <div class="filters shut">
+        <label class="toggle small"><input type="checkbox" class="compat"> Show compatible only</label>
         ${chipGroup("Brand", "brands", fc.brands)}
         ${chipGroup("Socket", "sockets", fc.sockets)}
         ${chipGroup("Memory", "memory", fc.memory)}
         ${chipGroup(c === "cooler" ? "Type" : c === "storage" ? "Interface" : "Size", "forms", fc.forms)}
-        ${fc.vram.length ? `<div class="grp" data-key="vram"><span>${term("VRAM", "vram")}</span>${fc.vram.map((v) => `<button class="fchip" aria-pressed="false" data-v="${v}">${v} GB</button>`).join("")}</div>` : ""}
+        ${chipGroup(term("Speed (MT/s)", "speed"), "speeds", fc.speeds)}
+        ${chipGroup("Capacity", "sizes", fc.sizes, (v) => (+v >= 1000 ? `${+(+v / 1000).toFixed(1)} TB` : `${v} GB`))}
+        ${chipGroup(term("VRAM", "vram"), "vram", fc.vram, (v) => `${v} GB`)}
         ${fc.watts.length ? `<div class="grp"><span>${term("Watts", "wattage")}</span><select class="minw" aria-label="Minimum wattage"><option value="">Any</option>${fc.watts.map((w) => `<option value="${w}">${w} W+</option>`).join("")}</select></div>` : ""}
         ${fc.maxPrice ? `<label class="range">Max price <input type="range" class="maxp" min="0" max="${fc.maxPrice}" step="10" value="${fc.maxPrice}"><b class="maxp-v">Any</b></label>` : ""}
         <select class="sort" aria-label="Sort">${sortOptions(c).map((o) => `<option value="${o.key}">${o.label}</option>`).join("")}</select>
-        <label class="toggle small"><input type="checkbox" class="compat"> Show compatible only</label>
         <label class="toggle small"><input type="checkbox" class="unpriced"${showAll ? " checked" : ""}> Show unpriced parts</label>
+        <button class="linkish clear-f" type="button" hidden>Clear filters</button>
       </div>
       ${limitsBanner(c)}
       ${sffMode && c === "case" ? `<div class="sff-note">${icon("info")} SFF mode: cases of ${SFF_MAX_LITRES} litres or less, smallest first. <button class="linkish" type="button" data-sff-off>Show all</button></div>` : ""}
@@ -720,10 +764,23 @@ function openPicker(c: Category, slot?: number): void {
   const listEl = pk.querySelector<HTMLElement>(".list")!;
   const currentIds = new Set(partsIn(c).map((x) => x.part.id));
   const draw = () => {
+    keptFilters.set(c, st.f);
+    const n = activeFilters(st.f);
+    fToggle.textContent = n ? `Filters (${n})` : "Filters";
+    pk.querySelector<HTMLElement>(".clear-f")!.hidden = !n;
+    // a filter button that would leave nothing with the others as they are is dimmed (you can still press it)
+    pk.querySelectorAll<HTMLElement>(".grp[data-key]").forEach((g) => {
+      const key = g.dataset.key as ChipKey;
+      g.querySelectorAll<HTMLButtonElement>(".fchip").forEach((b) => {
+        const v = NUMERIC.has(key) ? Number(b.dataset.v) : b.dataset.v!;
+        b.setAttribute("aria-pressed", String((st.f[key] as (string | number)[]).includes(v)));
+        b.classList.toggle("none", !applyFilters(all, { ...st.f, [key]: [v] }).length);
+      });
+    });
     // compatible first, then heads-ups, then parts that won't fit; the chosen sort applies within each group
     const rank = { ok: 0, warning: 1, error: 2 } as const;
     const rows = applyFilters(all, st.f).map((p) => ({ p, chk: candidateCheck(c, p, slot) })).sort((a, b) => rank[a.chk.sev ?? "ok"] - rank[b.chk.sev ?? "ok"]);
-    const shown = st.compatibleOnly ? rows.filter((r) => r.chk.sev !== "error") : rows;
+    const shown = compatibleOnly ? rows.filter((r) => r.chk.sev !== "error") : rows;
     const hidden = rows.length - shown.length;
     const misfits = rows.filter((r) => r.chk.sev === "error").length;
     const unpricedHidden = st.f.hideUnpriced ? applyFilters(all, { ...st.f, hideUnpriced: false }).length - applyFilters(all, st.f).length : 0;
@@ -752,10 +809,9 @@ function openPicker(c: Category, slot?: number): void {
     g.addEventListener("click", (e) => {
       const b = (e.target as HTMLElement).closest<HTMLButtonElement>(".fchip");
       if (!b) return;
-      const key = g.dataset.key as "brands" | "sockets" | "memory" | "forms" | "vram";
+      const key = g.dataset.key as ChipKey;
       const on = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", String(on));
-      const v = key === "vram" ? Number(b.dataset.v) : b.dataset.v!;
+      const v = NUMERIC.has(key) ? Number(b.dataset.v) : b.dataset.v!;
       const arr = st.f[key] as (string | number)[];
       st.f = { ...st.f, [key]: on ? [...arr, v] : arr.filter((x) => x !== v) };
       draw();
@@ -769,7 +825,7 @@ function openPicker(c: Category, slot?: number): void {
   const search = pk.querySelector<HTMLInputElement>('input[type="search"]')!;
   search.addEventListener("input", () => { st.f.q = search.value; draw(); });
   pk.querySelector<HTMLSelectElement>(".sort")!.addEventListener("change", (e) => { st.f.sort = (e.target as HTMLSelectElement).value as Filters["sort"]; draw(); });
-  pk.querySelector<HTMLInputElement>(".compat")!.addEventListener("change", (e) => { st.compatibleOnly = (e.target as HTMLInputElement).checked; draw(); });
+  pk.querySelector<HTMLInputElement>(".compat")!.addEventListener("change", (e) => { compatibleOnly = (e.target as HTMLInputElement).checked; draw(); });
   pk.querySelector<HTMLInputElement>(".unpriced")!.addEventListener("change", (e) => {
     showUnpriced = (e.target as HTMLInputElement).checked;
     st.f = { ...st.f, hideUnpriced: !showUnpriced };
@@ -785,6 +841,20 @@ function openPicker(c: Category, slot?: number): void {
     draw();
   });
   pk.querySelector(".close")!.addEventListener("click", closePicker);
+  // the controls that aren't buttons follow the kept filters
+  const sync = () => {
+    pk.querySelector<HTMLSelectElement>(".sort")!.value = st.f.sort;
+    pk.querySelector<HTMLInputElement>(".compat")!.checked = compatibleOnly;
+    const w = pk.querySelector<HTMLSelectElement>(".minw");
+    if (w) w.value = st.f.minWatts === null ? "" : String(st.f.minWatts);
+    if (mp) { mp.value = String(st.f.maxPrice ?? fc.maxPrice); pk.querySelector(".maxp-v")!.textContent = st.f.maxPrice === null ? "Any" : formatMoney(st.f.maxPrice); }
+  };
+  pk.querySelector(".clear-f")!.addEventListener("click", () => {
+    st.f = { ...defaultFilters(), q: st.f.q, sort: st.f.sort, hideUnpriced: st.f.hideUnpriced, maxLitres: st.f.maxLitres };
+    sync();
+    draw();
+  });
+  sync();
   draw();
   setTimeout(() => (matchMedia("(pointer: fine)").matches ? search.focus() : null), 50);
   sfx("UITap");
@@ -863,7 +933,7 @@ function myBuildsDialog(): void {
 const toolCtx: ToolCtx = {
   cat,
   current: () => build,
-  apply: (b, label) => { setBuild(b, CATEGORIES.slice()); toast(label); },
+  apply: (b, label) => { keptFilters.clear(); setBuild(b, CATEGORIES.slice()); toast(label); },
 };
 
 // ------------------------------------------------------------------ explode labels
@@ -878,6 +948,35 @@ addEventListener("resize", () => { for (const e of labelEls.values()) delete e.d
 let blockedCache: Rect[] = [];
 let blockedAt = 0;
 
+/** Which side of the PC a label is on, kept while its part is near the middle so it doesn't flip back and forth. */
+const labelSide = new Map<Category, -1 | 1>();
+
+/**
+ * Wide stages: a column of labels on each side of the pulled-apart PC, with a line to each part, so no label covers a
+ * part. Null when there isn't room for that (zoomed in, a low window): then each label looks for a spot near its part.
+ */
+function besideThePc(items: { cat: Category; x: number; y: number; visible: boolean }[], W: number, H: number, M: number, blocked: Rect[]): Map<Category, Rect> | null {
+  const vis = items.filter((i) => i.visible && i.x > 0 && i.x < W && i.y > 0 && i.y < H);
+  if (vis.length < 2 || vis.length < items.length) return null;
+  const top = Math.max(M, ...blocked.filter((b) => b.y + b.h < H / 2).map((b) => b.y + b.h + 8));
+  const end = Math.min(H - M, ...blocked.filter((b) => b.y > H / 2).map((b) => b.y - 8));
+  const xs = vis.map((i) => i.x), x0 = Math.min(...xs), x1 = Math.max(...xs), mid = (x0 + x1) / 2;
+  const pad = Math.max(56, (x1 - x0) * 0.17), out = new Map<Category, Rect>();
+  for (const i of vis) if (Math.abs(i.x - mid) > 24 || !labelSide.has(i.cat)) labelSide.set(i.cat, i.x < mid ? -1 : 1);
+  for (const side of [-1, 1] as const) {
+    const col = vis.filter((i) => labelSide.get(i.cat) === side).sort((a, b) => a.y - b.y);
+    const size = (c: Category) => ({ w: +labelEls.get(c)!.dataset.w!, h: +labelEls.get(c)!.dataset.hh! });
+    let y = top;
+    const rows = col.map((i) => { const { w, h } = size(i.cat); const r = { x: side < 0 ? Math.max(M, x0 - pad - w) : Math.min(W - M - w, x1 + pad), y: Math.max(y, i.y - h / 2), w, h }; y = r.y + h + 8; return r; });
+    let floor = end;
+    for (const r of [...rows].reverse()) { r.y = Math.min(r.y, floor - r.h); floor = r.y - 8; }
+    if (rows.length && rows[0].y < top) return null;
+    col.forEach((i, k) => out.set(i.cat, rows[k]));
+  }
+  const all = [...out.values()];
+  return all.some((a, k) => all.slice(k + 1).some((b) => hits(a, b)) || blocked.some((b) => hits(a, b, 2))) ? null : out;
+}
+
 /**
  * Explode labels, laid out so they never overlap each other, the stage buttons or the edges, at any angle or size.
  * Each label tries spots around its part (closest first, the last frame's spot before the others); a label that
@@ -891,7 +990,7 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   if (!on && labelsHidden) return;
   labelsHidden = !on;
   const W = host.clientWidth, H = host.clientHeight;
-  const compact = W < 640;
+  const compact = W < 1100, columns = W >= 640; // names only where there is room beside the PC
   host.classList.toggle("compact", compact);
   if (!leaderSvg) {
     leaderSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -906,7 +1005,7 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
     blockedAt = now;
     const hr = host.getBoundingClientRect();
     blockedCache = [];
-    for (const sel of ["#status-pill", ".stage-tools", ".stage-foot", "#spec-card:not(.hidden)", "#stage-hint"]) {
+    for (const sel of ["#status-pill", ".stage-tools", ".stage-foot", "#spec-card:not(.hidden)", "#stage-hint", "#next-part", "#moods", "#case-color"]) {
       const o = document.querySelector<HTMLElement>(sel);
       if (!o || o.offsetParent === null || getComputedStyle(o).opacity === "0") continue;
       const r = o.getBoundingClientRect();
@@ -920,25 +1019,37 @@ function updateLabels(items: { cat: Category; x: number; y: number; visible: boo
   const M = 6; // margin from the stage edges
   // parts inside the case first (they're the ones people look for), the case last; then top to bottom
   const order = [...items].sort((a, b) => (a.cat === "case" ? 1 : 0) - (b.cat === "case" ? 1 : 0) || a.y - b.y);
-  for (const it of order) {
+  // measure first (sizes are cached), then find each label its place
+  const inPc = order.filter((it) => partsIn(it.cat).length);
+  let sides: Map<Category, Rect> | null = null;
+  const arrows = columns || matchMedia("(pointer: fine)").matches;
+  for (const it of inPc) {
     seen.add(it.cat);
     let e = labelEls.get(it.cat);
     if (!e) {
       e = el("div", "label3d");
-      e.addEventListener("click", () => showCard(it.cat));
+      // the arrows go straight to the other choices, the rest of the label opens the part's details
+      e.addEventListener("click", (x) => ((x.target as HTMLElement).closest(".sw") ? openPicker(it.cat) : showCard(it.cat)));
       host.appendChild(e);
       labelEls.set(it.cat, e);
     }
     const p = partsIn(it.cat)[0]?.part;
     const sev = severityFor(it.cat);
-    const html = `<b>${esc(CATEGORY_INFO[it.cat].label)}</b>${compact ? "" : `<span>${p ? esc(partName(p)) : ""}</span>`}`;
+    const label = CATEGORY_INFO[it.cat].label;
+    const html = `<div><b>${esc(label)}</b>${compact ? "" : `<span>${p ? esc(partName(p)) : ""}</span>`}</div>${!arrows ? "" : `<button type="button" class="sw" title="Change ${esc(inText(label))}" aria-label="Change ${esc(inText(label))}">${icon("swap")}</button>`}`;
     if (e.dataset.h !== html) { e.innerHTML = html; e.dataset.h = html; delete e.dataset.w; }
-    const cls = `label3d${sev === "error" ? " err" : sev === "warning" ? " warn" : ""}`;
+    const cls = `label3d${it.cat === selected ? " sel" : ""}${sev === "error" ? " err" : sev === "warning" ? " warn" : ""}`;
     if (e.className !== cls) e.className = cls;
-    if (!e.dataset.w) { e.dataset.w = String(e.offsetWidth || 160); e.dataset.hh = String(e.offsetHeight || 40); }
+    // a shop page translates the label just after it's written: measure again when its text has changed
+    const txt = e.textContent ?? "";
+    if (!e.dataset.w || e.dataset.t !== txt) { e.dataset.t = txt; e.dataset.w = String(e.offsetWidth || 160); e.dataset.hh = String(e.offsetHeight || 40); }
+  }
+  if (on && columns) sides = besideThePc(inPc, W, H, M, blocked);
+  for (const it of inPc) {
+    const e = labelEls.get(it.cat)!, sev = severityFor(it.cat);
     const w = +e.dataset.w!, h = +e.dataset.hh!;
-    let best: Rect | null = null;
-    if (on && it.visible && it.x > -w && it.x < W + w && it.y > -h && it.y < H + h) {
+    let best: Rect | null = sides?.get(it.cat) ?? null;
+    if (!sides && on && it.visible && it.x > -w && it.x < W + w && it.y > -h && it.y < H + h) {
       // candidate offsets of the label's top-left from the anchor: above (default), below, the sides, then further out
       const gap = 14, cands: [number, number][] = [];
       const prev = labelOffset.get(it.cat);
@@ -1057,6 +1168,9 @@ function bindChrome(): void {
     if (sffMode) openPicker("case");
   });
   if (/wizard/.test(location.hash)) setTimeout(() => openWizard(toolCtx), 50);
+  $("#undo").addEventListener("click", undo);
+  $("#redo").addEventListener("click", redo);
+  $("#next-part").addEventListener("click", (e) => openPicker((e.currentTarget as HTMLElement).dataset.cat as Category));
   $("#status-pill").addEventListener("click", () => $("#issues").scrollIntoView({ behavior: "smooth", block: "start" }));
   const ex = $<HTMLButtonElement>("#explode");
   ex.addEventListener("click", () => {
@@ -1137,9 +1251,14 @@ function bindChrome(): void {
       else if (assembling()) stopAssembly();
       else if (photoOpen()) view?.closePhoto();
       else if (pickerState) closePicker();
-      else closeCard();
+      else if (selected) closeCard();
+      else if (ex.getAttribute("aria-pressed") === "true") ex.click();
     }
     const typing = (e.target as HTMLElement).closest("input, textarea, select");
+    if (!typing && (e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "z" && !pickerState && !document.querySelector(".dialog") && !assembling()) {
+      e.preventDefault();
+      (e.shiftKey ? redo : undo)();
+    }
     if (!typing && (e.key === "e" || e.key === "E") && !e.metaKey && !e.ctrlKey) ex.click();
   });
   window.addEventListener("hashchange", () => {

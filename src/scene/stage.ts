@@ -28,6 +28,8 @@ import { moodOf, type Mood } from "./moods";
 
 export const PC_HALF_HEIGHT_CM = 10;
 /** Default view: mostly from the glass side, so you look into the PC rather than at its front panel. */
+/** Closest the camera gets (the drive step goes closer). */
+export const MIN_DISTANCE = 30;
 export const HOME_DIR = new THREE.Vector3(24, 11, 70);
 export const FLOOR_Y = -PC_HALF_HEIGHT_CM - 0.2;
 /** Pixels per CSS pixel for the floor's reflection and the glow of the lights. */
@@ -139,7 +141,7 @@ export class Stage {
     this.controls.target.set(0, -0.5, 0);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    this.controls.minDistance = 30;
+    this.controls.minDistance = MIN_DISTANCE;
     this.controls.maxDistance = 150;
     this.controls.maxPolarAngle = Math.PI * 0.53;
     this.controls.minPolarAngle = Math.PI * 0.12;
