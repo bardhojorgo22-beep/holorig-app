@@ -68,7 +68,8 @@ test("a swap keeps the angle you turned it to, and steps back from a part", asyn
   await expect(page.locator("#show-spot")).toBeHidden();
 });
 
-test("the last picture covers the PC until the next one is drawn, then fades within about half a second", async ({ page }) => {
+test("less motion asked for: nothing flies, the last picture fades into the next PC", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/builds/?low=1");
   await ready(page);
   await page.click("#tab-4k"); // the first swap prepares some things
@@ -95,6 +96,43 @@ test("the last picture covers the PC until the next one is drawn, then fades wit
   expect(seen.log.filter((x) => !x.on && x.cpu === "amd-ryzen-5-5600x").length).toBeLessThanOrEqual(1);
   for (let i = 1; i < cover.length; i++) expect(cover[i].o).toBeLessThanOrEqual(cover[i - 1].o + 0.001); // never jumps back
   expect(cover.some((x) => x.o > 0.1 && x.o < 0.9)).toBe(true);
+});
+
+/** Everything about the PC that the show moves, read while it runs. */
+type Vec = { x: number; y: number; z: number };
+type Inside = { holorig: { view: { settled(): boolean; stage: { pcRoot: { position: Vec; children: unknown[] } }; rig: { powered: boolean; parts: Map<string, { pop: { visible: boolean; scale: Vec; position: Vec; rotation: Vec } }> } } } };
+
+test("the show: parts land in the order of a real build, the case changes size smoothly, everything ends in its seat", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const things = () => page.evaluate(() => (window as unknown as Inside).holorig.view.stage.pcRoot.children.length);
+  const before = await things();
+  await page.click("#tab-4k"); // the same size of case, also with a cooler of its own
+  await shows(page, "4k");
+  const run = await page.evaluate(async () => {
+    const { rig, stage } = (window as unknown as Inside).holorig.view, seen: Record<string, number> = {}, floor: number[] = [];
+    let empty = 0, n = 0;
+    document.querySelector<HTMLElement>("#tab-sff-value")!.click();
+    const t0 = performance.now();
+    while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "sff-value" && performance.now() - t0 < 15000) {
+      await new Promise((r) => requestAnimationFrame(r));
+      n++;
+      for (const [k, p] of rig.parts) if (k !== "PCCase" && p.pop.visible && !(k in seen)) seen[k] = n;
+      if (!rig.parts.get("PCCase")!.pop.visible) empty++;
+      floor.push(stage.pcRoot.position.y);
+    }
+    return { order: Object.entries(seen).sort((a, b) => a[1] - b[1]).map((x) => x[0]), empty, floor, powered: rig.powered };
+  });
+  expect(run.order).toEqual(["Motherboard", "CPU", "CPUCooler", "RAM", "Storage", "GPU", "PSU"]);
+  expect(run.empty).toBe(0);
+  for (let i = 1; i < run.floor.length; i++) expect(run.floor[i]).toBeLessThanOrEqual(run.floor[i - 1] + 1e-6); // a smaller case: down to it, no jump back
+  expect(new Set(run.floor.map((y) => y.toFixed(3))).size).toBeGreaterThan(4);
+  expect(run.powered).toBe(false); // the fans only start now
+  await expect.poll(() => page.evaluate(() => (window as unknown as Inside).holorig.view.rig.powered)).toBe(true);
+  const seats = await page.evaluate(() => [...(window as unknown as Inside).holorig.view.rig.parts].map(([k, { pop }]) => [k, pop.visible, pop.scale.x, pop.position.x, pop.position.z, pop.rotation.y]));
+  for (const s of seats) expect(s.slice(1)).toEqual([true, 1, 0, 0, 0]);
+  for (const id of ["workstation", "sff", "budget"]) { await page.click(`#tab-${id}`); await shows(page, id); }
+  expect(await things()).toBe(before); // nothing of the old PCs is left behind
 });
 
 test("tapping through quickly: the words stay readable and end at full strength", async ({ page }) => {

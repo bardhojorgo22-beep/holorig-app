@@ -389,8 +389,13 @@ Each entry: what I decided and why. Change any of these freely.
     - The mouse wheel and an up or down swipe on the PC scroll the page; dragging sideways turns the PC.
     - Also fixed: the 1080p page still said "No Wi-Fi" after its board changed to the ASRock B860 Challenger WiFi (85).
 
-88. **Builds blend into each other on /builds/ (28 Dec 2026):** the last picture stays on top while the next PC is built and drawn
-    under it, then fades out in half a second. So case, parts and light change as one, from the angle the visitor turned to.
-    - A tap during a blend lets that blend finish at four times the speed first; builds tapped in between are skipped.
+88. **Changing PC on /builds/ is a show of 1.2 seconds (28 Dec 2026):** the old parts fly out one after another, the case grows or
+    shrinks into the new one, and the new parts land in the order of a real build (board, CPU, cooler, memory, drives,
+    graphics card, power supply). Light in the new build's colour sweeps across, cables plug in, the fans spin up.
+    - The new board comes in before the old one is gone, so there is never an empty moment. The camera is not touched.
+    - A tap during the show runs it to its end at four times the speed; builds tapped in between are skipped.
+    - Asked for less motion, or no graphics chip: a crossfade of half a second instead.
     - The page holds on to the 3D shaders: building the same ones again for every PC was most of the wait.
-    - All of it is in `src/pages/builds.ts`; the builder's viewer is unchanged.
+    - It lives in `src/pages/assemble.ts` (timetable in `show-plan.ts`) on top of the builder's viewer, which is unchanged.
+    - An M.2 drive lands after the cooler here because that was asked for; the builder's step-by-step build does it before
+      (a large cooler can cover the slot).

@@ -27,7 +27,7 @@ const params = new URLSearchParams(location.search);
 
 let chosen = tabs.find((t) => t.getAttribute("aria-selected") === "true")!.dataset.build!;
 /** Puts the chosen build in the 3D view; set once that has loaded. */
-let show3d: ((id: string, wasLit: boolean) => void) | null = null;
+let show3d: (() => void) | null = null;
 let view: View3D | null = null;
 let part: Category | null = null;
 
@@ -39,18 +39,16 @@ function choose(id: string, o: { focus?: boolean; quiet?: boolean } = {}): void 
   row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: o.quiet || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   if (o.focus) t.focus({ preventScroll: true });
   if (id === chosen) return;
-  // what is on screen now has to be kept before anything changes (the light on a part, the camera)
-  const wasLit = part !== null;
-  light(null, true);
+  light(null);
   turnPage(panel(chosen), panel(id), !!o.quiet);
   chosen = id;
   if (!o.quiet) history.replaceState(null, "", `#${id}`); // the back button from the builder returns to this PC
   void swapPicture(id);
-  show3d?.(id, wasLit);
+  show3d?.();
 }
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-/** One build blends into the next in this time (ms). */
+/** The words and pictures of one build blend into the next in this time (ms). */
 const BLEND = 500;
 
 /** The words: the old ones fade out, then the new ones in, while the box eases to its new height. */
@@ -92,8 +90,8 @@ async function swapPicture(id: string): Promise<void> {
   pic.src = next.src;
 }
 
-/** Light one part up in the PC and in the list, with its name on the picture. `still`: leave the PC itself alone. */
-function light(c: Category | null, still = false): void {
+/** Light one part up in the PC and in the list, with its name on the picture. */
+function light(c: Category | null): void {
   part = c;
   let name = "";
   for (const b of panel(chosen).querySelectorAll<HTMLButtonElement>(".pt")) {
@@ -105,7 +103,6 @@ function light(c: Category | null, still = false): void {
   spot.textContent = name;
   spot.hidden = !name;
   stage.parentElement!.classList.toggle("near", !!name); // the PC comes closer, so the words over it step aside
-  if (still) return;
   view?.select(c);
   view?.focus(c);
 }
@@ -149,13 +146,13 @@ async function boot3d(): Promise<void> {
   if (!webglAvailable()) return picture("This browser has 3D turned off, so this is a picture.");
   stage.classList.add("loading");
   if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
-  const [{ View3D }, { catalog, resolve }, { getPreset }, { evaluate }] = await Promise.all([import("../scene/view3d"), import("../logic/catalog"), import("../logic/presets"), import("../logic/compat")]);
+  const [{ View3D }, { Assembly }, { moodOf }, { catalog, resolve }, { getPreset }, { evaluate }] = await Promise.all([import("../scene/view3d"), import("./assemble"), import("../scene/moods"), import("../logic/catalog"), import("../logic/presets"), import("../logic/compat")]);
   const cat = catalog(), build = (id: string) => getPreset(id)!.build;
   const soft = softwareGl && !params.has("low"); // no graphics chip: a still picture that costs little
   const v = new View3D({ host, low: params.get("low") === "1" || soft, soft, base: import.meta.env.BASE_URL, pinQuality: params.get("q") === "high", onPick: (c) => light(c === part ? null : c) });
-  const dress = (id: string) => {
+  const dress = (id: string, cut = true) => {
     v.setRadiatorMount(evaluate(build(id), cat).radiator?.mount ?? null);
-    v.setMood(LIGHT[id], true);
+    v.setMood(LIGHT[id], cut);
     v.setCaseColor(panel(id).dataset.case === "black" ? "black" : "white");
   };
   v.stage.camera.zoom = 1.12; // no list of tools around it here, so the PC can fill more of the picture
@@ -166,58 +163,44 @@ async function boot3d(): Promise<void> {
   view = v;
   stage.dataset.shows = shown;
 
-  /**
-   * The next PC is built and drawn out of sight, behind a copy of the last picture; then that copy fades away. Case,
-   * parts and light blend as one, nothing is ever half there, and the camera stays where the visitor turned it.
-   */
-  const ghost = $<HTMLCanvasElement>("#show-ghost"), pen = ghost.getContext("2d", { alpha: false })!, gl = v.stage.renderer.domElement;
-  let fade: Animation | null = null, lit = false, busy = false;
-  const keepPicture = () => {
-    v.stage.render(); // the drawing can only be read in the same moment it was made
-    if (ghost.width !== gl.width || ghost.height !== gl.height) { ghost.width = gl.width; ghost.height = gl.height; }
-    pen.drawImage(gl, 0, 0);
-    ghost.hidden = false;
-  };
   /** The viewer drops a PC's shaders with its parts. The next PC needs the same ones, so hold on to each: building them again is what takes time. (Not the hand-written ones: three.js never finds those again.) */
   const held = new Set<object>();
   const holdShaders = () => { for (const p of v.stage.renderer.info.programs ?? []) if ((p as unknown as { type: string }).type !== "ShaderMaterial" && !held.has(p)) { held.add(p); p.usedTimes++; } };
   holdShaders();
-  const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+  const show = new Assembly(v);
+  /** For people who asked for less motion (or without a graphics chip): the last picture fades into the next PC, nothing flies. */
+  const blend = async (id: string): Promise<void> => {
+    const ghost = $<HTMLCanvasElement>("#show-ghost"), pen = ghost.getContext("2d", { alpha: false })!, gl = v.stage.renderer.domElement;
+    v.stage.render(); // the drawing can only be read in the same moment it was made
+    ghost.width = gl.width;
+    ghost.height = gl.height;
+    pen.drawImage(gl, 0, 0);
+    ghost.hidden = false;
+    dress(id);
+    v.rig.sync(resolve(build(id), cat), false);
+    v.stage.render();
+    const fade = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: BLEND, easing: "ease-in-out", fill: "forwards" });
+    await fade.finished;
+    ghost.hidden = true;
+    fade.cancel();
+  };
+  let busy = false;
   const swap = async () => {
-    if (busy) return; // the loop below picks up the last one tapped; the ones in between are skipped
+    if (busy) return show.hurry(); // the one that is running ends quickly; then comes the last one tapped, the ones in between are skipped
     busy = true;
     try {
       while (chosen !== shown) {
-        if (fade) { // tapped during a blend: that one ends quickly first, so the picture never jumps
-          fade.updatePlaybackRate(4);
-          await fade.finished;
-        }
-        keepPicture();
-        shown = chosen;
-        dress(shown);
-        v.rig.sync(resolve(build(shown), cat), false);
-        v.select(null);
-        if (lit && !v.rig.isExploded()) { // it was close to one part: step back to the whole PC, from the same side
-          const c = v.stage.controls, cam = v.stage.camera, side = cam.position.clone().sub(c.target).normalize();
-          c.target.set(0, -0.5, 0);
-          cam.position.copy(c.target).addScaledVector(side, v.stage.distanceFor(20));
-          v.focus(null);
-        }
-        lit = false;
-        v.stage.render(); // everything slow happens here, while the copy covers it
+        const id = (shown = chosen);
+        const over = v.reducedMotion ? blend(id) : show.begin(moodOf(LIGHT[id]).leds[0], () => { dress(id, false); v.rig.sync(resolve(build(id), cat), false); });
         holdShaders();
-        await frame();
-        const now = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: BLEND, easing: "ease-in-out", fill: "forwards" });
-        fade = now;
-        const id = shown;
-        void now.finished.then(() => { ghost.hidden = true; now.cancel(); fade = null; stage.dataset.shows = id; });
+        await over;
+        stage.dataset.shows = id;
       }
     } finally { busy = false; }
   };
-  // turning the PC during a blend: get the old picture, with its old angle, out of the way
-  host.addEventListener("pointermove", (e) => { if (e.buttons) fade?.updatePlaybackRate(4); });
-  show3d = (_id, wasLit) => { lit ||= wasLit; void swap(); };
-  if (chosen !== shown) show3d(chosen, false); // someone chose another one while this was loading
+  show3d = () => void swap();
+  if (chosen !== shown) show3d(); // someone chose another one while this was loading
   centre();
   new ResizeObserver(centre).observe(stage);
   explode.innerHTML = `${icon("explode")} Explode`;
