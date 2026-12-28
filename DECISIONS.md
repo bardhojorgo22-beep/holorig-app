@@ -366,3 +366,11 @@ Each entry: what I decided and why. Change any of these freely.
       up to $890 (now $882), 1080p starter up to $1,240 (now $1,235).
     - Don't run `npm run build-data` for a price change: it rebuilds data/parts from older source files and undoes prices
       that were written straight into data/parts.
+
+85. **1080p starter changes board, 28 Dec 2026:** Gigabyte B860M D3HP -> ASRock B860 Challenger WiFi ($158.99, Best Buy).
+    - Newegg, B&H and Micro Center all refused the page reader, and search results gave prices without dates, so the
+      Gigabyte board has no current price. The ASRock board fits with no errors or warnings and adds Wi-Fi.
+    - Joani checked three prices by hand: SanDisk Optimus 5100 1TB $199.99 and 2TB $349.99 (Best Buy, stock not shown) and
+      PNY DDR4 16GB $104.99 (B&H, in stock).
+    - 1080p is now $1,284, so its test limit is $1,290. "Small & affordable" still has the Gigabyte board: a swap is
+      proposed to Joani, not made.

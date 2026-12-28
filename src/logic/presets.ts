@@ -46,11 +46,11 @@ export const PRESETS: Preset[] = [
     id: "1080p",
     label: "1080p gaming",
     blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD on a current Intel socket.",
-    checked: "2026-12-18",
+    checked: "2026-12-28",
     build: {
       cpu: "intel-core-ultra-5-225f",
       cooler: "cooler-master-hyper-212-black",
-      motherboard: "gigabyte-b860m-d3hp",
+      motherboard: "asrock-b860-challenger-wifi",
       ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 },
       gpu: "asrock-intel-arc-b580-challenger-12gb-oc",
       storage: ["sandisk-optimus-5100-1tb"],

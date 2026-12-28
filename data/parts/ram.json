@@ -1502,13 +1502,13 @@
       "cudimm": null
     },
     "dimensions": {},
-    "price_usd": 109.99,
-    "price_checked": "2026-12-18",
+    "price_usd": 104.99,
+    "price_checked": "2026-12-28",
     "price_source": "B&H",
     "price_url": "https://www.bhphotovideo.com/c/product/1975129-REG/pny_md16gk2d43200_tb_performance_16gb_ddr4_ram.html",
     "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/product/1953174-REG/corsair_cmh16gx5m2e6000z36_vengeance_rgb_ddr5_16gb.html",
-    "price_note": "Read on a B&H memory listing (served at the read_on address) showing $109.99 (was $149.99), In Stock; the PNY product page itself would not load.",
+    "price_read_on": null,
+    "price_note": "Checked by hand by Joani, 2026-12-28; in stock",
     "source_url": "https://www.pny.com/performance-ddr4-3200mhz-desktop-memory?sku=MD16GK2D43200-TB",
     "extra_sources": [
       "https://www.pny.com/file%20library/company/support/product%20brochures/memory/pny-performance-ddr4-3200mhz-cl22-sell-sheet.pdf"

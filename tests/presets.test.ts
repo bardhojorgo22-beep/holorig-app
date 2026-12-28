@@ -80,7 +80,7 @@ describe("presets today", () => {
     // $882 with the 2026-12-28 prices: the Arc B570 went from $250 to $290, the G370A case from $50 to $70 (DECISIONS 83, 84)
     expect(t("budget")).toBeLessThanOrEqual(890);
     expect(t("1080p")).toBeGreaterThanOrEqual(1000);
-    expect(t("1080p")).toBeLessThanOrEqual(1240); // $1,235 with the 2026-12-28 prices
+    expect(t("1080p")).toBeLessThanOrEqual(1290); // $1,284 with the 2026-12-28 prices and the ASRock board (DECISIONS 85)
   });
   it("Budget uses DDR4 and says what that saves, computed from the data", () => {
     const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
