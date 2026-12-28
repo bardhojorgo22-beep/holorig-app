@@ -1197,13 +1197,13 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": 180.02,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1949492-REG/sandisk_sdsp51100tan_000e0_1tb_optimus_5100_nvme.html",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
-    "price_note": "B&H listing: SDSP51100TAN-000E0, In Stock.",
+    "price_usd": 199.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/sandisk-optimus-5100-1tb-internal-ssd-nvme/JXJ62CQ4HQ",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "Checked by hand by Joani, 2026-12-28; stock not shown",
     "source_url": "https://www.sandisk.com/en-us/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
     "extra_sources": [
       "https://www.sandisk.com/tools/documentRequestHandler?docPath=/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus/data-sheet-sandisk-optimus-5100-internal-ssd.pdf"
@@ -1236,12 +1236,12 @@
       "height_mm": null
     },
     "price_usd": 349.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1949493-REG/sandisk_sdsp51200tan_000e0_2tb_optimus_5100_nvme.html",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800?pn=3",
-    "price_note": "B&H listing: SDSP51200TAN-000E0, In Stock.",
+    "price_checked": "2026-12-28",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/sandisk-optimus-5100-2tb-internal-ssd-nvme/JXJ62CQ4HL",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "Checked by hand by Joani, 2026-12-28; stock not shown",
     "source_url": "https://www.sandisk.com/en-us/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
     "extra_sources": [
       "https://www.sandisk.com/tools/documentRequestHandler?docPath=/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus/data-sheet-sandisk-optimus-5100-internal-ssd.pdf"

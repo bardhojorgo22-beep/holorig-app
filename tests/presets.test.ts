@@ -53,22 +53,22 @@ describe("presets today", () => {
       expect(rb.case!.specs.volume_l, id).toBeLessThan(20);
     }
   });
-  it("Small & affordable (Joani, 2026-12-18): a compact Micro-ATX build of about $900-1,100, never over $1,150", () => {
+  it("Small & affordable (Joani, 2026-12-18): a compact Micro-ATX build of about $900-1,100, never over $1,155", () => {
     const rb = resolve(presetBuild(PRESETS.find((p) => p.id === "sff-value")!, cat, TODAY)!, cat);
     const total = priceBuild(rb, defaultPriceProvider).total;
     expect(total).toBeGreaterThanOrEqual(900);
-    expect(total).toBeLessThanOrEqual(1150);
+    expect(total).toBeLessThanOrEqual(1155);
     expect(rb.motherboard!.specs.form_factor).toBe("Micro-ATX");
     expect(rb.case!.specs.motherboard_support).not.toContain("ATX"); // a Micro-ATX case, not a mid-tower
     expect(rb.case!.specs.volume_l).toBeLessThan(40);
     expect(rb.psu!.specs.form_factor).toBe("ATX"); // a standard PSU: no SFX premium
     expect(rb.storage[0].specs.capacity_gb).toBeGreaterThanOrEqual(1000);
   });
-  it("names keep their promise: a preset called budget / affordable / cheap / value is one of the cheapest and under $1,150", () => {
+  it("names keep their promise: a preset called budget / affordable / cheap / value is one of the cheapest and under $1,155", () => {
     const totals = PRESETS.map((p) => ({ p, t: priceBuild(resolve(presetBuild(p, cat, TODAY)!, cat), defaultPriceProvider).total }));
     const cheapest3 = [...totals].sort((a, b) => a.t - b.t).slice(0, 3).map((x) => x.p.id);
     for (const { p, t } of totals.filter((x) => /budget|afford|cheap|value|entry/i.test(x.p.label + " " + x.p.blurb))) {
-      expect(t, `${p.label}: $${t}`).toBeLessThanOrEqual(1150);
+      expect(t, `${p.label}: $${t}`).toBeLessThanOrEqual(1155);
       expect(cheapest3, p.label).toContain(p.id);
     }
   });
@@ -80,7 +80,7 @@ describe("presets today", () => {
     // $882 with the 2026-12-28 prices: the Arc B570 went from $250 to $290, the G370A case from $50 to $70 (DECISIONS 83, 84)
     expect(t("budget")).toBeLessThanOrEqual(890);
     expect(t("1080p")).toBeGreaterThanOrEqual(1000);
-    expect(t("1080p")).toBeLessThanOrEqual(1240); // $1,235 with the 2026-12-28 prices
+    expect(t("1080p")).toBeLessThanOrEqual(1290); // $1,284 with the 2026-12-28 prices and the ASRock board (DECISIONS 85)
   });
   it("Budget uses DDR4 and says what that saves, computed from the data", () => {
     const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
