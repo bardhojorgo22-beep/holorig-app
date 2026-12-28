@@ -29,8 +29,8 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 699,
-    "price_checked": "2026-12-16",
+    "price_usd": 624,
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113884",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
@@ -39,7 +39,7 @@
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -74,17 +74,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 499,
-    "price_checked": "2026-12-15",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9950x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113841",
+    "price_usd": 649,
+    "price_checked": "2026-12-27",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/amd-ryzen-9-9950x-16-core-32-thread-4-3-ghz-5-7-ghz-max-boost-socket-am5-pci-express-5-0-unlocked-desktop-processor-silver/JXKQHH5XP5/sku/6589134",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -119,17 +119,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 499.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x3d-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113886",
+    "price_usd": 559.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-9-9900x3d-desktop-processor-without-cooler-12-cores-24-threads-4-4ghz-base-clock-5-6ghz-max-turbo-120w-tdp-amd-radeon.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x3d.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_note": "Sold and shipped by Newegg, 100-100001368WOF, sale from $599; B&H also $499.99 in stock",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -164,17 +164,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 369,
-    "price_checked": "2026-12-14",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-9-9000-series-ryzen-9-9900x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113842",
+    "price_usd": 389.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-9-9900x-desktop-processor-without-cooleramd-ryzen-9-9900x-desktop-processor-without-cooler.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9900x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -209,17 +209,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 454,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-7-9850x3d-ryzen-7-9000-series-granite-ridge-socket-am5-desktop-processor/p/N82E16819113934",
+    "price_usd": 469.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-7-9850x3d-retail-boxed-without-cooler-8-cores-16-threads-4-7ghz-base-clock-5-6ghz-max-turbo-120w-tdp-amd-radeon.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9850x3d.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -255,7 +255,7 @@
     },
     "dimensions": {},
     "price_usd": 444,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9800x3d-granite-ridge-zen-5-socket-am5-desktop-cpu-processor/p/N82E16819113877",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html",
@@ -264,7 +264,7 @@
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -299,17 +299,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 299,
-    "price_checked": "2026-12-16",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-7-9000-series-ryzen-7-9700x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113843",
+    "price_usd": 329.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/amd-ryzen-7-9700x-desktop-processor-without-cooler-8-cores-16-threads-3-8ghz-base-clock-5-5ghz-max-turbo-65w-tdp-amd-radeon.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -345,7 +345,7 @@
     },
     "dimensions": {},
     "price_usd": 209,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-5-9000-series-ryzen-5-9600x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113844",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
@@ -353,8 +353,8 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -481,18 +481,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 239,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1723470-REG/amd_100_100000591wof_ryzen_7_7700x_4_5.html",
+    "price_usd": 234.5,
+    "price_checked": "2026-12-27",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/amd-ryzen-7-7700x-ryzen-7-7000-series/p/N82E16819113768",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7700x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/CPU-Processors-for-the-ASUS-B650E-F-GAMING-WIFI/1730805-REG-80097",
-    "price_note": "100-100000591WOF; price read on B&H compatible-CPU listing",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -573,8 +573,8 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 169,
-    "price_checked": "2026-12-17",
+    "price_usd": 199,
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/amd-ryzen-5-7600x-ryzen-5-7000-series-raphael-zen-4-socket-am5/p/N82E16819113770",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
@@ -582,8 +582,8 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -713,7 +713,7 @@
     },
     "dimensions": {},
     "price_usd": 229.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/amd-ryzen-5-8600g-desktop-processor-6-cores-12-threads-4-3ghz-base-5-0ghz-turbo-socket-am5-65w-tdp-boxed-100-100001237box.html",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8600g.html",
@@ -723,8 +723,8 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -898,10 +898,10 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 179,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-5-5000-series-ryzen-5-5600x-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113666",
+    "price_usd": 166.86,
+    "price_checked": "2026-12-27",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/amd-ryzen-5-5600x-4th-gen-6-core-12-threads-unlocked-desktop-processor-with-wraith-stealth-cooler-black/JXKQHH4V8T",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5600x.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
@@ -909,8 +909,8 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1040,7 +1040,7 @@
     },
     "dimensions": {},
     "price_usd": 99.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/amd-ryzen-5-5500-desktop-processor-6-cores-12-threads-3-6ghz-base-clock-4-2ghz-boost-65w-tdp-box-100-100000457box.html",
     "source_url": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500.html",
@@ -1051,7 +1051,7 @@
       "specs.max_power_w"
     ],
     "in_stock": false,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock; out of stock at Central Computers on 2026-12-17",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1088,17 +1088,17 @@
     },
     "dimensions": {},
     "price_usd": 539.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-i9-14th-gen-core-i9-14900k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118462",
+    "price_checked": "2026-12-28",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1781469-REG/intel_bx8071514900k_core_i9_14900k_24_core_lga.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
-    "price_note": "BX8071514900K boxed; Newegg in-stock sold-by-Newegg listing; B&H also $539.99 in stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1179,8 +1179,8 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 304.99,
-    "price_checked": "2026-12-18",
+    "price_usd": 304.97,
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
@@ -1188,9 +1188,9 @@
       "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_read_on": "https://newegg.com/intel-core-i7-14700f-core-i7-14th-gen-raptor-lake-lga-1700-processor/p/N82E16819118487",
-    "price_note": "Sold and shipped by Newegg; BX8071514700F; list $323.49; also on Newegg in-stock sold-by-Newegg listing today. B&H $349 special order",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1225,18 +1225,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 244.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470",
+    "price_usd": 249.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i5-14600k-14th-gen-processor-14-cores-20-threads-6-8-3-5ghz-base-clock-5-3ghz-turbo-125w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_read_on": "https://newegg.com/intel-core-i5-14600k-core-i5-14th-gen-raptor-lake-lga-1700-desktop-cpu/p/N82E16819118470",
-    "price_note": "Sold and shipped by Newegg; BX8071514600K boxed; sale from $259.99; on in-stock listing today; B&H same $244.99",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1272,7 +1272,7 @@
     },
     "dimensions": {},
     "price_usd": 159.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/intel-core-i5-14400f-14th-gen-processor-10-cores-16-threads-4-6-2-5ghz-base-clock-4-7ghz-turbo-65w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236777/intel-core-i5-processor-14400f-20m-cache-up-to-4-70-ghz/specifications.html",
@@ -1281,8 +1281,8 @@
       "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1319,7 +1319,7 @@
     },
     "dimensions": {},
     "price_usd": 99.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/intel-core-i3-14100f-14th-gen-processor-4-cores-8-threads-4-0-3-5ghz-base-clock-4-7ghz-turbo-60w-tdp.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236786/intel-core-i3-processor-14100f-12m-cache-up-to-4-70-ghz/specifications.html",
@@ -1327,8 +1327,8 @@
       "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1363,18 +1363,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 629.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-ultra-9-285k-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118505",
+    "price_usd": 379.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/685300/intel-core-ultra-9-285k-arrow-lake-twenty-four-core-lga-1851-boxed-processor-heatsink-not-included",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
-    "price_note": "BX80768285K",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1498,17 +1498,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 219.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-ultra-5-250k-plus-core-ultra-5-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118629",
+    "price_usd": 189.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-ultra-5-250k-plus-processor-18-cores-5-3ghz-turbo-retail-box-bx80768250k.html",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/245694/intel-core-ultra-5-processor-250k-plus-30m-cache-up-to-5-30-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1634,12 +1634,12 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 169,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819113826",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_usd": 179.99,
+    "price_checked": "2026-12-27",
+    "price_source": "B&H",
+    "price_url": "https://www.bhphotovideo.com/c/product/1825663-REG/amd_100_100001591box_amd_ryzen_5_8400f.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
     "extra_sources": [
       "https://www.amd.com/en/products/processors/ecosystem/cpu-cooler-solutions.html"
@@ -1647,7 +1647,7 @@
     "unverified": [
       "specs.max_power_w"
     ],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1682,12 +1682,12 @@
     },
     "dimensions": {},
     "price_usd": 89.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/p/274-000M-002F9",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
-    "price_note": "Read on Newegg's Sold-by-Newegg + In-Stock CPU listing (title says boxed with Wraith Stealth); the product page itself failed to load, so the listing's part number could not be cross-checked",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-5-5500f.html",
     "extra_sources": [],
     "unverified": [
@@ -1727,19 +1727,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 119.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118483",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "price_usd": 139.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i3-14100-14th-gen-processor-4-cores-8-threads-4-0-3-5ghz-base-clock-4-7ghz-turbo-60w-tdpretail-box-bx8071514100.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/236774/intel-core-i3-processor-14100-12m-cache-up-to-4-70-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1820,19 +1820,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 159.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118577",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_usd": 189.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-ultra-5-225-processor-10-cores-6p-4e-lga-1851-65w-tdp-4-9ghz-turbo-retail-box-bx80768225.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.de/content/www/de/de/products/sku/241070/intel-core-ultra-5-processor-225-20m-cache-up-to-4-90-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000100172/processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1866,19 +1866,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 129.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118578",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_usd": 159.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-ultra-5-225f-processor-10-cores-6p-4e-lga-1851-65w-tdp-4-9ghz-turbo-retail-box-no-graphics-bx80768225f.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241069/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/241069/intel-core-ultra-5-processor-225f-20m-cache-up-to-4-90-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000100172/processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1912,19 +1912,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 199.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118509",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_usd": 129.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-ultra-5-245kf-processor-14-cores-5-5ghz-turbo-retail-box-bx80768245kf.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/241066/intel-core-ultra-5-processor-245kf-24m-cache-up-to-5-20-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "price_note": "Intel's ordering page marks boxed BX80768245KF as retired/discontinued, but Newegg lists it Sold by Newegg and in stock",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1959,19 +1959,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 232.08,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118472",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
+    "price_usd": 249.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-i5-14600kf-14th-gen-processor-14-cores-20-threads-6-8-3-5ghz-base-clock-5-3ghz-turbo-125w-tdp.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -2005,19 +2005,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 199.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118630",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "price_usd": 179.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/intel-core-ultra-5-250kf-plus-processor-18-cores-5-3ghz-turbo-retail-box-bx80768250kf.html",
+    "in_stock": null,
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/245689/intel-core-ultra-5-processor-250kf-plus-30m-cache-up-to-5-30-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },

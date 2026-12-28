@@ -134,7 +134,7 @@
       "depth_mm": 244
     },
     "price_usd": 565.99,
-    "price_checked": "2026-12-11",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/asus-rog-crosshair-x870e-hero-atx-motherboard-amd-x870e-am5/p/N82E16813119681",
     "source_url": "https://rog.asus.com/in/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
@@ -147,7 +147,7 @@
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -265,10 +265,10 @@
       "width_mm": 304.8,
       "depth_mm": 243.84
     },
-    "price_usd": 279.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/msi-mag-x870e-tomahawk-wifi-atx-motherboards-amd-amd-x870e-am5/p/N82E16813144699",
+    "price_usd": 289.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-mag-x870e-tomahawk-wifi-gaming-motherboard.html",
     "source_url": "https://www.msi.com/Motherboard/MAG-X870e-TOMAHAWK-WIFI/Specification",
     "extra_sources": [
       "https://download-2.msi.com/archive/mnu_exe/mb/MAGX870ETOMAHAWKWIFI_English.pdf",
@@ -279,7 +279,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -402,10 +402,10 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 272.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/gigabyte-x870e-aorus-elite-wifi7-atx-motherboard-amd-x870e-am5/p/N82E16813145517",
+    "price_usd": 349.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/gigabyte-x870e-aorus-elite-wifi7-amd-am5-lga-1718-motherboard-atx-ddr5-4x-m-2-pcie-5-0-usb4-wifi7-2-5gbe-lan-ez-latch.html",
     "source_url": "https://www.gigabyte.com/us/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-13/sp",
     "extra_sources": [
       "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-elite-wifi7-ice_1302_e.pdf?v=242bba384a262f58314aa32b988f9dcb"
@@ -415,7 +415,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -783,10 +783,10 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 249.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/gigabyte-x870-aorus-elite-wifi7-atx-motherboard-amd-x870-am5/p/N82E16813145519",
+    "price_usd": 259.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/gigabyte-x870-aorus-elite-wifi7-amd-am5-lga-1718-motherboard-atx-ddr5-4x-m-2-pcie-5-0-usb4-wifi7-2-5gbe-lan-ez-latc.html",
     "source_url": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
     "extra_sources": [
       "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/support"
@@ -797,9 +797,9 @@
       "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+8000+4131",
-    "price_note": "Non-ICE black version; Newegg in-stock sold-by-Newegg listing (rev not stated on listing)",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1585,7 +1585,7 @@
       "depth_mm": 243.84
     },
     "price_usd": 163.49,
-    "price_checked": "2026-12-14",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/msi-mag-b550-tomahawk-wifi-atx-motherboard-amd-b550-am4/p/N82E16813144773",
     "source_url": "https://www.msi.com/Motherboard/MAG-B550-TOMAHAWK-WIFI/Specification",
@@ -1598,7 +1598,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1886,10 +1886,10 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 119.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asus-tuf-gaming-b550-plus-wifi-ii-atx-amd-motherboard-amd-b550-am4/p/N82E16813119518",
+    "price_usd": 149.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-tuf-gaming-b550-plus-wifi-ii-atx-motherboard-amd-b550-chipset-socket-am4-supports-max-128gb-ddr4-4x-dimm-slots-pcie-4-0.html",
     "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b550-plus-wifi-ii/techspec/",
     "extra_sources": [],
     "unverified": [
@@ -1901,7 +1901,7 @@
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1991,10 +1991,10 @@
       "width_mm": 244,
       "depth_mm": 244
     },
-    "price_usd": 114.99,
-    "price_checked": "2026-12-14",
+    "price_usd": 92.99,
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asrock-b550m-pro4-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813157939",
+    "price_url": "https://www.newegg.com/asrock-b550m-pro4/p/N82E16813157939",
     "source_url": "https://www.asrock.com/mb/AMD/B550M%20Pro4/index.asp",
     "extra_sources": [
       "https://download.asrock.com/Manual/B550M%20Pro4.pdf",
@@ -2007,7 +2007,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -2074,10 +2074,10 @@
       "width_mm": 236,
       "depth_mm": 200
     },
-    "price_usd": 72.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/msi-a520m-a-pro-micro-atx-amd-motherboard-amd-a520-am4/p/N82E16813144364",
+    "price_usd": 69.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-a520m-a-pro-micro-atx-gaming-motherboard-socket-am4-a520-chipset-supports-max-64gb-ddr4-2x-dimm-slots-gigabit-lan.html",
     "source_url": "https://www.msi.com/Motherboard/A520M-A-PRO/Specification",
     "extra_sources": [
       "https://www.msi.com/api/v1/product/support/panel?product=A520M-A-PRO&type=cpu"
@@ -2088,7 +2088,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -2343,10 +2343,10 @@
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": 329.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asus-rog-strix-z890-e-gaming-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813119692",
+    "price_usd": 399.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/686452/asus-z890-e-rog-strix-gaming-wifi-intel-lga-1851-atx-motherboard",
     "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/spec/",
     "extra_sources": [],
     "unverified": [
@@ -2357,7 +2357,7 @@
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -2695,9 +2695,9 @@
       "depth_mm": 305
     },
     "price_usd": 276.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asrock-z890-steel-legend-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813162174",
+    "price_url": "https://www.newegg.com/p/N82E16813162174",
     "source_url": "https://asrock.com/mb/Intel/Z890 Steel Legend WiFi",
     "extra_sources": [
       "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi_German.pdf",
@@ -2707,9 +2707,9 @@
       "specs.part_number",
       "specs.video_outputs"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131&page=2",
-    "price_note": "Sold by Newegg, in-stock filter; was $274.99 in older copy",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -3001,10 +3001,10 @@
       "width_mm": 170,
       "depth_mm": 170
     },
-    "price_usd": 229.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1870454-REG/asus_rog_strix_b860_i_gaming_wifi_republic_of_gamers_strix.html",
+    "price_usd": 210.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-rog-strix-b860-i-gaming-wifi-mini-itx-motherboard-intel-b860-lga-1851/p/N82E16813119710",
     "source_url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec",
     "extra_sources": [],
     "unverified": [
@@ -3013,9 +3013,9 @@
       "specs.part_number",
       "specs.video_outputs"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Motherboards/ci/14337/pn/2",
-    "price_note": "B&H ASUS motherboards listing; not on Newegg first-party in-stock list",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -3101,10 +3101,10 @@
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": 219.99,
-    "price_checked": "2026-12-17",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1870456-REG/asus_tuf_gaming_b860_plus_wifi.html",
+    "price_usd": 209.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-tuf-gaming-b860-plus-wifi-b860-lga-1851-matx-motherboard-intel-core-ultra-series-2-ready-advanced-ai-pc-ready-12-1-2-1.html",
     "source_url": "https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/",
     "extra_sources": [],
     "unverified": [
@@ -3114,7 +3114,7 @@
       "specs.video_outputs"
     ],
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -3919,10 +3919,10 @@
       "width_mm": 244,
       "depth_mm": 305
     },
-    "price_usd": 242.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asus-tuf-gaming-z790-plus-wifi-atx-motherboards-intel-intel-z790-lga-1700/p/N82E16813119618",
+    "price_usd": 249.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-tuf-gaming-z790-plus-wifi-atx-motherboard-intel-socket-lga1700-4x-ddr5-dimm-slots-max-128gb-pcie-5-0-x16-2-5gb-ethernet.html",
     "source_url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
     "extra_sources": [],
     "unverified": [
@@ -3932,9 +3932,9 @@
       "specs.part_number",
       "specs.video_outputs"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
-    "price_note": "DDR5 version (not D4); Sold by Newegg, in-stock filter",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -4612,11 +4612,11 @@
       "depth_mm": 244
     },
     "price_usd": 129.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/msi-b650-gaming-plus-wifi-atx-motherboard-amd-b650-am5/p/N82E16813144628",
-    "in_stock": true,
-    "price_note": "Newegg stored copy 2026-12-17; sale price (was $139.99), sold and shipped by Newegg, Add to cart shown. Limit 2.",
+    "price_url": "https://www.newegg.com/msi-b650-gaming-plus-wifi/p/N82E16813144628",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Motherboard/B650-GAMING-PLUS-WIFI/Specification",
     "extra_sources": [
       "https://www.msi.com/api/v1/product/support/panel?product=B650-GAMING-PLUS-WIFI&type=cpu"
@@ -5056,12 +5056,12 @@
       "depth_mm": 221
     },
     "price_usd": 89.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/asus-micro-atx-22-motherboards-amd-amd-b550-am4/p/N82E16813119787",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
-    "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg; $3.99 shipping.",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k-wifi/techspec/",
     "extra_sources": [
       "https://www.asus.com/us/motherboards-components/motherboards/prime/prime-b550m-k-wifi/helpdesk_cpu?model2Name=PRIME-B550M-K-WIFI",
@@ -5244,12 +5244,12 @@
       "depth_mm": 244
     },
     "price_usd": 89.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-28",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/p/N82E16813162259",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
-    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock. The product page (stored copy 2026-12-13) showed $79.99, sold and shipped by Newegg, and confirms the base Pro-A/D4 (not WiFi or Gen5).",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "source_url": "https://www.asrock.com/MB/Intel/B760M%20Pro-AD4/index.anz.asp",
     "extra_sources": [],
     "unverified": [
@@ -5332,13 +5332,13 @@
       "width_mm": 244,
       "depth_mm": 211
     },
-    "price_usd": 99.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asus-b760m-ayw-wifi-d4-ii-micro-atx-motherboard-intel-b760-lga-1700/p/N82E16813119744",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
-    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock.",
+    "price_usd": 105.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/asus-b760maywwifid4ii-micro-atx-motherboard/JJGHGP2XK7",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asus.com/us/motherboards-components/motherboards/others/b760m-ayw-wifi-d4-ii/techspec/",
     "extra_sources": [],
     "unverified": [
@@ -5426,13 +5426,13 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 179.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/msi-b760-gaming-plus-wifi-atx-motherboards-intel-intel-b760-lga-1700/p/N82E16813144600",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+601411080",
-    "price_note": "Price read on Newegg's Sold-by-Newegg B760 listing, marked in stock.",
+    "price_usd": 139.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-b760-gaming-plus-wifi-gaming-desktop-motherboard-intel-b760-chipset-socket-lga-1700-atx-192-gb-ddr5-sdram-maximum-ram.html",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Motherboard/B760-GAMING-PLUS-WIFI/Specification",
     "extra_sources": [
       "https://www.msi.com/api/v1/product/support/panel?product=B760-GAMING-PLUS-WIFI&type=cpu"
@@ -5617,13 +5617,13 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 149.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asrock-b860-challenger-wifi-atx-motherboard-intel-b860-lga-1851/p/N82E16813162245",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
-    "price_note": "Price read on Newegg's In Stock + Sold-by-Newegg Intel motherboard listing.",
+    "price_usd": 158.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/asrock-b860-challenger-wifi-lga-1851-intel-b860-atx-motherboard/C34FQFQQTQ/sku/13339501",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asrock.com/mb/Intel/B860%20Challenger%20WiFi/index.asp",
     "extra_sources": [
       "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860%20Challenger%20WiFi"

@@ -16,7 +16,8 @@ describe("build for me: budget sweep", () => {
   // parts: DDR4, Arc B570). Exact, not just a ceiling: a higher one means a price or wizard change made it worse, a
   // lower one means re-pin it (and say so in REPORT.md).
   // office went from 600 to 800 and streaming from 1100 to 1200 on 2026-12-26: boards that may need a BIOS update without Flashback are left out
-  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 1100, "gaming-4k": 1100, streaming: 1200, editing: 1200, office: 800 };
+  // 1440p, 4K, streaming and editing each went up by 100 on 2026-12-28: shop prices rose (DECISIONS 83)
+  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 1200, "gaming-4k": 1200, streaming: 1300, editing: 1300, office: 800 };
   for (const u of USE_CASES) {
     it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
       let first: number | null = null;

@@ -60,7 +60,7 @@
     },
     "dimensions": {},
     "price_usd": 9.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/arctic-acfan00305a-p12-pro-powerful-premium-fan-120-mm-pwm-fan-600-3000-rpm-0-rpm-5-pwm-fluid-dynamic-bearing-4-pin-black.html",
     "source_url": "https://www.arctic.de/us/P12-Pro/ACFAN00305A",
@@ -69,8 +69,8 @@
       "specs.noise_dba"
     ],
     "notes": "ARCTIC lists no dB(A) spec (marketing text only). 0 rpm below 5% PWM.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -99,7 +99,7 @@
       "thickness_mm": 25
     },
     "price_usd": 34.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/noctua-nf-a12x25-g2-pwm-premium-quality-quiet120mm-pc-fan.html",
     "source_url": "https://noctua.at/en/nf-a12x25-g2-pwm/specification",
@@ -108,8 +108,8 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). With the included low-noise adaptor: 1500 rpm, 51.32 CFM, 18.1 dB(A). Noctua lists EAN 9010018100686, no separate part number.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -177,7 +177,7 @@
       "thickness_mm": 25
     },
     "price_usd": 16.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/noctua-nf-p12-redux-1700-pwm-high-performance-cooling-fan-4-pin-1700-rpm-120mm-grey.html",
     "source_url": "https://www.noctua.at/en/products/nf-p12-redux-1700-pwm/specifications",
@@ -186,8 +186,8 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed (0 rpm at 0% PWM). EAN 9010018100365, no separate part number listed.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -216,7 +216,7 @@
       "thickness_mm": 25
     },
     "price_usd": 24.95,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/noctua-nf-a14-pwm-140mm-ultra-low-noise-sso2bearing-case-fan.html",
     "source_url": "https://www.noctua.at/en/products/nf-a14-pwm/specifications",
@@ -225,8 +225,8 @@
       "specs.part_number"
     ],
     "notes": "rpm_min is the 20% PWM speed. EAN 4716123314981, no separate part number listed.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -251,7 +251,7 @@
     },
     "dimensions": {},
     "price_usd": 24.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/be-quiet-bl093-silent-wings-4-120mm-case-fan-1600rpm-18-9dba-black.html",
     "source_url": "https://www.bequiet.com/en-row/products/silent-wings-4-120mm-pwm",
@@ -259,8 +259,8 @@
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -285,7 +285,7 @@
     },
     "dimensions": {},
     "price_usd": 11.9,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "B&H",
     "price_url": "https://www.bhphotovideo.com/c/product/1939770-REG/be_quiet_bl105_pure_wings_3_120mm.html",
     "source_url": "https://www.bequiet.com/en/casefans/4606",
@@ -293,9 +293,9 @@
     "unverified": [
       "specs.rpm_min"
     ],
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
-    "price_note": "BL105 (PWM)",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -542,16 +542,16 @@
     },
     "dimensions": {},
     "price_usd": 23.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "B&H",
     "price_url": "https://www.bhphotovideo.com/c/product/1874682-REG/corsair_co_9051017_ww_icue_link_rx120_rgb.html",
     "source_url": "https://www.corsair.com/us/en/p/case-fans/co-9051017-ww/icue-link-rx120-rgb-120mm-pwm-single-fan-expansion-co-9051017-ww",
     "extra_sources": [],
     "unverified": [],
     "notes": "Added as the 15th fan (the brief named 14 models). Corsair spec table says 74.2 CFM / 4.38 mm-H2O; the Tech Specs list says 73.5 CFM / 4.33 mm-H2O (spec table used). Needs an iCUE LINK System Hub. Corsair.com showed $34.99, out of stock, 2026-12-17.",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/Computer-Fans-for-the-HYTE-Y60-Black/1695494-REG-104678",
-    "price_note": "Single fan, black, CO-9051017-WW",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
