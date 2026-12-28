@@ -357,3 +357,12 @@ Each entry: what I decided and why. Change any of these freely.
     - Nine links pointed at a question or phone version of a Newegg page; they now go to the product page itself.
     - Prices rose, so three tests have new limits: Budget starter up to $870 (now $862), 1080p starter up to $1,220 (now $1,215), the lowest 1080p "Build for me" up to
       $870, and the first working budget $100 higher for 1440p, 4K, streaming and editing.
+
+84. **Five more rows of 28 Dec 2026, with stock:** Arc B580 Challenger, X870 Steel Legend WiFi, RTX 5080 and 5090 Founders
+    Edition, Eclipse G370A Black.
+    - B580 is in stock but for in-store pickup only (6 stores), X870 Steel Legend is in stock, and the other three pages
+      didn't show stock, so theirs is "not known". The notes are in `price_note`.
+    - The G370A went from $49.99 (Newegg, 18 Dec) to $69.93 (Best Buy), so two limits in the tests rose again: Budget starter
+      up to $890 (now $882), 1080p starter up to $1,240 (now $1,235).
+    - Don't run `npm run build-data` for a price change: it rebuilds data/parts from older source files and undoes prices
+      that were written straight into data/parts.

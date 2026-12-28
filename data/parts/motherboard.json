@@ -642,10 +642,10 @@
       "width_mm": 305,
       "depth_mm": 244
     },
-    "price_usd": 242.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asrock-x870-steel-legend-wifi-atx-motherboard-amd-x870-am5/p/N82E16813162165",
+    "price_usd": 258.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/product/asrock-x870-steel-legend-motherboard/C34K265WFQ/sku/10995258",
     "source_url": "https://www.asrock.com/mb/AMD/X870%20Steel%20Legend%20WiFi/index.asp",
     "extra_sources": [
       "https://download.asrock.com/Manual/X870%20Steel%20Legend%20WiFi.pdf",
@@ -654,8 +654,8 @@
     "unverified": [
       "specs.part_number"
     ],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "From a price list checked by hand, 2026-12-28; in stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
