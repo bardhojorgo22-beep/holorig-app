@@ -379,3 +379,23 @@ Each entry: what I decided and why. Change any of these freely.
     proposed and turned down.
     - With the SanDisk 1TB at $199.99 it costs $1,152, so Joani raised its limit from $1,150 to $1,155.
     - That total uses the Gigabyte B860M D3HP at $129.99 (Newegg, 18 Dec), which can be shown until 1 January.
+
+87. **/builds/ is a showroom, not seven cards (28 Dec 2026):** one live 3D PC (the builder's own viewer, unchanged) with a row of seven,
+    cheapest first. The chosen PC's name, price, parts and "Open in builder" sit beside it.
+    - All seven sets of details are in the HTML, and the seven links with their descriptions are plain text below, so search
+      engines and visitors without a script lose nothing. Without 3D, the picture of the chosen build stays.
+    - Each build has its own light, and a case sold as black is drawn black, so no two neighbours look alike. The builder
+      still opens in the visitor's own light and case colour.
+    - The mouse wheel and an up or down swipe on the PC scroll the page; dragging sideways turns the PC.
+    - Also fixed: the 1080p page still said "No Wi-Fi" after its board changed to the ASRock B860 Challenger WiFi (85).
+
+88. **Changing PC on /builds/ is a show of 1.2 seconds (28 Dec 2026):** the old parts fly out one after another, the case grows or
+    shrinks into the new one, and the new parts land in the order of a real build (board, CPU, cooler, memory, drives,
+    graphics card, power supply). Light in the new build's colour sweeps across, cables plug in, the fans spin up.
+    - The new board comes in before the old one is gone, so there is never an empty moment. The camera is not touched.
+    - A tap during the show runs it to its end at four times the speed; builds tapped in between are skipped.
+    - Asked for less motion, or no graphics chip: a crossfade of half a second instead.
+    - The page holds on to the 3D shaders: building the same ones again for every PC was most of the wait.
+    - It lives in `src/pages/assemble.ts` (timetable in `show-plan.ts`) on top of the builder's viewer, which is unchanged.
+    - An M.2 drive lands after the cooler here because that was asked for; the builder's step-by-step build does it before
+      (a large cooler can cover the slot).

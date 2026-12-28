@@ -31,7 +31,7 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const SITE = "%SITE_URL%";
 const REPO = "https://github.com/bardhojorgo22-beep/holorig-app";
 
-function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; lang?: string; plain?: { other: string; otherName: string; privacy: string }; head?: string; script?: string; image?: string; imageAlt?: string }): string {
+function page(o: { path: string; title: string; description: string; body: string; nav?: "parts" | "guides" | "builds"; jsonld?: object[]; noindex?: boolean; lang?: string; plain?: { other: string; otherName: string; privacy: string }; head?: string; script?: string; main?: string; image?: string; imageAlt?: string }): string {
   const t = esc(o.title), d = esc(o.description);
   const ld = (o.jsonld ?? []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n  ");
   return `<!DOCTYPE html>
@@ -81,7 +81,7 @@ ${o.plain ? `  <header class="site-header">
     <a class="btn small primary" href="/builder/">Open builder</a>
     <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>`}
-  <main id="main" class="prose${o.nav === "parts" ? " wide" : ""}">
+  <main id="main" class="prose${o.nav === "parts" ? " wide" : ""}${o.main ? ` ${o.main}` : ""}">
 ${o.body}
   </main>
 ${o.plain ? `  <footer class="site-footer"><div class="inner"><span>HoloRig</span><nav aria-label="Footer"><a href="/privacy/">${o.plain.privacy}</a></nav></div></footer>` : `  <footer class="site-footer">
@@ -315,13 +315,49 @@ function buildPage(p: Preset): string {
   });
 }
 
+/** The 3D view opens with this one (the home page's PC). */
+const FIRST: Preset["id"] = "1440p";
+/**
+ * One PC on a stage and a row of seven to choose from. All seven sets of details are in the HTML, and the links with
+ * their descriptions are plain text under it: the page works without a script, src/pages/builds.ts adds the live 3D.
+ */
 function buildsIndex(): string {
+  const sum = (p: Preset) => buildParts(p).reduce((a, x) => a + (x.price_usd ?? 0), 0);
+  const row = PRESETS.map((p) => {
+    const parts = buildParts(p), c = parts.find((x) => x.category === "case")!;
+    const priced = parts.every((x) => shownPrice(x) !== null), oldest = parts.map((x) => x.price_checked ?? "").sort()[0];
+    return { p, parts, case: c, priced, oldest, total: sum(p), alt: `The ${p.label} build drawn in 3D: ${partName(c)} with a ${partName(parts.find((x) => x.category === "gpu")!)}` };
+  }).sort((a, b) => a.total - b.total);
+  const first = row.find((b) => b.p.id === FIRST)!, old = "Price being rechecked";
+  const tab = (b: (typeof row)[number]) => `<button type="button" role="tab" id="tab-${b.p.id}" data-build="${b.p.id}" aria-controls="build-${b.p.id}" aria-selected="${b === first}"${b === first ? "" : ' tabindex="-1"'}>${esc(b.p.label)}${b.priced ? `<small data-checked="${b.oldest}" data-stale="${old}">${formatMoney(Math.round(b.total))}</small>` : `<small>${old}</small>`}</button>`;
+  const details = (b: (typeof row)[number]) => `<div class="show-panel" role="tabpanel" id="build-${b.p.id}" aria-labelledby="tab-${b.p.id}" data-case="${/black/i.test(b.case.model) ? "black" : "white"}" data-alt="${esc(b.alt)}"${b === first ? "" : " hidden"}>
+          <h2>${esc(b.p.label)}</h2>
+          <p class="for">${esc(BUILD_PAGES[b.p.id].goodFor[0])}</p>
+          ${b.priced ? `<p class="cost" data-checked="${b.oldest}" data-stale="Some prices are being rechecked, so there's no total today."><b>${formatMoney(b.total)}</b> for the parts, checked since ${formatDate(b.oldest)}. Without Windows or a monitor.</p>` : `<p class="cost">Some prices are being rechecked, so there's no total today.</p>`}
+          <p class="acts"><a class="btn primary" href="/builder/${buildHash(b.p.build)}">Open in builder</a><a href="/builds/${b.p.id}/">Why these parts</a></p>
+          <ul>${b.parts.map((x) => `<li><button type="button" class="pt" data-cat="${x.category}" aria-pressed="false" disabled><span>${esc(CATEGORY_INFO[x.category].label)} </span>${esc(partName(x))}</button></li>`).join("")}</ul>
+        </div>`;
   return page({
-    path: "/builds/", title: "PC builds for gaming and creators, explained | HoloRig", nav: "builds",
+    path: "/builds/", title: "PC builds for gaming and creators, explained | HoloRig", nav: "builds", script: "/src/pages/builds.ts", main: "builds",
     description: "Seven complete PC builds for different budgets, from a first gaming PC to 4K and video editing. Every part explained, checked for fit and shown in 3D.",
-    body: `<h1>Builds</h1><p class="lead">Seven complete PCs, each checked for fit. Every page says why each part is there, who the build is wrong for and what to change first.</p>
-      <ul class="build-list">${PRESETS.map((p) => `<li><a href="/builds/${p.id}/"><img src="${buildPicture(p.id)}" width="1200" height="630" loading="lazy" alt=""><b>${esc(BUILD_PAGES[p.id].title)}</b><span>${esc(p.blurb)}</span></a></li>`).join("")}</ul>
-      <p>None of these quite right? <a href="/builder/">Open the builder</a> and press <strong>Build for me</strong>: it picks parts for your budget.</p>`,
+    body: `<noscript><style>.show-pick{display:none}</style></noscript>
+    <section class="show theme-dark" aria-label="The builds in 3D">
+      <div class="show-words" id="show-words"><h1>Seven PC builds</h1><p class="lead">Seven complete PCs, each checked for fit. Every page says why each part is there, who the build is wrong for and what to change first.</p></div>
+      <div class="show-stage" id="show-stage">
+        <img id="show-pic" src="${buildPicture(FIRST)}" width="1200" height="630" fetchpriority="high" alt="${esc(first.alt)}">
+        <div class="show-canvas" id="show-canvas"></div>
+        <canvas class="show-ghost" id="show-ghost" aria-hidden="true" hidden></canvas>
+        <p class="show-spot" id="show-spot" role="status" hidden></p>
+        <div class="show-tools"><button type="button" class="btn" id="show-explode" aria-pressed="false" hidden>Explode</button><p id="show-hint" hidden>Drag to turn it</p><p id="show-note" hidden></p></div>
+      </div>
+      <div class="show-pick" id="show-pick" role="tablist" aria-label="Choose a build, cheapest first">${row.map(tab).join("")}</div>
+      <div class="show-panels" id="show-panels">${row.map(details).join("\n        ")}</div>
+    </section>
+    <div class="builds-list">
+      <h2>What each build is for</h2>
+      <ul>${PRESETS.map((p) => `<li><a href="/builds/${p.id}/">${esc(BUILD_PAGES[p.id].title)}</a><span>${esc(p.blurb)}</span></li>`).join("")}</ul>
+      <p>None of these quite right? <a href="/builder/">Open the builder</a> and press <strong>Build for me</strong>: it picks parts for your budget. The 3D view shows sizes and layout. Colours and looks are generic, not the exact products.</p>
+    </div>`,
     jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRESETS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: BUILD_PAGES[p.id].title, url: `${SITE}/builds/${p.id}/` })) }],
   });
 }
