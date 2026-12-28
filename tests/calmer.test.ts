@@ -22,7 +22,7 @@ describe("Build for me", () => {
   it("at its lowest 1080p budget uses the boxed cooler and 16 GB, and says so", () => {
     let low = null, at = 0;
     for (at = 700; at <= 1000 && !low; at += 10) low = buildForMe(at, "gaming-1080", cat);
-    expect(at - 10, "close to the $834 Budget starter").toBeLessThanOrEqual(850);
+    expect(at - 10, "close to the $862 Budget starter").toBeLessThanOrEqual(870);
     expect(low!.build.cooler).toBeNull();
     expect(cat.get(low!.build.cpu, "cpu")!.specs.cooler_included).toBe(true);
     expect(low!.note).toMatch(/cooler that comes with the CPU/);

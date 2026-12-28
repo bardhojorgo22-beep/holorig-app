@@ -33,10 +33,10 @@
       "width_mm": 140,
       "thickness_mm": 50
     },
-    "price_usd": 1399.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1892215-REG/msi_g507t_16gtc_geforce_rtx_5070_ti.html",
+    "price_usd": 1499.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/msi-rtx-5070-ti-16g-gaming-trio-oc-geforce-rtx-5070-ti-16gb-graphics-card-triple-fans/p/N82E16814137931",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC.pdf"
@@ -46,9 +46,9 @@
       "specs.slot_thickness",
       "price_usd"
     ],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/5",
-    "price_note": "B&H listing: Temporarily out of stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -86,10 +86,10 @@
       "width_mm": 126,
       "thickness_mm": 50
     },
-    "price_usd": 899.95,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1882429-REG/msi_g5070_12v2c_geforce_rtx_5070_ventus.html",
+    "price_usd": 899.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-g5070-12v2c-nvidia-geforce-rtx-5070-ventus-2x-oc-graphics-card-12gb-gddr7-pci-express-5-0.html",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-VENTUS-2X-OC/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/us/GeForce-RTX-5070-12G-VENTUS-2X-OC.pdf"
@@ -98,9 +98,9 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/4",
-    "price_note": "B&H listing: Temporarily out of stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -190,10 +190,10 @@
       "width_mm": 126,
       "thickness_mm": 41
     },
-    "price_usd": 849.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1892402-REG/msi_rtx_5060_ti_16g_shadow_2x_oc_plus_geforce_rtx_5060_ti.html",
+    "price_usd": 829.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-g506t-16s2cp-nvidia-geforce-rtx-5060-ti-shadow-2x-oc-plus-graphics-card-16gb-gddr7-pci-express-5-0.html",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS.pdf"
@@ -202,9 +202,9 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/4",
-    "price_note": "B&H listing: Temporarily out of stock, expected 7-14 business days",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -293,19 +293,19 @@
       "width_mm": 140,
       "thickness_mm": 62.5
     },
-    "price_usd": 1579,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1875901-REG/asus_tuf_rtx5070ti_o16g_gaming_geforce_rtx_5070_ti.html",
+    "price_usd": 1579.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-tuf-rtx5070ti-o16g-gamingtuf-gaming-geforce-rtx-5070-ti-oc-edition-graphics-card-16gb-gddr7-pci-express-5-0-1x-hdmi-2-1a.html",
     "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/techspec/",
     "extra_sources": [
       "https://www.asus.com/us/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx5070ti-o16g-gaming/",
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family"
     ],
     "unverified": [],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/5",
-    "price_note": "B&H listing: Temporarily out of stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -343,19 +343,19 @@
       "width_mm": 126,
       "thickness_mm": 50
     },
-    "price_usd": 949,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1875954-REG/asus_prime_rtx5070_o12g_geforce_rtx_5070_prime.html",
+    "price_usd": 929.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-prime-rtx5070-o12g-geforce-rtx-5070-12gb-graphics-card-triple-fans/p/N82E16814126760",
     "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/techspec/",
     "extra_sources": [
       "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5070-o12g/",
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family"
     ],
     "unverified": [],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/4",
-    "price_note": "B&H listing: Temporarily out of stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -393,18 +393,18 @@
       "width_mm": 120,
       "thickness_mm": 50
     },
-    "price_usd": 899.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1892198-REG/asus_prime_rtx5060ti_o16g_prime_geforce_rtx_5060.html",
+    "price_usd": 879.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-prime-rtx5060ti-o16g-prime-geforce-rtx-5060-ti-oc-edition-graphics-card-16gb-gddr7-pci-express-5-0-2x-hdmi-2-1a.html",
     "source_url": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rtx5060ti-o16g/techspec/",
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5060-family/"
     ],
     "unverified": [],
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/4",
-    "price_note": "B&H listing: Temporarily out of stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -443,7 +443,7 @@
       "thickness_mm": 76
     },
     "price_usd": 7499.99,
-    "price_checked": "2026-12-16",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/690032/asus-nvidia-geforce-rtx-5090-rog-astral-overclocked-triple-fan-32gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://rog.asus.com/us/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/spec/",
@@ -453,7 +453,7 @@
     ],
     "unverified": [],
     "in_stock": false,
-    "price_note": "Micro Center Mfr # ROGAST5090O32G; sold out at all stores; fetch tool served stored copy dated 2026-12-16. B&H lists it (1875529-REG) but product page would not load; Central Computers shows out of stock, no price readable.",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock; out of stock at Micro Center on 2026-12-16",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -492,8 +492,8 @@
       "width_mm": 126,
       "thickness_mm": 41
     },
-    "price_usd": 489.99,
-    "price_checked": "2026-12-13",
+    "price_usd": 519.99,
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/694748/msi-nvidia-geforce-rtx-5060-ti-ventus-2x-plus-overclocked-dual-fan-8gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-8G-VENTUS-2X-OC-PLUS/Specification",
@@ -502,8 +502,8 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -543,7 +543,7 @@
       "thickness_mm": 41
     },
     "price_usd": 529.99,
-    "price_checked": "2026-12-12",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/694757/msi-nvidia-geforce-rtx-5060-ventus-2x-overclocked-dual-fan-8gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-VENTUS-2X-OC/Specification",
@@ -552,8 +552,8 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -694,10 +694,10 @@
       "width_mm": 140,
       "thickness_mm": 70
     },
-    "price_usd": 1999.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/gigabyte-gv-n5080gaming-oc-16gd-geforce-rtx-5080-16gb-graphics-card/p/N82E16814932753",
+    "price_usd": 2119.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Best Buy",
+    "price_url": "https://www.bestbuy.com/site/gigabyte-nvidia-geforce-rtx-5080-gaming-oc-16g-gddr7-pci-express-5-0-graphics-card-black/6615925.p",
     "source_url": "https://www.gigabyte.com/Graphics-Card/GV-N5080GAMING-OC-16GD/sp",
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5080/"
@@ -706,8 +706,8 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": true,
-    "price_note": "Sold and shipped by Newegg; sale price (was $2,437.99); Add to cart shown, limit 2. B&H also lists it (1872786-REG), not read.",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -799,7 +799,7 @@
       "thickness_mm": 40
     },
     "price_usd": 499.99,
-    "price_checked": "2026-12-14",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/695971/gigabyte-nvidia-geforce-rtx-5060-windforce-overclocked-dual-fan-8gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.gigabyte.com/Graphics-Card/GV-N5060WF2OC-8GD/sp",
@@ -810,8 +810,8 @@
       "specs.fan_count",
       "specs.slot_thickness"
     ],
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -850,15 +850,15 @@
       "width_mm": 120.1,
       "thickness_mm": 59.7
     },
-    "price_usd": 1329.99,
-    "price_checked": "2026-12-17",
+    "price_usd": 1549.99,
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/690476/pny-nvidia-geforce-rtx-5070-ti-argb-epic-x-overclocked-triple-fan-16gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.pny.com/geforce-rtx-5070-ti-models",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true,
-    "price_note": "Mfr # VCG5070T16TFXXPB1-O; sale price (was $1,549.99); in stock at 21 of 31 stores, pickup only; stored copy dated 2026-12-17. Newegg N82E16814133901 is marketplace only; Best Buy listing says no longer available new.",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -897,16 +897,16 @@
       "width_mm": 137.7,
       "thickness_mm": 59.7
     },
-    "price_usd": 2499.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1874646-REG/pny_vcg508016tfxxpb1_o_nvidia_geforce_rtx_5080.html",
+    "price_usd": 2399.99,
+    "price_checked": "2026-12-28",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/pny-technologies-inc-argb-oc-vcg508016tfxxpb1-o-geforce-rtx-5080-16gb-graphics-card/p/N82E16814133898",
     "source_url": "https://www.pny.com/geforce-rtx-5080-models",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/graphic-display-cards/ci/50475",
-    "price_note": "B&H listing shows In Stock",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1047,7 +1047,7 @@
       "thickness_mm": null
     },
     "price_usd": 549.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-28",
     "price_source": "Best Buy",
     "price_url": "https://www.bestbuy.com/product/nvidia-geforce-rtx-5070-12gb-gddr7-founders-edition-graphics-card-graphite-grey/J3GWYHGP8K",
     "source_url": "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family",
@@ -1058,7 +1058,7 @@
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "Best Buy SKU 6614154, model 900-1G146-2570-000; seller Best Buy; availability not shown (FE usually sold out).",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1097,10 +1097,10 @@
       "width_mm": 128.5,
       "thickness_mm": 65.68
     },
-    "price_usd": 1299.99,
-    "price_checked": "2026-12-16",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/sapphire-tech-nitro-11348-01-20g-radeon-rx-9070-xt-16gb-graphics-card-triple-fans/p/N82E16814202448",
+    "price_usd": 1099.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/sapphire-nitro-radeon-rx-9070-xt-16gb-gddr6-pci-express-5-0-x16-atx-graphics-card-2-x-hdmi-2-x-displayport-2-1a-4096-stream-pro.html",
     "source_url": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6",
     "extra_sources": [
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
@@ -1110,7 +1110,7 @@
     ],
     "notes": "Board power 330W Typical Board Power from Sapphire. PSU figure is Sapphire's 'Minimum 850 Watt Power Supply'. Boost up to 3060 MHz. 3x 8-pin adapter bundled. Fan count from page text 'a trio of large efficient fans'.",
     "in_stock": null,
-    "price_note": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1200,7 +1200,7 @@
       "thickness_mm": 41
     },
     "price_usd": 1249.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/689903/powercolor-amd-radeon-rx-9070-xt-reaper-triple-fan-16gb-gddr6-pcie-50-graphics-card",
     "source_url": "https://www.powercolor.com/product-detail212.htm",
@@ -1209,8 +1209,8 @@
     ],
     "unverified": [],
     "notes": "Dimensions are PowerColor's without-bracket figure (289x111x41mm); with bracket 304x127x42mm. PSU is PowerColor's 'Minimum System Power requirement' 750W. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more. Fans from 'robust triple-fan design'.",
-    "in_stock": true,
-    "price_note": "Mfr # RX9070XT16GA; in stock in stores, pickup only (no shipping); stored copy dated 2026-12-17. Newegg listing N82E16814131871 is a marketplace seller (ignored).",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1349,10 +1349,10 @@
       "width_mm": 140,
       "thickness_mm": 62.5
     },
-    "price_usd": 1199.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1872846-REG/asus_tuf_rx9070xt_o16g_gaming_radeon_rx_9070_xt.html",
+    "price_usd": 1149.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-tuf-rx9070xt-o16g-gaming-tuf-gaming-radeon-rx-9070-xt-oc-edition-16gb-gddr6-gaming-graphics-card-pcie-5-0-hdmi-dp-2-1.html",
     "source_url": "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx9070xt-o16g-gaming/techspec/",
     "extra_sources": [
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
@@ -1360,9 +1360,9 @@
     ],
     "unverified": [],
     "notes": "Default boost up to 3060 MHz (OC mode 3080). Recommended PSU 850W from ASUS. ASUS lists bus as 'PCI Express 5.0' (no lane count). Fan count not on the tech-spec page. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
-    "in_stock": false,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/4",
-    "price_note": "B&H listing: Temporarily out of stock (URL slug tuf_rx9070xt_o16g_gaming = OC Edition)",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1401,7 +1401,7 @@
       "thickness_mm": 56
     },
     "price_usd": 1199.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/690004/gigabyte-amd-radeon-rx-9070-xt-gaming-overclocked-triple-fan-16gb-gddr6-pcie-50-graphics-card",
     "source_url": "https://www.gigabyte.com/Graphics-Card/GV-R9070XTGAMING-OC-16GD/sp",
@@ -1414,8 +1414,8 @@
       "specs.fan_count"
     ],
     "notes": "Boost up to 3060 MHz (reference 2970). Recommended PSU 850W from Gigabyte. Slot width and fan count not stated on Gigabyte pages. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
-    "in_stock": true,
-    "price_note": "Mfr # GVR9070XTGAMINO; in stock in stores, pickup only; stored copy dated 2026-12-17.",
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1455,7 +1455,7 @@
       "thickness_mm": 61
     },
     "price_usd": 999.99,
-    "price_checked": "2026-12-18",
+    "price_checked": "2026-12-27",
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/asrock-rx9070xt-tc-16go-amd-radeon-rx-9070-xt-taichi-16gb-graphics-card-pcie-5-0-3x-displayport-2-1-1x-hdmi-2-1.html",
     "source_url": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209070%20XT%20Taichi%2016GB%20OC/index.asp",
@@ -1467,7 +1467,7 @@
     ],
     "notes": "Boost up to 3100 MHz. Recommended PSU 850W from ASRock. Fans from '100/100/100mm Striped Ring Fans'. board_power_w is AMD's reference Typical Board Power for RX 9070 XT (304W, amd.com); partner page lists none, factory-OC cards may draw more.",
     "in_stock": false,
-    "price_note": "Central Computers item VGAASR907X1R, model RX9070XT TC 16GO; out of stock. Newegg and Micro Center pages would not load.",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock; out of stock at Central Computers on 2026-12-18",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1657,7 +1657,7 @@
       "thickness_mm": 41
     },
     "price_usd": 709.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/696272/asrock-amd-radeon-rx-9060-xt-challenger-oc-dual-fan-16gb-gddr6-pcie-50-graphics-card",
     "source_url": "https://www.asrock.com/Graphics-Card/AMD/Radeon%20RX%209060%20XT%20Challenger%2016GB%20OC/",
@@ -1668,8 +1668,8 @@
       "specs.slot_thickness"
     ],
     "notes": "Recommended PSU 550W from ASRock. Boost up to 3290 MHz. 'Dual Fan Design'. Slot width not stated (41mm thick). board_power_w is AMD's reference for RX 9060 XT 16GB (160W); not listed by ASRock.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1858,18 +1858,18 @@
       "width_mm": 132,
       "thickness_mm": 41
     },
-    "price_usd": 249.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Central Computers",
-    "price_url": "https://www.centralcomputer.com/asrock-intel-arc-b570-challenger-10gb-oc-graphics-card.html",
+    "price_usd": 289.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asrock-challenger-b570-cl-10go-arc-b570-10gb-graphics-card-double-fans/p/N82E16814930134",
     "source_url": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20B570%20Challenger%2010GB%20OC/index.asp",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/241676/specifications.html"
     ],
     "unverified": [],
     "notes": "GPU clock 2600 MHz (Intel reference 2500). Recommended PSU 600W from ASRock. 'Dual Fan Design'. Part number is ASRock's short label. board_power_w is Intel's reference Total Board Power for Arc B570 (150W); ASRock lists none.",
-    "in_stock": true,
-    "price_note": null,
+    "in_stock": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -2071,12 +2071,12 @@
       "thickness_mm": 40
     },
     "price_usd": 519.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1895544-REG/msi_g5060_8s2c_rtx_5060_shadow_2x.html",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/3",
-    "price_note": "B&H listing: In Stock. Newegg (sold by Newegg) also lists it at $499.99-$519.99 in stored copies of Dec 12/17.",
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/msi-g5060-8s2c-nvidia-geforce-rtx-5060-shadow-2x-oc-graphics-card-8gb-gddr7-pci-express-5-0.html",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-8G-SHADOW-2X-OC.pdf"
@@ -2228,12 +2228,12 @@
       "thickness_mm": 40
     },
     "price_usd": 829.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/gigabyte-windforce-gv-n506twf2oc-16gd-geforce-rtx-5060-ti-16gb-graphics-card-double-fans/p/N82E16814932790",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?d=rtx+5060",
-    "price_note": "Newegg search listing (stored copy Dec 17): sold by Newegg, Add to cart shown.",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2OC-16GD/sp",
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5060-family/"
@@ -2280,13 +2280,13 @@
       "width_mm": 120,
       "thickness_mm": 50
     },
-    "price_usd": 839.99,
-    "price_checked": "2026-12-17",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/asus-dual-rtx5060ti-o16g-geforce-rtx-5060-ti-16gb-graphics-card-double-fans/p/N82E16814126798",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?d=rtx+5060",
-    "price_note": "Newegg search listing (stored copy Dec 17): sold by Newegg, Add to cart shown. B&H had it at $889.00 (stored copy Dec 15).",
+    "price_usd": 879.99,
+    "price_checked": "2026-12-27",
+    "price_source": "Micro Center",
+    "price_url": "https://www.microcenter.com/product/707350/asus-nvidia-geforce-rtx-5060-ti-dual-overclocked-dual-fan-16gb-gddr7-pcie-50-graphics-card",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o16g/techspec/",
     "extra_sources": [
       "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5060-family/",
@@ -2332,12 +2332,12 @@
       "thickness_mm": 49
     },
     "price_usd": 789.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1918920-REG/asus_dual_rx9060xt_16g_dual_radeon_rx_9060.html",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/2",
-    "price_note": "B&H listing: In Stock",
+    "price_checked": "2026-12-27",
+    "price_source": "Newegg",
+    "price_url": "https://www.newegg.com/asus-dual-rx9060xt-16g-radeon-rx-9060-xt-16gb-graphics-card-double-fans/p/N82E16814126817",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
     "extra_sources": [
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
@@ -2382,12 +2382,12 @@
       "thickness_mm": 50
     },
     "price_usd": 819.99,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1900328-REG/asus_prime_rx9060xt_o16g_radeon_rx_9060_xt.html",
-    "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/buy/Graphic-Cards/ci/6567/pn/2",
-    "price_note": "B&H listing: In Stock",
+    "price_checked": "2026-12-27",
+    "price_source": "Central Computers",
+    "price_url": "https://www.centralcomputer.com/asus-prime-rx9060xt-o16g-amd-radeon-rx-9060-xt-prime-oc-16gb-graphics-card-pcie-5-0-3x-displayport-2-1-1x-hdmi-2-1-8-pin-power-connectors.html",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rx9060xt-o16g/techspec/",
     "extra_sources": [
       "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
@@ -2432,12 +2432,12 @@
       "thickness_mm": 44
     },
     "price_usd": 819.99,
-    "price_checked": "2026-12-17",
+    "price_checked": "2026-12-27",
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/msi-rtx-5060-ti-16g-ventus-3x-oc-geforce-rtx-5060-ti-16gb-graphics-card-triple-fans/p/N82E16814137957",
-    "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?d=rtx+5060",
-    "price_note": "Newegg search listing (stored copy Dec 17): sold by Newegg, Add to cart shown.",
+    "in_stock": null,
+    "price_read_on": null,
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/uk/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC.pdf"

@@ -348,3 +348,12 @@ Each entry: what I decided and why. Change any of these freely.
     - An M.2 stick slides in at an angle and is then pressed flat. In "Watch it get built" the camera moves in for it, and it
       goes in before the cooler, which can hide the slot on a small board. SATA drives still come after the memory.
     - When a big cooler hangs over the slot, it's held aside while the stick is swapped.
+
+83. **Price list of 28 Dec 2026:** 155 of its 158 rows went in with their own checked dates (27 or 28 December).
+    - Not used: the 7800X3D row (ours from SabrePC, 28 December, is newer) and the RTX 5080 and 5090 Founders Edition, which
+      were to be read again at Best Buy first; its pages didn't answer.
+    - The list has no stock column, so stock is "not known". The exception is 13 parts whose same shop had them out of
+      stock when we last looked: they stay marked out of stock, so no build picks them.
+    - Nine links pointed at a question or phone version of a Newegg page; they now go to the product page itself.
+    - Prices rose, so three tests have new limits: Budget starter up to $870 (now $862), 1080p starter up to $1,220 (now $1,215), the lowest 1080p "Build for me" up to
+      $870, and the first working budget $100 higher for 1440p, 4K, streaming and editing.

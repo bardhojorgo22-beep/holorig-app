@@ -77,9 +77,10 @@ describe("presets today", () => {
     // Budget: $834 with the 2026-12-18 prices (board with Wi-Fi and no BIOS update). The $90 Ryzen 5 5500F would make it $730, but MSI's CPU lists say it needs the
     // newest beta BIOS on B550 boards, and the cheap boards have no Flashback (DECISIONS 60)
     expect(t("budget")).toBeGreaterThanOrEqual(700);
-    expect(t("budget")).toBeLessThanOrEqual(850);
+    // $862 with the 2026-12-28 prices: the Arc B570 went from $250 to $290 (DECISIONS 83)
+    expect(t("budget")).toBeLessThanOrEqual(870);
     expect(t("1080p")).toBeGreaterThanOrEqual(1000);
-    expect(t("1080p")).toBeLessThanOrEqual(1200);
+    expect(t("1080p")).toBeLessThanOrEqual(1220); // $1,215 with the 2026-12-28 prices
   });
   it("Budget uses DDR4 and says what that saves, computed from the data", () => {
     const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
