@@ -5,11 +5,13 @@
  */
 import * as THREE from "three";
 import type { ResolvedBuild } from "../logic/catalog";
-import { PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
+import { DriveNode, PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
 import type { Category, RadPosition } from "../logic/types";
 import { computeLooks, PartLook, CASE_SIZE, BOARD_SIZE, caseClass, boardClass } from "./visualSpec";
-import { boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
-import { BUILD_ORDER, GLOW_SECONDS, IN_SECONDS, OUT_SECONDS, heldAside, routeOffset, routeScale, throughGlass } from "./install";
+import { assembledLocal, boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
+import { M2_SIZE, baySeat, m2Route, m2Seat } from "./drives";
+import type { Vec3 } from "./visualSpec";
+import { BUILD_ORDER, GLOW_SECONDS, IN_SECONDS, M2_IN_SECONDS, OUT_SECONDS, heldAside, routeOffset, routeScale, throughGlass } from "./install";
 import { globalUniforms, makePartUniforms } from "./materials";
 import { Cables } from "./cables";
 import type { Stage } from "./stage";
@@ -334,9 +336,75 @@ export class PcRig {
         p[1] += this.board[1] * f * (k === "Motherboard" ? 1 : inv);
       }
       if (k === "GPU") p[0] += (this.insideFront(p[0], this.caseScale[0]) - p[0]) * inv;
+      if (k === "Storage") p.splice(0, 3, ...this.storageSpot());
       pv.slot.position.set(p[0], p[1], p[2]);
     }
+    this.poseDrives(this.parts.get("Storage")!.visual, this.routeAt("Storage"));
     this.factory.updateCasePanels(this.amount, this.door);
+  }
+
+  /** The board's centre in the case, as it is drawn right now. */
+  private boardCentre(): Vec3 {
+    const a = assembledLocal("Motherboard", this.caseScale);
+    return [a[0] + this.board[0], a[1] + this.board[1], a[2]];
+  }
+
+  /** Where a drive sits: its M.2 slot on the board, or its place in the bay. */
+  private driveSeat(d: DriveNode): { pos: Vec3; scale: [number, number] } {
+    if (d.m2) return m2Seat(d.n, this.boardCentre(), this.parts.get("Motherboard")!.size.toArray() as Vec3);
+    const s = this.caseScale;
+    return { pos: baySeat(d.n, [20 * s[0], 20 * s[1], 9.5 * s[2]]), scale: [1, 1] };
+  }
+
+  private drivesOf(visual: THREE.Object3D): DriveNode[] {
+    return (visual.userData.drives as DriveNode[] | undefined) ?? [];
+  }
+
+  /** Is there an M.2 stick on the board? */
+  private hasM2(): boolean {
+    return this.drivesOf(this.parts.get("Storage")!.visual).some((d) => d.m2);
+  }
+
+  /** Middle of the first drive: the place of the whole part. */
+  private storageSpot(): Vec3 {
+    const d = this.drivesOf(this.parts.get("Storage")!.visual)[0];
+    const { pos, scale } = this.driveSeat(d);
+    return partLocalAt("Storage", this.amount, this.caseScale, d.m2 ? [pos[0] - (M2_SIZE.length / 2) * scale[0], pos[1], pos[2]] : pos);
+  }
+
+  /** Put every drive of a Storage visual in its place, `u` along its way in (1 = seated). */
+  private poseDrives(visual: THREE.Object3D, u: number): void {
+    const nodes = this.drivesOf(visual), slot = this.parts.get("Storage")!.slot.position;
+    const mixed = nodes.some((d) => d.m2);
+    const f = this.amount > 0.5 ? EXPLODED_TRIP : 1;
+    // sticks go where the board goes while the board is being changed
+    const ride = u >= 1 && this.amount <= 0.5 ? this.boardTrip() : null;
+    for (const d of nodes) {
+      const { pos, scale } = this.driveSeat(d);
+      const spread: Vec3 = d.m2 ? [(M2_SIZE.length / 2) * scale[0], -d.n * 1.3, 0] : [0, (mixed ? 1.2 : 0) + d.n * 0.6, 0];
+      const p = partLocalAt("Storage", this.amount, this.caseScale, pos, spread);
+      const r = d.m2 ? m2Route(u) : { offset: routeOffset("Storage", u), tilt: 0 };
+      const o = d.m2 && ride ? ride : r.offset.map((v) => v * f);
+      d.g.position.set(p[0] + o[0] - slot.x, p[1] + o[1] - slot.y, p[2] + o[2] - slot.z);
+      d.g.rotation.y = r.tilt;
+      const k = routeScale(u);
+      d.g.scale.set(k * scale[0], k * scale[1], k);
+    }
+  }
+
+  /** How far the board is from its place while it's being changed, or null. */
+  private boardTrip(): Vec3 | null {
+    const l = this.leaving.find((x) => x.kind === "Motherboard");
+    if (l) return this.trip("Motherboard", 1 - l.t);
+    return this.moves.has("Motherboard") ? this.trip("Motherboard", this.routeAt("Motherboard")) : null;
+  }
+
+  /** On small boards a big cooler hangs over the M.2 slot: it's held aside while the stick is changed. */
+  private coolerCovers(): boolean {
+    if (!this.visible.has("CPUCooler") || this.moves.has("CPUCooler") || !this.hasM2()) return false;
+    const c = this.parts.get("CPUCooler")!, half = c.opts.cooler?.type === "aio" ? 1.25 : c.size.y / 2;
+    const bottom = assembledLocal("CPUCooler", this.caseScale)[1] + this.board[1] - half;
+    return this.drivesOf(this.parts.get("Storage")!.visual).some((d) => { if (!d.m2) return false; const s = this.driveSeat(d); return bottom < s.pos[1] + (M2_SIZE.width / 2) * s.scale[1]; });
   }
 
   update(dt: number): void {
@@ -361,7 +429,8 @@ export class PcRig {
 
     for (const [k, pv] of this.parts) {
       const off = this.offsetOf(k);
-      pv.pop.scale.setScalar(this.scaleOf(k));
+      pv.pop.scale.setScalar(k === "Storage" ? 1 : this.scaleOf(k));
+      if (k === "Storage") this.poseDrives(pv.visual, this.routeAt(k)); // each drive has its own way in
       const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
       const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
       const next = this.reducedMotion ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
@@ -400,13 +469,13 @@ export class PcRig {
   }
 
   private offsetOf(k: PartKind): [number, number, number] {
+    if (k === "Storage") return [0, 0, 0];
     if (this.moves.has(k)) return this.trip(k, this.routeAt(k));
     if (this.amount > 0.5) return [0, 0, 0];
     // everything on the board goes where the board goes
     if (ON_BOARD.has(k)) {
-      const l = this.leaving.find((x) => x.kind === "Motherboard");
-      if (l) return this.trip("Motherboard", 1 - l.t);
-      if (this.moves.has("Motherboard")) return this.trip("Motherboard", this.routeAt("Motherboard"));
+      const t = this.boardTrip();
+      if (t) return t;
     }
     if (k === "CPUCooler" && this.aside > 0) return heldAside(this.aside);
     return [0, 0, 0];
@@ -414,7 +483,7 @@ export class PcRig {
 
   /** The board is being changed with parts still on it: it never shrinks away under them. */
   private carrying(): boolean {
-    return this.amount < 0.5 && [...ON_BOARD].some((k) => this.visible.has(k) && !this.moves.has(k));
+    return this.amount < 0.5 && [...ON_BOARD, ...(this.hasM2() ? ["Storage" as const] : [])].some((k) => this.visible.has(k) && !this.moves.has(k));
   }
 
   private scaleOf(k: PartKind): number {
@@ -422,14 +491,19 @@ export class PcRig {
     return this.moves.has(k) ? routeScale(this.routeAt(k)) : 1;
   }
 
+  /** The cooler has to be out of the way first: over the CPU always, over an M.2 stick when it covers the slot. */
+  private needsAside(k: PartKind): boolean {
+    return k === "CPU" ? this.visible.has("CPUCooler") && !this.moves.has("CPUCooler") : k === "Storage" && this.coolerCovers();
+  }
+
   /** What has to happen before a part can start going in. */
   private blocked(k: PartKind): boolean {
     if (this.leaving.some((l) => l.kind === k && l.t < (k === "Motherboard" ? 1 : 0.75))) return true;
     if (this.amount > 0.5) return false;
     if (throughGlass(k) && this.door < 0.75) return true;
-    if (k === "CPU" && this.visible.has("CPUCooler") && !this.moves.has("CPUCooler") && this.aside < 0.9) return true;
+    if (this.needsAside(k) && this.aside < 0.9) return true;
     // several parts at once: each waits for the one it sits on
-    const under: PartKind[] = k === "CPUCooler" ? ["Motherboard", "CPU"] : k === "GPU" ? ["Motherboard", "CPUCooler"] : ON_BOARD.has(k) ? ["Motherboard"] : [];
+    const under: PartKind[] = k === "Storage" ? (this.hasM2() ? ["Motherboard"] : []) : k === "CPUCooler" ? ["Motherboard", "CPU", ...(this.hasM2() ? ["Storage" as const] : [])] : k === "GPU" ? ["Motherboard", "CPUCooler"] : ON_BOARD.has(k) ? ["Motherboard"] : [];
     return under.some((b) => this.moves.has(b) && !this.moves.get(b)!.hide && this.moves.get(b)!.in < 0.8);
   }
 
@@ -438,7 +512,13 @@ export class PcRig {
     for (const l of this.leaving) {
       // the glass opens before anything comes out through it
       if (this.amount < 0.5 && throughGlass(l.kind) && l.t === 0 && this.door < 0.6) continue;
+      if (l.kind === "Storage" && this.amount < 0.5 && l.t === 0 && this.needsAside("Storage") && this.aside < 0.9) continue;
       l.t = Math.min(1, l.t + d / OUT_SECONDS);
+      if (l.kind === "Storage") {
+        this.poseDrives(l.g, 1 - l.t);
+        if (l.t >= 1) disposeVisual(l.g);
+        continue;
+      }
       const o = this.trip(l.kind, 1 - l.t);
       l.g.position.set(l.p0.x + o[0], l.p0.y + o[1], l.p0.z + o[2]);
       l.g.scale.setScalar(l.kind === "Motherboard" && this.carrying() ? 1 : routeScale(1 - l.t));
@@ -449,7 +529,7 @@ export class PcRig {
     for (const [k, m] of this.moves) {
       if (m.out < 1) {
         if (this.amount < 0.5 && throughGlass(k) && m.out === 0 && this.door < 0.6) continue;
-        if (k === "CPU" && this.amount < 0.5 && m.out === 0 && this.visible.has("CPUCooler") && !this.moves.has("CPUCooler") && this.aside < 0.9) continue;
+        if (this.amount < 0.5 && m.out === 0 && this.needsAside(k) && this.aside < 0.9) continue;
         m.out = Math.min(1, m.out + d / OUT_SECONDS);
         continue;
       }
@@ -460,7 +540,7 @@ export class PcRig {
       }
       if (m.wait > 0) { m.wait -= d; continue; }
       if (m.in === 0 && this.blocked(k)) continue;
-      m.in = Math.min(1, m.in + d / IN_SECONDS);
+      m.in = Math.min(1, m.in + d / (k === "Storage" && this.hasM2() ? M2_IN_SECONDS : IN_SECONDS));
       if (!m.seated && m.in > 0.93) {
         m.seated = true;
         this.glows.set(k, GLOW_SECONDS);
@@ -473,7 +553,7 @@ export class PcRig {
     const busy = [...this.moves.keys(), ...this.leaving.map((l) => l.kind)];
     const toward = (v: number, to: number, s: number) => (v < to ? Math.min(to, v + d / s) : Math.max(to, v - d / s));
     this.door = toward(this.door, this.amount < 0.5 && busy.some(throughGlass) ? 1 : 0, 0.35);
-    this.aside = toward(this.aside, this.amount < 0.5 && busy.includes("CPU") && !busy.includes("CPUCooler") ? 1 : 0, 0.5);
+    this.aside = toward(this.aside, this.amount < 0.5 && ((busy.includes("CPU") && !busy.includes("CPUCooler")) || (busy.includes("Storage") && this.coolerCovers())) ? 1 : 0, 0.5);
     for (const [k, t] of this.glows) t - d <= 0 ? this.glows.delete(k) : this.glows.set(k, t - d);
     // a different case or board size: the parts settle into their new places instead of jumping
     const f = busy.length ? 1 - Math.exp(-d * 7) : 1;
@@ -516,6 +596,11 @@ export class PcRig {
     pv.slot.getWorldPosition(out);
     out.y += Math.min(4, pv.size.y * 0.5);
     return out;
+  }
+
+  /** An M.2 stick is in the picture (on the board, not pulled apart). */
+  m2InView(): boolean {
+    return this.visible.has("Storage") && this.hasM2() && this.target < 0.5;
   }
 
   /** Kinds in the build, in the order a real PC goes together. */

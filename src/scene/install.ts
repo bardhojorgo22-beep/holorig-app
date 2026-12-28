@@ -34,10 +34,12 @@ const ROUTE: Record<PartKind, Route> = {
   Storage: { dir: [0, 0, 1], far: 16, side: [6, 0, 0], gap: 2.6, lineUp: 0.6 },
 };
 
-/** Order a real build goes together in; several new parts at once follow it, a beat apart. */
-export const BUILD_ORDER: PartKind[] = ["PCCase", "PSU", "Motherboard", "CPU", "CPUCooler", "RAM", "Storage", "GPU"];
+/** Order a real build goes together in (an M.2 stick before the cooler, which can cover its slot); several new parts at once follow it, a beat apart. */
+export const BUILD_ORDER: PartKind[] = ["PCCase", "PSU", "Motherboard", "CPU", "Storage", "CPUCooler", "RAM", "GPU"];
 
 export const IN_SECONDS = 1.15;
+/** An M.2 stick is slid in at an angle and then pressed flat: time to see both. */
+export const M2_IN_SECONDS = 2;
 export const OUT_SECONDS = 0.6;
 /** Highlight after a part is seated. */
 export const GLOW_SECONDS = 0.6;

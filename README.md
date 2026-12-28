@@ -28,11 +28,11 @@ Free, no account.
 
 | A part that doesn't fit | Step by step |
 |---|---|
-| ![Two problems found, with a Fix it for me button](docs/readme/fix.jpg) | ![Step 6 of 9: click in the memory](docs/readme/steps.jpg) |
+| ![Two problems found, with a button that puts the old CPU back](docs/readme/fix.jpg) | ![Step 7 of 9: click in the memory](docs/readme/steps.jpg) |
 
 <p>
   <img src="docs/readme/phone.jpg" width="240" alt="The builder on a phone">
-  <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: fit the cooler">
+  <img src="docs/readme/phone-steps.jpg" width="240" alt="Step 5 of 9 on a phone: slide the drive into its slot on the motherboard">
 </p>
 
 ## For PC shops

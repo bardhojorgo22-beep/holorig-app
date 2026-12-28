@@ -33,6 +33,7 @@ export function startAssembly(view: View3D, rb: ResolvedBuild, onStop: () => voi
     const s = steps[at];
     const last = at === steps.length - 1;
     view.setStaged(last ? null : steps.slice(0, at + 1).flatMap((x) => (x.category ? [x.category] : [])), animate);
+    view.closeUp(s.category === "storage");
     view.setPower(last);
     if (last) { sfx("SwapWhoosh"); playing = false; }
     // long enough to read the step at an easy pace, and never shorter than the animation
@@ -75,6 +76,7 @@ export function startAssembly(view: View3D, rb: ResolvedBuild, onStop: () => voi
     box.remove();
     stage.classList.remove("assembling");
     view.setStaged(null, false);
+    view.closeUp(false);
     view.setPower(true);
     onStop();
     opener?.focus({ preventScroll: true });
