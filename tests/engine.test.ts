@@ -398,7 +398,7 @@ describe("one-click fixes", () => {
     expect(n).toBeGreaterThan(50);
   }, 120_000);
   it("\"I need Wi-Fi\": offers boards that have it, never the one you own", () => {
-    const b = { ...PRESETS.find((p) => p.id === "sff-value")!.build }, i = evaluate(b, { wantWifi: true }).issues.find((x) => x.code === "WIFI")!;
+    const b = { ...PRESETS.find((p) => p.id === "sff-value")!.build, cpu: "intel-core-ultra-5-225f", motherboard: "gigabyte-b860m-d3hp", ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 } }, i = evaluate(b, { wantWifi: true }).issues.find((x) => x.code === "WIFI")!;
     expect(i.severity).toBe("warning");
     const fixes = suggestFixes(b, i, cat, { wantWifi: true });
     expect(fixes.length).toBeGreaterThan(0);

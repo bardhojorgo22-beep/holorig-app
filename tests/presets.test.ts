@@ -37,7 +37,6 @@ function expectGood(b: Build | null, label: string, c: Catalog = cat, today = TO
  * someone looks again, and a build that is back under its limit fails until its line is deleted.
  */
 const WAITING: Record<string, { total: number; why: string }> = {
-  "sff-value": { total: 1182.42, why: "WAITING FOR JOANI since 2026-12-29: over his $1,155 limit (DECISIONS 86). Corsair's 16 GB DDR5 kit went from $249.99 to $279.99 on 2026-12-29" },
 };
 
 function expectWithin(id: string, total: number, limit: number) {
@@ -170,7 +169,8 @@ describe("presets as prices age", () => {
       }
     }
     // the case that made this a rule: from 2 January its board has no price, and the only other small one makes it $1,263
-    const small = PRESETS.find((p) => p.id === "sff-value")!;
+    const now = PRESETS.find((p) => p.id === "sff-value")!;
+    const small = { ...now, id: "sff-value-before" as typeof now.id, build: { ...now.build, cpu: "intel-core-ultra-5-225f", motherboard: "gigabyte-b860m-d3hp", ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 } } }; // its parts until 29 December
     expect(presetBuild(small, cat, "2027-01-02")).toEqual(small.build);
     expect(fullyPriced(small.build, cat, "2027-01-02")).toBe(false);
   });

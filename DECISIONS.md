@@ -422,3 +422,7 @@ Each entry: what I decided and why. Change any of these freely.
 
 93. **Small & affordable is left alone (29 Dec 2026):** its memory went from $249.99 to $279.99, so it costs $1,182.42 against Joani's limit of $1,155. The
     parts and the limit are Joani's (86), so only the test carries a dated exception until Joani decides.
+
+94. **Small & affordable moves to AMD (Joani, 29 Dec 2026, replaces 86 and 93):** Ryzen 5 5600X, ASUS PRIME B550M-K WIFI, 16 GB of DDR4 and a Kingston NV3 1TB,
+    $954.29 instead of $1,182.42. Same case, graphics card, cooler and power supply, and it now has Wi-Fi. The catch: AM4 gets no newer CPUs. The limit
+    stays $1,155.
