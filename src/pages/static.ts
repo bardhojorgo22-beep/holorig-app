@@ -7,10 +7,5 @@ installMenu();
 // a part's eBay listing price, after the page has painted; other pages don't download it
 if (document.querySelector("[data-ebay]")) void import("../logic/ebay").then((m) => m.hydrateEbay());
 
-// parts list: unpriced parts are hidden until "Show unpriced parts" is on (scripts/gen-pages.ts)
-const unpriced = document.querySelector<HTMLInputElement>("#show-unpriced");
-if (unpriced) {
-  const apply = () => document.body.classList.toggle("show-unpriced", unpriced.checked);
-  unpriced.addEventListener("change", apply);
-  apply();
-}
+// sorting, filters and the parts search: only the list pages download them
+if (document.querySelector(".pl-tools, .find")) void import("./parts-list");

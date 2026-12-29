@@ -253,7 +253,7 @@ function forStorage(p: Part<"storage">): string {
 
 function forFan(p: Part<"fan">): string {
   const alike = SOLD("fan").filter((f) => f.id !== p.id && f.specs.size_mm === p.specs.size_mm);
-  return `${h2("How it connects")}<p>${p.specs.connector ? `Its plug: ${esc(p.specs.connector)}. ` : ""}${p.specs.pwm ? "The motherboard can change its speed, so it stays quiet until the PC gets warm." : ""} Not sure which way round a fan goes? <a href="/guides/case-fan-direction/">Air comes in at the open side</a>.</p>
+  return `${h2("How it connects")}<p>${p.specs.connector ? `Its plug: ${esc(p.specs.connector)}. ` : ""}${p.specs.pwm ? "The motherboard can change its speed, so it stays quiet until the PC gets warm." : ""} Not sure which way round a fan goes? <a href="/guides/pc-case-fan-setup/">Air comes in at the open side</a>.</p>
     ${alike.length ? `${h2(`Other ${p.specs.size_mm} mm fans`)}${rows(alike, { why: (f) => [f.specs.pack_count > 1 ? `${f.specs.pack_count} in the box` : "", f.specs.airflow_cfm ? `${f.specs.airflow_cfm} CFM` : "", f.specs.rgb ? "lights" : ""].filter(Boolean).join(", "), more: "Show all % fans" })}` : ""}`;
 }
 const WORKS: { [C in Category]: (p: Part<C>) => string } = { cpu: forCpu, gpu: forGpu, case: forCase, psu: forPsu, cooler: forCooler, motherboard: forBoard, ram: forRam, storage: forStorage, fan: forFan };

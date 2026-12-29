@@ -7,11 +7,11 @@ import { glossaryPage, GLOSSARY_PATH } from "./glossary-page";
 import { GUIDES } from "./guides";
 import { guidePage, guidesIndex } from "./guide-page";
 import { cat, page } from "./kit";
-import { partsIndex } from "./list-page";
+import { listPage, partsIndex } from "./list-page";
 import { partPage } from "./part-page";
-import { partPath } from "./common";
+import { listPath, partPath, SOLD } from "./common";
 import { PRESETS } from "../../src/logic/presets";
-import type { Part } from "../../src/logic/types";
+import { CATEGORIES, type Part } from "../../src/logic/types";
 
 export interface Page {
   /** "/parts/cpus/", or "/404.html". */
@@ -36,8 +36,9 @@ export function allPages(): Page[] {
   const guides: Page[] = [...GUIDES.map((g) => ({ path: `/guides/${g.slug}/`, html: guidePage(g), updated: g.updated })), { path: GLOSSARY_PATH, html: glossaryPage(), updated: "2026-12-29" }];
   const builds: Page[] = PRESETS.map((p) => ({ path: `/builds/${p.id}/`, html: buildPage(p), updated: newest([p.checked, priced(buildParts(p))]) }));
   const parts: Page[] = cat.all().map((p) => ({ path: partPath(p), html: partPage(p), noindex: !!p.discontinued, updated: p.price_checked ?? undefined }));
+  const lists: Page[] = CATEGORIES.map((c) => ({ path: listPath(c), html: listPage(c), updated: priced(SOLD(c)) }));
   return [
-    { path: "/parts/", html: partsIndex(), updated: newest(parts.map((p) => p.updated)) }, ...parts,
+    { path: "/parts/", html: partsIndex(), updated: newest(parts.map((p) => p.updated)) }, ...lists, ...parts,
     { path: "/guides/", html: guidesIndex(), updated: newest(guides.map((p) => p.updated)) }, ...guides,
     { path: "/builds/", html: buildsIndex(), updated: newest(builds.map((p) => p.updated)) }, ...builds,
     { path: "/404.html", html: notFound(), noindex: true },

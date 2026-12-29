@@ -54,7 +54,7 @@ export const partLink = (p: Part, text = partName(p)): string => `<a href="${par
 export function priceTag(p: Part): string {
   const v = shownPrice(p);
   if (v === null) return "";
-  const day = formatDate(p.price_checked!).replace(/, \d{4}$/, "");
+  const day = formatDate(p.price_checked!).replace(/, \d{4}$/, "").replace(" ", "&nbsp;");
   return `<span class="p-tag" data-checked="${p.price_checked}" data-stale=""><b>${formatMoney(v)}</b> <small>${esc(storeName(p))}, ${day}${inStock(p) ? "" : "<br>out of stock"}${unconfirmedOn(p) ? "<br>not confirmed" : ""}</small></span>`;
 }
 /** Buy-now order: in stock and cheapest first, then a price we couldn't confirm, then out of stock, then no price. */
