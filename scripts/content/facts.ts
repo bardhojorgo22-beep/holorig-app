@@ -1,7 +1,9 @@
 /** Numbers and names the hand-written pages (about/, credits/) quote as %PART_COUNT% and so on: vite.config.ts fills them in, so they can't go out of date. */
 import type { Catalog } from "../../src/logic/catalog";
 import { RULE_IDS } from "../../src/logic/compat";
-import { STALE_DAYS } from "../../src/logic/prices";
+import { AMD_PPT_RATIO, FACTOR_ATX3, FACTOR_OTHER, REST_BASE_W, REST_CAP_W } from "../../src/logic/power";
+import { LAST_SEEN_DAYS, NO_PRICE, STALE_DAYS } from "../../src/logic/prices";
+import { checksHtml, limitsHtml } from "./checks";
 import { homeFacts } from "./home";
 import { esc } from "./kit";
 import { OTHER_SITES, site, sourcesOf } from "./sources";
@@ -22,6 +24,9 @@ export function facts(cat: Catalog): Record<string, string> {
     OLD_COUNT: String(cat.all().filter((p) => p.discontinued).length),
     RULE_COUNT: String(RULE_IDS.length),
     STALE_DAYS: String(STALE_DAYS),
+    LAST_SEEN_DAYS: String(LAST_SEEN_DAYS), NO_PRICE: esc(NO_PRICE),
+    CHECKS: checksHtml(cat), LIMITS: limitsHtml(cat),
+    PPT_RATIO: String(AMD_PPT_RATIO), REST_MIN_W: String(REST_BASE_W), REST_MAX_W: String(REST_CAP_W), PSU_FACTOR_NEW: String(FACTOR_ATX3), PSU_FACTOR_OLD: String(FACTOR_OTHER),
     SHOPS: byCount(shops).map(([s]) => esc(s)).join(", "),
     SPEC_SITES: byCount(sites).map(([s, n]) => `${esc(s)} (${n})`).join(", "),
     OTHER_SITES: byCount(others).map(([s, n]) => `${esc(OTHER_SITES[s])} (${n})`).join(", "),

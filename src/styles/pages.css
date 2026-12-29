@@ -43,6 +43,7 @@
 /* ---------- one left edge with the header, home and footer; text stays at a readable width ---------- */
 .prose, .prose.wide { max-width: 1240px; padding-top: 44px; }
 .prose > :where(p, ul, ol, dl, h2, h3, .lead, .cta, .note, .price-row, .card-list, section > p) { max-width: 760px; }
+.prose > .card-list { padding: 0; } /* beats ".prose ul" */
 .prose h1 { font-size: clamp(28px, 4.4vw, 44px); max-width: 22em; }
 .prose h2 { font-size: 24px; margin: 38px 0 8px; }
 .prose .lead { font-size: 19px; line-height: 1.5; margin: 0 0 14px; color: var(--text); }

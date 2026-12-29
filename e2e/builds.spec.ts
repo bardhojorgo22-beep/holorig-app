@@ -220,7 +220,7 @@ test("for search engines and without a script: seven links, their text and every
   const ctx = await browser.newContext({ javaScriptEnabled: false }), page = await ctx.newPage();
   await page.goto("/builds/");
   for (const id of IDS) await expect(page.locator(`.builds-list a[href="/builds/${id}/"]`)).toBeVisible();
-  await expect(page.locator(".builds-list li span")).toHaveCount(7);
+  await expect(page.locator(".builds-list ul").first().locator("li span")).toHaveCount(7);
   await expect(page.locator(".show-panel")).toHaveCount(7);
   await expect(page.locator("#show-pick")).toBeHidden();
   await expect(page.locator("#show-pic")).toBeVisible();

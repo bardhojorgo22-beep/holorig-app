@@ -9,7 +9,7 @@ import { PRESETS, type Preset } from "../../src/logic/presets";
 import { buildHash } from "../../src/logic/share";
 import type { Category, Part } from "../../src/logic/types";
 import { CATEGORY_INFO } from "../../src/ui/describe";
-import { BUILD_PAGES } from "./builds";
+import { BUILD_PAGES, buildWords } from "./builds";
 import { chipName, cpuName } from "../../src/logic/wizard-text";
 import { sheet } from "./article";
 import { BUDGETS, budgetPath, COST_PATH, UNDER_PATH, fits, moneySide, partRow } from "./budget-pages";
@@ -43,7 +43,7 @@ export const buildH1 = (p: Preset): string => { const rb = resolve(p.build, cat)
 export const buildTitle = (p: Preset): string => [`${buildH1(p)} | HoloRig`, buildH1(p), `${BUILD_PAGES[p.id].title}: ${chipName(resolve(p.build, cat).gpu!)}`, BUILD_PAGES[p.id].title].find((t) => t.length <= 60)!;
 
 export function buildPage(p: Preset): string {
-  const c = BUILD_PAGES[p.id], parts = buildParts(p), rb = resolve(p.build, cat);
+  const c = buildWords(p), parts = buildParts(p), rb = resolve(p.build, cat);
   const open = `/builder/${buildHash(p.build)}`, seen = new Set<Category>();
   const rows = parts.map((x) => { const first = !seen.has(x.category); seen.add(x.category); return partRow(x, x.category, first ? c.why[x.category] ?? "" : ""); }).join("");
   const li = (l: string[]) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -95,7 +95,7 @@ export function buildsIndex(): string {
   const tab = (b: (typeof row)[number]) => `<button type="button" role="tab" id="tab-${b.p.id}" data-build="${b.p.id}" aria-controls="build-${b.p.id}" aria-selected="${b === first}"${b === first ? "" : ' tabindex="-1"'}>${esc(b.p.label)}${b.total ? `<small data-checked="${b.price.oldestChecked}" data-stale="${old}">${formatMoney(Math.round(b.price.total))}</small>` : `<small>${old}</small>`}</button>`;
   const details = (b: (typeof row)[number]) => `<div class="show-panel" role="tabpanel" id="build-${b.p.id}" aria-labelledby="tab-${b.p.id}" data-case="${/black/i.test(b.case.model) ? "black" : "white"}" data-alt="${esc(b.alt)}"${b === first ? "" : " hidden"}>
           <h2>${esc(b.p.label)}</h2>
-          <p class="for">${esc(BUILD_PAGES[b.p.id].goodFor[0])}</p>
+          <p class="for">${esc(buildWords(b.p).goodFor[0])}</p>
           ${b.total ? `<p class="cost" data-checked="${b.price.oldestChecked}" data-stale="${NO_TOTAL}"><b>${b.total}</b> for the parts. Prices from ${esc(priceBasis(b.price))}. Without Windows or a monitor.</p>${restsOn(b.p)}` : `<p class="cost">${NO_TOTAL}</p>`}
           <p class="acts"><a class="btn primary" href="/builder/${buildHash(b.p.build)}">Open in builder</a><a href="/builds/${b.p.id}/">Why these parts</a></p>
           <ul>${b.parts.map((x) => `<li><button type="button" class="pt" data-cat="${x.category}" aria-pressed="false" disabled><span>${esc(CATEGORY_INFO[x.category].label)} </span>${esc(partName(x))}</button></li>`).join("")}</ul>

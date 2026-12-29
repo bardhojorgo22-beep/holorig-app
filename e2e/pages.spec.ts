@@ -30,7 +30,8 @@ test("a build page's prices disappear once they are too old", async ({ page }) =
   await page.clock.setFixedTime(new Date("2027-03-01T12:00:00Z"));
   await page.goto("/builds/1440p/");
   await expect(page.locator(".price-row")).toContainText("no total today");
-  await expect(page.locator("main")).not.toContainText("$");
+  // the budgets the page links to ("Under $1,000") are not prices
+  expect((await page.locator("main").innerText()).replace(/under \$[\d,]+/gi, "")).not.toContain("$");
 });
 
 test("a build page opens exactly that build", async ({ page }) => {
@@ -107,7 +108,10 @@ test("the card and case page answers without a script", async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto("/guides/will-my-graphics-card-fit/");
   await expect(page.locator(".tool-said b")).toBeVisible();
-  expect(await page.locator("main table tbody tr").count()).toBeGreaterThan(20);
+  // every case you can pick is in the text: the ones that turn cards away in the table, the others in the list under it
+  const cases = await page.locator('.tool select[name="case"] option').count();
+  expect(cases).toBeGreaterThan(30);
+  expect((await page.locator("main table tbody tr").count()) + (await page.locator("main ul.cols").first().locator("li").count())).toBe(cases);
   await page.context().close();
 });
 
@@ -125,7 +129,7 @@ test("a guide's pictures load, and its prices leave when they are too old", asyn
 test("when the prices leave, no heading stays behind with nothing under it", async ({ page }) => {
   for (const p of ["/guides/ddr4-vs-ddr5/", "/guides/pc-case-sizes/", "/guides/what-does-a-gaming-pc-cost/", "/guides/gaming-pc-under-800/", "/guides/motherboard-for-ryzen-7-9800x3d/", "/builds/1500/", "/builds/1440p/", "/parts/graphics-cards/rtx-5070/", "/parts/graphics-cards/rtx-5070-ti-vs-rx-9070-xt/", "/parts/amd-ryzen-7-9800x3d/"]) {
     await page.goto(`${p}?today=2027-03-01`);
-    const empty = await page.evaluate(() => [...document.querySelectorAll("main h2, main h3")].filter((h) => { const n = h.nextElementSibling; return !n || /^H[1-3]$/.test(n.tagName) || !(n.textContent!.trim() || n.querySelector("img, svg")); }).map((h) => h.textContent));
+    const empty = await page.evaluate(() => [...document.querySelectorAll("main h2, main h3")].filter((h) => { const n = h.nextElementSibling; return !n || (/^H[1-3]$/.test(n.tagName) && n.tagName <= h.tagName) || !(n.textContent!.trim() || n.querySelector("img, svg")); }).map((h) => h.textContent));
     expect(empty, p).toEqual([]);
   }
 });
@@ -141,7 +145,7 @@ test("no written page is wider than a small phone", async ({ page }) => {
 test("a written page doesn't download the part catalog", async ({ page }) => {
   const got: string[] = [];
   page.on("request", (r) => got.push(new URL(r.url()).pathname));
-  for (const p of ["/guides/", "/parts/graphics-cards/", "/parts/amd-ryzen-7-7800x3d/", "/guides/will-my-graphics-card-fit/", "/builds/1500/"]) await page.goto(p);
+  for (const p of ["/guides/", "/parts/graphics-cards/", "/parts/amd-ryzen-7-7800x3d/", "/guides/will-my-graphics-card-fit/", "/guides/do-i-need-a-bios-update/", "/builds/1500/"]) await page.goto(p);
   expect(got.filter((u) => /catalog|three/.test(u))).toEqual([]);
 });
 
