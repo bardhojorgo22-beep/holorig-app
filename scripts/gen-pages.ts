@@ -23,6 +23,7 @@ import { evaluate } from "../src/logic/compat";
 import { buildHash } from "../src/logic/share";
 import { foundersNote } from "../src/logic/founders";
 import { cat, crumbs, esc, page, priceBlock, SITE, whileFresh } from "./content/kit";
+import { facts } from "./content/facts";
 import { forShops, shopPage, SHOPS } from "./content/shops";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -313,6 +314,7 @@ for (const dir of ["/parts/", "/guides/", "/builds/"]) dates[dir] = latest(dir);
 dates["/"] = dates["/builds/"]; // the home page shows the builds and their totals
 dates["/builder/"] = dates["/parts/"]; // and the builder every price
 write("parts/dates.json", JSON.stringify(dates) + "\n");
+write("parts/facts.json", JSON.stringify(facts(cat)) + "\n");
 // vite.config.ts reads this: these pages are built but left out of sitemap.xml
 const noindex = cat.all().filter((p) => p.discontinued).map((p) => `/parts/${p.id}/`);
 write("parts/unlisted.json", JSON.stringify(noindex, null, 2) + "\n");

@@ -19,6 +19,8 @@ const UNLISTED: { path: string; file: string }[] = existsSync(join(import.meta.d
 const readJson = (f: string) => (existsSync(join(import.meta.dirname, f)) ? JSON.parse(readFileSync(join(import.meta.dirname, f), "utf8")) : null);
 /** When each generated page last really changed (scripts/gen-pages.ts). Pages without a known date get no <lastmod>. */
 const DATES: Record<string, string> = readJson("parts/dates.json") ?? {};
+/** Numbers and names the hand-written pages quote from the data, as %PART_COUNT% and so on (scripts/gen-pages.ts). */
+const FACTS: Record<string, string> = readJson("parts/facts.json") ?? {};
 // Generated pages (scripts/gen-pages.ts): parts/<id>/, guides/<slug>/ and builds/<id>/. Pages in parts/unlisted.json (discontinued
 // parts, which carry noindex) are built but left out of the sitemap.
 const NOINDEX = new Set<string>(readJson("parts/unlisted.json") ?? []);
@@ -43,7 +45,7 @@ function seo(): Plugin {
     transformIndexHtml(html) {
       // theme before first paint (no flash): saved choice, else the system setting. See installThemeToggle (src/ui/dom.ts).
       const theme = `<script>try{var t=localStorage.getItem("holorig.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>`;
-      return html.replaceAll("%SITE_URL%", SITE_URL).replace(/<head>/i, `<head>\n  ${theme}`);
+      return html.replace(/%([A-Z_]+)%/g, (all, k: string) => FACTS[k] ?? all).replaceAll("%SITE_URL%", SITE_URL).replace(/<head>/i, `<head>\n  ${theme}`);
     },
     generateBundle() {
       const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc>${DATES[p.path] ? `<lastmod>${DATES[p.path]}</lastmod>` : ""}<priority>${p.priority}</priority></url>`).join("\n");
