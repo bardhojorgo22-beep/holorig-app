@@ -2,8 +2,7 @@
  * What every generated page shares: the HTML shell, dated prices that hide themselves, and small text helpers.
  * scripts/gen-pages.ts writes the pages; the files next to this one make them.
  */
-import { hydrateEbay } from "../../src/logic/ebay";
-import { catalog, partName } from "../../src/logic/catalog";
+import { catalog } from "../../src/logic/catalog";
 import { formatDate, formatMoney, inStock, listingUrl, shownPrice, STALE_DAYS } from "../../src/logic/prices";
 import type { Part } from "../../src/logic/types";
 
@@ -84,25 +83,24 @@ export const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 
-export const SOON = `<b>Price coming soon</b>. We're checking current prices for this part; the store links below work today.`;
+/** No promise: nobody can say when a price comes back. */
+export const SOON = `<b>No current price</b>. We only show a price for ${STALE_DAYS} days after we read it at a shop. The store links below show what it costs today.`;
 /**
  * Reference price, "checked on <date> at <store>". Pages are static, so the price also carries its date and a tiny
- * script (STALE_SCRIPT) swaps it for "Price coming soon" once it is more than 14 days old, even if the page isn't
- * rebuilt. Parts without a current price keep their page (search engines, links) and say "Price coming soon".
+ * script (STALE_SCRIPT) swaps it for "No current price" once it is more than 14 days old, even if the page isn't
+ * rebuilt. Parts without a current price keep their page (search engines, links) and say "No current price".
  */
 export function priceBlock(p: Part): string {
   if (p.discontinued) {
     return `<p class="price-row"><b>${p.discontinued_reason === "marketplace-only" ? "Only sold by marketplace sellers" : "No longer sold new"}</b>. ${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now, so we show no price" : "The shops we use no longer sell it new, so we show no price"}. It stays here for old builds and links.</p>`;
   }
   const v = shownPrice(p);
-  if (v == null) return `<p class="price-row">${SOON}</p>` + (p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>${EBAY_SCRIPT}` : "");
+  if (v == null) return `<p class="price-row">${SOON}</p>` + (p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : "");
   const url = listingUrl(p);
   const src = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
   const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
-  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>${EBAY_SCRIPT}`;
+  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`;
 }
-/** Fills the eBay box after the page has painted (src/logic/ebay.ts, inlined: part pages load no bundle). */
-export const EBAY_SCRIPT = `<script>(${hydrateEbay.toString()})(document)</script>`;
 /**
  * Pages are static, prices are not: anything that rests on a price carries the date that price was checked. Once that is
  * over 14 days ago it becomes its data-stale text, also when the page was never rebuilt; an empty data-stale removes it

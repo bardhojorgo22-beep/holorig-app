@@ -21,19 +21,25 @@ const readJson = (f: string) => (existsSync(join(import.meta.dirname, f)) ? JSON
 const DATES: Record<string, string> = readJson("parts/dates.json") ?? {};
 /** Numbers and names the hand-written pages quote from the data, as %PART_COUNT% and so on (scripts/gen-pages.ts). */
 const FACTS: Record<string, string> = readJson("parts/facts.json") ?? {};
-// Generated pages (scripts/gen-pages.ts): parts/<id>/, guides/<slug>/ and builds/<id>/. Pages in parts/unlisted.json (discontinued
-// parts, which carry noindex) are built but left out of the sitemap.
+// Generated pages (scripts/gen-pages.ts): every folder with an index.html in parts/, guides/ and builds/, at any depth.
+// Pages in parts/unlisted.json (discontinued parts, which carry noindex) are built but left out of the sitemap.
+const PART_IDS = new Set(readdirSync(join(import.meta.dirname, "data/parts")).flatMap((f) => (readJson(`data/parts/${f}`) as { id: string }[]).map((p) => p.id)));
 const NOINDEX = new Set<string>(readJson("parts/unlisted.json") ?? []);
-for (const [dir, priority, sub] of [["builds", "0.8", "0.8"], ["guides", "0.7", "0.8"], ["parts", "0.6", "0.5"]] as const) {
-  if (!existsSync(join(import.meta.dirname, dir, "index.html"))) continue;
-  PAGES.push({ path: `/${dir}/`, file: `${dir}/index.html`, priority });
+const addPages = (dir: string, priority: (path: string) => string): void => {
+  if (!existsSync(join(import.meta.dirname, dir))) return;
   for (const d of readdirSync(join(import.meta.dirname, dir), { withFileTypes: true })) {
-    if (!d.isDirectory()) continue;
-    const page = { path: `/${dir}/${d.name}/`, file: `${dir}/${d.name}/index.html`, priority: sub };
-    if (NOINDEX.has(page.path)) UNLISTED.push(page);
-    else PAGES.push(page);
+    if (d.isDirectory()) addPages(`${dir}/${d.name}`, priority);
+    else if (d.name === "index.html") {
+      const page = { path: `/${dir}/`, file: `${dir}/index.html` };
+      if (NOINDEX.has(page.path)) UNLISTED.push(page);
+      else PAGES.push({ ...page, priority: priority(page.path) });
+    }
   }
-}
+};
+// lists, guides, builds and tools answer a question; one part's page is the detail behind them
+addPages("builds", () => "0.8");
+addPages("guides", (p) => (p === "/guides/" ? "0.7" : "0.8"));
+addPages("parts", (p) => (PART_IDS.has(p.split("/")[2]) ? "0.5" : "0.7"));
 
 // PC shops: the page for shop owners is listed, the shops' own builders (noindex) are not
 if (existsSync(join(import.meta.dirname, "for-shops/index.html"))) PAGES.push({ path: "/for-shops/", file: "for-shops/index.html", priority: "0.6" }, { path: "/for-shops/sq/", file: "for-shops/sq/index.html", priority: "0.6" });
@@ -73,7 +79,8 @@ export default defineConfig({
           groups: [
             { name: "three", test: /node_modules[\\/]three[\\/](?!build[\\/]three\.(webgpu|tsl))/, priority: 3 },
             { name: "photo", test: /node_modules[\\/](three-gpu-pathtracer|three-mesh-bvh|three)[\\/]/, priority: 2 },
-            { name: "catalog", test: /[\\/]data[\\/]parts[\\/]|[\\/]src[\\/]logic[\\/]/, priority: 1 },
+            // the glossary (menu, tooltips) and the eBay box are used on static pages too, which must not download the catalog
+            { name: "catalog", test: /[\\/]data[\\/]parts[\\/]|[\\/]src[\\/]logic[\\/](?!(glossary|ebay)\.ts)/, priority: 1 },
           ],
         },
       },
