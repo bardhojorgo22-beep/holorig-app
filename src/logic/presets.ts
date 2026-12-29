@@ -3,7 +3,7 @@
  * Starter builds use priced parts only. Each preset is written with parts that had a current price on its
  * `checked` date; when one of them later loses its price (older than 14 days, or out of stock), presetBuild()
  * swaps in the closest priced part that keeps the build compatible (src/logic/priced.ts). When too few prices are
- * current for that, the preset is offered as written and the total says how many parts are unpriced: a good list
+ * current for that, or a swap would break what the name promises (a price, a size), the preset is offered as written and the total says how many parts are unpriced: a good list
  * of parts beats an empty page. tests/presets.test.ts checks all of this.
  */
 import type { Build } from "./types";
@@ -11,8 +11,10 @@ import { copyBuild } from "./types";
 import type { Catalog } from "./catalog";
 import { catalog, resolve } from "./catalog";
 import { evaluate } from "./compat";
+import { foundersNote } from "./founders";
 import { pricedVersion } from "./priced";
 import { buyable, priceToday, shownPrice, formatMoney } from "./prices";
+import { currentShop } from "./shop";
 import type { Part } from "./types";
 
 export interface Preset {
@@ -22,6 +24,9 @@ export interface Preset {
   /** When the build and its parts were last checked against the catalog (shown as "last checked"). */
   checked: string;
   build: Build;
+  /** What the name promises. A swapped part may never push the build past it: then you see its own parts, some with an old price and no total. */
+  maxUsd?: number;
+  maxLitres?: number;
 }
 
 export const PRESETS: Preset[] = [
@@ -29,7 +34,8 @@ export const PRESETS: Preset[] = [
     id: "budget",
     label: "Budget",
     blurb: "A first gaming PC: a 6-core Ryzen 5 5600X with its boxed cooler, 16 GB of DDR4, Wi-Fi and a 10 GB Intel Arc B570.",
-    checked: "2026-12-18",
+    checked: "2026-12-29",
+    maxUsd: 1155,
     build: {
       cpu: "amd-ryzen-5-5600x",
       cooler: null,
@@ -45,15 +51,15 @@ export const PRESETS: Preset[] = [
   {
     id: "1080p",
     label: "1080p gaming",
-    blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD on a current Intel socket.",
-    checked: "2026-12-28",
+    blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F with its boxed cooler, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD on a current Intel socket.",
+    checked: "2026-12-29",
     build: {
       cpu: "intel-core-ultra-5-225f",
-      cooler: "cooler-master-hyper-212-black",
+      cooler: null,
       motherboard: "asrock-b860-challenger-wifi",
       ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 },
       gpu: "asrock-intel-arc-b580-challenger-12gb-oc",
-      storage: ["sandisk-optimus-5100-1tb"],
+      storage: ["kingston-nv3-1tb"],
       psu: "asrock-pro-650g",
       case: "phanteks-eclipse-g370a-black",
       fan: null,
@@ -79,8 +85,8 @@ export const PRESETS: Preset[] = [
   {
     id: "4k",
     label: "4K gaming",
-    blurb: "The fastest gaming CPU and an RTX 5090 Founders Edition with 32 GB of video memory, on a 1200 W power supply.",
-    checked: "2026-12-18",
+    blurb: "The fastest gaming CPU and an RTX 5090 Founders Edition with 32 GB of video memory, on a 1000 W power supply.",
+    checked: "2026-12-29",
     build: {
       cpu: "amd-ryzen-7-9800x3d",
       cooler: "thermalright-peerless-assassin-120-se",
@@ -88,7 +94,7 @@ export const PRESETS: Preset[] = [
       ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
       gpu: "nvidia-geforce-rtx-5090-founders-edition",
       storage: ["sandisk-optimus-5100-2tb"],
-      psu: "nzxt-c1200-gold-atx-3-1",
+      psu: "corsair-rm1000e-2025",
       case: "lian-li-lancool-217",
       fan: null,
     },
@@ -113,6 +119,7 @@ export const PRESETS: Preset[] = [
   {
     id: "sff",
     label: "Small form factor",
+    maxLitres: 20,
     blurb: "An 11-litre Mini-ITX gaming PC: a 65 W 10-core Core Ultra 5 225F with its boxed cooler, SFX power and an RTX 5070 Founders Edition.",
     checked: "2026-12-18",
     build: {
@@ -130,6 +137,8 @@ export const PRESETS: Preset[] = [
   {
     id: "sff-value",
     label: "Small & affordable",
+    maxUsd: 1155, // Joani's limit; his own parts may pass it when their prices rise, a swap may not
+    maxLitres: 40,
     blurb: "A cheap, compact gaming PC: a 34-litre Micro-ATX case (no Mini-ITX or SFX premium), a 10-core Core Ultra 5 225F, a 10 GB Intel Arc B570, 16 GB of DDR5 and a 1 TB SSD.",
     checked: "2026-12-18",
     build: {
@@ -171,8 +180,11 @@ export function presetBuild(p: Preset, cat: Catalog = catalog(), today = priceTo
   const key = `${p.id}|${today}`;
   if (cat === catalog() && memo.has(key)) return memo.get(key) ? copyBuild(memo.get(key)!) : null;
   const works = (b: Build) => { const ev = evaluate(b, cat); return ev.errorCount === 0 && !ev.issues.some((i) => i.code === "MISSING"); };
-  const priced = pricedVersion(p.build, cat, today).build;
-  const build = works(priced) && fullyPriced(priced, cat, today) ? priced : works(p.build) ? p.build : null;
+  const priced = pricedVersion(p.build, cat, today).build, rb = resolve(priced, cat);
+  const cost = [rb.cpu, rb.cooler, rb.motherboard, rb.gpu, ...rb.storage, rb.psu, rb.case].reduce((t, x) => t + (x ? shownPrice(x, today) ?? 0 : 0), 0)
+    + [rb.ram, rb.fan].reduce((t, x) => t + (x ? (shownPrice(x.part, today) ?? 0) * x.qty : 0), 0);
+  const kept = cost <= (p.maxUsd ?? Infinity) && (!p.maxLitres || (rb.case?.specs.volume_l ?? Infinity) <= p.maxLitres);
+  const build = works(priced) && fullyPriced(priced, cat, today) && kept ? priced : works(p.build) ? p.build : null;
   if (cat === catalog()) memo.set(key, build);
   return build ? copyBuild(build) : null;
 }
@@ -207,8 +219,13 @@ export function ddr4Saving(b: Build, cat: Catalog = catalog(), today = priceToda
   return save > 0 ? save : null;
 }
 
-/** Short note shown with a preset: "DDR4 saves ~$150 right now" for DDR4 builds, else null. */
+/**
+ * Short note shown with a preset: what its total rests on when that's NVIDIA's own card at list price (with the price of
+ * the next one, as "Build for me" says it), or "DDR4 saves ~$150 right now" for DDR4 builds. Else null.
+ */
 export function presetNote(b: Build, cat: Catalog = catalog(), today = priceToday()): string | null {
+  const own = currentShop() ? null : foundersNote(b, cat, today);
+  if (own) return own.short;
   const s = ddr4Saving(b, cat, today);
   return s ? `DDR4 saves ~${formatMoney(s)} right now` : null;
 }

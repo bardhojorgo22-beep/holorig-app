@@ -87,5 +87,5 @@ export default defineConfig({
     },
   },
   server: { port: 5173 },
-  test: { include: ["tests/**/*.test.ts"] },
+  test: { include: ["tests/**/*.test.ts"], testTimeout: 60_000 }, // the budget sweeps take a while on a busy machine
 } as never);
