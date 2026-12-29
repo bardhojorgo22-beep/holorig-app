@@ -52,8 +52,10 @@ test("a swap keeps the angle you turned it to, and steps back from a part", asyn
   await page.mouse.move(box.x + 700, box.y + 300, { steps: 8 });
   await page.mouse.up();
   await page.waitForTimeout(600);
+  // it glides to a stop: compare it with three pictures later, not with a moment later, when a slow computer hasn't drawn anything new
+  const pictures = () => page.evaluate(async () => { for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); });
   let was = await cam();
-  await expect.poll(async () => { const now = await cam(), d = Math.abs(now[0] - was[0]); was = now; return d; }, { intervals: [200] }).toBeLessThan(0.0005); // it glides to a stop
+  await expect.poll(async () => { await pictures(); const now = await cam(), d = Math.abs(now[0] - was[0]); was = now; return d; }, { intervals: [200] }).toBeLessThan(0.0005);
   await page.click("#tab-sff");
   await shows(page, "sff");
   const after = await cam();
@@ -103,6 +105,7 @@ type Vec = { x: number; y: number; z: number };
 type Inside = { holorig: { view: { settled(): boolean; stage: { pcRoot: { position: Vec; children: unknown[] } }; rig: { powered: boolean; parts: Map<string, { pop: { visible: boolean; scale: Vec; position: Vec; rotation: Vec } }> } } } };
 
 test("the show: parts land in the order of a real build, the case changes size smoothly, everything ends in its seat", async ({ page }) => {
+  test.slow(); // six changes of PC
   await page.goto("/builds/?low=1");
   await ready(page);
   const things = () => page.evaluate(() => (window as unknown as Inside).holorig.view.stage.pcRoot.children.length);

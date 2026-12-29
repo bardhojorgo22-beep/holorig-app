@@ -190,8 +190,11 @@ async function boot3d(): Promise<void> {
     dress(id);
     v.rig.sync(resolve(build(id), cat), false);
     v.stage.render();
+    v.hold = true;
+    for (let i = 0; i < 2; i++) await new Promise((r) => requestAnimationFrame(r)); // the new PC is drawn before the old one starts to fade
     const fade = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: BLEND, easing: "ease-in-out", fill: "forwards" });
     await fade.finished;
+    v.hold = false;
     ghost.hidden = true;
     fade.cancel();
   };
