@@ -11,11 +11,11 @@ test("what the first screen promises is what the builder shows", async ({ page }
   await expect(go).toBeInViewport();
   await expect(go).toHaveAttribute("href", "/builder/#guide=gaming-1080,1000");
   await expect(got).toContainText(/smooth at high settings\. For example: .+, for \$[\d,.]+/);
-  await page.getByText("School and office", { exact: true }).click();
+  await page.getByRole("radio", { name: "School and office", exact: true }).check();
   await expect(page.locator("#ask-screen")).toBeHidden(); // no screen question for office work
   await expect(go).toHaveAttribute("href", "/builder/#guide=office,1000");
-  await page.getByText("Games", { exact: true }).click();
-  await page.getByText("1440p", { exact: true }).click();
+  await page.getByRole("radio", { name: "Games", exact: true }).check();
+  await page.getByRole("radio", { name: "1440p", exact: true }).check();
   await page.locator("#ask-usd").fill("2000");
   await expect(page.locator("#ask-amt")).toHaveText("$2,000");
   await expect(go).toHaveAttribute("href", "/builder/#guide=gaming-1440,2000");
@@ -27,7 +27,7 @@ test("what the first screen promises is what the builder shows", async ({ page }
 
 test("too little money says where it starts", async ({ page }) => {
   await page.goto("/?low=1");
-  await page.getByText("4K", { exact: true }).click();
+  await page.getByRole("radio", { name: "4K", exact: true }).check();
   await page.locator("#ask-usd").fill("800");
   await expect(page.locator("#ask-got")).toContainText(/a bit too little.* starts at \$[\d,.]+/);
 });
@@ -38,7 +38,8 @@ test("nothing big is downloaded for the first screen, and with data saver on the
   page.on("request", (r) => got.push(new URL(r.url()).pathname));
   await page.goto("/?low=1");
   await page.waitForFunction(() => document.body.dataset.ready === "1");
-  await page.getByText("Video and photos", { exact: true }).click(); // the questions work without the parts list
+  await page.getByRole("radio", { name: "Video and photos", exact: true }).check(); // the questions work without the parts list
+  await page.locator("#ask-usd").fill("1500");
   await expect(page.locator("#ask-got")).toContainText("cores for exports");
   expect(got.filter((u) => /three|catalog|view3d|\/models\//.test(u))).toEqual([]);
   await page.locator("#hero-spin").click();
