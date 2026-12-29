@@ -20,8 +20,9 @@ describe("build for me: budget sweep", () => {
   // new search on 2026-12-29: 1440p, 4K, streaming and editing start 200 to 300 lower, because a small budget now gets
   // the best PC it can buy, with a note that it isn't a 1440p or 4K PC yet, and the real minimum is found.
   // office went from 800 to 900: 16 GB of DDR5 rose to $280, so the total is $800.46, and its board now has to have a
-  // confirmed HDMI or DisplayPort (it was $789.94 with a board where we couldn't say).
-  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 900, "gaming-4k": 900, streaming: 1000, editing: 1100, office: 900 };
+  // confirmed HDMI or DisplayPort (it was $789.94 with a board where we couldn't say). Back to 800 once the makers' pages
+  // for the cheaper boards were read and their monitor plugs confirmed.
+  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 900, "gaming-4k": 900, streaming: 1000, editing: 1100, office: 800 };
   for (const u of USE_CASES) {
     it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
       let first: number | null = null;
