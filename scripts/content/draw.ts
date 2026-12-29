@@ -9,18 +9,18 @@ import { esc } from "./kit";
 
 const W = 380, L = 16;
 const f = (n: number) => +n.toFixed(1);
-const rect = (x: number, y: number, w: number, h: number, c: string, r = 0) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${r ? ` rx="${r}"` : ""} class="${c}"/>`;
-const line = (x1: number, y1: number, x2: number, y2: number, c: string) => `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" class="${c}"/>`;
-const circ = (x: number, y: number, r: number, c: string) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" class="${c}"/>`;
-const text = (x: number, y: number, s: string, c = "dw-t", a: "start" | "middle" | "end" = "start") => `<text x="${f(x)}" y="${f(y)}" class="${c}"${a === "start" ? "" : ` text-anchor="${a}"`}>${esc(s)}</text>`;
+export const rect = (x: number, y: number, w: number, h: number, c: string, r = 0) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${r ? ` rx="${r}"` : ""} class="${c}"/>`;
+export const line = (x1: number, y1: number, x2: number, y2: number, c: string) => `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}" class="${c}"/>`;
+export const circ = (x: number, y: number, r: number, c: string) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" class="${c}"/>`;
+export const text = (x: number, y: number, s: string, c = "dw-t", a: "start" | "middle" | "end" = "start") => `<text x="${f(x)}" y="${f(y)}" class="${c}"${a === "start" ? "" : ` text-anchor="${a}"`}>${esc(s)}</text>`;
 /** A dimension line with end ticks and its label in a gap in the middle. */
 const dimH = (x: number, y: number, w: number, label: string) => line(x, y - 4, x, y + 4, "dw-dim") + line(x + w, y - 4, x + w, y + 4, "dw-dim") + line(x, y, x + w, y, "dw-dim") + text(x + w / 2, y - 6, label, "dw-n", "middle");
 const dimV = (x: number, y: number, h: number, label: string) => line(x - 4, y, x + 4, y, "dw-dim") + line(x - 4, y + h, x + 4, y + h, "dw-dim") + line(x, y, x, y + h, "dw-dim") + `<text transform="translate(${f(x - 6)} ${f(y + h / 2)}) rotate(-90)" class="dw-n" text-anchor="middle">${esc(label)}</text>`;
-const fanAt = (x: number, y: number, r: number) => circ(x, y, r, "dw-part2") + circ(x, y, r * 0.3, "dw-part2") + [0, 1, 2, 3, 4, 5, 6].map((i) => { const a = (i / 7) * 2 * Math.PI; return `<path d="M${f(x + r * 0.3 * Math.cos(a))} ${f(y + r * 0.3 * Math.sin(a))}Q${f(x + r * 0.75 * Math.cos(a + 0.1))} ${f(y + r * 0.75 * Math.sin(a + 0.1))} ${f(x + r * 0.94 * Math.cos(a + 0.55))} ${f(y + r * 0.94 * Math.sin(a + 0.55))}" class="dw-part2"/>`; }).join("");
+export const fanAt = (x: number, y: number, r: number) => circ(x, y, r, "dw-part2") + circ(x, y, r * 0.3, "dw-part2") + [0, 1, 2, 3, 4, 5, 6].map((i) => { const a = (i / 7) * 2 * Math.PI; return `<path d="M${f(x + r * 0.3 * Math.cos(a))} ${f(y + r * 0.3 * Math.sin(a))}Q${f(x + r * 0.75 * Math.cos(a + 0.1))} ${f(y + r * 0.75 * Math.sin(a + 0.1))} ${f(x + r * 0.94 * Math.cos(a + 0.55))} ${f(y + r * 0.94 * Math.sin(a + 0.55))}" class="dw-part2"/>`; }).join("");
 /** A bank card (ISO 7810: 85.6 x 54 mm) and a 12 oz drink can (66 x 122 mm): something you know, at the same scale. */
 const bankCard = (x: number, y: number, s: number) => rect(x, y, 85.6 * s, 54 * s, "dw-ref", 5) + rect(x, y + 8 * s, 85.6 * s, 9 * s, "dw-ref-f") + text(x + 42.8 * s, y + 40 * s, "bank card", "dw-r", "middle");
 const can = (x: number, floor: number, s: number) => rect(x, floor - 118 * s, 66 * s, 114 * s, "dw-ref", 5) + rect(x + 5 * s, floor - 122.7 * s, 56 * s, 4.7 * s, "dw-ref") + rect(x + 5 * s, floor - 4 * s, 56 * s, 4 * s, "dw-ref") + text(x + 33 * s, floor + 13, "drink can", "dw-r", "middle");
-const svg = (h: number, label: string, inner: string) => `<svg viewBox="0 0 ${W} ${Math.ceil(h)}" role="img" aria-label="${esc(label)}" class="dw">${inner}</svg>`;
+export const svg = (h: number, label: string, inner: string) => `<svg viewBox="0 0 ${W} ${Math.ceil(h)}" role="img" aria-label="${esc(label)}" class="dw">${inner}</svg>`;
 
 export interface Drawing { svg: string; caption: string }
 
