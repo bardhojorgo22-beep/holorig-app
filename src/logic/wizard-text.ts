@@ -124,7 +124,7 @@ export function ownParts(b: Build, cat: Catalog, wishes: Wishes): { category: Ca
   }
   if (have.includes("case")) {
     const g = rb.gpu?.specs.length_mm, h = rb.cooler?.specs.type === "air" ? rb.cooler.specs.height_mm : null, ff = rb.motherboard?.specs.form_factor;
-    out.push({ category: "case", why: `It has to take ${ff === "ATX" || ff === "E-ATX" ? "an" : "a"} ${ff} board${g ? `, a graphics card of ${g} mm` : ""}${h ? `${g ? " and" : ","} a cooler ${h} mm tall` : ""}.` });
+    out.push({ category: "case", why: `It has to take ${ff === "ATX" || ff === "E-ATX" ? "an" : "a"} ${ff} board${g ? `${h ? "," : " and"} a graphics card of ${g} mm` : ""}${h ? ` and a cooler ${h} mm tall` : ""}.` });
   }
   return out;
 }

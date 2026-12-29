@@ -128,8 +128,11 @@ test("the shop pages: the same guide in the shop's currency, and all of it in Al
   await page.locator(".go").click();
   await expect(page.locator(".wiz-total")).toBeVisible();
   await read();
+  await page.evaluate(() => { location.hash = "#guide=gaming-1080,1500"; }); // 1,500 lekë buys no PC
+  await expect(page.locator(".wiz-out .issue")).toBeVisible();
+  await read();
   const text = seen.join("\n");
   expect(text).not.toContain("$");
-  const english = text.split("\n").filter((l) => /(?<!\p{L})(the|your|you|with|and|for|this|what|it|of|to|in|is)(?!\p{L})/iu.test(l));
+  const english = text.split("\n").filter((l) => /(?<!\p{L})(the|your|you|with|and|for|this|what|it|of|to|in|is|at)(?!\p{L})/iu.test(l));
   expect(english).toEqual([]);
 });

@@ -406,7 +406,9 @@ export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog, wishes
   const l = ladder(use, cat, wishes, risky);
   let i = l.length - 1;
   while (i >= 0 && l[i].total > budgetUsd) i--;
-  if (i < 0) return null;
+  return i < 0 ? null : resultAt(l, i, budgetUsd, use, cat, wishes, risky);
+}
+function resultAt(l: Step[], i: number, budgetUsd: number, use: UseCase, cat: Catalog, wishes: Wishes, risky: boolean): WizardResult {
   const s = l[i], rb = resolve(s.build, cat), have = wishes.have ?? [];
   const notes = notesFor(s.build, cat, use, wishes, startsAt(use, cat, wishes, risky));
   const risks = ([rb.cpu, rb.gpu] as (Part | null)[]).flatMap((p): Risk[] => {
@@ -423,14 +425,21 @@ export function buildForMe(budgetUsd: number, use: UseCase, cat: Catalog, wishes
 }
 
 /**
- * A clearly better PC for the same money, if a price we can't rely on turns out to be there: NVIDIA's own card at list
- * price, for example. Null when there's no such chance. Shown as a tip next to the result, never as the result.
+ * What this money buys if a price we can't rely on turns out to be there: NVIDIA's own card at list price, for example.
+ * Only a PC with a faster graphics card or CPU and nothing slower, or one that is as good in everything for at least
+ * $100 less. Null when there's no such chance. Shown as a tip next to the result, never as the result.
  */
 export function luckyBuild(budgetUsd: number, use: UseCase, cat: Catalog, wishes: Wishes = {}): WizardResult | null {
-  const safe = buildForMe(budgetUsd, use, cat, wishes), r = buildForMe(budgetUsd, use, cat, wishes, true);
-  if (!r?.risks.length || !safe) return null;
-  const a = safe.quality, b = r.quality;
-  return b[0] > a[0] || b[1] > a[1] || r.totalUsd <= safe.totalUsd - 100 ? r : null;
+  const safe = buildForMe(budgetUsd, use, cat, wishes);
+  if (!safe) return null;
+  const a = safe.quality, l = ladder(use, cat, wishes, true);
+  for (let i = l.length - 1; i >= 0; i--) {
+    const b = l[i].quality, faster = b[0] > a[0] || b[1] > a[1], fits = l[i].total <= budgetUsd && [0, 1, 2, 4].every((k) => b[k] >= a[k]);
+    if (!fits || !(faster || (b[3] >= a[3] && l[i].total <= safe.totalUsd - 100 * moneyScale()))) continue;
+    const r = resultAt(l, i, budgetUsd, use, cat, wishes, true);
+    if (r.risks.length) return r;
+  }
+  return null;
 }
 
 /** When nothing fits: the smallest budget that does, to the next $10. Null when no budget does. */
