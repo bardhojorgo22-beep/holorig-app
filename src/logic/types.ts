@@ -109,6 +109,8 @@ export interface MotherboardSpecs {
   bios_update_notes: string | null;
   /** CPU models the maker lists as supported from the board's very first BIOS, so no update is ever needed; null = not known. */
   first_bios_cpus: string[] | null;
+  /** The lowest BIOS the maker's CPU list names per CPU model ("beta" = only a test BIOS so far). Only CPUs the list names. */
+  min_bios: Record<string, string> | null;
   usb_c_front_header: boolean | null;
   part_number: string | null;
   /** NEW */
@@ -210,7 +212,8 @@ export interface CaseSpecs {
   expansion_slots: number | null;
   included_fans: string | null;
   fan_mounts: number | null;
-  drive_bays: { "3.5"?: number | null; "2.5"?: number | null } | null;
+  /** Most drives of each size. When bays take either size, mixes lists what fits together as [3.5", 2.5"] pairs. */
+  drive_bays: { "3.5"?: number | null; "2.5"?: number | null; mixes?: [number, number][] } | null;
   front_usb_c: boolean | null;
   side_panel: string | null;
   part_number: string | null;
@@ -224,6 +227,8 @@ export interface CaseSpecs {
   max_gpu_length_with_front_rad_mm: number | null;
   /** NEW: per position, radiator + fan thickness limit. */
   radiator_max_thickness_mm: Partial<Record<RadPosition, number>> | null;
+  /** Cases with a movable middle wall: each position's room in mm for the CPU cooler and the card (thickness, and height off the slot). */
+  layouts?: { cooler: number; gpu: number; gpu_tall: number }[] | null;
 }
 
 export interface FanSpecs {
@@ -354,9 +359,9 @@ export const COMPAT_FIELDS = new Set([
  * maker's page didn't state the socket in words (the data still lists it as unverified; DECISIONS 31).
  */
 const CHIPSET_SOCKET: [RegExp, string][] = [
-  [/^(X870E?|B850|B650E?|X670E?|A620)$/, "AM5"],
+  [/^(X870E?|B8[45]0|B650E?|X670E?|A620)$/, "AM5"],
   [/^(X570|B550|A520|B450|X470|A320|X370|B350)$/, "AM4"],
-  [/^(Z890|B860|H810|W880)$/, "LGA1851"],
+  [/^(Z890|B860|H810|Q870|W880)$/, "LGA1851"],
   [/^(Z790|B760|H770|H610|Z690|B660|H670)$/, "LGA1700"],
 ];
 export function chipsetSocket(chipset: string | null | undefined): string | null {

@@ -127,7 +127,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -259,7 +260,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E59v2A3",
+        "Ryzen 9 9950X": "7E59v2A0",
+        "Ryzen 9 9900X3D": "7E59v2A3",
+        "Ryzen 9 9900X": "7E59v2A0",
+        "Ryzen 7 9850X3D": "7E59v2A9",
+        "Ryzen 7 9800X3D": "7E59v2A1",
+        "Ryzen 7 9700X": "7E59v2A0",
+        "Ryzen 5 9600X": "7E59v2A0",
+        "Ryzen 5 9600": "7E59v2A0",
+        "Ryzen 7 7800X3D": "7E59v2A1",
+        "Ryzen 7 7700X": "7E59v2A0",
+        "Ryzen 7 7700": "7E59v2A0",
+        "Ryzen 5 7600X": "7E59v2A0",
+        "Ryzen 5 7600": "7E59v2A0",
+        "Ryzen 7 8700G": "7E59v2A0",
+        "Ryzen 5 8600G": "7E59v2A0",
+        "Ryzen 5 8400F": "7E59v2A0"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -396,7 +416,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -524,7 +545,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -636,7 +658,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.16",
+        "Ryzen 9 9950X": "3.06",
+        "Ryzen 9 9900X3D": "3.16",
+        "Ryzen 9 9900X": "3.06",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.10",
+        "Ryzen 7 9700X": "3.06",
+        "Ryzen 5 9600X": "3.06",
+        "Ryzen 5 9600": "3.16",
+        "Ryzen 7 7800X3D": "3.06",
+        "Ryzen 7 7700X": "3.06",
+        "Ryzen 7 7700": "3.06",
+        "Ryzen 5 7600X": "3.06",
+        "Ryzen 5 7600": "3.06",
+        "Ryzen 7 8700G": "3.06",
+        "Ryzen 5 8600G": "3.06",
+        "Ryzen 5 8400F": "3.06"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -777,7 +818,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -866,7 +908,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -995,7 +1038,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E62v2A1",
+        "Ryzen 9 9950X": "7E62v2A1",
+        "Ryzen 9 9900X3D": "7E62v2A1",
+        "Ryzen 9 9900X": "7E62v2A1",
+        "Ryzen 7 9850X3D": "7E62v2A5",
+        "Ryzen 7 9800X3D": "7E62v2A1",
+        "Ryzen 7 9700X": "7E62v2A1",
+        "Ryzen 5 9600X": "7E62v2A1",
+        "Ryzen 5 9600": "7E62v2A1",
+        "Ryzen 7 7800X3D": "7E62v2A1",
+        "Ryzen 7 7700X": "7E62v2A1",
+        "Ryzen 7 7700": "7E62v2A1",
+        "Ryzen 5 7600X": "7E62v2A1",
+        "Ryzen 5 7600": "7E62v2A1",
+        "Ryzen 7 8700G": "7E62v2A1",
+        "Ryzen 5 8600G": "7E62v2A1",
+        "Ryzen 5 8400F": "7E62v2A1"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -1107,7 +1169,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.15",
+        "Ryzen 9 9950X": "3.12",
+        "Ryzen 9 9900X3D": "3.15",
+        "Ryzen 9 9900X": "3.12",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.12",
+        "Ryzen 7 9700X": "3.12",
+        "Ryzen 5 9600X": "3.12",
+        "Ryzen 5 9600": "3.15",
+        "Ryzen 7 7800X3D": "3.12",
+        "Ryzen 7 7700X": "3.12",
+        "Ryzen 7 7700": "3.12",
+        "Ryzen 5 7600X": "3.12",
+        "Ryzen 5 7600": "3.12",
+        "Ryzen 7 8700G": "3.12",
+        "Ryzen 5 8600G": "3.12",
+        "Ryzen 5 8400F": "3.12"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -1218,7 +1299,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1316,7 +1398,23 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7D77v1O",
+        "Ryzen 9 9950X": "7D77v1I",
+        "Ryzen 9 9900X3D": "7D77v1O",
+        "Ryzen 9 9900X": "7D77v1I",
+        "Ryzen 7 9800X3D": "7D77v1N",
+        "Ryzen 7 9700X": "7D77v1I",
+        "Ryzen 5 9600X": "7D77v1I",
+        "Ryzen 7 7800X3D": "7D77v16",
+        "Ryzen 7 7700X": "7D77v12",
+        "Ryzen 7 7700": "7D77v12",
+        "Ryzen 5 7600X": "7D77v12",
+        "Ryzen 5 7600": "7D77v12",
+        "Ryzen 7 8700G": "7D77v1F",
+        "Ryzen 5 8600G": "7D77v1F"
+      }
     },
     "dimensions": {
       "width_mm": 243.84,
@@ -1404,7 +1502,23 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7D73v1H",
+        "Ryzen 9 9950X": "7D73v1C",
+        "Ryzen 9 9900X3D": "7D73v1H",
+        "Ryzen 9 9900X": "7D73v1C",
+        "Ryzen 7 9800X3D": "7D73v1G",
+        "Ryzen 7 9700X": "7D73v1C",
+        "Ryzen 5 9600X": "7D73v1C",
+        "Ryzen 7 7800X3D": "7D73v11",
+        "Ryzen 7 7700X": "7D73v10",
+        "Ryzen 7 7700": "7D73v10",
+        "Ryzen 5 7600X": "7D73v10",
+        "Ryzen 5 7600": "7D73v10",
+        "Ryzen 7 8700G": "7D73v1B",
+        "Ryzen 5 8600G": "7D73v1B"
+      }
     },
     "dimensions": {
       "width_mm": 170,
@@ -1482,7 +1596,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -1578,7 +1693,17 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C91vM0",
+        "Ryzen 7 5700X": "7C91vM0",
+        "Ryzen 7 5700G": "7C91vM0",
+        "Ryzen 5 5600X": "7C91vM0",
+        "Ryzen 5 5600": "7C91vM0",
+        "Ryzen 5 5600G": "7C91vM0",
+        "Ryzen 5 5500": "7C91vM0",
+        "Ryzen 5 5500F": "beta"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -1681,7 +1806,13 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C56vAD",
+        "Ryzen 7 5700G": "7C56vA7",
+        "Ryzen 5 5600X": "7C56vA7",
+        "Ryzen 5 5600G": "7C56vA7"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -1778,7 +1909,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1880,7 +2012,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1985,7 +2118,17 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "P3.20",
+        "Ryzen 7 5700X": "P2.30",
+        "Ryzen 7 5700G": "P1.80",
+        "Ryzen 5 5600X": "P1.20",
+        "Ryzen 5 5600": "P2.30",
+        "Ryzen 5 5600G": "P1.80",
+        "Ryzen 5 5500": "P2.30",
+        "Ryzen 5 5500F": "P3.90"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2068,7 +2211,13 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C96v1G",
+        "Ryzen 7 5700G": "7C96v17",
+        "Ryzen 5 5600X": "7C96v17",
+        "Ryzen 5 5600G": "7C96v17"
+      }
     },
     "dimensions": {
       "width_mm": 236,
@@ -2184,7 +2333,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -2337,7 +2487,8 @@
         }
       ],
       "cudimm_support": true,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2456,7 +2607,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2575,7 +2727,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2688,7 +2841,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.39",
+        "Core Ultra 7 270K Plus": "3.10",
+        "Core Ultra 7 265K": "1.39",
+        "Core Ultra 5 250K Plus": "3.10",
+        "Core Ultra 5 245K": "1.39",
+        "Core Ultra 5 225": "2.21",
+        "Core Ultra 5 225F": "2.21",
+        "Core Ultra 5 245KF": "1.39",
+        "Core Ultra 5 250KF Plus": "3.10"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2796,7 +2960,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.39",
+        "Core Ultra 7 270K Plus": "3.11",
+        "Core Ultra 7 265K": "1.39",
+        "Core Ultra 5 250K Plus": "3.11",
+        "Core Ultra 5 245K": "1.39",
+        "Core Ultra 5 225": "2.21",
+        "Core Ultra 5 225F": "2.21",
+        "Core Ultra 5 245KF": "1.39",
+        "Core Ultra 5 250KF Plus": "3.11"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2910,7 +3085,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "7E42v1A0",
+        "Core Ultra 7 270K Plus": "7E42v1A6",
+        "Core Ultra 7 265K": "7E42v1A1",
+        "Core Ultra 5 250K Plus": "7E42v1A6",
+        "Core Ultra 5 245K": "7E42v1A0",
+        "Core Ultra 5 225": "7E42v1A0",
+        "Core Ultra 5 225F": "7E42v1A0",
+        "Core Ultra 5 245KF": "7E42v1A0",
+        "Core Ultra 5 250KF Plus": "7E42v1A6"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2995,7 +3181,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -3095,7 +3282,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3197,7 +3385,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3292,7 +3481,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.11",
+        "Core Ultra 7 270K Plus": "1.22",
+        "Core Ultra 7 265K": "1.11",
+        "Core Ultra 5 250K Plus": "1.22",
+        "Core Ultra 5 245K": "1.11",
+        "Core Ultra 5 225": "1.11",
+        "Core Ultra 5 225F": "1.11",
+        "Core Ultra 5 245KF": "1.11",
+        "Core Ultra 5 250KF Plus": "1.22"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3369,7 +3569,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "7E64v1A0",
+        "Core Ultra 7 270K Plus": "7E64v1A4",
+        "Core Ultra 7 265K": "7E64v1A0",
+        "Core Ultra 5 250K Plus": "7E64v1A4",
+        "Core Ultra 5 245K": "7E64v1A0",
+        "Core Ultra 5 225": "7E64v1A0",
+        "Core Ultra 5 225F": "7E64v1A0",
+        "Core Ultra 5 245KF": "7E64v1A0",
+        "Core Ultra 5 250KF Plus": "7E64v1A4"
+      }
     },
     "dimensions": {
       "width_mm": 220,
@@ -3473,7 +3684,24 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D99v17",
+        "Core i7-14700K": "7D99v17",
+        "Core i7-14700F": "7D99v16",
+        "Core i5-14600K": "7D99v17",
+        "Core i5-14400F": "7D99v16",
+        "Core i3-14100F": "7D99v16",
+        "Core i5-12400F": "7D99v10",
+        "Core i3-14100": "7D99v16",
+        "Core i5-14400": "7D99v16",
+        "Core i5-14600KF": "7D99v17",
+        "Core i5-14500": "7D99v16",
+        "Core i3-12100F": "7D99v10",
+        "Core i5-12400": "7D99v10",
+        "Core i5-13400F": "7D99v10",
+        "Core i7-14700KF": "7D99v17"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3590,7 +3818,24 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7E06v18",
+        "Core i7-14700K": "7E06v18",
+        "Core i7-14700F": "7E06v17",
+        "Core i5-14600K": "7E06v18",
+        "Core i5-14400F": "7E06v17",
+        "Core i3-14100F": "7E06v17",
+        "Core i5-12400F": "7E06v10",
+        "Core i3-14100": "7E06v17",
+        "Core i5-14400": "7E06v17",
+        "Core i5-14600KF": "7E06v18",
+        "Core i5-14500": "7E06v17",
+        "Core i3-12100F": "7E06v10",
+        "Core i5-12400": "7E06v10",
+        "Core i5-13400F": "7E06v10",
+        "Core i7-14700KF": "7E06v18"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3690,7 +3935,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3795,7 +4041,24 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D96vA5",
+        "Core i7-14700K": "7D96vA5",
+        "Core i7-14700F": "7D96vA4",
+        "Core i5-14600K": "7D96vA5",
+        "Core i5-14400F": "7D96vA4",
+        "Core i3-14100F": "7D96vA4",
+        "Core i5-12400F": "7D96vA0",
+        "Core i3-14100": "7D96vA4",
+        "Core i5-14400": "7D96vA4",
+        "Core i5-14600KF": "7D96vA5",
+        "Core i5-14500": "7D96vA4",
+        "Core i3-12100F": "7D96vA0",
+        "Core i5-12400": "7D96vA0",
+        "Core i5-13400F": "7D96vA0",
+        "Core i7-14700KF": "7D96vA5"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3913,7 +4176,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4034,7 +4298,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4122,7 +4387,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4227,7 +4493,24 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": [
+        "Core i9-14900K",
+        "Core i7-14700K",
+        "Core i7-14700F",
+        "Core i5-14600K",
+        "Core i5-14400F",
+        "Core i3-14100F",
+        "Core i5-12400F",
+        "Core i3-14100",
+        "Core i5-14400",
+        "Core i5-14600KF",
+        "Core i5-14500",
+        "Core i3-12100F",
+        "Core i5-12400",
+        "Core i5-13400F",
+        "Core i7-14700KF"
+      ],
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4315,7 +4598,24 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D46v1E",
+        "Core i7-14700K": "7D46v1E",
+        "Core i7-14700F": "7D46v1E",
+        "Core i5-14600K": "7D46v1E",
+        "Core i5-14400F": "7D46v1E",
+        "Core i3-14100F": "7D46v1E",
+        "Core i5-12400F": "7D46v10",
+        "Core i3-14100": "7D46v1E",
+        "Core i5-14400": "7D46v1E",
+        "Core i5-14600KF": "7D46v1E",
+        "Core i5-14500": "7D46v1E",
+        "Core i3-12100F": "7D46v10",
+        "Core i5-12400": "7D46v10",
+        "Core i5-13400F": "7D46v18",
+        "Core i7-14700KF": "7D46v1E"
+      }
     },
     "dimensions": {
       "width_mm": 211,
@@ -4406,7 +4706,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4510,7 +4811,24 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.16",
+        "Ryzen 9 9950X": "3.01",
+        "Ryzen 9 9900X3D": "3.16",
+        "Ryzen 9 9900X": "3.01",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.10",
+        "Ryzen 7 9700X": "3.01",
+        "Ryzen 5 9600X": "3.01",
+        "Ryzen 7 7800X3D": "1.21",
+        "Ryzen 7 7700X": "1.18",
+        "Ryzen 7 7700": "1.18",
+        "Ryzen 5 7600X": "1.18",
+        "Ryzen 5 7600": "1.18",
+        "Ryzen 7 8700G": "2.02",
+        "Ryzen 5 8600G": "2.02"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -4605,7 +4923,26 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E26v1J",
+        "Ryzen 9 9950X": "7E26v1C",
+        "Ryzen 9 9900X3D": "7E26v1J",
+        "Ryzen 9 9900X": "7E26v1C",
+        "Ryzen 7 9850X3D": "7E26v1M",
+        "Ryzen 7 9800X3D": "7E26v1H",
+        "Ryzen 7 9700X": "7E26v1C",
+        "Ryzen 5 9600X": "7E26v1C",
+        "Ryzen 5 9600": "7E26v1H",
+        "Ryzen 7 7800X3D": "7E26v10",
+        "Ryzen 7 7700X": "7E26v10",
+        "Ryzen 7 7700": "7E26v10",
+        "Ryzen 5 7600X": "7E26v10",
+        "Ryzen 5 7600": "7E26v10",
+        "Ryzen 7 8700G": "7E26v19",
+        "Ryzen 5 8600G": "7E26v19",
+        "Ryzen 5 8400F": "7E26v1B"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -4684,7 +5021,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 230,
@@ -4775,7 +5113,16 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C95v2I",
+        "Ryzen 7 5700X": "7C95v2A",
+        "Ryzen 7 5700G": "7C95v28",
+        "Ryzen 5 5600X": "7C95v28",
+        "Ryzen 5 5600G": "7C95v28",
+        "Ryzen 5 5500": "7C95v2A",
+        "Ryzen 5 5500F": "beta"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -4859,7 +5206,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 230,
@@ -4951,7 +5299,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -5049,7 +5398,8 @@
       "part_number": "90MB1R80-M0VAY0",
       "video_outputs": null,
       "lane_sharing_rules": null,
-      "cudimm_support": null
+      "cudimm_support": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5142,7 +5492,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5237,7 +5588,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5326,7 +5678,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5420,7 +5773,24 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D98vH4",
+        "Core i7-14700K": "7D98vH4",
+        "Core i7-14700F": "7D98vH4",
+        "Core i5-14600K": "7D98vH4",
+        "Core i5-14400F": "7D98vH4",
+        "Core i3-14100F": "7D98vH4",
+        "Core i5-12400F": "7D98vH0",
+        "Core i3-14100": "7D98vH4",
+        "Core i5-14400": "7D98vH4",
+        "Core i5-14600KF": "7D98vH4",
+        "Core i5-14500": "7D98vH4",
+        "Core i3-12100F": "7D98vH0",
+        "Core i5-12400": "7D98vH0",
+        "Core i5-13400F": "7D98vH0",
+        "Core i7-14700KF": "7D98vH4"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -5507,7 +5877,8 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5611,7 +5982,18 @@
       "video_outputs": null,
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": [
+        "Core Ultra 9 285K",
+        "Core Ultra 7 270K Plus",
+        "Core Ultra 7 265K",
+        "Core Ultra 5 250K Plus",
+        "Core Ultra 5 245K",
+        "Core Ultra 5 225",
+        "Core Ultra 5 225F",
+        "Core Ultra 5 245KF",
+        "Core Ultra 5 250KF Plus"
+      ],
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -5699,7 +6081,8 @@
       "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,
