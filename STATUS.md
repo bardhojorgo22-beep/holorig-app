@@ -11,9 +11,9 @@ Asked by Joani: make HoloRig much better overnight. Never push or merge `main`, 
 | 1 | Compatibility rules, spec data, tests (`engine`) | running |
 | 1 | Prices: sources, dates, expiry (`prices`) | merged (1826ccf) |
 | 1 | 3D view: fun and fast (`scene`) | running |
-| 2 | Guided build and home page (`guided`) | running |
-| 2 | Builder, phone layout, sharing, accessibility (`builder`) | running |
-| 2 | Search pages, guides, part pages (`content`) | running |
+| 2 | Guided build and home page (`guided`) | merged up to da02909 (home page, guide, starters), last touches running |
+| 2 | Builder, phone layout, sharing, accessibility (`builder`) | running, not merged yet |
+| 2 | Search pages, guides, part pages (`content`) | merged up to 568fa71, budget and "will it fit" pages running |
 | 3 | Merge, full tests, second round of reviews, fixes, repeat | |
 | 4 | UPDATE for Jarvis, preview link, screenshots | |
 
