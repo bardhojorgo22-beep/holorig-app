@@ -44,7 +44,7 @@ test("share link round-trip restores the exact build", async ({ page, context })
   await page.close(); // one 3D page at a time: software GL under 4 parallel workers is slow
   const p2 = await context.newPage();
   const u = new URL(link);
-  await p2.goto(`http://127.0.0.1:4180${u.pathname}?low=1${u.hash}`);
+  await p2.goto(`${u.pathname}?low=1${u.hash}`);
   await p2.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
   expect(await p2.locator("#part-list .row .name").allInnerTexts()).toEqual(names);
   await p2.close();
