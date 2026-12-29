@@ -3,11 +3,11 @@ import { partName } from "../logic/catalog";
 import { formatDate, formatMoney, inStock, NO_PRICE, shownPrice } from "../logic/prices";
 import { speedOf } from "../logic/speed";
 import type { Category, Part } from "../logic/types";
-import { CATEGORY_INFO, specLines } from "./describe";
+import { specLines } from "./describe";
 import { closeDialog, dialog, esc, term } from "./dom";
 import { icon } from "./icons";
 import type { Fit } from "./picker";
-import { inText } from "./state";
+import { MANY } from "./state";
 
 /** Rows of the table: every spec any of them has, in the order of the first. `same` = nothing to choose between here. */
 export function compareRows(parts: Part[]): { label: string; term?: string; values: string[]; same: boolean }[] {
@@ -20,7 +20,7 @@ export function compareParts(c: Category, parts: Part[], fit: (p: Part) => Fit, 
   const rows = compareRows(parts), cell = (html: string) => `<td>${html}</td>`, speeds = parts.map((p) => speedOf(p)?.short ?? "");
   const badge = (f: Fit) => (f.sev === "error" ? `<span class="chip err">Won't fit</span> <small>${esc(f.why)}</small>` : f.sev === "warning" ? `<span class="chip warn">Heads-up</span> <small>${esc(f.why)}</small>` : `<span class="chip ok">Fits</span>`);
   const tr = (r: ReturnType<typeof compareRows>[number]) => `<tr><th scope="row">${term(r.label, r.term, true)}</th>${r.values.map((v) => cell(esc(v))).join("")}</tr>`;
-  const d = dialog(`<h2>Compare ${esc(inText(CATEGORY_INFO[c].label))}</h2>
+  const d = dialog(`<h2>Compare ${MANY[c]}</h2>
     <table class="cmp parts"><thead><tr><td></td>${parts.map((p) => `<th scope="col">${esc(partName(p))}</th>`).join("")}</tr></thead><tbody>
       <tr><th scope="row">Price</th>${parts.map((p) => { const v = shownPrice(p); return cell(v === null ? NO_PRICE : `<b class="price">${formatMoney(v)}</b> <small>${esc(formatDate(p.price_checked!))}${inStock(p) ? "" : ", out of stock"}</small>`); }).join("")}</tr>
       <tr><th scope="row">In this build</th>${parts.map((p) => cell(badge(fit(p)))).join("")}</tr>

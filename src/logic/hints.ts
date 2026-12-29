@@ -38,7 +38,7 @@ export function hintFor(c: Category, b: Build, cat: Catalog, ev: Evaluation): st
       return cpu || gpu ? `Pick ${ev.power.recommendedW} W or more for these parts.${form}` : `Pick it last, when we know how much power you need.${form}`;
     }
     case "case": {
-      const need = [mb ? `a ${mb.specs.form_factor} motherboard` : "", gpu?.specs.length_mm ? `a ${gpu.specs.length_mm} mm graphics card` : "", cooler?.specs.type === "aio" && cooler.specs.radiator_mm ? `a ${cooler.specs.radiator_mm} mm radiator` : ""].filter(Boolean);
+      const need = [mb ? `${/^[AE]/.test(mb.specs.form_factor) ? "an" : "a"} ${mb.specs.form_factor} motherboard` : "", gpu?.specs.length_mm ? `a ${gpu.specs.length_mm} mm graphics card` : "", cooler?.specs.type === "aio" && cooler.specs.radiator_mm ? `a ${cooler.specs.radiator_mm} mm radiator` : ""].filter(Boolean);
       return need.length ? `It needs room for ${need.length < 2 ? need[0] : `${need.slice(0, -1).join(", ")} and ${need.at(-1)}`}.` : "Mostly a matter of taste. Bigger ones are easier to build in.";
     }
     case "fan": {

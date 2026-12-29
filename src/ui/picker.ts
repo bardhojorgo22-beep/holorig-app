@@ -9,17 +9,16 @@ import { evaluate, withPart, type Issue } from "../logic/compat";
 import { activeFilters, applyFilters, defaultFilters, facets, sortOptions, type ChipKey, type Filters } from "../logic/filter";
 import { goodPicks } from "../logic/goodpicks";
 import { hintFor } from "../logic/hints";
-import { formatDate, formatMoney, inStock, isPriced, lastSeenText, shownPrice } from "../logic/prices";
+import { formatDate, formatMoney, inStock, isPriced, lastSeenText, shownPrice, storeName } from "../logic/prices";
 import { search as searchParts } from "../logic/search";
 import { currentShop } from "../logic/shop";
 import { copyBuild, MAX_STORAGE, type Build, type Category, type Part } from "../logic/types";
 import { chipsHtml, noPrice, OOS, speedChip } from "./bits";
-import { CATEGORY_INFO } from "./describe";
 import { announce, el, esc, holdPage, sfx, term, trapFocus } from "./dom";
 import { icon } from "./icons";
 import { closeLayer, openLayer } from "./layers";
 import { compareParts } from "./partcompare";
-import { act, inText, partsIn, S } from "./state";
+import { act, MANY, ONE, partsIn, S } from "./state";
 
 export const SFF_MAX_LITRES = 20;
 const SHOP = currentShop();
@@ -68,24 +67,15 @@ function check(c: Category, p: Part, slot?: number): Fit {
   return worst ? say(worst) : { sev: null, why: "", full: "" };
 }
 
-/** The limits the picked case puts on this category, in one line. */
+/** What else the picked case limits, in one line. The sentence under the title has the main thing (src/logic/hints.ts). */
 function limits(c: Category): string {
   const cs = resolve(S.build, S.cat).case?.specs, bits: string[] = [];
   if (!cs) return "";
-  if (c === "gpu") {
-    if (cs.max_gpu_length_mm) bits.push(`up to ${cs.max_gpu_length_mm} mm long`);
-    if (cs.expansion_slots) bits.push(`${cs.expansion_slots} slots thick at most`);
-  }
   if (c === "cooler") {
-    if (cs.max_cooler_height_mm) bits.push(`air coolers up to ${cs.max_cooler_height_mm} mm tall`);
     const rads = (["top", "front", "side", "bottom", "rear"] as const).flatMap((k) => cs.radiator_support?.[k] ?? []);
     bits.push(rads.length ? `radiators up to ${Math.max(...rads)} mm` : "no radiator mounts");
   }
-  if (c === "psu") {
-    if (cs.psu_form_factor?.length) bits.push(cs.psu_form_factor.join(" / "));
-    if (cs.max_psu_length_mm) bits.push(`up to ${cs.max_psu_length_mm} mm long`);
-  }
-  if (c === "motherboard") bits.push(`${cs.motherboard_support.join(", ")} boards`);
+  if (c === "psu" && cs.max_psu_length_mm) bits.push(`up to ${cs.max_psu_length_mm} mm long`);
   return bits.length ? `<div class="limits">${icon("case")} <span>Your case: ${esc(bits.join(" · "))}</span></div>` : "";
 }
 
@@ -96,7 +86,7 @@ export function openPicker(c: Category, slot?: number): void {
   const from = document.activeElement as HTMLElement | null;
   closePicker();
   back = { cat: c, slot, el: from && from !== document.body && !from.closest("#part-list, .picker, .dialog") ? from : null };
-  const info = CATEGORY_INFO[c], all = S.cat.list(c) as Part[], fc = facets(all, c);
+  const all = S.cat.list(c) as Part[], fc = facets(all, c);
   // with only a handful of current prices, hiding the rest would leave next to nothing to choose from
   const showAll = S.showUnpriced || all.filter((p) => shownPrice(p) !== null).length < 5;
   let f: Filters = { ...(S.filters.get(c) ?? defaultFilters()), q: "", maxLitres: null, hideUnpriced: !showAll };
@@ -114,9 +104,9 @@ export function openPicker(c: Category, slot?: number): void {
   const tick = (cls: string, text: string, on = false) => `<label class="toggle small"><input type="checkbox" class="${cls}"${on ? " checked" : ""}> ${text}</label>`;
   pk.innerHTML = `
     <div class="pk-head">
-      <div class="top"><h2 id="pk-title">${icon(c)}Choose ${esc(inText(info.label))}</h2><button class="btn small ghost close" type="button" aria-label="Close">${icon("close")}</button></div>
+      <div class="top"><h2 id="pk-title">${icon(c)}Choose ${ONE[c]}</h2><button class="btn small ghost close" type="button" aria-label="Close">${icon("close")}</button></div>
       <p class="pk-hint">${esc(hintFor(c, S.build, S.cat, S.ev))}</p>
-      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${esc(inText(info.label))}…" aria-label="Search ${esc(inText(info.label))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+      <div class="search-row"><div class="search">${icon("search")}<input type="search" placeholder="Search ${MANY[c]}…" aria-label="Search ${MANY[c]}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
         <select class="sort" aria-label="Sort">${sortOptions(c).map((o) => `<option value="${o.key}">${o.label}</option>`).join("")}</select>
         <button class="btn f-toggle" type="button" aria-expanded="false" aria-controls="pk-filters">Filters</button></div>
       <div class="filters" id="pk-filters" hidden>
@@ -165,9 +155,9 @@ export function openPicker(c: Category, slot?: number): void {
     const seen = SHOP ? null : lastSeenText(p);
     row.innerHTML = `
       <div class="info"><button type="button" class="n" aria-describedby="${id}">${esc(partName(p))}</button>${good.has(p.id) ? `<div class="good">${esc(good.get(p.id)!)}</div>` : ""}
-        <div class="specs" id="${id}">${badge}${speedChip(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${chk.sev === "error" ? "Won't fit: " : "Heads-up: "}${esc(chk.why)}</div>` : ""}${seen ? `<div class="seen">${esc(seen)}</div>` : ""}</div>
-      <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? "" : OOS}${SHOP ? "" : esc(formatDate(p.price_checked!))}</div>` : noPrice(p, "div")}
-        <span class="btn small ${on ? "on" : "primary"} pick" aria-hidden="true">${on ? "Current" : "Pick"}</span></div>
+        <div class="specs" id="${id}">${badge}${speedChip(p)}${chipsHtml(p)}</div>${chk.why ? `<div class="why ${chk.sev === "error" ? "err" : "warn"}" title="${esc(chk.full)}">${esc(chk.why)}</div>` : ""}${seen ? `<div class="seen">${esc(seen)}</div>` : ""}</div>
+      <div class="r">${isPriced(p) ? `<div class="price">${formatMoney(shownPrice(p)!)}</div><div class="date">${inStock(p) ? "" : OOS}${SHOP ? "" : `${esc(formatDate(p.price_checked!))} · ${esc(storeName(p))}`}</div>` : noPrice(p, "div")}</div>
+      <span class="btn small ${on ? "on" : ""} pick" aria-hidden="true">${on ? "Current" : "Pick"}</span>
       <label class="cmp-box"><input type="checkbox"${compare.has(p.id) ? " checked" : ""} aria-label="Compare ${esc(partName(p))}"><span aria-hidden="true">Compare</span></label>`;
     row.addEventListener("click", (e) => { if (!(e.target as Element).closest(".cmp-box")) choose(p); });
     row.querySelector<HTMLInputElement>(".cmp-box input")!.addEventListener("change", (e) => {
@@ -213,7 +203,7 @@ export function openPicker(c: Category, slot?: number): void {
     const typed = !!f.q.trim(), top = typed || n || f.sort !== "price-asc" ? [] : [...good.keys()].map((id) => ok.find((p) => p.id === id)).filter((p): p is Part => !!p);
     listEl.innerHTML = "";
     const { unknown, maxPrice } = searchParts(all, f.q);
-    if (unknown.length && rows.length) listEl.append(el("p", "pk-note", esc(`We don't have “${unknown.join(" ")}” for ${inText(info.label)}, so it isn't used here.`)));
+    if (unknown.length && rows.length) listEl.append(el("p", "pk-note", esc(`We don't have “${unknown.join(" ")}” for ${MANY[c]}, so it isn't used here.`)));
     section("top", "Good picks for this build", top);
     section("ok", top.length ? "Everything else that fits" : "Fits your build", ok.filter((p) => !top.includes(p)));
     section("warn", "Fits, with a heads-up", warn);

@@ -32,6 +32,7 @@ function bar(html: string, cls: string): HTMLElement {
   hideFixBar();
   const b = el("div", `fix-bar ${cls}`, html);
   b.id = "fix-bar";
+  b.dataset.at = String(Date.now());
   b.setAttribute("role", "group");
   b.setAttribute("aria-label", "Does it fit?");
   b.querySelector(".fb-t")?.setAttribute("role", "status");
@@ -50,8 +51,8 @@ function totals(from: Build, to: Build): string {
   return a === null || b === null ? "" : `<p class="fb-sum">${esc(`Total ${formatMoney(a)} → ${formatMoney(b)}`)}${money ? ` <b>${esc(money)}</b>` : ""}</p>`;
 }
 
-function done(ctx: FixBarCtx, said: string, undo: () => void): void {
-  const b = bar(`<div class="fb-t">${icon("check")}<b>${esc(said)}</b></div><div class="fb-b">${button("data-undo", "Undo")}${button("data-keep", "OK")}</div>`, "good");
+function done(ctx: FixBarCtx, said: string, was: Build, undo: () => void): void {
+  const b = bar(`<div class="fb-t">${icon("check")}<b>${esc(said)}</b></div>${totals(was, ctx.get().build)}<div class="fb-b">${button("data-undo", "Undo")}${button("data-keep", "OK")}</div>`, "good");
   b.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
   b.querySelector("[data-undo]")!.addEventListener("click", undo);
   b.querySelector<HTMLElement>("[data-undo]")!.focus({ preventScroll: true });
@@ -70,7 +71,7 @@ export function showPsuBar(ctx: FixBarCtx): void {
   b.querySelector("[data-keep]")!.addEventListener("click", hideFixBar);
   b.querySelector("[data-psu]")!.addEventListener("click", () => {
     ctx.apply(next, ["psu"]);
-    done(ctx, "Swapped the power supply.", () => { ctx.apply(build, ["psu"]); showPsuBar(ctx); });
+    done(ctx, "Swapped the power supply.", build, () => { ctx.apply(build, ["psu"]); showPsuBar(ctx); });
   });
 }
 
@@ -102,7 +103,7 @@ export function showFixBar(ctx: FixBarCtx, keep: Category | null): void {
   b.querySelector("[data-fix]")?.addEventListener("click", () => {
     const cats = fix!.swaps.map((s) => s.category);
     ctx.apply(fix!.build, cats);
-    done(ctx, `Fixed. New ${parts}.`, () => { ctx.apply(build, cats); showFixBar(ctx, keep); });
+    done(ctx, `Fixed. New ${parts}.`, build, () => { ctx.apply(build, cats); showFixBar(ctx, keep); });
   });
 }
 
@@ -112,12 +113,13 @@ export function foldFixBarOnScroll(small: () => boolean): void {
   addEventListener("scroll", () => {
     const b = document.querySelector<HTMLElement>("#fix-bar.bad, #fix-bar.warn");
     if (!b || !small() || b.classList.contains("folded")) { from = scrollY; return; }
-    if (b.dataset.at === undefined) { b.dataset.at = "1"; from = scrollY; return; }
+    // the page moves by itself right after a pick (back to the PC): that isn't you scrolling on
+    if (Date.now() - +(b.dataset.at ?? 0) < 1200) { from = scrollY; return; }
     if (Math.abs(scrollY - from) < 160 || b.contains(document.activeElement)) return;
     b.classList.add("folded");
     const open = el("button", "btn small fb-open", "Show the fix");
     open.type = "button";
-    open.addEventListener("click", () => { b.classList.remove("folded"); delete b.dataset.at; open.remove(); b.querySelector<HTMLElement>(".fb-b .btn")?.focus({ preventScroll: true }); });
+    open.addEventListener("click", () => { b.classList.remove("folded"); b.dataset.at = String(Date.now()); open.remove(); b.querySelector<HTMLElement>(".fb-b .btn")?.focus({ preventScroll: true }); });
     b.querySelector(".fb-t")!.append(open);
   }, { passive: true });
 }

@@ -58,7 +58,7 @@
       <button class="btn primary small next-part" id="next-part" type="button" hidden></button>
       <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
       <div class="stage-tools">
-        <button class="btn primary" id="watch-build" type="button">Watch it get built</button>
+        <button class="btn" id="watch-build" type="button">Watch it get built</button>
         <button class="btn" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
         <button class="btn" id="photo" type="button" hidden></button>
         <button class="btn" id="reset-view" type="button">Reset view</button>
@@ -87,19 +87,21 @@
         </ul>
       </div>
       <div class="side-scroll">
-        <section class="ready" id="ready" aria-labelledby="ready-h">
-          <h2 id="ready-h">Start from a ready build</h2>
-          <div class="presets" id="presets"></div>
+        <section class="ready" id="ready" aria-label="Start a new build">
+          <div class="start"><button class="btn small primary wiz-open" type="button">Build for me</button><button class="btn small" id="start-empty" type="button" title="Take every part out and choose them yourself">Start empty</button><button class="btn small" id="ready-toggle" type="button" aria-expanded="true" aria-controls="ready-list">Ready builds</button></div>
+          <div id="ready-list"><div class="presets" id="presets"></div></div>
         </section>
         <h2 id="issues-h">Does it fit together?</h2>
         <div class="issues" id="issues"></div>
+        <section class="parts" aria-labelledby="parts-h">
         <div class="parts-head"><h2 id="parts-h">Parts</h2><div class="progress" id="progress"></div><button class="btn small ghost" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button><button class="btn small ghost" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button></div>
         <span id="row-change" hidden>, change</span>
         <div class="part-list" id="part-list" role="list" aria-labelledby="parts-h"></div>
+        </section>
         <div class="forget" id="forget"></div>
         <h2>Room and power</h2>
-        <div class="clearances" id="clearances" hidden></div>
-        <details class="power-details"><summary>How we estimate power</summary><div id="power-breakdown"></div></details>
+        <details class="power-details" id="room" hidden><summary><span>Room inside the case</span><small id="room-line"></small></summary><div class="clearances" id="clearances"></div></details>
+        <details class="power-details"><summary><span>How we estimate power</span></summary><div id="power-breakdown"></div></details>
         <h2>Options</h2>
         <div class="opts" id="opts">
           <label class="opt"><input type="checkbox" id="want-wifi"> <span>I need Wi-Fi</span></label>

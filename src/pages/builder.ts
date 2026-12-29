@@ -260,24 +260,27 @@ function renderStatus(): void {
   $<HTMLButtonElement>("#redo").disabled = !future.length;
 }
 
+function openReady(on: boolean): void {
+  $("#ready-toggle").setAttribute("aria-expanded", String(on));
+  $("#ready-list").hidden = !on;
+}
+
 function renderPresets(): void {
   const box = $("#presets"), offered = availablePresets(S.cat), newest = PRESETS.map((p) => p.checked).sort().at(-1);
   box.innerHTML = "";
-  const wiz = el("button", "btn small primary wiz-open", "Build for me");
-  wiz.addEventListener("click", () => act.guide());
-  const none = el("button", "btn small ghost", "Start empty");
-  none.id = "start-empty";
-  none.title = "Take every part out and choose them yourself";
-  none.addEventListener("click", () => load(emptyBuild(), "All parts taken out"));
-  box.append(wiz, none);
+  const toggle = $("#ready-toggle");
+  toggle.innerHTML = `Ready builds ${icon("chevron")}`;
+  toggle.addEventListener("click", () => openReady(toggle.getAttribute("aria-expanded") !== "true"));
+  $(".wiz-open").addEventListener("click", () => act.guide());
+  $("#start-empty").addEventListener("click", () => load(emptyBuild(), "All parts taken out"));
   for (const { preset: p, build } of offered) {
-    const total = totalOf(build), note = presetNote(build, S.cat), b = el("button", "btn small", `<span>${esc(p.label)}</span>${total === null ? "" : `<small>${formatMoney(total).replace(/\.\d\d$/, "")}</small>`}`);
+    const total = totalOf(build), note = presetNote(build, S.cat), b = el("button", "btn small", `<span>${esc(p.label)}</span>${total === null ? "" : `<small>${formatMoney(Math.round(total)).replace(/\.\d\d$/, "")}</small>`}`);
+    b.type = "button";
     b.dataset.preset = p.id;
     b.title = `${p.blurb}${note ? ` ${note}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => load(build, `${p.label} build loaded${note ? ` · ${note}` : ""}`));
     box.append(b);
   }
-  for (const b of box.querySelectorAll("button")) b.type = "button";
   if (newest && !SHOP) box.insertAdjacentHTML("afterend", `<p class="presets-checked" id="presets-checked">Ready builds last checked ${esc(formatDate(newest))}.</p>`);
 }
 
@@ -403,8 +406,7 @@ function bindKeys(): void {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !e.defaultPrevented) {
       if (closeTop()) return;
-      if (assembling()) stopAssembly();
-      else if (photoOpen()) S.view?.closePhoto();
+      if (photoOpen()) S.view?.closePhoto();
       else setExploded(false);
       return;
     }
@@ -416,7 +418,7 @@ function bindKeys(): void {
 
 /** Someone pasted another link into this tab, or followed one on the page. */
 function onHash(): void {
-  const g = parseGuide(location.hash);
+  const g = guideIn(location.hash);
   if (g) { while (closeTop()); showAddress(); act.guide(g); return; }
   const a = land(location.hash, false);
   if (!a.problem && encodeShort(a.build) === encodeShort(S.build)) return;
@@ -483,8 +485,12 @@ bindButtons();
 bindStage();
 bindKeys();
 foldFixBarOnScroll(stacked);
-const guide = parseGuide(location.hash);
+/** parseGuide also reads the bare part after "=", so an empty address would count as a guide link. */
+const guideIn = (hash: string) => (hash.length > 1 ? parseGuide(hash) : null);
+const guide = guideIn(location.hash);
 if (arrival.kind === "first" && !guide) startTour(tourActs);
+// you have a build already: the ready ones fold away, so your own parts come first
+if (arrival.kind === "own" || arrival.kind === "empty") openReady(false);
 renderAll();
 $(".side").classList.add("rendered"); // the static list in the page gives way to the real one
 if (arrival.kind === "first") { if (location.hash) setAddress(location.pathname + location.search); }

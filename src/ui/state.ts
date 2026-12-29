@@ -120,6 +120,9 @@ export function severityFor(c: Category): "error" | "warning" | null {
 }
 
 /** A label inside a sentence: "memory", but still "CPU". */
+/** "Choose a graphics card", "Compare graphics cards": the names in a sentence. */
+export const ONE: Record<Category, string> = { cpu: "a CPU", cooler: "a CPU cooler", motherboard: "a motherboard", ram: "memory", gpu: "a graphics card", storage: "a drive", psu: "a power supply", case: "a case", fan: "case fans" };
+export const MANY: Record<Category, string> = { cpu: "CPUs", cooler: "CPU coolers", motherboard: "motherboards", ram: "memory", gpu: "graphics cards", storage: "drives", psu: "power supplies", case: "cases", fan: "case fans" };
 export const inText = (label: string): string => (/^[A-Z]{2}/.test(label) ? label : label.toLowerCase());
 export const labelOf = (c: Category): string => CATEGORY_INFO[c].label;
 export const nameOf = (id: string | null): string => { const p = id ? S.cat.get(id) : undefined; return p ? partName(p) : ""; };

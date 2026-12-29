@@ -10,7 +10,7 @@ import { el, esc } from "./dom";
 import { icon } from "./icons";
 import { writeHave } from "../logic/budget";
 import { HAVE_PARTS } from "../logic/guide-link";
-import { act, inText, missing, ownerOf, owned, partsIn, S, severityFor } from "./state";
+import { act, missing, ONE, ownerOf, owned, partsIn, S, severityFor } from "./state";
 
 /**
  * Where each drive in the list goes. The check lists the M.2 drives first, so a drive is found by its id, and the
@@ -50,9 +50,10 @@ export function renderList(flash: Category[] = []): void {
         row.innerHTML = `
           <div class="ico" aria-hidden="true">${icon(c)}</div>
           <div class="mid"><div class="cat" id="row-${c}-${idx}">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
-            <button type="button" class="name" aria-describedby="row-${c}-${idx} row-change">${esc(partName(it.part))}</button><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slot ? `<span class="chip slot">${slot === "SATA" ? "SATA port" : `in ${esc(slot)}`}</span>` : ""}</div><div class="more"><button type="button" class="linkish det" aria-describedby="row-${c}-${idx}">Details</button></div></div>
+            <button type="button" class="name" aria-describedby="row-${c}-${idx} row-change">${esc(partName(it.part))}</button><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slot ? `<span class="chip slot">${slot === "SATA" ? "SATA port" : `in ${esc(slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
-            ${qtyMax ? `<span class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer"${(it.qty ?? 1) <= 1 ? " disabled" : ""}>−</button><span>${it.qty}</span><button type="button" data-q="1" aria-label="One more"${(it.qty ?? 1) >= qtyMax ? " disabled" : ""}>+</button></span>` : ""}</div>
+            ${qtyMax ? `<span class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer"${(it.qty ?? 1) <= 1 ? " disabled" : ""}>−</button><span>${it.qty}</span><button type="button" data-q="1" aria-label="One more"${(it.qty ?? 1) >= qtyMax ? " disabled" : ""}>+</button></span>` : ""}
+            <button type="button" class="linkish det" aria-describedby="row-${c}-${idx}">Details</button></div>
           <button type="button" class="x" aria-label="Remove ${esc(catLabel)}">${icon("close")}</button>`;
         row.querySelector(".det")!.addEventListener("click", (e) => { e.stopPropagation(); act.showCard(c); });
         row.querySelector(".x")!.addEventListener("click", (e) => { e.stopPropagation(); act.removePart(c, it.slot); });
@@ -74,7 +75,7 @@ export function renderList(flash: Category[] = []): void {
         row.innerHTML = `<div class="ico" aria-hidden="true">${icon("check")}</div><div class="mid"><div class="cat" id="row-${c}-0">${esc(info.label)}</div><button type="button" class="name" aria-describedby="row-${c}-0 row-change">You already have this</button><div class="hint">Not in the total. <button type="button" class="linkish have">I need one after all</button></div></div>`;
       } else {
         const need = NEEDED.includes(c) && missing().includes(c);
-        row.innerHTML = `<div class="ico" aria-hidden="true">${icon(c)}</div><div class="mid"><div class="cat" id="row-${c}-0">${esc(info.label)}${need ? "" : `<span class="chip">Optional</span>`}</div><button type="button" class="name" aria-describedby="row-${c}-0">Choose ${esc(inText(info.label))}</button><div class="hint">${esc(hintFor(c, S.build, S.cat, S.ev))}${need && !S.guest && (HAVE_PARTS as readonly string[]).includes(c) ? ` <button type="button" class="linkish have">I already have one</button>` : ""}</div></div><div class="right"><span class="add" aria-hidden="true">${icon("plus")}</span></div>`;
+        row.innerHTML = `<div class="ico" aria-hidden="true">${icon(c)}</div><div class="mid"><div class="cat" id="row-${c}-0">${esc(info.label)}${need ? "" : `<span class="chip">Optional</span>`}</div><button type="button" class="name" aria-describedby="row-${c}-0">Choose ${ONE[c]}</button><div class="hint">${esc(hintFor(c, S.build, S.cat, S.ev))}${need && !S.guest && (HAVE_PARTS as readonly string[]).includes(c) ? ` <button type="button" class="linkish have">I already have one</button>` : ""}</div></div><div class="right"><span class="add" aria-hidden="true">${icon("plus")}</span></div>`;
       }
       row.querySelector(".have")?.addEventListener("click", (e) => {
         e.stopPropagation();

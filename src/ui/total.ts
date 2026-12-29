@@ -45,6 +45,7 @@ export function renderTotal(): void {
   $("#total-sub").innerHTML = SHOP ? shopPriceLine() : `${esc(known)}${basis ? `${esc(basis)}. ` : ""}<a href="/about/#prices">About our prices</a>`;
   // phones have no room for the shops, but the dates always show
   $("#total-when").textContent = SHOP || !sum.oldestChecked ? "" : `Checked ${formatDateRange(sum.oldestChecked, sum.newestChecked!).replace(/, \d{4}$/, "")}`;
+  $<HTMLButtonElement>("#shopping").disabled = !n;
   renderBudget(total);
   renderPower(rb.psu?.specs.wattage_w ?? 0);
   renderClearances();
@@ -93,8 +94,11 @@ function renderPower(psuW: number): void {
 }
 
 function renderClearances(): void {
-  const box = $("#clearances");
-  box.hidden = !S.ev.clearances.length;
-  box.innerHTML = box.hidden ? "" : `<ul>${S.ev.clearances.map(clearanceLi).join("")}</ul>`;
+  const all = S.ev.clearances;
+  $("#room").hidden = !all.length;
+  $("#clearances").innerHTML = `<ul>${all.map(clearanceLi).join("")}</ul>`;
+  // one line for most people: the place with the least room, measured in millimetres
+  const mm = all.filter((c) => c.unit === "mm").sort((a, b) => a.spare - b.spare)[0];
+  $("#room-line").textContent = !mm ? "" : mm.spare < 0 ? `${mm.label}: too big by ${Math.round(-mm.spare)} mm` : `Tightest: ${mm.label.toLowerCase()}, ${Math.round(mm.spare)} mm spare`;
 }
 

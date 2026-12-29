@@ -10,7 +10,7 @@ import type { Category, Part } from "../logic/types";
 import { CATEGORY_INFO, specChips } from "./describe";
 import { el, esc, toast } from "./dom";
 import { icon } from "./icons";
-import { act, inText, S, verdict } from "./state";
+import { act, inText, ONE, S, verdict } from "./state";
 
 /** The guide that explains it at length. Free site only: a shop's page has no guides. */
 const GUIDES: [RegExp, string, string][] = [
@@ -95,7 +95,7 @@ export function issueEl(i: Issue, mode: "open" | "folded" | "plain" = "plain"): 
   if (fixes.length) { const f = el("div", "fixes"); f.append(fixes[0]); d.append(f); }
   const c = card || mode === "plain" ? chooseFor(i) : undefined;
   if (c) {
-    const b = el("button", "btn small choose", `${icon(c)} Choose ${esc(inText(CATEGORY_INFO[c].label))}`);
+    const b = el("button", "btn small choose", `${icon(c)} Choose ${ONE[c]}`);
     b.type = "button";
     b.addEventListener("click", () => act.openPicker(c));
     d.append(b);

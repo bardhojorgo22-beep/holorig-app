@@ -26,14 +26,15 @@ export function items(): Item[] {
   return sumOf(S.build).lines.map((line) => {
     const p = line.part, k = (n.get(p.id) ?? 0) + 1, links = prices.links(p), exact = links.find((l) => l.exact), at = line.quote;
     n.set(p.id, k);
-    const stock = p.in_stock === true ? "in stock then" : p.in_stock === false ? "out of stock then" : "stock not checked";
+    const stock = p.in_stock === true ? "in stock then" : p.in_stock === false ? "out of stock then" : "stock not shown";
     const buy = exact ?? links.find((l) => l.store !== "eBay") ?? null;
     return {
       key: k > 1 ? `${p.id}#${k}` : p.id, line, name: `${partName(p)}${line.qty > 1 ? ` × ${line.qty}` : ""}`,
       buy: buy && { store: buy.store, url: buy.url, exact: !!exact },
       price: line.total === null ? NO_PRICE : formatMoney(line.total),
       from: at ? `${at.source}, ${formatDate(at.checked)}, ${stock}` : p.discontinued ? "The shops we use no longer sell it new." : lastSeenText(p) ?? "Look it up in the shop.",
-      note: shownPrice(p) === null ? null : buyerNotes(p).join(" ") || null,
+      // "stock not shown" says it already, on every row it's true for
+      note: shownPrice(p) === null ? null : buyerNotes(p).filter((x) => !/^We couldn't see whether/.test(x)).join(" ") || null,
     };
   });
 }
@@ -47,7 +48,7 @@ export function shoppingDialog(): void {
   const d = dialog(`<h2>Shopping list</h2>
     <div class="sl-top"><p class="sl-sum"><b>${total === null ? "No total" : formatMoney(total)}</b> <span>${total === null ? esc(`${sum.unpricedCount} of ${list.length} parts have no current price${sum.pricedCount ? `. The others come to ${formatMoney(sum.total)}` : ""}.`) : `for ${list.length} part${list.length > 1 ? "s" : ""}, before tax and shipping`}</span></p>${money ? `<p class="sl-budget">${esc(money)}</p>` : ""}</div>
     ${errors || left.length ? `<div class="sl-warn">${icon(errors ? "error" : "info")}<span>${errors ? `This build has ${errors} problem${errors > 1 ? "s" : ""}. Fix ${errors > 1 ? "them" : "it"} before you buy.` : `${left.length} part${left.length > 1 ? "s are" : " is"} still missing.`}</span><button class="btn small show" type="button">Show me</button></div>` : ""}
-    <p class="fine">These are the prices we read on the date next to them. The shop's own page has today's price. We earn nothing from these links.</p>
+    <p class="fine">These are the prices we read on the date next to them. The shop's own page has today's price${list.some((i) => i.line.quote && i.line.part.in_stock === null) ? " and says if it's in stock, which we couldn't always see" : ""}. We earn nothing from these links.</p>
     <ul class="sl">${list.map((i) => `<li>${tick(i.key, i.name, got.has(i.key))}<div class="mid"><span class="cat">${esc(CATEGORY_INFO[i.line.part.category].label)}</span><b class="n">${esc(i.name)}</b><span class="d"><b class="price${i.line.total === null ? " soon" : ""}">${esc(i.price)}</b> ${esc(i.from)}</span>${i.note ? `<span class="nb">${esc(i.note)}</span>` : ""}</div>${i.buy ? `<a class="btn small buy" href="${esc(i.buy.url)}" target="_blank" rel="noopener nofollow" aria-label="${esc(`${i.buy.exact ? "Open at" : "Search at"} ${i.buy.store}: ${i.name}`)}">${i.buy.exact ? "" : "Search "}${esc(i.buy.store)} ${icon("external")}</a>` : ""}</li>`).join("")}</ul>
     <p class="sl-done" hidden>${icon("check")}<span>Everything is here.</span> <button class="btn small primary watch" type="button">Watch how it goes together</button></p>
     <h3>Not in the total</h3>
