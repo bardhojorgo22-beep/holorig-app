@@ -54,7 +54,8 @@ export function startAssembly(view: View3D, rb: ResolvedBuild, onStop: () => voi
         ${last ? `<button class="btn" type="button" data-a="again">Watch again</button><button class="btn primary" type="button" data-a="close">Done</button>`
           : `<button class="btn" type="button" data-a="play">${playing ? "Pause" : "Play"}</button><button class="btn primary" type="button" data-a="next">Next</button><button class="btn ghost as-x" type="button" data-a="close" aria-label="Leave the step-by-step build">${icon("close")}</button>`}</div>`;
     // phones: the PC gets the room above the card. Only ever smaller, so it doesn't jump from step to step
-    if (box.offsetHeight > tallest) stage.style.setProperty("--as-h", `${(tallest = box.offsetHeight)}px`);
+    const h = Math.ceil(box.getBoundingClientRect().height); // offsetHeight rounds down too
+    if (h > tallest) stage.style.setProperty("--as-h", `${(tallest = h)}px`);
     if (focused) (box.querySelector<HTMLElement>(`[data-a="${focused}"]:not([disabled])`) ?? box.querySelector<HTMLElement>(".primary"))!.focus({ preventScroll: true });
   };
   box.addEventListener("click", (e) => {

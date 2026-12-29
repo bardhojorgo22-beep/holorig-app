@@ -760,6 +760,7 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
 @media (pointer: coarse) {
   .builder :is(.btn, .fchip, .linkish, .more-notes, .fix-btn) { min-height: 44px; }
   .builder p .linkish, .row .hint .linkish, .count-row .linkish { min-height: 36px; padding-block: 6px; }
+  .builder p .linkish.md { min-height: 44px; }
   .site-header .btn.small, .theme-btn { min-width: 44px; min-height: 44px; } .brand, .status-pill { min-height: 44px; }
   .qty button { width: 44px; height: 44px; font-size: 18px; }
   .row .x { width: 44px; height: 44px; top: 0; right: 0; opacity: 1; }

@@ -18,5 +18,5 @@ test("old prices: says how old, shows no total, keeps eBay in its own box, and l
   expect(amounts).toEqual(["$2,000"]);
   await page.getByRole("button", { name: /Use this build/ }).click();
   await expect(page.locator("#total-sum")).toHaveText("No total");
-  await expect(page.locator("#total-unpriced")).toContainText("unpriced");
+  await expect(page.locator("#total-unpriced")).toContainText("8 of 8 without a price");
 });

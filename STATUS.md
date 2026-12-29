@@ -1,28 +1,25 @@
 # Status
 
-## Overnight (29 Dec 2026, started 02:50): RUNNING, branch `overnight` only
-Asked by Joani: make HoloRig much better overnight. Never push or merge `main`, no live deploy, no change to the submission.
-**To resume after a usage limit:** read this section, `git log overnight`, then `git worktree list`. Each helper works in
-`/home/hp/hr-wt/<name>` (detached); its commits get merged into `overnight` here. Reviews are written up in `docs/OVERNIGHT-REVIEW.md`.
+## Overnight (29 Dec 2026): **overnight run DONE**, on branch `overnight`, waiting for Joani before merging to main
+Preview: https://overnight.holorig-app.pages.dev (not listed by search engines). `main`, the live site and the submission are untouched.
+Decisions: DECISIONS.md up to 95. What the first visitors found: `docs/OVERNIGHT-REVIEW.md`. A second round of new visitors was skipped to save usage.
 
-| Wave | Work | State |
-|---|---|---|
-| 1 | Four first-visitor reviews: `docs/OVERNIGHT-REVIEW.md` | done |
-| 1 | Compatibility rules, spec data, tests (`engine`) | done, merged (89e5040) |
-| 1 | Prices: sources, dates, expiry (`prices`) | merged (1826ccf) |
-| 1 | 3D view: fun and fast (`scene`) | running |
-| 2 | Guided build and home page (`guided`) | merged up to da02909 (home page, guide, starters), last touches running |
-| 2 | Builder, phone layout, sharing, accessibility (`builder`) | running, not merged yet |
-| 2 | Search pages, guides, part pages (`content`) | merged up to 568fa71, budget and "will it fit" pages running |
-| 3 | Merge, full tests, second round of reviews, fixes, repeat | |
-| 4 | UPDATE for Jarvis, preview link, screenshots | |
+**Tests:** 1,145 unit tests pass. The full browser run on aa28d41 gave 199 passed, 7 failed, 4 skipped. Five of the seven were settled afterwards (a button too short on
+phones, a rounding error, outdated wording) and pass now. Two still fail where 3D is drawn on the processor: "less motion asked for" (builds:73) and "phones: drawn at the
+screen's own resolution" (three-d:79). On a real graphics chip both things work.
 
-**For Joani to decide (keep this list):**
-- Small & affordable is $1,182.42 since Corsair's 16 GB DDR5 kit went from $249.99 to $279.99 (read 29 Dec). His limit is $1,155. Parts and limit
-  left alone. Options: 500 GB drive ($1,092 to $1,102), the boxed cooler ($1,162), or a higher limit. By 1 January the Gigabyte B860M D3HP ($129.99,
-  Newegg, 18 Dec) needs a new price check.
+**For Joani to decide:**
+- Merge `overnight` into `main` (that puts it live).
+- 1080p starter ($1,273.87): Build for me finds a PC with the same graphics card and 32 GB of memory for $1,151.80.
+
+**Open:**
+- Prices hide themselves 14 days after they were read: the starter totals run out by about 11 January without a new price check.
 - Not confirmed on 29 Dec (shops refuse automated reading): RTX 5070/5080/5090 Founders Edition prices, Core Ultra 5 245KF at $129.99 (doubtful).
-- Battery sleep settings: the 1 January job that restores them was cancelled with the other old jobs.
+- Not read again: minimum BIOS versions, monitor plugs and fan counts of most parts. Albanian texts are only half reviewed.
+- Not looked at after the builder rework: 320 px screens, landscape, tablets, 200% zoom, a real phone.
+- `/builds/` scored 65 for speed on phones in Lighthouse. RAM and CPU sit slightly off their slots in 3D.
+- `public/builds-img/sff-value.jpg` still shows the Intel version (same case, card and cooler).
+- The laptop's battery sleep settings stay off because Joani asked for that.
 
 **2026-12-27, later:** branch `easier-v1` (DECISIONS 80), waiting for Joani to try it. Not merged.
 

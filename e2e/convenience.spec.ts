@@ -89,7 +89,8 @@ test("Next leads all the way to a PC that works, and the count goes down with ev
     left = now;
   }
   await expect(next).toBeHidden();
-  await expect(pill).toContainText("Compatible");
+  await expect(pill).toContainText(/Compatible|heads-up/); // the first board in the list may need a BIOS update for the first CPU: worth saying, not a problem
+  await expect(page.locator("#issues .issue.error")).toHaveCount(0);
 });
 
 test("Start empty puts the PC back together, with no labels, and forgets the filters", async ({ page }) => {

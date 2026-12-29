@@ -372,3 +372,6 @@ After the merge (same day):
   so a timeout alone proves nothing: failing tests are run again alone, next to the original version.
 - A merge once went to the preview with the home page's 3D stuck on its still picture (shader preparation tripped over a step that page doesn't have).
   Fixed the same hour; a browser test now opens the home page in full quality.
+- The home page cards all showed the same white PC in the same light, cropped to a strip on phones. Now each has its own look and is shown whole.
+- A failing browser test is one of three things here: a real bug, a test older than a deliberate change, or 3D on the processor. Each of the last seven was
+  checked on a real graphics chip or alone before deciding which.

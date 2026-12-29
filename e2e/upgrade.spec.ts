@@ -47,7 +47,7 @@ test("watch it get built: parts go in one at a time and the PC ends up whole", a
   await card.locator("[data-a=next]").click();
   expect(await parts()).toEqual(["PCCase", "PSU"]);
   // the card never sits on the 3D picture
-  expect(overlap((await card.boundingBox())!, (await page.locator("#canvas-host").boundingBox())!)).toBeLessThan(1);
+  await expect.poll(async () => overlap((await card.boundingBox())!, (await page.locator("#canvas-host").boundingBox())!)).toBeLessThan(1); // the picture makes room a frame later
   // scrolled down the page, the buttons are still on top and tappable
   await page.evaluate(() => window.scrollTo(0, 600));
   expect(await card.locator("[data-a=next]").evaluate((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
