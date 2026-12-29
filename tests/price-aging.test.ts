@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { resolve } from "../src/logic/catalog";
 import { PRESETS, presetBuild } from "../src/logic/presets";
-import { defaultPriceProvider, formatDateRange, isPriced, lastSeen, lastSeenText, LAST_SEEN_DAYS, NO_PRICE, priceBasis, priceBuild, setPriceToday, shownPrice, STALE_DAYS, totalText, wholeTotal } from "../src/logic/prices";
+import { defaultPriceProvider, formatDateRange, isPriced, lastSeen, lastSeenLater, lastSeenText, LAST_SEEN_DAYS, lastShownDay, NO_PRICE, priceBasis, priceBuild, setPriceToday, shownPrice, STALE_DAYS, totalText, wholeTotal } from "../src/logic/prices";
 import { buildForMe, oldPriceBuild, USE_CASES } from "../src/logic/wizard";
-import { lastDay, priceErrors, priceOutliers, pricePlan } from "../scripts/price-plan";
+import { priceErrors, priceOutliers, pricePlan } from "../scripts/price-plan";
 import { cat, mk } from "./helpers";
 
 const part = () => ({ ...mk("amd-ryzen-7-9800x3d"), price_usd: 449.5, price_checked: "2026-12-18", price_source: "Newegg", in_stock: null as boolean | null, discontinued: false });
@@ -39,6 +39,12 @@ describe("lastSeen: an expired price, clearly old", () => {
       expect(lastSeenText(p, day), p.id).not.toMatch(/NaN|undefined|null|Invalid/);
     }
   });
+  it("a page built today carries the sentence for later, except where there will be nothing to say", () => {
+    expect(lastSeenLater(part())).toBe("Last seen $449.50 at Newegg on Dec 18, 2026. It may have changed.");
+    expect(lastSeenLater({ ...part(), price_usd: null, price_checked: null })).toBeNull();
+    expect(lastSeenLater({ ...part(), discontinued: true })).toBeNull();
+    expect(lastSeenLater({ ...part(), price_source: "Walmart" })).toBeNull();
+  });
   it("the words for no price promise nothing", () => {
     expect(NO_PRICE).toBe("No current price");
   });
@@ -51,7 +57,7 @@ describe("totals as prices age", () => {
       for (const p of PRESETS) {
         const sum = priceBuild(resolve(presetBuild(p, cat, day) ?? p.build, cat), defaultPriceProvider);
         const fresh = sum.lines.filter((l) => l.quote);
-        for (const l of fresh) expect(day <= lastDay(l.quote!.checked), `${p.id} ${l.part.id} on ${day}`).toBe(true);
+        for (const l of fresh) expect(day <= lastShownDay(l.quote!.checked), `${p.id} ${l.part.id} on ${day}`).toBe(true);
         expect(sum.total).toBeCloseTo(fresh.reduce((n, l) => n + l.quote!.amount * l.qty, 0), 2);
         const text = totalText(sum.total, sum.unpricedCount);
         expect(text).not.toMatch(/NaN|\$0(?!\.?\d)|undefined/);
@@ -108,11 +114,11 @@ describe("npm run price-report: what to price again", () => {
     const byId = new Map(rows.map((r) => [r.id, r]));
     for (const p of PRESETS) for (const id of [presetBuild(p, cat, "2026-12-29")!.gpu!, presetBuild(p, cat, "2026-12-29")!.psu!]) {
       expect(byId.get(id)?.builds, `${p.id} ${id}`).toContain(p.label);
-      expect(byId.get(id)!.by).toBe(lastDay(cat.get(id)!.price_checked!));
+      expect(byId.get(id)!.by).toBe(lastShownDay(cat.get(id)!.price_checked!));
     }
     const days = rows.map((r) => r.by).filter((d) => d !== "no price");
     expect(days).toEqual([...days].sort());
-    expect(lastDay("2026-12-18")).toBe("2027-01-01");
+    expect(lastShownDay("2026-12-18")).toBe("2027-01-01");
     // once every price has run out it still lists the starter builds' own parts
     const gone = pricePlan(cat, "2027-02-01");
     for (const p of PRESETS) expect(gone.rows.find((r) => r.id === p.build.cpu)?.builds, p.id).toContain(p.label);

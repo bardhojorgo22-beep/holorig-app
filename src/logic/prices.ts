@@ -101,6 +101,11 @@ export function ageDays(checked: string, today = priceToday()): number {
   return Math.floor((Date.parse(today) - Date.parse(checked)) / 86_400_000);
 }
 
+/** The last day a price read on that day is still shown as the current one. */
+export function lastShownDay(checked: string): string {
+  return new Date(Date.parse(checked) + STALE_DAYS * 86_400_000).toISOString().slice(0, 10);
+}
+
 /** Why a part shows "Check price" instead of a number, or null when the price can be shown. */
 export function priceHiddenReason(part: Part, today = priceToday()): "none" | "stale" | "api-only" | null {
   if (part.price_usd === null || !part.price_checked) return "none";
@@ -154,6 +159,15 @@ export function lastSeen(part: Part, today = priceToday()): LastSeen | null {
 export function lastSeenText(part: Part, today = priceToday()): string | null {
   const l = lastSeen(part, today);
   return l && `Last seen ${formatMoney(l.amount, "USD")} at ${l.source} on ${formatDate(l.date)}${inStock(part) ? "" : ", out of stock then"}. It may have changed.`;
+}
+
+/**
+ * The same sentence for pages built while the price is still current: put it in the page, and let the page's script show
+ * it (after NO_PRICE) from the day after lastShownDay() until the price is LAST_SEEN_DAYS old. null = nothing to say later.
+ */
+export function lastSeenLater(part: Part): string | null {
+  if (!part.price_checked) return null;
+  return lastSeenText(part, new Date(Date.parse(lastShownDay(part.price_checked)) + 86_400_000).toISOString().slice(0, 10));
 }
 
 /** Usable in a starter build or "Build for me": priced and not marked out of stock. */

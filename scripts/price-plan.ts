@@ -1,6 +1,6 @@
 /** For npm run price-report and its tests: which prices must be read again by when, and what looks wrong on file. */
 import type { Catalog } from "../src/logic/catalog";
-import { ageDays, listingUrl, priceHiddenReason, setPriceToday, STALE_DAYS } from "../src/logic/prices";
+import { ageDays, lastShownDay, listingUrl, priceHiddenReason, setPriceToday } from "../src/logic/prices";
 import { PRESETS, presetBuild } from "../src/logic/presets";
 import type { Build, Part } from "../src/logic/types";
 import { buildForMe, USE_CASES, type UseCase } from "../src/logic/wizard";
@@ -16,10 +16,6 @@ export interface PlanRow {
   source: string | null;
   url: string | null;
   builds: string[];
-}
-
-export function lastDay(checked: string): string {
-  return new Date(Date.parse(checked) + STALE_DAYS * 86_400_000).toISOString().slice(0, 10);
 }
 
 export const buildIds = (b: Build): string[] =>
@@ -44,7 +40,7 @@ export function pricePlan(cat: Catalog, today: string): { rows: PlanRow[]; empty
   const rows = [...users].map(([id, set]) => {
     const p = cat.get(id)!;
     const has = p.price_usd !== null && p.price_checked;
-    return { id, by: has ? lastDay(p.price_checked!) : "no price", source: p.price_source, url: listingUrl(p), builds: [...set] };
+    return { id, by: has ? lastShownDay(p.price_checked!) : "no price", source: p.price_source, url: listingUrl(p), builds: [...set] };
   });
   const key = (r: PlanRow) => (r.by === "no price" ? "0" : r.by);
   return { rows: rows.sort((a, b) => key(a).localeCompare(key(b)) || b.builds.length - a.builds.length || a.id.localeCompare(b.id)), empty };
