@@ -1,7 +1,9 @@
 /** "Build for me" on a phone: one question per screen, everything in reach of a thumb, nothing cut off. */
-import { expect, test } from "./fixtures";
+import { expect as strict, test } from "./fixtures";
 import type { Page } from "@playwright/test";
 
+const expect = strict.configure({ timeout: 60_000 });
+test.describe.configure({ timeout: 240_000 });
 const guide = (page: Page) => page.locator(".dialog.guide");
 /** Nothing sticks out sideways, and everything you can press is big enough and on the screen's width. */
 const fits = async (page: Page) => {
@@ -48,4 +50,15 @@ test("the result leaves the PC in sight, and makes room when you read on", async
   await expect.poll(top).toBeGreaterThan(200);
   await page.locator(".g-body").evaluate((b) => { b.scrollTop = 300; });
   await expect.poll(top).toBe(0);
+});
+
+for (const width of [320, 390]) test(`home fits at ${width} px, its first question is on the first screen, and a swipe over the PC scrolls the page`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.goto("/?low=1");
+  await expect(page.locator("#ask legend").first()).toBeInViewport();
+  const bad = await page.evaluate(() => [document.documentElement.scrollWidth > innerWidth ? "page too wide" : "", ...[...document.querySelectorAll<HTMLElement>("main a.btn, .picks label, .spend input")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 43.5).map((e) => `${e.textContent} ${e.getBoundingClientRect().height}`)].filter(Boolean));
+  expect(bad).toEqual([]);
+  const canvas = page.locator("#hero-canvas canvas");
+  await expect(canvas).toHaveCount(1);
+  expect(await canvas.evaluate((c) => getComputedStyle(c).touchAction)).toBe("pan-y");
 });

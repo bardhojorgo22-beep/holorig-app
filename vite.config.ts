@@ -79,8 +79,8 @@ export default defineConfig({
           groups: [
             { name: "three", test: /node_modules[\\/]three[\\/](?!build[\\/]three\.(webgpu|tsl))/, priority: 3 },
             { name: "photo", test: /node_modules[\\/](three-gpu-pathtracer|three-mesh-bvh|three)[\\/]/, priority: 2 },
-            // the glossary (menu, tooltips) and the eBay box are used on static pages too, which must not download the catalog
-            { name: "catalog", test: /[\\/]data[\\/]parts[\\/]|[\\/]src[\\/]logic[\\/](?!(glossary|ebay)\.ts)/, priority: 1 },
+            // the glossary (menu, tooltips), the eBay box and the links into Build for me are used on static pages too, which must not download the catalog
+            { name: "catalog", test: /[\\/]data[\\/]parts[\\/]|[\\/]src[\\/]logic[\\/](?!(glossary|ebay|guide-link)\.ts)/, priority: 1 },
           ],
         },
       },
