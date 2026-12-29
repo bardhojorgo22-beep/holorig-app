@@ -1,4 +1,27 @@
 /* "Build for me" (ui/wizard.ts). A whole screen on a phone; on a wide one it covers the parts list and leaves the 3D view in sight. */
+/* the plain look of its lists and notes; the rules below fit them to the guide */
+.wiz-busy { color: var(--muted); }
+.wiz-out { margin-top: 14px; }
+.wiz-total { display: flex; align-items: baseline; gap: 10px; }
+.wiz-total span { color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+.wiz-total b { font-size: 28px; background: linear-gradient(90deg, #5eead4, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wiz-total small { color: var(--muted); }
+.wiz-note { color: var(--warn-text) !important; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 12px; padding: 9px 12px; }
+.wiz-picks { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; max-height: min(34vh, 360px); overflow: auto; }
+.wiz-picks li { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: rgb(var(--ink) / 0.03); }
+.wiz-picks .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(94, 234, 212, 0.09); color: var(--accent); }
+.wiz-picks .ico svg { width: 20px; height: 20px; }
+.wiz-picks .c { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.wiz-picks .n { font-weight: 650; }
+.wiz-picks .p { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.wiz-picks .w { color: var(--text-2); font-size: 14.5px; }
+.wiz-old { border: 1px solid rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); border-radius: 12px; padding: 12px 14px; }
+.wiz-old b { display: flex; align-items: center; gap: 8px; font-size: 17px; color: var(--warn-text); }
+.wiz-old b svg { width: 20px; height: 20px; flex: none; }
+.wiz-old p { margin: 6px 0 0; color: var(--text); font-size: 15px; }
+.wiz-picks .old { margin-top: 5px; font-size: 13.5px; color: var(--warn-text); }
+.old-prices .wiz-picks { max-height: none; }
+.wiz-fine { font-size: 13px !important; color: var(--faint) !important; }
 .dialog.guide {
   inset: 0; width: auto; max-height: none; transform: none; padding: 0; border: 0; border-radius: 0; overflow: hidden;
   display: flex; flex-direction: column; background: var(--panel-top); backdrop-filter: none; -webkit-backdrop-filter: none; animation: g-in 0.25s var(--ease);
@@ -152,23 +175,31 @@
 :root[data-theme="light"] .dialog.guide .g-range { accent-color: #0f766e; } /* a lighter one gets a near-black track in Chrome */
 
 /* Compare (ui/tools.ts): three columns that always fit, also on a small phone */
-.dialog .cmp { table-layout: fixed; }
-.dialog .cmp th, .dialog .cmp td { overflow-wrap: anywhere; hyphens: auto; }
-.dialog .cmp thead th { position: sticky; top: -22px; z-index: 1; padding-top: 12px; background: var(--glass-strong); color: var(--text); font-size: 15px; letter-spacing: 0; text-transform: none; }
-.dialog .cmp thead th:first-child, .dialog .cmp tbody th:not([colspan]) { width: 21%; }
-.dialog .cmp .cmp-h th { padding-top: 22px; color: var(--text); font-size: 16px; font-weight: 700; }
-.dialog .cmp .cmp-t td { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.dialog .cmp .cp { display: block; margin-top: 2px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.dialog .cmp-pick { grid-template-columns: 1fr 1fr; }
-.dialog .cmp-pick label { flex-direction: column; align-items: stretch; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.dialog .cmp-pick select { min-height: 46px; width: 100%; font-size: 16px; color: var(--text); }
-.dialog .cmp-basis { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
-.dialog .cmp-basis b { color: var(--text-2); }
+.bcmp-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.bcmp-pick label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.bcmp-pick select { width: 100%; min-height: 46px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--field); font-size: 16px; color: var(--text); }
+.bcmp { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
+.bcmp th, .bcmp td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.bcmp thead th { position: sticky; top: -22px; z-index: 1; padding-top: 12px; background: var(--glass-strong); color: var(--text); font-size: 15px; }
+.bcmp tbody th { color: var(--muted); font-weight: 600; }
+.bcmp thead th:first-child { width: 21%; }
+.bcmp .h th { padding-top: 22px; color: var(--text); font-size: 16px; font-weight: 700; }
+.bcmp .t td { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bcmp .cp { display: block; margin-top: 2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bcmp td.win { color: var(--ok-text); background: rgba(74, 222, 128, 0.08); }
+.bcmp-basis { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.bcmp-basis b { color: var(--text-2); }
+/* phones: what a row is about goes over its two values, so no word has to break */
 @media (max-width: 560px) {
-  .dialog .cmp { font-size: 14px; }
-  .dialog .cmp th, .dialog .cmp td { padding: 8px 5px; }
-  .dialog .cmp thead th:first-child, .dialog .cmp tbody th:not([colspan]) { width: 26%; padding-left: 0; }
-  .dialog .cmp thead th { font-size: 14px; }
-  .dialog .cmp .cmp-t td { font-size: 17px; }
+  .bcmp, .bcmp thead, .bcmp tbody { display: block; }
+  .bcmp tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .bcmp th, .bcmp td { border: 0; }
+  .bcmp thead tr { position: sticky; top: -22px; z-index: 1; background: var(--glass-strong); }
+  .bcmp thead th { position: static; background: none; }
+  .bcmp thead th:first-child { position: absolute; }
+  .bcmp tbody th { grid-column: 1 / -1; padding: 9px 8px 0; font-size: 13.5px; }
+  .bcmp td { padding: 4px 8px 10px; }
+  .bcmp thead th { padding-inline: 8px; }
+  .bcmp .h th { padding: 20px 8px 8px; }
 }
-@media (forced-colors: active) { .dialog .cmp .win { outline: 2px solid Highlight; outline-offset: -2px; } }
+@media (forced-colors: active) { .bcmp .win { outline: 2px solid Highlight; outline-offset: -2px; } }

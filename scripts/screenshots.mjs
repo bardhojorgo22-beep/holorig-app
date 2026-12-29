@@ -143,7 +143,7 @@ for (const theme of ["dark", "light"]) {
     await shot(page, `builder-wizard-desktop-${theme}`);
     await page.keyboard.press("Escape");
     await page.click("#compare");
-    await page.waitForSelector(".cmp");
+    await page.waitForSelector(".bcmp");
     await page.selectOption(".dialog select.b", "p:budget");
     await page.waitForTimeout(300);
     await shot(page, `builder-compare-desktop-${theme}`);

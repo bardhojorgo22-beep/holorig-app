@@ -70,14 +70,14 @@ test("a broken share code falls back to a working build", async ({ page }) => {
 test("compare two builds", async ({ page }) => {
   await openBuilder(page, "#preset=1440p");
   await page.locator("#compare").click();
-  const table = page.locator("table.cmp");
+  const table = page.locator("table.bcmp");
   await expect(table).toBeVisible();
   await page.locator("select.b").selectOption({ label: /4K/i } as never).catch(async () => {
     const v = await page.locator("select.b option").nth(2).getAttribute("value");
     await page.locator("select.b").selectOption(v!);
   });
   await expect(table.locator("tbody tr")).not.toHaveCount(0);
-  await expect(page.locator(".cmp-basis").first()).toContainText(/checked .*20\d\d/); // whose prices, and from when
+  await expect(page.locator(".bcmp-basis").first()).toContainText(/checked .*20\d\d/); // whose prices, and from when
   const before = await page.locator("#part-list .row .name").allInnerTexts();
   await page.locator(".use-b").click();
   await expect.poll(() => page.locator("#part-list .row .name").allInnerTexts()).not.toEqual(before);
