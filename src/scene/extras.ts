@@ -161,7 +161,9 @@ export class Extras {
     const together = this.rig.explodeAmount() < 0.02 && this.rig.powered, box = this.rig.boxNow;
     if (this.can && this.size) {
       if (this.canGrow < 1) { this.canGrow = Math.min(1, this.canGrow + dt / 0.35); this.stage.requestShadow(); }
-      const k = 1 - (1 - this.canGrow) ** 3, s = this.size.scale / CM;
+      // pulled apart there is no PC to compare it with, and the parts need its place
+      const apart = 1 - Math.min(1, this.rig.explodeAmount() * 4), k = (1 - (1 - this.canGrow) ** 3) * apart, s = this.size.scale / CM;
+      this.can.visible = k > 0.01;
       this.can.scale.setScalar(Math.max(0.001, k) * s);
       // the size of the case itself may still be changing
       this.can.position.set(box[0] / 2 + 0.7 + (0.9 + (CAN_MM.width / 2) * CM) * s, -box[1] / 2, box[2] / 2 - 0.6);
