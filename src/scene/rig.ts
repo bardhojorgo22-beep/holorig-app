@@ -182,6 +182,7 @@ export class PcRig {
   /** The case's glass panel stays out of the bloom, AO and outline passes (it's rebuilt with the case). */
   private trackGlass(): void {
     const g = this.factory.caseRig?.glass ?? null;
+    this.stage.floorLight = this.factory.caseRig?.floorGlow ?? null;
     if (g === this.glass) return;
     if (this.glass) this.stage.passHidden.delete(this.glass);
     if (g) this.stage.passHidden.add(g);
@@ -578,6 +579,12 @@ export class PcRig {
     const pv = this.parts.get(kind);
     if (!pv || !pv.slot.visible) return null;
     pv.slot.getWorldPosition(out);
+    if (kind === "Storage") { // each drive hangs in its own place: the top one
+      let top = -Infinity;
+      for (const d of this.drivesOf(pv.visual)) top = Math.max(top, d.g.position.y + (d.m2 ? M2_SIZE.width / 2 : 0.35));
+      if (top > -Infinity) out.y += top;
+      return out;
+    }
     out.y += Math.min(4, pv.size.y * 0.5);
     return out;
   }

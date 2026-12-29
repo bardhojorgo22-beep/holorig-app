@@ -122,7 +122,8 @@ export class View3D {
     const loop = (now: number) => {
       const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
-      if (this.visible && !document.hidden && !this.photo) {
+      this.minding(now);
+      if (this.visible && !document.hidden && !this.photo && !this.stage.lost) {
         this.tick(dt);
         this.stage.setMoving(this.isMoving(now));
         // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery
@@ -135,6 +136,30 @@ export class View3D {
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+
+  /** The graphics driver took the 3D away and hasn't given it back in a few seconds: say so, with a way out. */
+  private goneAt = 0;
+  private notice: HTMLElement | null = null;
+  private minding(now: number): void {
+    if (!this.stage.lost) {
+      this.goneAt = 0;
+      this.notice?.remove();
+      this.notice = null;
+      return;
+    }
+    this.goneAt ||= now;
+    if (this.notice || now - this.goneAt < 4000 || document.hidden) return;
+    const n = (this.notice = document.createElement("div")), b = document.createElement("button");
+    n.setAttribute("role", "status");
+    Object.assign(n.style, { position: "absolute", inset: "0", display: "grid", placeContent: "center", justifyItems: "center", gap: "12px", padding: "20px", textAlign: "center", color: "#f1f5f9", background: "#0d0b18" });
+    n.append("Your device stopped the 3D picture.");
+    b.type = "button";
+    b.className = "btn";
+    b.textContent = "Start it again";
+    b.addEventListener("click", () => location.reload());
+    n.append(b);
+    this.opts.host.appendChild(n);
   }
 
   /** Intro: the camera swings in from the front while the PC appears. Stops as soon as someone takes hold of it. */
