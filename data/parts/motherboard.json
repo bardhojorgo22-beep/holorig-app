@@ -3374,7 +3374,8 @@
     "price_url": null,
     "source_url": "https://www.gigabyte.com/us/Motherboard/B860M-DS3H-WIFI6E-rev-1x/sp",
     "extra_sources": [
-      "https://www.gigabyte.com/Motherboard/B860M-DS3H-WIFI6E-rev-22/sp"
+      "https://www.gigabyte.com/Motherboard/B860M-DS3H-WIFI6E-rev-22/sp",
+      "https://www.gigabyte.com/Motherboard/B860M-DS3H-WIFI6E-rev-1x"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
@@ -4497,7 +4498,8 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number"
+      "specs.part_number",
+      "specs.first_bios_cpus"
     ],
     "in_stock": true,
     "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
@@ -5971,7 +5973,8 @@
     "source_url": "https://www.asrock.com/mb/Intel/B860%20Challenger%20WiFi/index.asp",
     "extra_sources": [
       "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860%20Challenger%20WiFi",
-      "https://download.asrock.com/Manual/B860%20Challenger%20WiFi.pdf"
+      "https://download.asrock.com/Manual/B860%20Challenger%20WiFi.pdf",
+      "https://www.asrock.com/mb/intel/B860%20Challenger%20WiFi/bios.html"
     ],
     "unverified": [
       "specs.lane_sharing_notes",

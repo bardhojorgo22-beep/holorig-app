@@ -119,8 +119,10 @@
     "price_checked": "2026-12-18",
     "price_source": "Adorama",
     "price_url": "https://www.adorama.com/fractal-design-terra-mini-itx-small-form-factor-computer-case/p/fdcter1n02",
-    "source_url": "https://fractal-design.com/terra/",
-    "extra_sources": [],
+    "source_url": "https://www.fractal-design.com/products/cases/terra/terra/graphite/",
+    "extra_sources": [
+      "https://support.fractal-design.com/support/solutions/articles/4000194849"
+    ],
     "unverified": [],
     "in_stock": null,
     "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
@@ -1640,7 +1642,6 @@
       "radiator_support": {
         "front": [],
         "top": [
-          280,
           360
         ],
         "rear": [
@@ -1680,10 +1681,10 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/nzxt-compact-mid-tower-atx-steel-plastic-tempered-glass-case-black-cc-h53fb-01/p/N82E16811146385",
     "source_url": "https://nzxt.com/products/h5",
-    "extra_sources": [
-      "https://nzxt.com/product/h5-flow-2024"
+    "extra_sources": [],
+    "unverified": [
+      "specs.radiator_support"
     ],
-    "unverified": [],
     "in_stock": null,
     "price_note": "NZXT H5 (2026) Black CC-H53FB-01; sold and shipped by Newegg; Add to cart shown, limit 20 (BeachAudio marketplace offer $114.55 ignored)"
   },
@@ -1760,7 +1761,6 @@
       "radiator_support": {
         "front": [],
         "top": [
-          360,
           420
         ],
         "rear": [
@@ -1782,7 +1782,21 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1803,9 +1817,11 @@
     "price_url": null,
     "source_url": "https://nzxt.com/products/h7",
     "extra_sources": [
-      "https://nzxt.com/product/h5-flow-2024"
+      "https://support.nzxt.com/hc/en-us/articles/57832850859547-H7-2026-Specs"
     ],
-    "unverified": [],
+    "unverified": [
+      "specs.radiator_support"
+    ],
     "in_stock": null,
     "price_note": "Newegg has the H7 (2026) CM-H73FB-01 at N82E16811146389 but the page failed to load and Newegg's NZXT case listing only showed 2024 H7 Flow models; ran out of search budget for other shops"
   },
@@ -2983,7 +2999,17 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3003,7 +3029,9 @@
     "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart (Moonstone color).",
     "source_url": "https://www.coolermaster.com/en-global/products/qube-540.html",
     "extra_sources": [],
-    "unverified": [],
+    "unverified": [
+      "specs.drive_bays"
+    ],
     "notes": "E-ATX up to 280 mm. Front/top 360 radiators need the I/O panel moved (per Cooler Master 'without I/O panel'). Max GPU 415 mm without front fan. Drive bays: 1x 3.5in sharing a bracket with 2.5in mounting (counted in both) + 2x 2.5in (up to 5). Left glass, right steel. Dimensions incl. protrusions (425 x 225 x 425 mm without). Stardust Iron variant is Q540-MGNN-S00."
   },
   {
@@ -3114,7 +3142,17 @@
       "fan_mounts": 9,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 3
+        "2.5": 3,
+        "mixes": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3132,7 +3170,8 @@
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
     "extra_sources": [
-      "https://www.corsair.com/us/en/s/pc-case-comparison"
+      "https://www.corsair.com/us/en/s/pc-case-comparison",
+      "https://www.corsair.com/us/en/explorer/diy-builder/cases/corsair-3200d/"
     ],
     "unverified": [],
     "price_note": "Read on Corsair's own US store, In Stock",

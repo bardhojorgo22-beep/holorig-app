@@ -171,7 +171,8 @@
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS.pdf",
-      "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC"
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC",
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS"
     ],
     "unverified": [
       "specs.slot_thickness"
