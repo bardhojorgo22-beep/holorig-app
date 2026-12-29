@@ -43,7 +43,7 @@ export function openCompare(ctx: ToolCtx): void {
     d.querySelector(".cmp-table")!.innerHTML = `<table class="cmp"><thead><tr><th scope="col"><span class="sr-only">What</span></th><th scope="col">${esc(A.label)}</th><th scope="col">${esc(B.label)}</th></tr></thead>
       ${(["summary", "parts", "clearance"] as const).map((g) => `<tbody>${HEAD[g] ? `<tr class="cmp-h"><th scope="rowgroup" colspan="3">${HEAD[g]}</th></tr>` : ""}${rows.filter((r) => r.group === g).map((r) => `<tr class="${r.label === "Total" ? "cmp-t" : ""}"><th scope="row">${esc(r.label)}</th>${cell(r.a, r.aPrice, r.better === "a")}${cell(r.b, r.bPrice, r.better === "b")}</tr>`).join("")}</tbody>`).join("")}</table>
       ${basis.map(([n, t]) => `<p class="cmp-basis"><b>${esc(n)}</b> <span>${esc(t)}</span></p>`).join("")}
-      <p class="wiz-fine">Green is the cheaper total or the faster chip. The rest is different, not better or worse.</p>`;
+      <p class="wiz-fine">Green is the cheaper total, the faster chip or fewer problems. The rest is different, not better or worse.</p>`;
   };
   a.addEventListener("change", draw);
   b.addEventListener("change", draw);

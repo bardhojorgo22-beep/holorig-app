@@ -137,13 +137,9 @@ for (const theme of ["dark", "light"]) {
     await ctx.close();
   }
   if (want(`builder-wizard-desktop-${theme}`)) {
-    const { page, ctx } = await open("/builder/#preset=1440p", { ...DESKTOP, theme });
-    await page.click("text=Build for me");
-    await page.waitForSelector(".wiz-use");
-    await page.click('.wiz-use[data-use="gaming-1440"]');
-    await page.click(".dialog .go");
-    await page.waitForSelector(".wiz-result, .wiz-out .issue", { timeout: 60_000 });
-    await page.waitForTimeout(400);
+    const { page, ctx } = await open("/builder/#guide=gaming-1440,1500", { ...DESKTOP, theme });
+    await page.waitForSelector(".wiz-result", { timeout: 60_000 });
+    await settle(page, 1500);
     await shot(page, `builder-wizard-desktop-${theme}`);
     await page.keyboard.press("Escape");
     await page.click("#compare");

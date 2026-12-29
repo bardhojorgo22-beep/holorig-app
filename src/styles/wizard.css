@@ -109,7 +109,7 @@
 .g-swap b { font-size: 16px; color: var(--link); font-variant-numeric: tabular-nums; }
 .g-swap span { font-size: 14px; line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; }
 .guide .wiz-picks { max-height: none; overflow: visible; margin: 0; gap: 0; }
-.guide .wiz-picks li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.guide .wiz-picks li { grid-template: auto 1fr / 40px minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
 .guide .wiz-picks li:first-child { border-top: 0; padding-top: 2px; }
 .guide .wiz-picks .ico { width: 40px; height: 40px; }
 .guide .wiz-picks .c { font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600; }

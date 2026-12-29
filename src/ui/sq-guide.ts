@@ -9,7 +9,7 @@ type Rule = [RegExp, (sq: Say, ...m: string[]) => string];
 export const GUIDE_EXACT: { [en: string]: string } = {
   "Your build now": "PC-ja jote tani", "First": "E para", "Second": "E dyta", "First build": "PC-ja e parë", "Second build": "PC-ja e dytë", "Open the second build": "Hap PC-në e dytë", "Opened the second build": "U hap PC-ja e dytë",
   "The parts": "Pjesët", "Power and space": "Energjia dhe hapësira", "Everything fits": "Gjithçka përshtatet", "Parts missing": "Mungojnë pjesë", "In the CPU's box": "Në kutinë e CPU-së", "Built-in graphics": "Grafikë e integruar", "What": "Çfarë", "(better)": "(më mirë)",
-  "Green is the cheaper total or the faster chip. The rest is different, not better or worse.": "Jeshile është totali më i lirë ose çipi më i shpejtë. Të tjerat janë thjesht ndryshe.",
+  "Green is the cheaper total, the faster chip or fewer problems. The rest is different, not better or worse.": "Jeshile është totali më i lirë, çipi më i shpejtë ose më pak probleme. Të tjerat janë thjesht ndryshe.",
   "Your PC": "PC-ja jote",
   "What will you use it for?": "Për çfarë do ta përdorësh?",
   "Pick the one that matters most.": "Zgjidh atë që ka më shumë rëndësi.",

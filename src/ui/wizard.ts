@@ -279,7 +279,7 @@ export function startGuide(ctx: ToolCtx, params?: string | GuideParams | null): 
       <h3>The parts, and why</h3>
       <ul class="wiz-picks">${parts.join("")}</ul>
       ${issues.length ? `<h3>Good to know</h3><ul class="g-know">${issues.map((i) => `<li>${icon("info")}<div><b>${esc(i.title)}</b><span>${esc(i.howTo)}</span></div></li>`).join("")}</ul>` : ""}
-      ${extras.length ? `<h3>Not in this total</h3><ul class="g-extras">${extras.map(([, n, t, url]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span>${url && !SHOP ? `<a href="${url}" target="_blank" rel="noopener">How to install it</a>` : ""}</li>`).join("")}</ul>` : ""}
+      ${extras.length ? `<h3>Not in this total</h3><ul class="g-extras">${extras.map(([, n, t, url]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span>${url && !SHOP ? ` <a href="${url}" target="_blank" rel="noopener">How to install it</a>` : ""}</li>`).join("")}</ul>` : ""}
       <p class="wiz-fine">${SHOP ? `Picked from what ${esc(SHOP.name)} sells, at its own prices. A rough guide, not a benchmark.` : "Every part is checked to fit the others. Shops change prices and stock all the time, so look before you buy."}</p>
     </div>`);
     show(r.build, "result");
