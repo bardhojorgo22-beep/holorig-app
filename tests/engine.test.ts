@@ -154,6 +154,16 @@ describe("limits: exactly at the limit fits, one more doesn't", () => {
     expect(chip("amd-ryzen-7-7800x3d")).toBe("up to about 162 W");
     for (const t of ["up to 181 W", "up to about 162 W"]) expect(sq(t)).not.toBe(t);
   });
+  it("a small case without a listed power supply length only asks to check when the power supply is longer than standard", () => {
+    const at = (psu: string, depth?: number) => checkBuild({ ...base(), motherboard: null, cooler: null, gpu: null, case: mk("lian-li-a4-h2o"), psu: mk(psu, depth ? { dimensions: { depth_mm: depth } } : {}) }).issues.map((i) => i.title);
+    const ask = "Can't check the power supply's length";
+    expect(at("corsair-sf750-2024")).not.toContain(ask);
+    expect(at("asus-rog-loki-sfx-l-850w-platinum", 130)).not.toContain(ask);
+    expect(at("asus-rog-loki-sfx-l-850w-platinum", 131)).toContain(ask);
+    // an ATX unit doesn't go in at all: saying so once is enough
+    expect(at("corsair-rm750e-2025")).toContain("Power supply doesn't fit this case");
+    expect(at("corsair-rm750e-2025")).not.toContain(ask);
+  });
   it("COOL-HEIGHT in a case with a movable wall: each fits alone, but not both", () => {
     const terra = pc({ max_cooler_height_mm: 77, max_gpu_thickness_mm: 72, expansion_slots: 3, layouts: [{ cooler: 77, gpu: 43, gpu_tall: 131 }, { cooler: 48, gpu: 72, gpu_tall: 131 }] });
     const at = (h: number, th: number) => find(run({ case: terra, cooler: mk("noctua-nh-l12s", { specs: { height_mm: h } }), gpu: card({ length_mm: 200 }, { thickness_mm: th, width_mm: 120 }) }), "COOL-HEIGHT");

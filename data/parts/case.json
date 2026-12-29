@@ -426,11 +426,16 @@
       "max_gpu_length_mm": 335,
       "max_cooler_height_mm": 140,
       "radiator_support": {
-        "front": null,
-        "top": null,
-        "rear": null,
-        "side": null,
-        "bottom": null
+        "front": [],
+        "top": [],
+        "rear": [],
+        "side": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "bottom": []
       },
       "psu_form_factor": [
         "SFX",
@@ -451,7 +456,9 @@
       "max_gpu_thickness_mm": 58,
       "max_gpu_width_mm": 140,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 253,
@@ -463,9 +470,10 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://hyte.com/store/revolt-3/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://hyte.com/store/revolt-3/cs-hyte-revolt3-w"
+    ],
     "unverified": [
-      "specs.radiator_support",
       "specs.max_psu_length_mm",
       "specs.included_fans",
       "specs.fan_mounts",

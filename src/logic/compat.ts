@@ -1188,7 +1188,8 @@ function aioAndCaseRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]):
           parts: ["psu", "case"], fix: ["psu"],
         }, deps);
       }
-    } else if (depth != null && small) {
+    } else if (depth != null && small && !(ok.length && !ok.includes(ff)) && !(ok.includes("SFX-L") && depth <= 130) && !(ok.includes("SFX") && depth <= 100)) {
+      // a case made for SFX or SFX-L takes the standard's own length: 100 and 130 mm
       out.add({
         code: "UNKNOWN", severity: "info", title: "Can't check the power supply's length", message: `We don't have this case's power supply limit on file. The PSU is ${mm(depth)} long.`,
         why: "Small cases only take short power supplies.", howTo: "Look up the longest power supply that fits on the case maker's page.", parts: ["psu", "case"], fix: [],
