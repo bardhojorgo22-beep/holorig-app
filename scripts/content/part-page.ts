@@ -18,6 +18,7 @@ import { draw, figure } from "./draw";
 import { termLink } from "./glossary-page";
 import { cat, crumbs, esc, page, priceBlock, SITE } from "./kit";
 import { pair, reason, sortOut, type Verdict } from "./pairs";
+import { splitSources } from "./sources";
 
 const an = (word: string): string => (/^(8|11|18|[aeio]|[AEFHILMNORSX][A-Z]|AM\d|ATX|M\.2)/.test(word) ? "an" : "a");
 const An = (word: string): string => an(word).replace("a", "A");
@@ -170,7 +171,7 @@ const words = (n: number, one: string) => `${["no", "one", "two", "three", "four
 /** Spare or missing room, in the words of the check that decided. */
 function cardInCase(g: Part<"gpu">, c: Part<"case">): string {
   const r = reason(pair(g, c)), room = c.specs.max_gpu_length_mm !== null && g.specs.length_mm !== null ? c.specs.max_gpu_length_mm - g.specs.length_mm : null;
-  if (r && r.severity === "error" && r.code !== "CASE-GPU-LEN") return r.code === "CASE-GPU-SLOTS" ? "too thick" : r.title.toLowerCase();
+  if (r && r.severity === "error" && r.code !== "CASE-GPU-LEN") return r.code === "CASE-GPU-SLOTS" ? "too thick" : r.code === "CASE-GPU-WIDTH" ? "too tall off the board" : r.title.toLowerCase();
   if (room === null) return "";
   return room < 0 ? `${num(-room)} mm too long` : `${num(room)} mm to spare${r ? ", tight" : ""}`;
 }
@@ -301,7 +302,8 @@ export function partPage(p: Part): string {
   const told = lines.map((l) => l.value).join(" ");
   const dims = Object.entries(p.dimensions ?? {}).filter(([, v]) => v != null && !new RegExp(`(^|[^\\d.])${v}( |$)`).test(told)).map(([k, v]) => `<tr><th>${esc(k.replace(/_mm$/, "").replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()))}</th><td>${v} mm</td></tr>`).join("");
   const marked = lines.filter((l) => l.unverified && !NOT_STATED.test(l.value)).length;
-  const fast = speedOf(p), store = listingUrl(p), sources = [p.source_url, ...p.extra_sources].filter((u, i, a) => u && a.indexOf(u) === i) as string[];
+  const fast = speedOf(p), store = listingUrl(p), from = splitSources(p);
+  const links = (l: string[]) => `<ul class="links">${l.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul>`;
   const shops = partLinks(p).filter((l) => !l.exact);
   const body = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/parts/">Parts</a> › <a href="${listPath(p.category)}">${esc(list.title)}</a></nav>
@@ -319,7 +321,7 @@ export function partPage(p: Part): string {
       <section class="part-specs"><h2>Specs</h2>
         <table class="specs"><tbody>${lines.map((l) => `<tr><th>${l.term ? termLink(l.term, l.label) : esc(l.label)}</th><td>${esc(NOT_STATED.test(l.value) ? `Not published by ${p.brand}` : l.value)}${l.unverified && !NOT_STATED.test(l.value) ? ' <span class="badge-unconf" title="Not confirmed on the maker&#39;s own page">unverified</span>' : ""}</td></tr>`).join("")}${dims}</tbody></table>
         ${marked ? `<p class="note warn">The maker's own page didn't confirm ${marked === 1 ? "the value" : `${marked} values`} marked "unverified". Check ${marked === 1 ? "it" : "them"} before you buy.</p>` : ""}
-        <details class="more"><summary>Where the specs come from</summary><p>The maker's own pages:</p><ul class="links">${sources.map((u) => `<li><a href="${esc(u)}" rel="nofollow noopener">${esc(shortUrl(u))}</a></li>`).join("")}</ul></details>
+        <details class="more"><summary>Where the specs come from</summary><p>The makers' own pages:</p>${links(from.maker)}${from.other.length ? `<p>Not the maker, used only for the values marked "unverified":</p>${links(from.other)}` : ""}</details>
         <p>Spotted a wrong value? <a href="${esc(reportSpecUrl(p))}" rel="noopener">Report wrong spec</a>.</p>
         <h2>Check today's price</h2>
         ${store ? `<p><a class="btn" href="${esc(store)}" rel="nofollow noopener">View at ${esc(partLinks(p)[0].store)}</a></p>` : ""}

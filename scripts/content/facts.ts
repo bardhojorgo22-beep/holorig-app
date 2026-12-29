@@ -3,26 +3,25 @@ import type { Catalog } from "../../src/logic/catalog";
 import { RULE_IDS } from "../../src/logic/compat";
 import { STALE_DAYS } from "../../src/logic/prices";
 import { esc } from "./kit";
-
-/** "download.semiconductor.samsung.com" and "samsung.com" are one maker. */
-export const site = (u: string): string => {
-  const h = new URL(u).hostname.split(".");
-  return h.slice(h.at(-2) === "com" ? -3 : -2).join(".");
-};
+import { OTHER_SITES, site, sourcesOf } from "./sources";
 
 export function facts(cat: Catalog): Record<string, string> {
-  const shops = new Map<string, number>(), sites = new Map<string, number>();
+  const shops = new Map<string, number>(), sites = new Map<string, number>(), others = new Map<string, number>();
   const add = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
   for (const p of cat.all()) {
     if (p.price_usd !== null && p.price_source) add(shops, p.price_source);
-    for (const m of new Set([p.source_url, ...p.extra_sources].filter((u): u is string => !!u).map(site))) add(sites, m);
+    for (const m of new Set(sourcesOf(p).map(site))) add(m in OTHER_SITES ? others : sites, m);
   }
   const byCount = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   return {
     PART_COUNT: String(cat.all().length),
+    /** Still sold new, and the ones kept so that old builds and links still work: /parts/ lists only the first. */
+    SOLD_COUNT: String(cat.all().filter((p) => !p.discontinued).length),
+    OLD_COUNT: String(cat.all().filter((p) => p.discontinued).length),
     RULE_COUNT: String(RULE_IDS.length),
     STALE_DAYS: String(STALE_DAYS),
     SHOPS: byCount(shops).map(([s]) => esc(s)).join(", "),
     SPEC_SITES: byCount(sites).map(([s, n]) => `${esc(s)} (${n})`).join(", "),
+    OTHER_SITES: byCount(others).map(([s, n]) => `${esc(OTHER_SITES[s])} (${n})`).join(", "),
   };
 }

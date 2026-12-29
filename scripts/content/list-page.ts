@@ -222,7 +222,7 @@ ${rows}
     <p class="pl-none" hidden>Nothing in the list matches all of that. Take one filter off.</p>
     ${PRICE_NOTE}
     <p class="cta"><a class="btn primary" href="/builder/">Try one in the builder</a> <a class="btn" href="/builds/">See ready-made builds</a></p>
-    <p class="note">Every ${esc(L.one)} here is one we checked against its maker's own page. It isn't every ${esc(L.one)} there is.</p>`,
+    <p class="note">The sizes and specs come from the makers' own pages, linked on each part's page. This isn't every ${esc(L.one)} there is.</p>`,
   });
 }
 
@@ -243,6 +243,6 @@ export function partsIndex(): string {
     <details class="all" id="all"><summary>Show all ${n} parts by name</summary>
     ${all}
     </details>
-    <p class="note">Every part here was checked against its maker's own page. Prices are read by hand from shops, carry a date, and disappear after 14 days. <a href="/credits/">Where our data comes from</a>.</p>`,
+    <p class="note">These are the parts you can still buy new. Their specs come from the makers' own pages, linked on each part's page. Prices are read from shops, carry a date, and disappear after 14 days. <a href="/credits/">Where our data comes from</a>.</p>`,
   });
 }

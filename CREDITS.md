@@ -35,7 +35,8 @@ and the 2.5" drive are HoloRig's own code-built geometry.
 ## Parts data
 
 Specs of all parts come from the makers' own product pages, spec sheets, manuals and CPU support lists, linked in every
-row's `source_url` and `extra_sources`; values a maker's page didn't confirm are listed in `unverified`. Product names
+row's `source_url` and `extra_sources`; values a maker's page didn't confirm are listed in `unverified` (four fan counts
+come from reviews by KitGuru). Product names
 belong to their owners; HoloRig shows no brand logos or product photos and is not affiliated with any manufacturer or store.
 
 The first version started from the **TechFuelHQ PC Builder Parts Dataset** v2.4.0 by Lowell K. Wood IV, TechFuel HQ —
