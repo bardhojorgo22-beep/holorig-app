@@ -15,6 +15,9 @@ import { FLOOR_Y } from "./stage";
 import type { Photo, PhotoStage } from "./photo";
 import { moodOf, type MoodId } from "./moods";
 import type { CaseColor } from "./parts";
+import { Extras } from "./extras";
+import type { SizeFacts } from "./measure";
+import { NUDGE_SECONDS, POWER_SECONDS, nudgeAt, powerAt } from "./moment";
 
 export interface View3DOptions {
   host: HTMLElement;
@@ -51,6 +54,7 @@ export class View3D {
   private down: { x: number; y: number; t: number } | null = null;
   private introT = -1;
   private v = new THREE.Vector3();
+  private extras: Extras;
   /** prefers-reduced-motion: no intro sweep, explode / swaps / camera moves cut to the end, no auto-rotate, fans still. */
   readonly reducedMotion: boolean;
 
@@ -61,6 +65,8 @@ export class View3D {
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;
+    this.extras = new Extras(this.stage, this.rig, opts.host, this.reducedMotion);
+    this.rig.onSeated = (kind) => { if (!this.reducedMotion && !opts.hero) this.landed = { t: 0, kind }; };
     if (opts.showFps) {
       this.fpsEl = document.createElement("div");
       this.fpsEl.className = "fps";
@@ -116,7 +122,8 @@ export class View3D {
     const loop = (now: number) => {
       const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
-      if (this.visible && !document.hidden && !this.photo) {
+      this.minding(now);
+      if (this.visible && !document.hidden && !this.photo && !this.stage.lost) {
         this.tick(dt);
         this.stage.setMoving(this.isMoving(now));
         // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery
@@ -129,6 +136,30 @@ export class View3D {
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
+  }
+
+  /** The graphics driver took the 3D away and hasn't given it back in a few seconds: say so, with a way out. */
+  private goneAt = 0;
+  private notice: HTMLElement | null = null;
+  private minding(now: number): void {
+    if (!this.stage.lost) {
+      this.goneAt = 0;
+      this.notice?.remove();
+      this.notice = null;
+      return;
+    }
+    this.goneAt ||= now;
+    if (this.notice || now - this.goneAt < 4000 || document.hidden) return;
+    const n = (this.notice = document.createElement("div")), b = document.createElement("button");
+    n.setAttribute("role", "status");
+    Object.assign(n.style, { position: "absolute", inset: "0", display: "grid", placeContent: "center", justifyItems: "center", gap: "12px", padding: "20px", textAlign: "center", color: "#f1f5f9", background: "#0d0b18" });
+    n.append("Your device stopped the 3D picture.");
+    b.type = "button";
+    b.className = "btn";
+    b.textContent = "Start it again";
+    b.addEventListener("click", () => location.reload());
+    n.append(b);
+    this.opts.host.appendChild(n);
   }
 
   /** Intro: the camera swings in from the front while the PC appears. Stops as soon as someone takes hold of it. */
@@ -184,9 +215,14 @@ export class View3D {
       }
     }
     if (this.opts.hero) { this.perform(dt); this.sway(); }
+    this.stage.camera.position.sub(this.jolt);
     this.stepCamera(dt);
     this.stage.update(dt);
+    this.stage.camera.position.add(this.stepJolt(dt));
+    this.stepPower(dt);
     this.rig.update(dt);
+    this.stage.camera.updateMatrixWorld();
+    this.extras.update(dt);
     if (this.opts.onLabels) {
       const amt = this.rig.explodeAmount();
       const items: { cat: Category; x: number; y: number; visible: boolean }[] = [];
@@ -202,6 +238,58 @@ export class View3D {
       this.opts.onLabels(items, amt);
     }
   }
+
+  /** A part clicked home: the camera gets a tiny nudge, on top of wherever it is. */
+  private landed: { t: number; kind: PartKind } | null = null;
+  private jolt = new THREE.Vector3();
+  private stepJolt(dt: number): THREE.Vector3 {
+    const l = this.landed;
+    if (!l) return this.jolt.set(0, 0, 0);
+    l.t += dt;
+    const [down, near] = nudgeAt(l.t, l.kind);
+    if (l.t >= NUDGE_SECONDS) this.landed = null;
+    return this.jolt.set(0, 0, -near).applyQuaternion(this.stage.camera.quaternion).add(this.v.set(0, -down, 0));
+  }
+
+  /** Switching on: -1 = not now, otherwise seconds since it started. It waits until the last part is in its place. */
+  private powerT = -1;
+  private powerSoon = false;
+  private stepPower(dt: number): void {
+    if (this.powerSoon && !this.rig.popping() && this.introT < 0) { this.powerSoon = false; this.powerT = 0; }
+    if (this.powerT < 0) return;
+    this.powerT += dt;
+    const done = this.powerT >= POWER_SECONDS, p = powerAt(this.powerT), h = this.rig.boxNow[1];
+    this.rig.fanSpeed = p.fans;
+    this.stage.setLampGain(p.lamp);
+    globalUniforms.uLightTop.value = done ? 1e4 : FLOOR_Y - 1 + p.lit * (h + 5);
+    if (done) this.powerT = -1;
+  }
+
+  /**
+   * Switch the PC on: the lights climb the case and the fans speed up (2 s). It plays by itself when a change to the
+   * build makes it complete and free of problems (setIssues), and at the end of the step-by-step build (setPower).
+   */
+  powerOn(): void {
+    if (!this.reducedMotion && !this.opts.hero && this.rig.ready) this.powerSoon = true;
+  }
+
+  /**
+   * Stand a 33 cl drinks can next to the PC, true to size, with the case's height beside it. Returns the maker's
+   * measurements to say it in words too, or null when this case's size isn't known (also in `size`).
+   */
+  showSize(on: boolean): SizeFacts | null {
+    this.closePhoto();
+    return this.extras.showSize(on);
+  }
+  get sizeShown(): boolean { return this.extras.sizeOn; }
+  /** This case's outside measurements, from its maker; null when they aren't known. */
+  get size(): SizeFacts | null { return this.extras.facts; }
+
+  /** Streaks of air through the case fans. Always show AIRFLOW_NOTE (measure.ts) with it: it's a rule of thumb, not a simulation. */
+  showAirflow(on: boolean): void {
+    this.extras.showAirflow(on);
+  }
+  get airflowShown(): boolean { return this.extras.airOn; }
 
   /** Home page, once: the parts come out of the case, then the PC puts itself together. Counts down to the start. */
   private act = -1;
@@ -303,8 +391,14 @@ export class View3D {
     }
   }
 
+  private works: boolean | null = null;
   setIssues(issues: Issue[]): void {
     if (!this.rig.ready) return; // the builder sets them again after load
+    // the change that completes a PC without problems switches it on; one that was fine already stays as it is
+    const works = !issues.some((i) => i.severity === "error" || i.code === "MISSING");
+    if (works && this.works === false) this.powerOn();
+    if (!works) this.powerSoon = false;
+    this.works = works;
     const glow = new Map<PartKind, "error" | "warning">();
     for (const i of issues) {
       if (i.severity === "info") continue;
@@ -330,7 +424,7 @@ export class View3D {
 
   settled(): boolean {
     const a = this.rig.explodeAmount();
-    return this.introT < 0 && !this.rig.popping() && (this.rig.isExploded() ? a > 0.995 : a < 0.005);
+    return this.introT < 0 && this.powerT < 0 && !this.powerSoon && !this.landed && !this.extras.busy && !this.rig.popping() && (this.rig.isExploded() ? a > 0.995 : a < 0.005);
   }
 
   select(cat: Category | null): void {
@@ -413,6 +507,8 @@ export class View3D {
 
   /** Lights and fans on or off (the step-by-step build switches the PC on at the end). */
   setPower(on: boolean): void {
+    if (on && !this.rig.powered) this.powerOn();
+    if (!on) this.powerSoon = false;
     this.rig.powered = on;
     setRgbMode(on ? this.rgb : "off");
   }
@@ -441,6 +537,8 @@ export class View3D {
 
   resetView(): void {
     this.camTween = null;
+    this.landed = null;
+    this.jolt.set(0, 0, 0);
     this.close = false;
     this.stage.controls.minDistance = MIN_DISTANCE;
     this.stage.controls.target.copy(View3D.HOME);

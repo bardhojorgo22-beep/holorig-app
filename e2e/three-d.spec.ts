@@ -128,3 +128,61 @@ test("case colour: white by default, black on a tap, remembered", async ({ page 
   await expect(btn).toHaveText("Black case");
   expect(await shell()).toBeLessThan(0.2);
 });
+
+type Fun = { holorig: { setBuild(b: unknown): void; build: Record<string, unknown>; view: { settled(): boolean; powerOn(): void; showSize(on: boolean): { text: string } | null; showAirflow(on: boolean): void; stage: { lost: boolean; renderer: { getContext(): WebGL2RenderingContext } }; rig: { hovered: string | null; fanSpeed: number } } } };
+
+test("the graphics card shows how much room is left, with the check's own number", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  await page.waitForFunction(() => (window as unknown as Fun).holorig.view.settled(), null, { timeout: 60_000 });
+  const tag = page.locator("#canvas-host .tag3d:visible");
+  await expect(tag).toHaveCount(0);
+  await page.locator('.row[data-cat="gpu"]').hover(); // pointing at it in the list does the same as in the picture
+  await expect(tag).toHaveText(/^\d+ mm spare$/);
+  await page.mouse.move(5, 5);
+  await expect(tag).toHaveCount(0);
+});
+
+test("the last part of a PC without problems switches it on, once, and it ends as it always is", async ({ page }) => {
+  await openBuilder(page, "#preset=budget");
+  await page.waitForFunction(() => (window as unknown as Fun).holorig.view.settled(), null, { timeout: 60_000 });
+  await page.evaluate(() => {
+    const w = window as unknown as Fun & { __on: number }, v = w.holorig.view, was = v.powerOn.bind(v);
+    w.__on = 0;
+    v.powerOn = () => { w.__on++; was(); };
+  });
+  const set = (gone: Record<string, null>) => page.evaluate((x) => { const h = (window as unknown as Fun).holorig; h.setBuild({ ...h.build, ...x }); }, gone);
+  const times = () => page.evaluate(() => (window as unknown as { __on: number }).__on);
+  const full = await page.evaluate(() => (window as unknown as Fun).holorig.build);
+  await set({ psu: null });
+  expect(await times()).toBe(0);
+  await page.evaluate((x) => (window as unknown as Fun).holorig.setBuild(x), full);
+  expect(await times()).toBe(1);
+  await page.waitForFunction(() => (window as unknown as Fun).holorig.view.settled(), null, { timeout: 60_000 });
+  expect(await page.evaluate(() => (window as unknown as Fun).holorig.view.rig.fanSpeed)).toBe(1);
+});
+
+test("when the graphics driver drops the 3D, it comes back by itself", async ({ page }) => {
+  await openBuilder(page, "#preset=1440p");
+  const lost = () => page.evaluate(() => (window as unknown as Fun).holorig.view.stage.lost);
+  await page.evaluate(() => {
+    const w = window as unknown as Fun & { __lose: WEBGL_lose_context };
+    w.__lose = w.holorig.view.stage.renderer.getContext().getExtension("WEBGL_lose_context")!;
+    w.__lose.loseContext();
+  });
+  await expect.poll(lost).toBe(true);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => (window as unknown as { __lose: WEBGL_lose_context }).__lose.restoreContext());
+  await expect.poll(lost).toBe(false);
+});
+
+test("the home page: the live PC takes over from the still picture", async ({ page }) => {
+  // full quality on purpose: with ?low=1, or on a computer without a graphics chip, the picture is made another way
+  await page.addInitScript(() => {
+    const was = WebGL2RenderingContext.prototype.getParameter;
+    WebGL2RenderingContext.prototype.getParameter = function (k: number) { return k === 0x9246 ? "Test graphics chip" : was.call(this, k); };
+  });
+  await page.goto("/");
+  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  expect(await page.evaluate(() => (window as unknown as { holorig?: Hook["holorig"] }).holorig?.view.stage.low)).toBe(false);
+  await expect(page.locator("#hero-skeleton")).toHaveClass(/done/);
+});
