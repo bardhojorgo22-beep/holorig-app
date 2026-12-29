@@ -34,17 +34,13 @@ and the 2.5" drive are HoloRig's own code-built geometry.
 
 ## Parts data
 
-**TechFuelHQ PC Builder Parts Dataset** v2.4.0 by Lowell K. Wood IV, TechFuel HQ —
-https://techfuelhq.com/data/pc-part-prices-2026/ — licensed
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Changes: converted to HoloRig's schema (field names, normalised form factors and chipsets), reference prices kept
-with their dates; one row with an unresolved model left out; LGA1700 memory support widened to DDR4 + DDR5 and
-"has graphics" derived from the model name; GPU power connectors, board PSU recommendations and case radiator
-support added from manufacturer pages.
+Specs of all parts come from the makers' own product pages, spec sheets, manuals and CPU support lists, linked in every
+row's `source_url` and `extra_sources`; values a maker's page didn't confirm are listed in `unverified`. Product names
+belong to their owners; HoloRig shows no brand logos or product photos and is not affiliated with any manufacturer or store.
 
-Hand-added parts (CPU coolers, case fans, a DDR4 motherboard and DDR4 kits) use specifications from each
-manufacturer's own product page, linked in every row's `source_url`. Product names belong to their owners;
-HoloRig shows no brand logos or product photos and is not affiliated with any manufacturer or store.
+The first version started from the **TechFuelHQ PC Builder Parts Dataset** v2.4.0 by Lowell K. Wood IV, TechFuel HQ —
+https://techfuelhq.com/data/pc-part-prices-2026/ — licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Those rows have since been replaced with specs read from the makers' pages (DECISIONS.md 11).
 
 HoloRig does not use PCPartPicker data or any dataset scraped from it.
 

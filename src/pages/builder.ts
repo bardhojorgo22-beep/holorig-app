@@ -162,7 +162,7 @@ function stepHistory(from: Build[], to: Build[]): void {
 const resolvesTo = (b: Build, c: Category): boolean => { const v = partIds(b, c); return Array.isArray(v) ? v.length > 0 : !!v; };
 const undo = () => stepHistory(past, future), redo = () => stepHistory(future, past);
 const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.id ?? null : b[c]);
-const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed), before: () => past.at(-1) ?? null };
+const fixCtx: FixBarCtx = { cat, get: () => ({ build, ev }), apply: (b, changed) => setBuild(b, changed), before: () => past.at(-1) ?? null, opts: () => evalOpts };
 
 // ------------------------------------------------------------------ part list
 function partsIn(c: Category): { part: Part; qty?: number; slot?: number }[] {
@@ -240,7 +240,7 @@ function renderList(flash: Category[] = []): void {
       const sevIcon = sev ? icon(sev === "error" ? "error" : "warning") : "";
       if (it) {
         const qtyMax = c === "ram" ? MAX_RAM_KITS : c === "fan" ? MAX_FAN_PACKS : 0;
-        const slotInfo = c === "storage" ? ev.drives.find((d) => d.driveId === it.part.id) : null;
+        const slotInfo = c === "storage" ? ev.drives[idx] : null; // same order as the drives in the build
         // the button is named by its visible text, so voice control and screen readers agree; "change" is its description
         row.innerHTML = `
           <div class="ico">${icon(c)}</div>
@@ -354,7 +354,7 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
     <div class="m">${esc(i.message)}</div>
     ${showWhy ? (i.severity === "error" ? why : `<details class="more-why"><summary>Why, and what to do</summary>${why}</details>`) : ""}`;
   if (withFixes && i.fix.length && i.code !== "MISSING") {
-    const some = (pricedOnly: boolean) => suggestFixes(build, i, cat, { limit: 3, avoid: lastChanged, pricedOnly });
+    const some = (pricedOnly: boolean) => suggestFixes(build, i, cat, { ...evalOpts, limit: 3, avoid: lastChanged, pricedOnly });
     const priced = some(!showUnpriced);
     const fixes = priced.length ? priced : some(false);
     if (fixes.length) {
@@ -372,8 +372,7 @@ function issueEl(i: Issue, withFixes = true): HTMLElement {
         const b = el("button", "fix-btn", `${icon(s.category)}${fixLabel(s.category, p, extras[k])}`);
         b.title = `Swap in ${partName(p)}`;
         b.addEventListener("click", () => {
-          const slot = s.category === "storage" ? Math.max(0, build.storage.length - 1) : 0;
-          setBuild(withPart(build, s.category, s.partId, slot), [s.category]);
+          setBuild(withPart(build, s.category, s.partId, s.slot), [s.category]);
           toast(`Swapped in ${partName(p)}`);
         });
         f.appendChild(b);

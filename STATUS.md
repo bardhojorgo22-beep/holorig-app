@@ -1,5 +1,29 @@
 # Status
 
+## Overnight (29 Dec 2026, started 02:50): RUNNING, branch `overnight` only
+Asked by Joani: make HoloRig much better overnight. Never push or merge `main`, no live deploy, no change to the submission.
+**To resume after a usage limit:** read this section, `git log overnight`, then `git worktree list`. Each helper works in
+`/home/hp/hr-wt/<name>` (detached); its commits get merged into `overnight` here. Reviews are written up in `docs/OVERNIGHT-REVIEW.md`.
+
+| Wave | Work | State |
+|---|---|---|
+| 1 | Four first-visitor reviews: `docs/OVERNIGHT-REVIEW.md` | done |
+| 1 | Compatibility rules, spec data, tests (`engine`) | running |
+| 1 | Prices: sources, dates, expiry (`prices`) | merged (1826ccf) |
+| 1 | 3D view: fun and fast (`scene`) | running |
+| 2 | Guided build and home page (`guided`) | running |
+| 2 | Builder, phone layout, sharing, accessibility (`builder`) | running |
+| 2 | Search pages, guides, part pages (`content`) | running |
+| 3 | Merge, full tests, second round of reviews, fixes, repeat | |
+| 4 | UPDATE for Jarvis, preview link, screenshots | |
+
+**For Joani to decide (keep this list):**
+- Small & affordable is $1,182.42 since Corsair's 16 GB DDR5 kit went from $249.99 to $279.99 (read 29 Dec). His limit is $1,155. Parts and limit
+  left alone. Options: 500 GB drive ($1,092 to $1,102), the boxed cooler ($1,162), or a higher limit. By 1 January the Gigabyte B860M D3HP ($129.99,
+  Newegg, 18 Dec) needs a new price check.
+- Not confirmed on 29 Dec (shops refuse automated reading): RTX 5070/5080/5090 Founders Edition prices, Core Ultra 5 245KF at $129.99 (doubtful).
+- Battery sleep settings: the 1 January job that restores them was cancelled with the other old jobs.
+
 **2026-12-27, later:** branch `easier-v1` (DECISIONS 80), waiting for Joani to try it. Not merged.
 
 **2026-12-27:** `shops-v1` is merged into `main` with Joani's yes: the free site has the new look (`photo-mode` is included),

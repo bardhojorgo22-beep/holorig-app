@@ -12,7 +12,7 @@
       "vram_type": "GDDR7",
       "length_mm": 338,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 3,
       "board_power_w": 300,
       "recommended_psu_w": 750,
       "power_connectors": [
@@ -39,10 +39,10 @@
     "price_url": "https://www.newegg.com/msi-rtx-5070-ti-16g-gaming-trio-oc-geforce-rtx-5070-ti-16gb-graphics-card-triple-fans/p/N82E16814137931",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC.pdf",
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-GAMING-TRIO-OC"
     ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness",
       "price_usd"
     ],
@@ -65,7 +65,7 @@
       "vram_type": "GDDR7",
       "length_mm": 236,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 250,
       "recommended_psu_w": 650,
       "power_connectors": [
@@ -92,10 +92,10 @@
     "price_url": "https://www.centralcomputer.com/msi-g5070-12v2c-nvidia-geforce-rtx-5070-ventus-2x-oc-graphics-card-12gb-gddr7-pci-express-5-0.html",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-VENTUS-2X-OC/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/us/GeForce-RTX-5070-12G-VENTUS-2X-OC.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/us/GeForce-RTX-5070-12G-VENTUS-2X-OC.pdf",
+      "https://www.msi.com/blog/best-rtx50-graphics-cards-2026"
     ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness"
     ],
     "in_stock": null,
@@ -117,7 +117,7 @@
       "vram_type": "GDDR7",
       "length_mm": 338,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 3,
       "board_power_w": 360,
       "recommended_psu_w": 850,
       "power_connectors": [
@@ -144,10 +144,10 @@
     "price_url": "https://www.bhphotovideo.com/c/product/1875457-REG/msi_g5080_16gtc_geforce_rtx_5080_gaming.html",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/au/GeForce-RTX-5080-16G-GAMING-TRIO-OC.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/au/GeForce-RTX-5080-16G-GAMING-TRIO-OC.pdf",
+      "https://www.msi.com/news/detail/MSI-Introduces-Next-Gen-NVIDIA-GeForce-RTX-50-Series-Graphics-Cards-for-the-AI-Era-145375"
     ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness"
     ],
     "in_stock": false,
@@ -169,7 +169,7 @@
       "vram_type": "GDDR7",
       "length_mm": 226,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 180,
       "recommended_psu_w": 600,
       "power_connectors": [
@@ -196,10 +196,10 @@
     "price_url": "https://www.centralcomputer.com/msi-g506t-16s2cp-nvidia-geforce-rtx-5060-ti-shadow-2x-oc-plus-graphics-card-16gb-gddr7-pci-express-5-0.html",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-Ti-16G-SHADOW-2X-OC-PLUS.pdf",
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC"
     ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness"
     ],
     "in_stock": null,
@@ -471,7 +471,7 @@
       "vram_type": "GDDR7",
       "length_mm": 227,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 180,
       "recommended_psu_w": 600,
       "power_connectors": [
@@ -497,9 +497,10 @@
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/694748/msi-nvidia-geforce-rtx-5060-ti-ventus-2x-plus-overclocked-dual-fan-8gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-8G-VENTUS-2X-OC-PLUS/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/blog/best-rtx50-graphics-cards-2026"
+    ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness"
     ],
     "in_stock": null,
@@ -521,7 +522,7 @@
       "vram_type": "GDDR7",
       "length_mm": 197,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 145,
       "recommended_psu_w": 550,
       "power_connectors": [
@@ -547,9 +548,10 @@
     "price_source": "Micro Center",
     "price_url": "https://www.microcenter.com/product/694757/msi-nvidia-geforce-rtx-5060-ventus-2x-overclocked-dual-fan-8gb-gddr7-pcie-50-graphics-card",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-VENTUS-2X-OC/Specification",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.msi.com/blog/best-rtx50-graphics-cards-2026"
+    ],
     "unverified": [
-      "specs.fan_count",
       "specs.slot_thickness"
     ],
     "in_stock": null,
@@ -923,7 +925,7 @@
       "vram_type": "GDDR7",
       "length_mm": 304,
       "slot_thickness": 2,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 575,
       "recommended_psu_w": 1000,
       "power_connectors": [
@@ -949,14 +951,16 @@
     "price_source": "Best Buy",
     "price_url": "https://www.bestbuy.com/site/nvidia-geforce-rtx-5090-32gb-gddr7-graphics-card-dark-gun-metal/6614151.p",
     "source_url": "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5090/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.kitguru.net/components/cooling/joao-silva/nvidia-details-the-geforce-rtx-50-founders-edition-double-flow-through-cooler/"
+    ],
     "unverified": [
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown",
+    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed. SabrePC lists 900-1G144-2530-000 as out of stock, no price.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -974,7 +978,7 @@
       "vram_type": "GDDR7",
       "length_mm": 304,
       "slot_thickness": 2,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 360,
       "recommended_psu_w": 850,
       "power_connectors": [
@@ -1000,14 +1004,16 @@
     "price_source": "Best Buy",
     "price_url": "https://www.bestbuy.com/site/nvidia-geforce-rtx-5080-16gb-gddr7-graphics-card-gun-metal/6614153.p?skuId=6614153",
     "source_url": "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5080/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.kitguru.net/components/cooling/joao-silva/nvidia-details-the-geforce-rtx-50-founders-edition-double-flow-through-cooler/"
+    ],
     "unverified": [
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown",
+    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed. SabrePC lists 900-1G144-2545-000 as out of stock, no price.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1025,7 +1031,7 @@
       "vram_type": "GDDR7",
       "length_mm": 242,
       "slot_thickness": 2,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 250,
       "recommended_psu_w": 650,
       "power_connectors": [
@@ -1051,14 +1057,16 @@
     "price_source": "Best Buy",
     "price_url": "https://www.bestbuy.com/product/nvidia-geforce-rtx-5070-12gb-gddr7-founders-edition-graphics-card-graphite-grey/J3GWYHGP8K",
     "source_url": "https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5070-family",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.kitguru.net/components/cooling/joao-silva/nvidia-details-the-geforce-rtx-50-founders-edition-double-flow-through-cooler/"
+    ],
     "unverified": [
       "dimensions.thickness_mm",
       "specs.fan_count",
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1885,9 +1893,9 @@
       "board_partner": "Intel",
       "vram_gb": 12,
       "vram_type": "GDDR6",
-      "length_mm": null,
-      "slot_thickness": null,
-      "fan_count": null,
+      "length_mm": 272,
+      "slot_thickness": 2,
+      "fan_count": 2,
       "board_power_w": 190,
       "recommended_psu_w": 600,
       "power_connectors": [
@@ -1904,22 +1912,20 @@
       "connector_16pin_watts": null
     },
     "dimensions": {
-      "length_mm": null,
-      "width_mm": null,
-      "thickness_mm": null
+      "length_mm": 272,
+      "width_mm": 115,
+      "thickness_mm": 44
     },
     "price_usd": null,
     "price_checked": null,
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.intel.com/content/www/us/en/support/articles/000091128/graphics/intel-arc-dedicated-graphics-family.html",
+      "https://www.kitguru.net/components/graphic-cards/dominic-moass/intel-arc-b580-limited-edition-review/"
+    ],
     "unverified": [
-      "specs.length_mm",
-      "dimensions.length_mm",
-      "dimensions.width_mm",
-      "dimensions.thickness_mm",
-      "specs.slot_thickness",
       "specs.fan_count",
       "specs.outputs",
       "specs.part_number"
@@ -2049,7 +2055,7 @@
       "vram_type": "GDDR7",
       "length_mm": 197,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 145,
       "recommended_psu_w": 550,
       "power_connectors": [
@@ -2079,11 +2085,11 @@
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-8G-SHADOW-2X-OC.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/global/GeForce-RTX-5060-8G-SHADOW-2X-OC.pdf",
+      "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC"
     ],
     "unverified": [
-      "specs.slot_thickness",
-      "specs.fan_count"
+      "specs.slot_thickness"
     ],
     "notes": "Power consumption 145 W from MSI. Boost 2527 MHz. Weight 493 g.",
     "discontinued": false,
@@ -2410,7 +2416,7 @@
       "vram_type": "GDDR7",
       "length_mm": 304,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 3,
       "board_power_w": 180,
       "recommended_psu_w": 600,
       "power_connectors": [
@@ -2440,11 +2446,11 @@
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/uk/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/uk/GeForce-RTX-5060-Ti-16G-VENTUS-3X-OC.pdf",
+      "https://www.msi.com/blog/best-rtx50-graphics-cards-2026"
     ],
     "unverified": [
-      "specs.slot_thickness",
-      "specs.fan_count"
+      "specs.slot_thickness"
     ],
     "notes": "Power consumption 180 W from MSI. Boost 2602 MHz. Weight 860 g. Long card (304 mm): check case clearance.",
     "discontinued": false,
@@ -2511,7 +2517,7 @@
       "vram_type": "GDDR7",
       "length_mm": 227,
       "slot_thickness": null,
-      "fan_count": null,
+      "fan_count": 2,
       "board_power_w": 180,
       "recommended_psu_w": 600,
       "power_connectors": [
@@ -2541,11 +2547,11 @@
     "price_note": "B&H listing: In Stock. Newegg first-party listing shows it out of stock (sold price $799.99, stored copy Dec 17).",
     "source_url": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS/Specification",
     "extra_sources": [
-      "https://storage-asset.msi.com/datasheet/vga/us/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS.pdf"
+      "https://storage-asset.msi.com/datasheet/vga/us/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS.pdf",
+      "https://www.msi.com/blog/best-rtx50-graphics-cards-2026"
     ],
     "unverified": [
-      "specs.slot_thickness",
-      "specs.fan_count"
+      "specs.slot_thickness"
     ],
     "notes": "Power consumption 180 W from MSI. Boost 2602 MHz. Weight 600 g.",
     "discontinued": false,
