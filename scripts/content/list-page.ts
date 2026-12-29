@@ -7,7 +7,7 @@ import { shownPrice, NO_PRICE } from "../../src/logic/prices";
 import { speedOf } from "../../src/logic/speed";
 import { CATEGORIES, type Category, type Part } from "../../src/logic/types";
 import { CATEGORY_INFO } from "../../src/ui/describe";
-import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, SOLD, shareArt } from "./common";
+import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, shareArt, SOLD, whilePriced } from "./common";
 import { crumbs, esc, page, SITE } from "./kit";
 import { CHIPS, chipPath } from "./part-page";
 import { pic } from "./pictures";
@@ -217,7 +217,7 @@ export function listPage(c: Category): string {
     ${pic(`/parts-img/${c}.webp`, 640, 427, "", { eager: true, cls: "list-pic" })}</div>
     ${c === "gpu" ? `<h2>By chip</h2><p>Many makers sell the same chip. These pages compare every card with it:</p><p class="pills">${[...CHIPS].sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((x) => `<a href="${chipPath(x)}">${esc(x)}</a>`).join("")}<a href="${listPath("gpu")}rtx-5070-ti-vs-rx-9070-xt/">RTX 5070 Ti or RX 9070 XT?</a></p><h2>Every card</h2>` : ""}
     <form class="pl-tools" data-list="${c}" aria-label="Sort and filter">${selects}${sorts}<label class="check"><input type="checkbox" name="priced" value="1"> Only with a price</label><button class="btn small ghost" type="reset">Clear</button><output class="pl-count" data-one="${esc(L.one)}" data-many="${esc(L.many)}">${count(n, L.one, L.many)}</output></form>
-    <table class="plist" role="table"><caption class="sr-only">${esc(t.h1)}, cheapest in stock first</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th>${t.cols.map((k) => `<th scope="col" role="columnheader"${k.big ? ' data-big="1"' : ""}>${k.head}</th>`).join("")}<th scope="col" role="columnheader" class="pr">Price</th></tr></thead>
+    <table class="plist" role="table"><caption class="sr-only">${esc(t.h1)}${whilePriced(parts, ", cheapest in stock first")}</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th>${t.cols.map((k) => `<th scope="col" role="columnheader"${k.big ? ' data-big="1"' : ""}>${k.head}</th>`).join("")}<th scope="col" role="columnheader" class="pr">Price</th></tr></thead>
     <tbody role="rowgroup">
 ${rows}
 </tbody></table>

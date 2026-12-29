@@ -119,6 +119,9 @@ describe("after the prices have run out", { timeout: 60_000 }, () => {
     }
     none(bad);
   });
+  it("no list still calls itself cheapest first, and no part the cheapest", () => {
+    none(later.filter((p) => /cheapest (first|in stock|of that|tower)/i.test(read(p.html.replace(/<form[^]*?<\/form>/g, "")).text)).map((p) => p.path));
+  });
   it("the same pages are there, each with its heading and its parts", () => {
     expect(later.map((p) => p.path)).toEqual(now.map((p) => p.path));
     for (const p of later) expect(read(p.html).text.length, p.path).toBeGreaterThan(p.path === "/404.html" ? 40 : 300);

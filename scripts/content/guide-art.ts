@@ -153,9 +153,9 @@ export function psuPlace(): string {
 /** Where the heat goes with each kind of cooler. */
 export function coolerKinds(): string {
   const box = (x: number) => rect(x, 30, 160, 190, "dw-shell", 8);
-  const g = text(16, 18, "Air cooler", "dw-n") + box(16) + rect(52, 82, 52, 62, "dw-part", 4) + [0, 1, 2, 3, 4].map((i) => line(56, 92 + i * 11, 100, 92 + i * 11, "dw-grid")).join("") + rect(104, 84, 9, 58, "dw-metal", 2) + rect(70, 146, 16, 6, "dw-gold") + rect(44, 152, 68, 5, "dw-slot") + arrow(150, 112, 118, 112, "sr1", 6) + arrow(48, 112, 6, 112, "sr2", 6) + text(96, 182, "a tower on the CPU", "dw-r", "middle")
-    + text(204, 18, "Liquid cooler (AIO)", "dw-n") + box(204) + rect(220, 38, 128, 13, "dw-part", 3) + rect(224, 53, 36, 7, "dw-metal", 2) + rect(266, 53, 36, 7, "dw-metal", 2) + rect(308, 53, 36, 7, "dw-metal", 2)
-    + `<path d="M262 60C262 92 276 96 278 120M272 60C272 88 290 92 291 120" class="dw-strut"/>` + circ(284, 132, 13, "dw-core") + rect(250, 147, 68, 5, "dw-slot") + arrow(342, 34, 342, 4, "sr2", 6) + text(284, 176, "a pump on the CPU,", "dw-r", "middle") + text(284, 191, "a radiator at the top", "dw-r", "middle");
+  const g = text(16, 18, "Air cooler", "dw-n") + box(16) + rect(52, 82, 52, 62, "dw-part", 4) + [0, 1, 2, 3, 4].map((i) => line(56, 92 + i * 11, 100, 92 + i * 11, "dw-grid")).join("") + rect(104, 84, 9, 58, "dw-metal", 2) + rect(70, 146, 16, 6, "dw-gold") + rect(44, 152, 68, 5, "dw-slot") + arrow(150, 112, 118, 112, "sr1", 6) + arrow(48, 112, 6, 112, "sr2", 6) + text(96, 182, "a tower on the CPU", "", "middle")
+    + text(204, 18, "Liquid (AIO)", "dw-n") + box(204) + rect(220, 38, 128, 13, "dw-part", 3) + rect(224, 53, 36, 7, "dw-metal", 2) + rect(266, 53, 36, 7, "dw-metal", 2) + rect(308, 53, 36, 7, "dw-metal", 2)
+    + `<path d="M262 60C262 92 276 96 278 120M272 60C272 88 290 92 291 120" class="dw-strut"/>` + circ(284, 132, 13, "dw-core") + rect(250, 147, 68, 5, "dw-slot") + arrow(342, 34, 342, 4, "sr2", 6) + text(284, 182, "a pump on the CPU,", "", "middle") + text(284, 202, "a radiator on top", "", "middle");
   return fig(svg(230, "Left, an air cooler: a metal tower with a fan on the CPU. Right, a liquid cooler: a small pump on the CPU, two tubes and a radiator with fans at the top of the case.", g), "Both move the same heat out of the case. One does it with a tower, the other with a pump and a radiator.");
 }
 

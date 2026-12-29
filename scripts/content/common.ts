@@ -4,7 +4,7 @@ import { chipName } from "../../src/logic/founders";
 import { unconfirmedOn } from "../../src/logic/price-note";
 import { buyable, formatDate, formatMoney, inStock, shownPrice, storeName } from "../../src/logic/prices";
 import type { Category, Part } from "../../src/logic/types";
-import { cat, esc } from "./kit";
+import { cat, esc, whileFresh } from "./kit";
 
 /** Parts someone still sells. The others keep their page for old links (noindex), so nothing links there. */
 export const SOLD = <C extends Category>(c: C): Part<C>[] => cat.list(c).filter((p) => !p.discontinued);
@@ -58,6 +58,11 @@ export function priceTag(p: Part): string {
   if (v === null) return "";
   const day = formatDate(p.price_checked!).replace(/, \d{4}$/, "").replace(" ", "&nbsp;");
   return `<span class="p-tag" data-checked="${p.price_checked}" data-stale=""><b>${formatMoney(v)}</b> <small>${esc(storeName(p))}, ${day}${inStock(p) ? "" : "<br>out of stock"}${unconfirmedOn(p) ? "<br>not confirmed" : ""}</small></span>`;
+}
+/** Words about the price order of a list ("cheapest first"). They go when the last price in it does. */
+export function whilePriced(l: Part[], yes: string, no = ""): string {
+  const last = l.filter((p) => shownPrice(p) !== null).map((p) => p.price_checked!).sort().at(-1);
+  return last ? whileFresh([last], yes, no) : no;
 }
 /** Buy-now order: in stock and cheapest first, then a price we couldn't confirm, then out of stock, then no price. */
 export const byPrice = (a: Part, b: Part): number => {

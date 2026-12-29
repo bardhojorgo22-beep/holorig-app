@@ -68,7 +68,7 @@ export function guidesIndex(): string {
       <a class="g-help" href="/guides/pc-wont-turn-on-or-no-display/"><b>Black screen?</b><span>What to check, in order. It's usually a loose plug.</span></a></div>
       <h2>Your first PC in five steps</h2>
       <ol class="g-path">${PATH.map((s, i) => `<li><a href="${s.href}">${pic(`/guide-img/s-${s.img}.webp`, 480, 320, s.alt, { eager: i === 0 })}<b><span class="g-n">${i + 1}</span> ${esc(s.title)}</b><span>${esc(s.text)}</span></a></li>`).join("")}</ol>
-      ${GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2><p>${esc(g.text)}</p>${cards(ALL.filter((e) => e.group === g.id))}`).join("\n      ")}`,
+      ${GROUPS.map((g) => `<h2 id="${g.id}">${esc(g.title)}</h2><p class="g-say">${esc(g.text)}</p>${cards(ALL.filter((e) => e.group === g.id))}`).join("\n      ")}`,
     jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: ALL.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: `${SITE}${e.path}` })) }],
   });
 }
