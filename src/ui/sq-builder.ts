@@ -24,6 +24,7 @@ export const BUILDER_EXACT: { [en: string]: string } = {
   "Details": "Detaje", "Quantity": "Sasia", "One fewer": "Një më pak", "One more": "Një më shumë", "Comes with the CPU": "Vjen me CPU-në", "Comes with the CPU. A bigger one is quieter.": "Vjen me CPU-në. Një më i madh është më i qetë.", "The CPU's own cooler": "Ftohësi i CPU-së",
   "You already have this": "E ke tashmë", "You already have this.": "E ke tashmë.", "Not in the total.": "Nuk është në total.", "Not in the total": "Nuk janë në total", "I need one after all": "Më duhet një", "I already have one": "E kam një", "All picked": "Të gjitha të zgjedhura",
   "Marketplace only": "Vetëm nga shitës privatë", "No longer sold": "Nuk shitet më", "No current price": "S'ka çmim aktual", "Wi-Fi": "Wi-Fi", "No Wi-Fi": "Pa Wi-Fi", "SATA port": "portë SATA",
+  "Maximum Turbo Power": "Fuqia maksimale Turbo",
   "Windows": "Windows", "You install it yourself from a USB stick. It needs a licence.": "E instalon vetë nga një USB. Kërkon licencë.", "Match it to the graphics card: 1080p, 1440p or 4K.": "Zgjidhe sipas kartës grafike: 1080p, 1440p ose 4K.",
   "Keyboard, mouse and headset": "Tastiera, mausi dhe kufjet", "Goes between the CPU and its cooler. Many coolers come with some, so check the box.": "Vihet mes CPU-së dhe ftohësit. Shumë ftohës e kanë në kuti, ndaj kontrolloje.",
   "A Phillips screwdriver and a USB stick": "Një kaçavidë yll dhe një USB", "The only tool you need, and a stick of 8 GB or more for Windows.": "Mjeti i vetëm që të duhet, dhe një USB 8 GB ose më shumë për Windows-in.",

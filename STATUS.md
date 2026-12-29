@@ -2,15 +2,16 @@
 
 ## Overnight (29 Dec 2026): **overnight run DONE**, on branch `overnight`, waiting for Joani before merging to main
 Preview: https://overnight.holorig-app.pages.dev (not listed by search engines). `main`, the live site and the submission are untouched.
-Decisions: DECISIONS.md up to 95. What the first visitors found: `docs/OVERNIGHT-REVIEW.md`. A second round of new visitors was skipped to save usage.
+Decisions: DECISIONS.md up to 97. What the first visitors found: `docs/OVERNIGHT-REVIEW.md`. A second round of new visitors was skipped to save usage.
 
-**Tests:** 1,145 unit tests pass. The full browser run on aa28d41 gave 199 passed, 7 failed, 4 skipped. Five of the seven were settled afterwards (a button too short on
-phones, a rounding error, outdated wording) and pass now. Two still fail where 3D is drawn on the processor: "less motion asked for" (builds:73) and "phones: drawn at the
-screen's own resolution" (three-d:79). On a real graphics chip both things work.
+**Tests:** 1,147 unit tests pass. The full browser run on 5094a25 gave 200 passed, 6 failed, 4 skipped. Two came from the new cards (the order on /builds/, a demo shop without
+the new card) and are fixed; two pass when run alone. Two still fail where 3D is drawn on the processor: "less motion asked for" (builds:73) and "phones: drawn at the
+screen's own resolution" (three-d:79). On a real graphics chip both things worked earlier on 29 Dec.
 
 **For Joani to decide:**
 - Merge `overnight` into `main` (that puts it live).
-- 1080p starter ($1,273.87): Build for me finds a PC with the same graphics card and 32 GB of memory for $1,151.80.
+- 4K: the only RTX 5090 price we can use ($6,999.99, Newegg, read 17 Dec) runs out after 31 Dec. From 1 January the builder's 4K button swaps to an RTX 5080 ($4,042.93)
+  while /builds/4k/ still describes the 5090. Either read a new 5090 price or make the RTX 5080 the 4K card.
 
 **Open:**
 - Prices hide themselves 14 days after they were read: the starter totals run out by about 11 January without a new price check.
@@ -18,7 +19,7 @@ screen's own resolution" (three-d:79). On a real graphics chip both things work.
 - Not read again: minimum BIOS versions, monitor plugs and fan counts of most parts. Albanian texts are only half reviewed.
 - Not looked at after the builder rework: 320 px screens, landscape, tablets, 200% zoom, a real phone.
 - `/builds/` scored 65 for speed on phones in Lighthouse. RAM and CPU sit slightly off their slots in 3D.
-- `public/builds-img/sff-value.jpg` still shows the Intel version (same case, card and cooler).
+- `public/og.jpg` (the general share picture) still shows the old 4K card: the photo renderer crashes on this graphics chip.
 - The laptop's battery sleep settings stay off because Joani asked for that.
 
 **2026-12-27, later:** branch `easier-v1` (DECISIONS 80), waiting for Joani to try it. Not merged.

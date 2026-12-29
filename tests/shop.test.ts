@@ -1,4 +1,5 @@
 /** A shop's own builder: its data file, its prices, the order message and the price-list reader. */
+import { PRESETS as READY } from "../src/logic/presets";
 // @ts-expect-error plain JS
 import { identity, normalise, rejectReason } from "../functions/_lib/ebay-match.js";
 import { readdirSync, readFileSync } from "node:fs";
@@ -16,6 +17,13 @@ const cat = fullCatalog(shopOnly);
 const demo = parseShop(JSON.parse(readFileSync("data/shops/demo.json", "utf8")))!;
 const shop = (over: object = {}): Shop | null => parseShop({ id: "x", name: "X", currency: "EUR", updated: "2026-01-02", parts: { "amd-ryzen-7-9800x3d": { price: 500 } }, ...over });
 afterEach(() => setShop(null));
+
+it("the demo shops sell every part of the ready builds, so none of them opens with a hole in it", () => {
+  for (const f of ["demo", "demo-sq"]) {
+    const sold = JSON.parse(readFileSync(`data/shops/${f}.json`, "utf8")).parts as Record<string, unknown>;
+    for (const { id, build: b } of READY) for (const part of [b.cpu, b.cooler, b.motherboard, b.ram!.id, b.gpu, ...b.storage, b.psu, b.case]) if (part) expect(sold[part], `${f}, ${id}: ${part}`).toBeDefined();
+  }
+});
 
 describe("shop files", () => {
   it("every shop file is valid and only lists parts we have", () => {

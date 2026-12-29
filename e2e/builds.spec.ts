@@ -186,8 +186,8 @@ test("the row works with the arrow keys", async ({ page }) => {
   await ready(page);
   await page.locator("#tab-1440p").focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#tab-4k")).toBeFocused();
-  await expect(page.locator(".show-panel:visible h2")).toHaveText("4K gaming");
+  await expect(page.locator("#tab-workstation")).toBeFocused();
+  await expect(page.locator(".show-panel:visible h2")).toHaveText("Creator");
   await page.keyboard.press("Home");
   await expect(page.locator("#tab-budget")).toHaveAttribute("aria-selected", "true");
 });

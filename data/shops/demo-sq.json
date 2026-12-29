@@ -180,11 +180,20 @@
   "nvidia-geforce-rtx-5070-founders-edition": {
    "price": 55000
   },
+  "msi-geforce-rtx-5070-12g-ventus-2x-oc": {
+   "price": 90000
+  },
   "nvidia-geforce-rtx-5080-founders-edition": {
    "price": 100000
   },
+  "gigabyte-geforce-rtx-5080-gaming-oc-16g": {
+   "price": 212000
+  },
   "nvidia-geforce-rtx-5090-founders-edition": {
    "price": 200000
+  },
+  "gigabyte-geforce-rtx-5090-gaming-oc-32g": {
+   "price": 700000
   },
   "gigabyte-geforce-rtx-5060-windforce-oc-8g": {
    "price": 50000
@@ -359,6 +368,9 @@
   },
   "noctua-nf-a12x25-g2-pwm": {
    "price": 3500
+  },
+  "asrock-b860-challenger-wifi": {
+   "price": 16000
   }
  },
  "lang": "sq",
