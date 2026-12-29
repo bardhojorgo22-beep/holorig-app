@@ -69,6 +69,11 @@ describe("Albanian", () => {
   it("covers every word beginner mode explains", () => {
     expect(Object.values(GLOSSARY).filter((t) => sq(t) === t)).toEqual([]);
   });
+  it("covers a warning's title and its text said together, as a tooltip does", () => {
+    const t = sq("CPU doesn't fit this motherboard. The AMD Ryzen 5 5600X uses the AM4 socket, but the Gigabyte X870E AORUS ELITE WIFI7 (rev. 1.3) has AM5. A CPU only goes into its own socket.");
+    expect(t).not.toMatch(/\b(fit|socket|but|only)\b/);
+    expect(t).toContain("(rev. 1.3)");
+  });
   it("covers every step of building it", () => {
     const missing = new Set<string>();
     for (const p of [...PRESETS.map((x) => x.build), emptyBuild()]) for (const s of buildSteps(resolve(p, cat))) for (const t of [s.title, s.text, s.watch]) if (t && sq(t) === t) missing.add(t);

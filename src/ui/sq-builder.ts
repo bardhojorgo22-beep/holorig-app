@@ -176,6 +176,8 @@ const PATTERNS: [RegExp, (w: Words, ...m: string[]) => string | null][] = [
   [/^(\d+) W (\S+) power supply(, .+)?$/, (_, n, f, e) => `Ushqyes ${f} ${n} W${e ?? ""}`], [/^(.+) case(?:, ([\d.]+) L)?$/, (_, t, l) => `Kasë ${t}${l ? `, ${l} L` : ""}`],
   [/^Smooth at (\S+): this chip averaged over 60 frames a second there at the highest settings, without ray tracing\.$/, (_, r) => `E rrjedhshme në ${r}: ky çip kaloi mesatarisht 60 pamje në sekondë me cilësinë më të lartë, pa ray tracing.`],
   [/^Tested as the (.+), the same chip with built-in graphics\.$/, (_, x) => `E testuar si ${x}, i njëjti çip me grafikë të integruar.`],
+  [/^(\d+) W spare$/, (_, n) => `${n} W rezervë`], [/^over by (\d+) W$/, (_, n) => `${n} W më shumë se duhet`], [/^(.+) · up to (\d+) MT\/s$/, (_, a, n) => `${a} · deri ${n} MT/s`],
+  [/^Slots not stated( \(.+\))?$/, (_, x) => `Slotet nuk jepen${x ?? ""}`], [/^Not stated, up to (.+)$/, (_, x) => `Nuk jepet, deri ${x}`],
   [/^Nothing matches “(.*)”\. Check the spelling, or try the brand or a number\.$/, (_, q) => `Asgjë nuk përputhet me “${q}”. Kontrollo shkrimin, ose provo markën a një numër.`], [/^We don't have “(.+)” for (.+), so it isn't used here\.$/, (_, q, x) => `“${q}” nuk ekziston te ${MANY[x] ?? x}, ndaj nuk përdoret këtu.`],
   [/^Remove (.+)$/, (w, x) => `Hiq: ${w.sq(x)}`], [/^Pick ([A-Z].+|be quiet! .+)$/, (_, x) => `Zgjidh ${x}`], [/^Open ([A-Z“].+)$/, (_, x) => `Hap ${x}`], [/^Rename (.+)$/, (_, x) => `Riemërto ${x}`], [/^Delete (.+)$/, (_, x) => `Fshi ${x}`], [/^New name for (.+)$/, (_, x) => `Emri i ri për ${x}`], [/^Deleted “(.+)”$/, (_, x) => `U fshi “${x}”`], [/^Removed (.+)$/, (w, x) => `U hoq: ${w.sq(x)}`],
   [/^You have (\d+) saved builds, the most we keep in one browser\. Delete one you don't need, then save this one\. Nothing was deleted\.$/, (_, n) => `Ke ${n} PC të ruajtura, aq sa mban një shfletues. Fshi një që nuk të duhet, pastaj ruaje këtë. Nuk u fshi asgjë.`],
@@ -207,14 +209,23 @@ export function builderText(text: string, w: Words): string | null {
   if (Object.hasOwn(BUILDER_EXACT, text)) return BUILDER_EXACT[text];
   // sentence by sentence before a pattern for the whole: "(.+)" would swallow the second sentence and leave it in English
   const parts = text.split(/(?<=(?<!\brev)[.?!]) (?=[A-Z0-9])/);
-  if (parts.length > 1) {
-    const out = parts.map((p) => {
+  // Some warnings are two sentences that belong together, so the longest known run is taken first
+  if (parts.length > 1 && parts.length <= 8) {
+    const known = (p: string): string | null => {
       const r = one(p) ?? w.sq(p);
       if (r !== p) return r;
       const bare = p.replace(/\.$/, ""), s = w.sq(bare); // a title with a full stop after it
       return s === bare ? null : `${s}.`;
-    });
-    if (out.every((x) => x !== null)) return out.join(" ");
+    };
+    const out: string[] = [];
+    for (let at = 0; at < parts.length;) {
+      let n = Math.min(3, parts.length - at), r: string | null = null;
+      for (; n > 0; n--) if (n < parts.length && (r = known(parts.slice(at, at + n).join(" ")))) break;
+      if (!r) break;
+      out.push(r);
+      at += n;
+      if (at === parts.length) return out.join(" ");
+    }
   }
   return one(text);
 }

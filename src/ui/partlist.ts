@@ -92,7 +92,10 @@ export function renderList(flash: Category[] = []): void {
       const add = el("button", "btn small ghost add-drive", `${icon("plus")} Add another drive`);
       add.type = "button";
       add.addEventListener("click", () => act.openPicker("storage", S.build.storage.length));
-      list.appendChild(add);
+      const li = el("div", "add-row"); // a list may only hold list items
+      li.setAttribute("role", "listitem");
+      li.append(add);
+      list.appendChild(li);
     }
   }
   renderProgress();

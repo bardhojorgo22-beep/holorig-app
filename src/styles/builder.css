@@ -243,7 +243,7 @@ body.builder { overflow: hidden; height: 100vh; height: 100dvh; display: flex; f
 .qty button:disabled { opacity: 0.35; cursor: default; }
 .qty button:focus-visible { outline-offset: -2px; }
 .qty span { min-width: 24px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
-.add-drive { align-self: flex-start; margin-left: 48px; }
+.add-row { display: flex; } .add-drive { margin-left: 48px; }
 .forget ul { margin: 0; padding: 0 4px; list-style: none; display: grid; gap: 9px; font-size: 14.5px; line-height: 1.4; color: var(--text-2); }
 .forget li b { color: var(--text); display: block; }
 

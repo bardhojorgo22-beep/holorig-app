@@ -236,7 +236,7 @@ export function dialog(html: string, cls = ""): HTMLElement {
   trapFocus(d);
   openLayer("dialog", closeDialog);
   holdPage();
-  setTimeout(() => (d.querySelector<HTMLElement>("[autofocus]") ?? (matchMedia("(pointer: coarse)").matches ? d : d.querySelector<HTMLElement>("input:not([type=range]), select, textarea, .primary, button")) ?? d).focus(), 30);
+  setTimeout(() => (d.querySelector<HTMLElement>("[autofocus]") ?? (matchMedia("(pointer: coarse)").matches ? d : d.querySelector<HTMLElement>("input:not([type=range]), select, textarea, .primary, button:not(.term)")) ?? d).focus(), 30);
   return d;
 }
 

@@ -52,6 +52,17 @@ test("two or three parts side by side, and picking one from there", async ({ pag
   await pk.getByRole("button", { name: "Compare", exact: true }).click();
   const d = page.getByRole("dialog", { name: "Compare graphics cards" });
   await expect(d.locator("thead th")).toHaveCount(3);
+  // opened with the keyboard: starts at the heading, without a word's tip over the table, and one Escape goes back
+  await page.keyboard.press("Escape");
+  await expect(d).toHaveCount(0);
+  await pk.getByRole("button", { name: "Compare", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(d.locator("h2")).toBeFocused();
+  await expect(page.locator(".tip")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(d).toHaveCount(0);
+  await expect(pk).toBeVisible();
+  await pk.getByRole("button", { name: "Compare", exact: true }).click();
   for (const l of ["Price", "In this build", "Video memory"]) await expect(d.locator("tbody th", { hasText: l }).first()).toBeVisible();
   const name = await d.locator("thead th").nth(1).innerText();
   await d.locator(".acts button").nth(1).click();
