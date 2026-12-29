@@ -3,6 +3,7 @@
  * answer as text, so the pages say everything without a script. Every verdict comes from the builder's own checker.
  */
 import { partName } from "../../src/logic/catalog";
+import { coolerLimit } from "../../src/logic/compat";
 import { fitDrawing, fitHeight, fitWords, type FitData, type FitKind, type FitPair } from "../../src/logic/fit-words";
 import { getPreset } from "../../src/logic/presets";
 import type { Part } from "../../src/logic/types";
@@ -19,7 +20,7 @@ export const CARD_FIT_PATH = "/guides/will-my-graphics-card-fit/", COOLER_FIT_PA
 export function fitOf(part: Part<"gpu"> | Part<"cooler">, c: Case): FitPair {
   const p = pair(part, c), r = reason(p), card = part.category === "gpu", kind: FitKind = card ? "card" : "cooler";
   const mm = card ? (part as Part<"gpu">).specs.length_mm : (part as Part<"cooler">).specs.type === "aio" ? null : (part as Part<"cooler">).specs.height_mm;
-  const max = card ? c.specs.max_gpu_length_mm : (part as Part<"cooler">).specs.type === "aio" ? null : c.specs.max_cooler_height_mm;
+  const max = card ? c.specs.max_gpu_length_mm : (part as Part<"cooler">).specs.type === "aio" ? null : coolerLimit(c, mm);
   const base = { kind, part: shortName(part), case: shortName(c), mm, max };
   if (p.verdict === "no") {
     const length = p.issues.find((i) => i.severity === "error" && (i.code === "CASE-GPU-LEN" || i.code === "COOL-HEIGHT"));
@@ -27,7 +28,7 @@ export function fitOf(part: Part<"gpu"> | Part<"cooler">, c: Case): FitPair {
     return { ...base, code: "n", note: r!.code === "AIO-FIT" ? r!.message : `But ${r!.title.replace(/^Graphics card is/, "it's")}. ${r!.message}`.replace(/case\. Card/, "case: card") };
   }
   const place = p.issues.find((i) => i.code === "AIO-POSITION");
-  if (p.verdict === "check") return { ...base, code: "t", ...(r!.code === "CASE-GPU-LEN" || r!.code === "COOL-HEIGHT" ? {} : { note: `${r!.title}. ${r!.message}` }) };
+  if (p.verdict === "check") return { ...base, code: "t", ...((r!.code === "CASE-GPU-LEN" || r!.code === "COOL-HEIGHT") && (card || (mm ?? 0) <= (c.specs.max_cooler_height_mm ?? 0)) ? {} : { note: `${r!.title}. ${r!.message}` }) };
   if (p.verdict === "unknown" || (!place && (mm === null || max === null))) return { ...base, code: "u" };
   return { ...base, code: "y", ...(place ? { note: `${place.title}.` } : {}) };
 }

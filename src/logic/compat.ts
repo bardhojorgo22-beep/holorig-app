@@ -834,6 +834,12 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
   }
 }
 
+/** The case's cooler limit that counts for this height: a side fan bracket can be left out when the cooler needs the room. */
+export const coolerLimit = (pc: Part<"case">, h: number | null): number | null => {
+  const { max_cooler_height_mm: max, max_cooler_height_no_bracket_mm: bare } = pc.specs;
+  return bare != null && max != null && h != null && h > max ? bare : max;
+};
+
 /**
  * Height of the coolers that come in a CPU's box. Intel: "up to 47 mm" (support articles 000089190 and 000100172).
  * AMD's own listing gives the Wraith Prism 93 mm; it publishes no height for the Stealth (54 mm as measured by
@@ -936,21 +942,29 @@ function coolerRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]): voi
   }
   const air = airCooler(rb);
   if (air && pc) {
-    const { height: h, boxed } = air, max = pc.specs.max_cooler_height_mm;
+    const { height: h, boxed } = air, strict = pc.specs.max_cooler_height_mm, max = coolerLimit(pc, h);
     const what = boxed ? "Boxed cooler" : "Cooler", parts: Category[] = [boxed ? "cpu" : "cooler", "case"];
     if (h != null && max != null) {
       const spare = Math.round((max - h) * 10) / 10;
       clear.push({ id: "cooler-height", label: "Cooler height", value: h, limit: max, unit: "mm", spare });
       const unsure = (i: Issue) => { if (!air.confirmed) { i.unconfirmed = true; if (i.severity === "error") { i.severity = "warning"; i.likelyError = true; } } return i; };
-      const deps: Dep[] = [[boxed ? null : cooler, "specs.height_mm"], [pc, "specs.max_cooler_height_mm"]];
+      const deps: Dep[] = [[boxed ? null : cooler, "specs.height_mm"], [pc, "specs.max_cooler_height_mm"], [pc, "specs.max_cooler_height_no_bracket_mm"]];
       if (spare < 0) {
         const i = out.add({
           code: "COOL-HEIGHT", severity: "error", title: boxed ? "The CPU's boxed cooler is too tall for this case" : "Cooler is too tall for the case",
           message: `${what} ${mm(h)} / case max ${mm(max)}: too tall by ${mm(-spare)}.`,
-          why: "The side panel won't close.", howTo: boxed ? `Add a cooler of ${mm(max)} or less, or pick a wider case.` : `Pick a cooler of ${mm(max)} or less, or a wider case.`,
+          why: "The side panel won't close.", howTo: boxed ? `Add a cooler of ${mm(strict ?? max)} or less, or pick a wider case.` : `Pick a cooler of ${mm(strict ?? max)} or less, or a wider case.`,
           parts, fix: ["cooler", "case"],
         }, farOver(h, max) ? [] : deps);
         if (boxed) unsure(i);
+      } else if (strict != null && h > strict) {
+        out.add({
+          code: "COOL-HEIGHT", severity: "warning", title: "Cooler fits only without the side fan bracket",
+          message: `${what} ${mm(h)} / case max ${mm(strict)} with its side fan bracket, ${mm(max)} without it.`,
+          why: "The bracket holds extra fans at the side, right where a tall cooler ends.",
+          howTo: `Leave the bracket out, so no fans or radiator go there. Or pick a cooler of ${mm(strict)} or less.`,
+          parts, fix: ["cooler", "case"],
+        }, deps);
       } else if (spare <= COOLER_TIGHT_MM && !boxed) {
         out.add({
           code: "COOL-HEIGHT", severity: "warning", title: "Cooler fits, but only just",

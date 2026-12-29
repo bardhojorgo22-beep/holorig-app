@@ -31,6 +31,27 @@ describe("limits: exactly at the limit fits, one more doesn't", () => {
     const at = (max: number) => sev(run({ cooler: mk("noctua-nh-u12a", { specs: { height_mm: 158 } }), case: pc({ max_cooler_height_mm: max }) }), "COOL-HEIGHT");
     expect([at(157), at(158), at(161), at(161.5)]).toEqual(["error", "warning", "warning", null]);
   });
+  it("COOL-HEIGHT with a side fan bracket: fits to the lower limit, only without the bracket up to the higher one, never above that", () => {
+    const at = (h: number, over = {}) => run({ cooler: mk("noctua-nh-u12a", { specs: { height_mm: h } }), case: mk("fractal-design-north", { specs: over }) });
+    const verdict = (h: number, over = {}) => sev(at(h, over), "COOL-HEIGHT");
+    expect([verdict(141), verdict(145), verdict(145.5), verdict(170), verdict(170.5), verdict(171)]).toEqual([null, "warning", "warning", "warning", "error", "error"]);
+    expect(find(at(145), "COOL-HEIGHT")!.title).toBe("Cooler fits, but only just");
+    const i = find(at(170), "COOL-HEIGHT")!;
+    expect(i.title).toBe("Cooler fits only without the side fan bracket");
+    expect(i.message).toBe("Cooler 170 mm / case max 145 mm with its side fan bracket, 170 mm without it.");
+    expect(i.howTo).toBe("Leave the bracket out, so no fans or radiator go there. Or pick a cooler of 145 mm or less.");
+    for (const t of [i.title, i.message, i.why, i.howTo]) expect(sq(t), t).not.toBe(t);
+    // the bar shows the limit that applies; the way out never names a cooler that needs the bracket out
+    expect(at(170).clearances.find((c) => c.id === "cooler-height")).toMatchObject({ value: 170, limit: 170, spare: 0 });
+    expect(find(at(171), "COOL-HEIGHT")!.howTo).toContain("Pick a cooler of 145 mm or less");
+    // the same case without a second number: one limit
+    expect(verdict(146, { max_cooler_height_no_bracket_mm: null })).toBe("error");
+  });
+  it("both Fractal North cases carry the maker's two cooler limits", () => {
+    const l = (id: string) => { const s = mk<"case">(id).specs; return [s.max_cooler_height_mm, s.max_cooler_height_no_bracket_mm]; };
+    expect([l("fractal-design-north"), l("fractal-design-north-xl")]).toEqual([[145, 170], [155, 185]]);
+    for (const c of cat.list("cooler")) if (c.specs.type === "air" && (c.specs.height_mm ?? 0) > 145) expect(sev(run({ cooler: c, case: mk("fractal-design-north") }), "COOL-HEIGHT"), c.id).toBe("warning");
+  });
   it("COOL-RAM: only when the memory is taller than the room under the cooler", () => {
     const at = (h: number) => sev(run({ cooler: mk("deepcool-ak620", { specs: { ram_clearance_mm: 43 } }), ram: { part: mk("kingston-fury-beast-ddr5-32gb-6000-cl30-kf560c30bbek2-32", { specs: { height_mm: h } }), qty: 1 } }), "COOL-RAM");
     expect([at(43), at(43.5)]).toEqual([null, "warning"]);

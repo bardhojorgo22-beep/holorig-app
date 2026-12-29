@@ -1228,7 +1228,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 355,
-      "max_cooler_height_mm": 170,
+      "max_cooler_height_mm": 145,
       "radiator_support": {
         "front": [
           120,
@@ -1278,7 +1278,8 @@
       "front_usb_c": true,
       "side_panel": "mesh",
       "part_number": "FD-C-NOR1C-03 (Chalk White, mesh side)",
-      "max_gpu_length_with_front_rad_mm": 300
+      "max_gpu_length_with_front_rad_mm": 300,
+      "max_cooler_height_no_bracket_mm": 170
     },
     "dimensions": {
       "length_mm": 447,
@@ -1290,7 +1291,9 @@
     "price_source": "Adorama",
     "price_url": "https://www.adorama.com/fractal-design-north-atx-mid-tower-mesh-computer-case/p/fdcnor1c03",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://support.fractal-design.com/support/solutions/articles/4000189455-north"
+    ],
     "unverified": [],
     "in_stock": false,
     "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",
@@ -2364,7 +2367,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 413,
-      "max_cooler_height_mm": 185,
+      "max_cooler_height_mm": 155,
       "radiator_support": {
         "front": [
           120,
@@ -2415,7 +2418,8 @@
       "front_usb_c": true,
       "side_panel": "mesh",
       "part_number": "FD-C-NOR1X-03 (Chalk White Mesh)",
-      "max_gpu_length_with_front_rad_mm": 380
+      "max_gpu_length_with_front_rad_mm": 380,
+      "max_cooler_height_no_bracket_mm": 185
     },
     "dimensions": {
       "length_mm": 503,
@@ -2427,7 +2431,9 @@
     "price_source": "Adorama",
     "price_url": "https://www.adorama.com/fractal-design-north-xl-mesh-e-atx-full-tower-case/p/fdcnor1x03",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-chalk-white-mesh/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://support.fractal-design.com/support/solutions/articles/4000203875-north-xl"
+    ],
     "unverified": [],
     "in_stock": false,
     "price_read_on": "https://www.adorama.com/l/Computers/Fractal-Design~Computer-Tower-Cases?startAt=25",

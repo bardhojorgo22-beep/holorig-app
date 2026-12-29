@@ -153,7 +153,7 @@ export function specLines(p: Part): SpecLine[] {
           { label: "Type", value: `${s.type}${s.volume_l ? `, ${s.volume_l} litres` : ""}`, term: "form_factor", path: "specs.type" },
           { label: "Boards", value: s.motherboard_support.join(", "), term: "form_factor", path: "specs.motherboard_support" },
           { label: "Max GPU length", value: mm(s.max_gpu_length_mm), term: "max_gpu", path: "specs.max_gpu_length_mm" },
-          { label: "Max cooler height", value: mm(s.max_cooler_height_mm), term: "max_cooler", path: "specs.max_cooler_height_mm" },
+          { label: "Max cooler height", value: `${mm(s.max_cooler_height_mm)}${s.max_cooler_height_no_bracket_mm ? ` (${s.max_cooler_height_no_bracket_mm} mm without the side fan bracket)` : ""}`, term: "max_cooler", path: ["specs.max_cooler_height_mm", "specs.max_cooler_height_no_bracket_mm"] },
           { label: "Radiators (mm)", value: rads || "None listed", term: "radiator", path: "specs.radiator_support" },
           { label: "Power supply", value: `${s.psu_form_factor?.join(" / ") || "Not stated"}${s.max_psu_length_mm ? `, up to ${s.max_psu_length_mm} mm` : ""}`, term: "psu_form", path: ["specs.psu_form_factor", "specs.max_psu_length_mm"] },
           { label: "Expansion slots", value: or(s.expansion_slots), term: "slots", path: "specs.expansion_slots" },
