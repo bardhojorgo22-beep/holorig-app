@@ -32,8 +32,8 @@ const cards = (l: Entry[]) => `<ul class="next">${l.map((e) => `<li><a href="${e
 
 export function guidePage(g: Guide): string {
   const html = labelled(guideHtml(g)), cut = html.indexOf("</p>") + 4, lead = html.slice(0, cut), rest = html.slice(cut), path = `/guides/${g.slug}/`;
-  // what belongs to the answer stays next to the drawing: everything before the first heading
-  const h = rest.search(/<h2|<section/), top = h < 0 ? "" : rest.slice(0, h), body = h < 0 ? rest : rest.slice(h);
+  // what belongs to the answer stays next to the drawing: everything before the first heading (or the block it is in, when that leaves with its prices)
+  const h = rest.search(/<h2|<section|<div data-checked/), top = h < 0 ? "" : rest.slice(0, h), body = h < 0 ? rest : rest.slice(h);
   return page({
     path, title: [`${g.title} | HoloRig guides`, `${g.title} | HoloRig`, g.title].find((t) => t.length <= 60)!, description: g.description, nav: "guides", image: OG(g.group), imageAlt: OG_ALT[g.group],
     body: `<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a></nav>

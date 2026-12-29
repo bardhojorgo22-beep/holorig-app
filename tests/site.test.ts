@@ -66,6 +66,17 @@ describe("every page", { timeout: 60_000 }, () => {
     }
     none(bad);
   });
+  it("opens and closes its blocks in order, now and when the prices are gone", () => {
+    const bad: string[] = [];
+    for (const p of [...now, ...later]) {
+      const stack: string[] = [], body = p.html.slice(p.html.indexOf("<main"), p.html.indexOf("</main>") + 7).replace(/<(script|style|svg)\b[^]*?<\/\1>/g, "");
+      for (const [, end, tag] of body.matchAll(/<(\/?)(main|div|section|figure|table|tbody|thead|ul|ol|form|details|nav|p|h1|h2|h3)\b[^>]*>/g)) {
+        if (!end) stack.push(tag);
+        else if (stack.pop() !== tag) { bad.push(`${p.path}: </${tag}>`); break; }
+      }
+    }
+    none(bad);
+  });
   it("shows only pictures we have, on the page and when it is shared", () => {
     const bad: string[] = [];
     for (const p of now) {

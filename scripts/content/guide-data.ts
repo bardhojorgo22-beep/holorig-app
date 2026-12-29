@@ -42,13 +42,13 @@ export const psuParts = () => partsList([650, 750, 850].map((w) => [cheapest("ps
 
 export function memoryGap(): string {
   const l = [16, 32].map((gb) => ({ gb, p: memoryPair(gb) })).filter((x): x is { gb: number; p: NonNullable<ReturnType<typeof memoryPair>> } => !!x.p);
-  return l.length ? whileFresh(l.flatMap((x) => day(x.p)), `<table class="mini"><thead><tr><th>Two sticks, together</th><th>Cheapest DDR4</th><th>Cheapest DDR5</th></tr></thead><tbody>${l.map(({ gb, p: [a, b] }) => `<tr><th>${gb} GB</th><td>${partLink(a, formatMoney(shownPrice(a)!))}</td><td>${partLink(b, formatMoney(shownPrice(b)!))}</td></tr>`).join("")}</tbody></table>
+  return l.length ? whileFresh(l.flatMap((x) => day(x.p)), `<h2>What they cost</h2><table class="mini"><thead><tr><th>Two sticks, together</th><th>Cheapest DDR4</th><th>Cheapest DDR5</th></tr></thead><tbody>${l.map(({ gb, p: [a, b] }) => `<tr><th>${gb} GB</th><td>${partLink(a, formatMoney(shownPrice(a)!))}</td><td>${partLink(b, formatMoney(shownPrice(b)!))}</td></tr>`).join("")}</tbody></table>
     <p class="note">Prices read on ${readOn(l.flatMap((x) => x.p))}. Each one opens the kit and its shop. Not live prices.</p>`, "", "div") : "";
 }
 /** "In our list 32 GB of DDR5 costs $330 more than DDR4", or a sentence without numbers. */
 export function gapSentence(): string {
   const m = memoryPair(32);
-  return m && shownPrice(m[1])! > shownPrice(m[0])! ? whileFresh(day(m), `In our list, 32 GB of DDR5 costs at least ${formatMoney(Math.round(shownPrice(m[1])! - shownPrice(m[0])!))} more than 32 GB of DDR4.`, "DDR5 has been the dearer one lately, so look at both prices.") : "Look at both prices before you choose.";
+  return m && shownPrice(m[1])! > shownPrice(m[0])! ? whileFresh(day(m), `In our list, 32 GB of DDR5 costs at least ${formatMoney(Math.round(shownPrice(m[1])! - shownPrice(m[0])!))} more than 32 GB of DDR4. That can pay for a better graphics card, which does more for games.`, "DDR5 has been the dearer one lately, so look at both prices before you choose.") : "Look at both prices before you choose.";
 }
 
 const height = (p: Part<"cooler">) => p.specs.height_mm;

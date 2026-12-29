@@ -108,9 +108,8 @@ export const FIRST_GUIDES: Guide[] = [
     art: notches,
     live: { gap: memoryGap, more: gapSentence },
     html: `
-<p class="lead">Your motherboard takes only one of them, so you choose when you pick the CPU and board. DDR5 is newer and faster. DDR4 is older and cheaper.</p>
-<p>{{more}} That can pay for a better graphics card, which does more for games.</p>
-<h2>What they cost</h2>
+<p class="lead">Your motherboard takes only one of them, so you choose when you pick the CPU and board. DDR5 is newer and faster. DDR4 is older, but it can save you a lot.</p>
+<p>{{more}}</p>
 {{gap}}
 <h2>Which boards take which</h2>
 <ul>
