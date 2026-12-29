@@ -168,17 +168,11 @@ test("the picker hides unpriced parts until 'Show unpriced parts' is on", async 
   await expect(page.locator(".picker .prow .price.soon")).toHaveText("Price coming soon");
 });
 
-test("parts list hides unpriced parts behind the switch; an unpriced part page says Price coming soon", async ({ page }) => {
-  await page.goto("/parts/");
-  const visible = () => page.locator(".part-index li:visible").count();
-  const before = await visible();
-  await expect(page.locator(".part-index li.unpriced").first()).toBeHidden();
-  await page.locator("#show-unpriced").check();
-  await expect.poll(visible).toBeGreaterThan(before);
-  const href = await page.locator(".part-index li.unpriced a").first().getAttribute("href");
-  await page.goto(href!);
-  await expect(page.locator(".price-row")).toContainText("Price coming soon");
-  await expect(page.locator("body")).not.toContainText(/check price:/i);
+test("an unpriced part's page says No current price, and never sends you off to check a price", async ({ page }) => {
+  await page.goto("/parts/case-fans/");
+  await page.locator(".plist tr", { hasText: "No current price" }).first().locator("a").click();
+  await expect(page.locator(".price-row")).toContainText("No current price");
+  await expect(page.locator("body")).not.toContainText(/check price:|coming soon/i);
 });
 
 test("a part can be changed and removed with the keyboard alone", async ({ page }) => {

@@ -40,6 +40,9 @@ const SOCKETS = ["AM5", "AM4", "LGA1700", "LGA1851"];
 const BOARD_FF = ["ATX", "Micro-ATX", "Mini-ITX", "E-ATX"];
 const m2Slot = (s) => s && str(s.name) && num(s.pcie_gen) && num(s.lanes) && strOrNull(s.sizes) && boolOrNull(s.sata ?? null) && (s.unavailable_with == null || arr(s.unavailable_with));
 const laneRule = (r) => r && str(r.when_used) && str(r.affects) && ["x8", "x4", "x2", "half_bandwidth", "disabled"].includes(r.effect);
+/** Counts per size; `mixes` lists what fits together when some bays take either size. */
+const driveBays = (v) => v === null || (typeof v === "object" && [v["3.5"], v["2.5"]].every((n) => n == null || (num(n) && n >= 0 && n <= 20)) && (v.mixes === undefined || (arr(v.mixes)
+      && v.mixes.every((m) => arr(m) && m.length === 2 && m[0] <= v["3.5"] && m[1] <= v["2.5"]) && Math.max(...v.mixes.map((m) => m[0])) === v["3.5"] && Math.max(...v.mixes.map((m) => m[1])) === v["2.5"])));
 const radSupport = (v) => v && typeof v === "object" && Object.entries(v).every(([k, x]) => ["front", "top", "rear", "side", "bottom"].includes(k) && (x === null || (arr(x) && x.every(num))));
 
 /** Per category: [field, test, required]. Required = must be present and pass; optional = may be missing or null. */
@@ -58,7 +61,8 @@ const SPEC_RULES = {
     ["bios_flashback", boolOrNull], ["lane_sharing_notes", arr, true], ["usb_c_front_header", boolOrNull],
     // NEW FIELDS
     ["lane_sharing_rules", (v) => v === null || (arr(v) && v.every(laneRule)), true], ["cudimm_support", boolOrNull], ["video_outputs", strOrNull],
-    ["first_bios_cpus", (v) => v === null || (arr(v) && v.length > 0 && v.every((x) => typeof x === "string")), true]],
+    ["first_bios_cpus", (v) => v === null || (arr(v) && v.length > 0 && v.every((x) => typeof x === "string")), true],
+    ["min_bios", (v) => v === null || (typeof v === "object" && Object.entries(v).every(([k, x]) => /^(Ryzen|Core) /.test(k) && /^(beta|7[0-9A-F]{3}v[0-9A-Z]{2,4}|P?\d\.\d{2})$/.test(x))), true]],
   ram: [["type", oneOf("DDR4", "DDR5"), true], ["capacity_gb", num, true], ["sticks", num, true], ["capacity_per_stick_gb", num, true],
     ["speed_mts", num, true], ["cas_latency", numOrNull], ["height_mm", inRange(25, 70)], ["rgb", boolOrNull], ["profiles", arr, true],
     ["cudimm", boolOrNull]],
@@ -77,7 +81,10 @@ const SPEC_RULES = {
     ["psu_form_factor", (v) => v === null || arr(v)], ["max_psu_length_mm", inRange(80, 400)], ["expansion_slots", inRange(1, 12)], ["fan_mounts", numOrNull],
     // NEW FIELDS
     ["volume_l", inRange(3, 150)], ["max_gpu_thickness_mm", inRange(20, 120)], ["max_gpu_width_mm", inRange(80, 220)],
-    ["max_gpu_length_with_front_rad_mm", inRange(100, 600)]],
+    ["max_gpu_length_with_front_rad_mm", inRange(100, 600)],
+    ["drive_bays", driveBays],
+    ["with_atx_psu", (v) => v == null || (radSupport(v.radiator_support) && driveBays(v.drive_bays))],
+    ["layouts", (v) => v == null || (arr(v) && v.length > 1 && v.every((l) => num(l.cooler) && num(l.gpu) && num(l.gpu_tall)))]],
   fan: [["size_mm", oneOf(120, 140, 92, 80, 200), true], ["pack_count", num, true], ["rgb", boolOrNull], ["airflow_cfm", numOrNull], ["noise_dba", numOrNull]],
 };
 

@@ -103,7 +103,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x USB4 Type-C",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -127,7 +127,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -143,7 +144,6 @@
       "specs.bios_update_notes",
       "specs.lane_sharing_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -250,7 +250,7 @@
       "bios_update_notes": "Per MSI's CPU support list: Ryzen 9000/8000/7000 are listed from BIOS 7E59v2A0; Ryzen 7 7800X3D and 9800X3D from 7E59v2A1; Ryzen 9 9900X3D/9950X3D from 7E59v2A3; Ryzen 7 9850X3D, Ryzen 9 9950X3D2 and Ryzen 5 7500X3D need 7E59v2A9. Update with the Flash BIOS Button before installing a newer CPU on an older BIOS.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x USB4 Type-C",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -259,7 +259,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E59v2A3",
+        "Ryzen 9 9950X": "7E59v2A0",
+        "Ryzen 9 9900X3D": "7E59v2A3",
+        "Ryzen 9 9900X": "7E59v2A0",
+        "Ryzen 7 9850X3D": "7E59v2A9",
+        "Ryzen 7 9800X3D": "7E59v2A1",
+        "Ryzen 7 9700X": "7E59v2A0",
+        "Ryzen 5 9600X": "7E59v2A0",
+        "Ryzen 5 9600": "7E59v2A0",
+        "Ryzen 7 7800X3D": "7E59v2A1",
+        "Ryzen 7 7700X": "7E59v2A0",
+        "Ryzen 7 7700": "7E59v2A0",
+        "Ryzen 5 7600X": "7E59v2A0",
+        "Ryzen 5 7600": "7E59v2A0",
+        "Ryzen 7 8700G": "7E59v2A0",
+        "Ryzen 5 8600G": "7E59v2A0",
+        "Ryzen 5 8400F": "7E59v2A0"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -275,8 +294,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=MAG-X870E-TOMAHAWK-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -382,7 +400,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": "X870E A ELITE WIFI7",
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x USB4 Type-C",
       "lane_sharing_rules": [
         {
           "when_used": "M2B_CPU",
@@ -396,7 +414,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -408,11 +427,11 @@
     "price_url": "https://www.centralcomputer.com/gigabyte-x870e-aorus-elite-wifi7-amd-am5-lga-1718-motherboard-atx-ddr5-4x-m-2-pcie-5-0-usb4-wifi7-2-5gbe-lan-ez-latch.html",
     "source_url": "https://www.gigabyte.com/us/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-13/sp",
     "extra_sources": [
-      "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-elite-wifi7-ice_1302_e.pdf?v=242bba384a262f58314aa32b988f9dcb"
+      "https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-elite-wifi7-ice_1302_e.pdf?v=242bba384a262f58314aa32b988f9dcb",
+      "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-rev-13/sp"
     ],
     "unverified": [
-      "specs.bios_update_notes",
-      "specs.video_outputs"
+      "specs.bios_update_notes"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -510,7 +529,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x USB4 Type-C",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -524,7 +543,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -540,7 +560,6 @@
       "specs.bios_update_notes",
       "specs.lane_sharing_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -636,7 +655,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.16",
+        "Ryzen 9 9950X": "3.06",
+        "Ryzen 9 9900X3D": "3.16",
+        "Ryzen 9 9900X": "3.06",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.10",
+        "Ryzen 7 9700X": "3.06",
+        "Ryzen 5 9600X": "3.06",
+        "Ryzen 5 9600": "3.16",
+        "Ryzen 7 7800X3D": "3.06",
+        "Ryzen 7 7700X": "3.06",
+        "Ryzen 7 7700": "3.06",
+        "Ryzen 5 7600X": "3.06",
+        "Ryzen 5 7600": "3.06",
+        "Ryzen 7 8700G": "3.06",
+        "Ryzen 5 8600G": "3.06",
+        "Ryzen 5 8400F": "3.06"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -758,7 +796,7 @@
       "bios_update_notes": "Gigabyte's support page has no CPU list; per its BIOS release notes, F7 (2025-07-18) says 'add Ryzen 9000 series CPU support' and F11 (2026-02-05) adds Ryzen 9 9950X3D2 support, so a 9950X3D2 needs F11 or newer.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x USB4 Type-C",
       "lane_sharing_rules": [
         {
           "when_used": "M2B_CPU",
@@ -777,7 +815,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -794,7 +833,6 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -863,10 +901,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x USB-C",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -883,8 +922,7 @@
       "specs.lane_sharing_notes",
       "specs.m2_slots.source",
       "specs.pcie_x16_slots.source",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": null,
@@ -986,7 +1024,7 @@
       "bios_update_notes": "Per MSI's CPU support list: Ryzen 9000 (incl. 9800X3D, 9900X3D/9950X3D), Ryzen 8000 and Ryzen 7000 are listed from BIOS 7E62v2A1; Ryzen 7 9850X3D and Ryzen 9 9950X3D2 need 7E62v2A5; Ryzen 7 7700X3D, Ryzen 5 7500 and Ryzen 5 PRO 8495G/8495GE need 7E62v2A6.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -995,7 +1033,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E62v2A1",
+        "Ryzen 9 9950X": "7E62v2A1",
+        "Ryzen 9 9900X3D": "7E62v2A1",
+        "Ryzen 9 9900X": "7E62v2A1",
+        "Ryzen 7 9850X3D": "7E62v2A5",
+        "Ryzen 7 9800X3D": "7E62v2A1",
+        "Ryzen 7 9700X": "7E62v2A1",
+        "Ryzen 5 9600X": "7E62v2A1",
+        "Ryzen 5 9600": "7E62v2A1",
+        "Ryzen 7 7800X3D": "7E62v2A1",
+        "Ryzen 7 7700X": "7E62v2A1",
+        "Ryzen 7 7700": "7E62v2A1",
+        "Ryzen 5 7600X": "7E62v2A1",
+        "Ryzen 5 7600": "7E62v2A1",
+        "Ryzen 7 8700G": "7E62v2A1",
+        "Ryzen 5 8600G": "7E62v2A1",
+        "Ryzen 5 8400F": "7E62v2A1"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -1011,8 +1068,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=MAG-B850-TOMAHAWK-MAX-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Newegg page (stored copy Dec 17) shows only marketplace sellers ($409.99+ from China/HK); not in Newegg in-stock sold-by-Newegg AMD board list",
@@ -1098,7 +1154,7 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): most Ryzen 9000/8000/7000 incl. 9800X3D and 7800X3D from 3.12; Ryzen 9 9900X3D/9950X3D, Ryzen 5 9600 and 7400F 3.15; 9700F/9500F/7400 3.30; Ryzen 5 7500X3D 3.40; Ryzen 7 9850X3D 3.50; Ryzen 9 9950X3D2 4.03; Ryzen PRO 9965/9955/9755X3D 4.20; Ryzen 7 7700X3D 4.41; Ryzen 5 7500 4.43; Ryzen 8000 G/F models such as 8495G/8695G/8395F 4.70.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": [
         {
           "when_used": "M2_3",
@@ -1107,7 +1163,26 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.15",
+        "Ryzen 9 9950X": "3.12",
+        "Ryzen 9 9900X3D": "3.15",
+        "Ryzen 9 9900X": "3.12",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.12",
+        "Ryzen 7 9700X": "3.12",
+        "Ryzen 5 9600X": "3.12",
+        "Ryzen 5 9600": "3.15",
+        "Ryzen 7 7800X3D": "3.12",
+        "Ryzen 7 7700X": "3.12",
+        "Ryzen 7 7700": "3.12",
+        "Ryzen 5 7600X": "3.12",
+        "Ryzen 5 7600": "3.12",
+        "Ryzen 7 8700G": "3.12",
+        "Ryzen 5 8600G": "3.12",
+        "Ryzen 5 8400F": "3.12"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -1123,8 +1198,7 @@
       "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B850M%20Pro%20RS%20WiFi"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Newegg N82E16813162196 only via marketplace (ZIAPOLUS TECH $299.99) and open box $118.99 (ignored). Newegg sells the WHITE variant first-party at $129.99 (N82E16813162230) - different color, not priced",
@@ -1209,7 +1283,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -1218,7 +1292,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1234,7 +1309,6 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -1313,10 +1387,26 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D77v12 (7800X3D 7D77v16), Ryzen 8000G needs 7D77v1F, Ryzen 9000 needs 7D77v1I, Ryzen 7 9800X3D needs 7D77v1N, Ryzen 9 9900X3D/9950X3D need 7D77v1O. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7D77v1O",
+        "Ryzen 9 9950X": "7D77v1I",
+        "Ryzen 9 9900X3D": "7D77v1O",
+        "Ryzen 9 9900X": "7D77v1I",
+        "Ryzen 7 9800X3D": "7D77v1N",
+        "Ryzen 7 9700X": "7D77v1I",
+        "Ryzen 5 9600X": "7D77v1I",
+        "Ryzen 7 7800X3D": "7D77v16",
+        "Ryzen 7 7700X": "7D77v12",
+        "Ryzen 7 7700": "7D77v12",
+        "Ryzen 5 7600X": "7D77v12",
+        "Ryzen 5 7600": "7D77v12",
+        "Ryzen 7 8700G": "7D77v1F",
+        "Ryzen 5 8600G": "7D77v1F"
+      }
     },
     "dimensions": {
       "width_mm": 243.84,
@@ -1332,8 +1422,7 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; Newegg search shows only a refurbished listing",
@@ -1401,10 +1490,26 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 7000 needs BIOS 7D73v10 (7800X3D 7D73v11), Ryzen 8000G needs 7D73v1B, Ryzen 9000 needs 7D73v1C, Ryzen 7 9800X3D needs 7D73v1G, Ryzen 9 9900X3D/9950X3D need 7D73v1H. A board with an older BIOS must be updated (Flash BIOS Button) before these CPUs are supported.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7D73v1H",
+        "Ryzen 9 9950X": "7D73v1C",
+        "Ryzen 9 9900X3D": "7D73v1H",
+        "Ryzen 9 9900X": "7D73v1C",
+        "Ryzen 7 9800X3D": "7D73v1G",
+        "Ryzen 7 9700X": "7D73v1C",
+        "Ryzen 5 9600X": "7D73v1C",
+        "Ryzen 7 7800X3D": "7D73v11",
+        "Ryzen 7 7700X": "7D73v10",
+        "Ryzen 7 7700": "7D73v10",
+        "Ryzen 5 7600X": "7D73v10",
+        "Ryzen 5 7600": "7D73v10",
+        "Ryzen 7 8700G": "7D73v1B",
+        "Ryzen 5 8600G": "7D73v1B"
+      }
     },
     "dimensions": {
       "width_mm": 170,
@@ -1420,8 +1525,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=MPG-B650I-EDGE-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": null,
@@ -1482,7 +1586,8 @@
       "video_outputs": "1x DisplayPort 1.4, 1x HDMI 2.1",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -1576,10 +1681,20 @@
       "bios_update_notes": "MSI's CPU support list gives the first BIOS (7C91vM0) for all listed Ryzen 3000, 4000G, 5000, 5000G and 5000X3D CPUs; the Ryzen 5 5500F is listed as needing the latest beta BIOS.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C91vM0",
+        "Ryzen 7 5700X": "7C91vM0",
+        "Ryzen 7 5700G": "7C91vM0",
+        "Ryzen 5 5600X": "7C91vM0",
+        "Ryzen 5 5600": "7C91vM0",
+        "Ryzen 5 5600G": "7C91vM0",
+        "Ryzen 5 5500": "7C91vM0",
+        "Ryzen 5 5500F": "beta"
+      }
     },
     "dimensions": {
       "width_mm": 304.8,
@@ -1595,8 +1710,7 @@
       "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWKWIFI_English.pdf"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -1673,7 +1787,7 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C56vA4 (B2-stepping chips 7C56vA7); Ryzen 5000G needs 7C56vA7; Ryzen 7 5800X3D needs 7C56vA9; Ryzen 7 5700X3D and Ryzen 5 5600X3D need 7C56vAD. Not compatible with Ryzen 5 3400G / Ryzen 3 3200G.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -1682,7 +1796,13 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C56vAD",
+        "Ryzen 7 5700G": "7C56vA7",
+        "Ryzen 5 5600X": "7C56vA7",
+        "Ryzen 5 5600G": "7C56vA7"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -1698,8 +1818,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=B550-A-PRO&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; older AM4 board, likely marketplace-only now",
@@ -1776,10 +1895,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1794,8 +1914,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": null,
@@ -1872,7 +1991,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -1881,7 +2000,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -1898,7 +2018,6 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -1977,7 +2096,7 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Ryzen 3000 and 4000G from the first BIOS; Ryzen 5000 P1.20; Ryzen 5000G P1.80; Ryzen 3000G P2.10; Ryzen 7 5800X3D, 5700X, 5600, 5700, 5500, 4500/4100 P2.30; Ryzen 5 5600X3D P2.71; Ryzen 7 5700X3D and 5600GT/5500GT P3.20; 5900XT/5800XT/5600XT/5600T P3.41; Ryzen 5 5500X3D and 5600F P3.61; Ryzen 5 5500F P3.90. No BIOS Flashback, so a supported older CPU is needed to update.",
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x VGA",
       "lane_sharing_rules": [
         {
           "when_used": "M2_2",
@@ -1986,7 +2105,17 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "P3.20",
+        "Ryzen 7 5700X": "P2.30",
+        "Ryzen 7 5700G": "P1.80",
+        "Ryzen 5 5600X": "P1.20",
+        "Ryzen 5 5600": "P2.30",
+        "Ryzen 5 5600G": "P1.80",
+        "Ryzen 5 5500": "P2.30",
+        "Ryzen 5 5500F": "P3.90"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2004,8 +2133,7 @@
     "unverified": [
       "specs.m2_slots.source",
       "specs.pcie_x16_slots.source",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -2066,10 +2194,16 @@
       "bios_update_notes": "Per MSI's CPU list: Ryzen 5000 needs BIOS 7C96v12 (B2-stepping chips 7C96v17); Ryzen 5000G needs 7C96v17 (5500GT/5600GT 7C96v1G); Ryzen 7 5800X3D needs 7C96v19, Ryzen 5 5600X3D 7C96v1D, Ryzen 7 5700X3D 7C96v1G. Ryzen 3000G APUs are listed as needing the latest beta BIOS. No Flash BIOS button is listed, so a supported CPU is needed to update.",
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DVI-D",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C96v1G",
+        "Ryzen 7 5700G": "7C96v17",
+        "Ryzen 5 5600X": "7C96v17",
+        "Ryzen 5 5600G": "7C96v17"
+      }
     },
     "dimensions": {
       "width_mm": 236,
@@ -2085,8 +2219,7 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -2182,10 +2315,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -2200,8 +2334,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg in-stock AMD board list (7 pages, Dec 18); no first-party price found at B&H/other allowed shops within budget; X570S is old, likely discontinued at retail",
@@ -2324,7 +2457,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 2x Thunderbolt 4",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_3",
@@ -2338,7 +2471,8 @@
         }
       ],
       "cudimm_support": true,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2354,7 +2488,6 @@
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -2454,10 +2587,11 @@
       "bios_update_notes": "MSI's CPU support list names BIOS 7E32v1A3 for Core Ultra 200S (285K/265K/245K and non-K such as 225), 7E32v1A0 for Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K Plus) and 7E32v1A4 for Ultra 5 230F. Use the newest BIOS (Flash BIOS Button) before fitting a newer CPU.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2473,8 +2607,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=MAG-Z890-TOMAHAWK-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Shops now list MAG Z890 TOMAHAWK WIFI II (B&H $229.99, out of stock) - different variant, not priced",
@@ -2573,10 +2706,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x DisplayPort, 1x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -2591,8 +2725,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Newegg first-party has only Z890 AORUS ELITE WIFI7 ICE ($169.99) and Z890M ICE - different variants",
@@ -2686,10 +2819,21 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S K/KF and Ultra 9 285 / Ultra 7 265 from 1.39; Ultra 5 245/225 (non-K, F, T) 2.21; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 3.10. Update with BIOS Flashback before installing a Plus CPU.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.39",
+        "Core Ultra 7 270K Plus": "3.10",
+        "Core Ultra 7 265K": "1.39",
+        "Core Ultra 5 250K Plus": "3.10",
+        "Core Ultra 5 245K": "1.39",
+        "Core Ultra 5 225": "2.21",
+        "Core Ultra 5 225F": "2.21",
+        "Core Ultra 5 245KF": "1.39",
+        "Core Ultra 5 250KF Plus": "3.10"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2702,11 +2846,11 @@
     "source_url": "https://asrock.com/mb/Intel/Z890 Steel Legend WiFi",
     "extra_sources": [
       "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi_German.pdf",
-      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Steel%20Legend%20WiFi"
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Steel%20Legend%20WiFi",
+      "https://download.asrock.com/Manual/Z890%20Steel%20Legend%20WiFi.pdf"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_read_on": null,
@@ -2794,10 +2938,21 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S K/KF and Ultra 9 285 / Ultra 7 265 from 1.39; Ultra 5 245/225 (non-K, F, T) 2.21; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 3.11.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 2x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.39",
+        "Core Ultra 7 270K Plus": "3.11",
+        "Core Ultra 7 265K": "1.39",
+        "Core Ultra 5 250K Plus": "3.11",
+        "Core Ultra 5 245K": "1.39",
+        "Core Ultra 5 225": "2.21",
+        "Core Ultra 5 225F": "2.21",
+        "Core Ultra 5 245KF": "1.39",
+        "Core Ultra 5 250KF Plus": "3.11"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2809,12 +2964,12 @@
     "price_url": "https://www.newegg.com/asrock-z890-pro-rs-wifi-atx-motherboard-intel-z890-lga-1851/p/N82E16813162177",
     "source_url": "https://asrock.com/MB/Intel/Z890 Pro RS WiFi/index.anz.asp",
     "extra_sources": [
-      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Pro%20RS%20WiFi"
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=Z890%20Pro%20RS%20WiFi",
+      "https://www.asrock.com/mb/Intel/Z890%20Pro%20RS%20WiFi/index.asp"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": false,
     "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000&page=3",
@@ -2908,10 +3063,21 @@
       "bios_update_notes": "Per MSI's CPU support list: Core Ultra 200S/200 (285K, 245K, 225-285 non-K) from BIOS 7E42v1A0 (Ultra 7 265K 7E42v1A1); Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 7E42v1A6. No Flash BIOS button, so update with a supported CPU before swapping in a Plus chip.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "7E42v1A0",
+        "Core Ultra 7 270K Plus": "7E42v1A6",
+        "Core Ultra 7 265K": "7E42v1A1",
+        "Core Ultra 5 250K Plus": "7E42v1A6",
+        "Core Ultra 5 245K": "7E42v1A0",
+        "Core Ultra 5 225": "7E42v1A0",
+        "Core Ultra 5 225F": "7E42v1A0",
+        "Core Ultra 5 245KF": "7E42v1A0",
+        "Core Ultra 5 250KF Plus": "7E42v1A6"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -2927,8 +3093,7 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
@@ -2993,10 +3158,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x Thunderbolt 4",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,
@@ -3011,8 +3177,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_read_on": null,
@@ -3093,10 +3258,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x USB-C",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3111,8 +3277,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -3195,10 +3360,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3209,12 +3375,13 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.gigabyte.com/us/Motherboard/B860M-DS3H-WIFI6E-rev-1x/sp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/B860M-DS3H-WIFI6E-rev-22/sp"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18) (Newegg sells B860M D3HP instead)",
@@ -3290,10 +3457,21 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): Core Ultra 200S/200 from 1.11; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 1.22.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "1.11",
+        "Core Ultra 7 270K Plus": "1.22",
+        "Core Ultra 7 265K": "1.11",
+        "Core Ultra 5 250K Plus": "1.22",
+        "Core Ultra 5 245K": "1.11",
+        "Core Ultra 5 225": "1.11",
+        "Core Ultra 5 225F": "1.11",
+        "Core Ultra 5 245KF": "1.11",
+        "Core Ultra 5 250KF Plus": "1.22"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3305,12 +3483,12 @@
     "price_url": null,
     "source_url": "https://asrock.com/MB/Intel/B860M Pro RS WiFi/index.nl.asp",
     "extra_sources": [
-      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860M%20Pro%20RS%20WiFi"
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860M%20Pro%20RS%20WiFi",
+      "https://download.asrock.com/Manual/B860M%20Pro%20RS%20WiFi.pdf"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18)",
@@ -3367,10 +3545,21 @@
       "bios_update_notes": "Per MSI's CPU support list: Core Ultra 200S/200 from BIOS 7E64v1A0; Core Ultra 200S Plus (Ultra 7 270K Plus, Ultra 5 250K/250KF Plus) need 7E64v1A4. No Flash BIOS button, so update with a supported CPU first.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core Ultra 9 285K": "7E64v1A0",
+        "Core Ultra 7 270K Plus": "7E64v1A4",
+        "Core Ultra 7 265K": "7E64v1A0",
+        "Core Ultra 5 250K Plus": "7E64v1A4",
+        "Core Ultra 5 245K": "7E64v1A0",
+        "Core Ultra 5 225": "7E64v1A0",
+        "Core Ultra 5 225F": "7E64v1A0",
+        "Core Ultra 5 245KF": "7E64v1A0",
+        "Core Ultra 5 250KF Plus": "7E64v1A4"
+      }
     },
     "dimensions": {
       "width_mm": 220,
@@ -3383,12 +3572,12 @@
     "source_url": "https://in.msi.com/Motherboard/PRO-H810M-B/Specification",
     "extra_sources": [
       "https://storage-asset.msi.com/datasheet/mb/uk/PRO-H810M-B.pdf",
-      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H810M-B&type=cpu"
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H810M-B&type=cpu",
+      "https://www.msi.com/Motherboard/PRO-H810M-B/Specification"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
@@ -3464,7 +3653,7 @@
       "bios_update_notes": "Per MSI's CPU support list: 12th Gen and most 13th Gen from BIOS 7D99v10 (i7-13790F/i5-13490F 7D99v12); 14th Gen non-K needs 7D99v16, 14th Gen K/KF (14900K, 14700K, 14600K) 7D99v17, i9-14900KS 7D99v19. No Flash BIOS button, so a board on an older BIOS needs a 12th/13th Gen CPU to update.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "2x HDMI, 2x DisplayPort",
       "lane_sharing_rules": [
         {
           "when_used": "M.2_2",
@@ -3474,7 +3663,24 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D99v17",
+        "Core i7-14700K": "7D99v17",
+        "Core i7-14700F": "7D99v16",
+        "Core i5-14600K": "7D99v17",
+        "Core i5-14400F": "7D99v16",
+        "Core i3-14100F": "7D99v16",
+        "Core i5-12400F": "7D99v10",
+        "Core i3-14100": "7D99v16",
+        "Core i5-14400": "7D99v16",
+        "Core i5-14600KF": "7D99v17",
+        "Core i5-14500": "7D99v16",
+        "Core i3-12100F": "7D99v10",
+        "Core i5-12400": "7D99v10",
+        "Core i5-13400F": "7D99v10",
+        "Core i7-14700KF": "7D99v17"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3491,7 +3697,6 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -3588,10 +3793,27 @@
       "bios_update_notes": "Per MSI's CPU support list: 12th Gen and 13th Gen from BIOS 7E06v10 (i9-13900KS 7E06v13; i7-13790F/i5-13490F 7E06v14); 14th Gen non-K needs 7E06v17, 14th Gen K/KF 7E06v18, i9-14900KS 7E06v1A.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7E06v18",
+        "Core i7-14700K": "7E06v18",
+        "Core i7-14700F": "7E06v17",
+        "Core i5-14600K": "7E06v18",
+        "Core i5-14400F": "7E06v17",
+        "Core i3-14100F": "7E06v17",
+        "Core i5-12400F": "7E06v10",
+        "Core i3-14100": "7E06v17",
+        "Core i5-14400": "7E06v17",
+        "Core i5-14600KF": "7E06v18",
+        "Core i5-14500": "7E06v17",
+        "Core i3-12100F": "7E06v10",
+        "Core i5-12400": "7E06v10",
+        "Core i5-13400F": "7E06v10",
+        "Core i7-14700KF": "7E06v18"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3607,8 +3829,7 @@
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Only the DDR5 PRO Z790-P WIFI is sold first-party (Newegg $198.99, B&H $192.99) - different board",
@@ -3688,10 +3909,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "2x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3706,8 +3928,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18). Shops list PRIME B760M-A AX (DDR5, B&H $129.99) and AX D4 (Newegg open box only) - different variants",
@@ -3793,10 +4014,27 @@
       "bios_update_notes": "Per MSI's CPU support list: 12th Gen and 13th Gen from BIOS 7D96vA0 (i7-13790F/i5-13490F 7D96vA1); 14th Gen non-K needs 7D96vA4, 14th Gen K/KF 7D96vA5, i9-14900KS 7D96vA7.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D96vA5",
+        "Core i7-14700K": "7D96vA5",
+        "Core i7-14700F": "7D96vA4",
+        "Core i5-14600K": "7D96vA5",
+        "Core i5-14400F": "7D96vA4",
+        "Core i3-14100F": "7D96vA4",
+        "Core i5-12400F": "7D96vA0",
+        "Core i3-14100": "7D96vA4",
+        "Core i5-14400": "7D96vA4",
+        "Core i5-14600KF": "7D96vA5",
+        "Core i5-14500": "7D96vA4",
+        "Core i3-12100F": "7D96vA0",
+        "Core i5-12400": "7D96vA0",
+        "Core i5-13400F": "7D96vA0",
+        "Core i7-14700KF": "7D96vA5"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -3813,8 +4051,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18); not on B&H MSI Intel board listing",
@@ -3911,10 +4148,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -3930,8 +4168,7 @@
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_read_on": null,
@@ -4032,10 +4269,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4050,8 +4288,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Not in Newegg sold-by-Newegg Intel board list (all 4 pages, in and out of stock, Dec 18) (Newegg sells Z790 EAGLE AX instead)",
@@ -4120,10 +4357,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x DisplayPort, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4140,8 +4378,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "Micro Center product page: 0 in stock at shippable store, no price shown. Newegg first-party has only B760M DS3H AX DDR4 ($139.99) - different variant",
@@ -4225,10 +4462,27 @@
       "bios_update_notes": "Per ASRock's CPU support list, every listed 12th, 13th and 14th Gen CPU (incl. 13900KS, 14900K) is supported since BIOS 1.00, so no update is needed; the i9-14900KS is not on the list.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": [
+        "Core i9-14900K",
+        "Core i7-14700K",
+        "Core i7-14700F",
+        "Core i5-14600K",
+        "Core i5-14400F",
+        "Core i3-14100F",
+        "Core i5-12400F",
+        "Core i3-14100",
+        "Core i5-14400",
+        "Core i5-14600KF",
+        "Core i5-14500",
+        "Core i3-12100F",
+        "Core i5-12400",
+        "Core i5-13400F",
+        "Core i7-14700KF"
+      ],
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4240,13 +4494,13 @@
     "price_url": "https://www.newegg.com/asrock-b760m-pro-rs-wifi-micro-atx-motherboard-intel-b760-lga-1700/p/N82E16813162228",
     "source_url": "https://asrock.com/MB/Intel/B760M Pro RS WiFi/index.us.asp",
     "extra_sources": [
-      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B760M%20Pro%20RS%20WiFi"
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B760M%20Pro%20RS%20WiFi",
+      "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_flashback",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": true,
     "price_read_on": "https://www.newegg.com/p/pl?N=100007627+8000+4131",
@@ -4306,7 +4560,7 @@
       "bios_update_notes": "Per MSI's CPU support list: 12th Gen from BIOS 7D46v10 (i9-12900KS 7D46v12); 13th Gen needs 7D46v17 or v18 depending on model (i7-13790F/i5-13490F 7D46v1A); 14th Gen needs 7D46v1D or v1E (i9-14900KS 7D46v1G). No Flash BIOS button, so an early board needs a 12th Gen CPU to update before a 13th/14th Gen chip will run.",
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x VGA",
       "lane_sharing_rules": [
         {
           "when_used": "M2_1",
@@ -4316,7 +4570,24 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D46v1E",
+        "Core i7-14700K": "7D46v1E",
+        "Core i7-14700F": "7D46v1E",
+        "Core i5-14600K": "7D46v1E",
+        "Core i5-14400F": "7D46v1E",
+        "Core i3-14100F": "7D46v1E",
+        "Core i5-12400F": "7D46v10",
+        "Core i3-14100": "7D46v1E",
+        "Core i5-14400": "7D46v1E",
+        "Core i5-14600KF": "7D46v1E",
+        "Core i5-14500": "7D46v1E",
+        "Core i3-12100F": "7D46v10",
+        "Core i5-12400": "7D46v10",
+        "Core i5-13400F": "7D46v18",
+        "Core i7-14700KF": "7D46v1E"
+      }
     },
     "dimensions": {
       "width_mm": 211,
@@ -4328,12 +4599,12 @@
     "price_url": null,
     "source_url": "https://www.msi.com/Motherboard/PRO-H610M-B-DDR4/Specification",
     "extra_sources": [
-      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H610M-B-DDR4&type=cpu"
+      "https://www.msi.com/api/v1/product/support/panel?product=PRO-H610M-B-DDR4&type=cpu",
+      "https://us.msi.com/Motherboard/PRO-H610M-B-DDR4/Specification"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.part_number",
-      "specs.video_outputs",
       "specs.lane_sharing_rules"
     ],
     "in_stock": null,
@@ -4404,10 +4675,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -4423,8 +4695,7 @@
     "extra_sources": [],
     "unverified": [
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "bios_flashback = Gigabyte Q-Flash Plus (BIOS update without CPU/RAM/GPU).",
     "price_read_on": null,
@@ -4508,10 +4779,27 @@
       "bios_update_notes": "Per ASRock's CPU support list (Since BIOS): most Ryzen 7000 from 1.18 (7800X3D/7900X3D/7950X3D 1.21; 7500F and PRO 7x45 1.24); Ryzen 8000G 2.02; Ryzen 9000 (9600X-9950X) 3.01; Ryzen 5 7600X3D 3.08; Ryzen 7 9800X3D 3.10; Ryzen 9 9900X3D/9950X3D and 7400F 3.16; 7400 3.30; Ryzen 5 7500X3D 3.40; Ryzen 7 9850X3D 3.50; Ryzen 9 9950X3D2 4.03; Ryzen 7 7700X3D 4.41; Ryzen 5 7500 4.43; Ryzen 8000 G models such as 8495G/8695G 4.70. A board on BIOS older than 3.01 needs an update (BIOS Flashback) before a Ryzen 9000 CPU.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "3.16",
+        "Ryzen 9 9950X": "3.01",
+        "Ryzen 9 9900X3D": "3.16",
+        "Ryzen 9 9900X": "3.01",
+        "Ryzen 7 9850X3D": "3.50",
+        "Ryzen 7 9800X3D": "3.10",
+        "Ryzen 7 9700X": "3.01",
+        "Ryzen 5 9600X": "3.01",
+        "Ryzen 7 7800X3D": "1.21",
+        "Ryzen 7 7700X": "1.18",
+        "Ryzen 7 7700": "1.18",
+        "Ryzen 5 7600X": "1.18",
+        "Ryzen 5 7600": "1.18",
+        "Ryzen 7 8700G": "2.02",
+        "Ryzen 5 8600G": "2.02"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -4529,8 +4817,7 @@
       "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B650M%20Pro%20RS"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "price_read_on": null,
     "discontinued": false,
@@ -4606,7 +4893,26 @@
       "video_outputs": "1x DisplayPort 1.4, 1x HDMI 2.1",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 9 9950X3D": "7E26v1J",
+        "Ryzen 9 9950X": "7E26v1C",
+        "Ryzen 9 9900X3D": "7E26v1J",
+        "Ryzen 9 9900X": "7E26v1C",
+        "Ryzen 7 9850X3D": "7E26v1M",
+        "Ryzen 7 9800X3D": "7E26v1H",
+        "Ryzen 7 9700X": "7E26v1C",
+        "Ryzen 5 9600X": "7E26v1C",
+        "Ryzen 5 9600": "7E26v1H",
+        "Ryzen 7 7800X3D": "7E26v10",
+        "Ryzen 7 7700X": "7E26v10",
+        "Ryzen 7 7700": "7E26v10",
+        "Ryzen 5 7600X": "7E26v10",
+        "Ryzen 5 7600": "7E26v10",
+        "Ryzen 7 8700G": "7E26v19",
+        "Ryzen 5 8600G": "7E26v19",
+        "Ryzen 5 8400F": "7E26v1B"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -4682,10 +4988,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 230,
@@ -4705,8 +5012,7 @@
     "unverified": [
       "specs.max_memory_speed_mts",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "Max memory OC speed differs by revision: rev 1.0 lists DDR5 6400 (OC), rev 2.0 lists 7600 (OC); Newegg doesn't say which revision ships, so left null. Other specs match across rev 1.0 and 2.0. The M.2 slot label is not named on the spec page (M2A_CPU is Gigabyte's usual name). bios_flashback = Q-Flash Plus.",
     "discontinued": false,
@@ -4773,10 +5079,19 @@
       "bios_update_notes": "Per MSI's CPU support list: Ryzen 3000 from BIOS 7C95v20; Ryzen 4000G 7C95v21; Ryzen 5000 (B0) 7C95v24; Ryzen 5000 B2 and 5000G 7C95v28; Ryzen 7 5800X3D, 5700X, 5500 7C95v2A; Ryzen 5 5600X3D 7C95v2F; Ryzen 7 5700X3D, 5600GT/5500GT 7C95v2I; 5900XT/5800XT/5600XT/5600T 7C95v2K; Ryzen 5 5500X3D and 5600F 7C95v2M; Ryzen 5 5500F needs the latest beta BIOS.",
       "usb_c_front_header": true,
       "part_number": "7C95-017R",
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Ryzen 7 5700X3D": "7C95v2I",
+        "Ryzen 7 5700X": "7C95v2A",
+        "Ryzen 7 5700G": "7C95v28",
+        "Ryzen 5 5600X": "7C95v28",
+        "Ryzen 5 5600G": "7C95v28",
+        "Ryzen 5 5500": "7C95v2A",
+        "Ryzen 5 5500F": "beta"
+      }
     },
     "dimensions": {
       "width_mm": 244,
@@ -4795,8 +5110,7 @@
     "unverified": [
       "specs.pcie_x16_slots.0.electrical_lanes",
       "specs.pcie_x16_slots.0.source",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "Not compatible with Ryzen 5 3400G / Ryzen 3 3200G (MSI spec page). part_number 7C95-017R is MSI's model number as shown on Newegg. bios_flashback = MSI Flash BIOS button.",
     "price_read_on": null,
@@ -4857,10 +5171,11 @@
       "bios_update_notes": "ASRock: Ryzen 5000 G-Series needs a BIOS update first, done with a Matisse, Renoir or Vermeer CPU installed. No BIOS Flashback button is listed (Instant Flash only).",
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DVI-D, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 230,
@@ -4878,8 +5193,7 @@
     "unverified": [
       "specs.m2_slots.0.source",
       "specs.pcie_x16_slots.0.source",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "max_memory_speed_mts 4733 is the OC limit for Ryzen APUs (Cezanne/Renoir); with Ryzen 5000/3000 CPUs ASRock lists 4600+. ASRock names the single M.2 slot 'Hyper M.2'.",
     "discontinued": false,
@@ -4949,10 +5263,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -4969,8 +5284,7 @@
     "extra_sources": [],
     "unverified": [
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "Gigabyte lists DDR4 up to 3200 MT/s with XMP and no higher OC speeds. Wi-Fi is Realtek RTL8851BE (1T1R). bios_flashback = Q-Flash Plus button.",
     "discontinued": false,
@@ -5048,9 +5362,10 @@
       ],
       "usb_c_front_header": false,
       "part_number": "90MB1R80-M0VAY0",
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
-      "cudimm_support": null
+      "cudimm_support": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5071,8 +5386,7 @@
     ],
     "unverified": [
       "specs.bios_update_notes",
-      "specs.bluetooth",
-      "specs.video_outputs"
+      "specs.bluetooth"
     ],
     "notes": "PCIe x16 slot name is not given on the tech spec page (PCIEX16 used as a label). part_number from the ASUS US eShop URL. No BIOS FlashBack listed (EZ Flash 3 / CrashFree BIOS 3 only).",
     "discontinued": false,
@@ -5140,10 +5454,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 2x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5161,8 +5476,7 @@
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "DDR5 OC speeds up to 7600 are listed for 14th/13th Gen Core i9/i7 only; 13th Gen i5/i3, 12th Gen, Pentium Gold and Celeron are listed at 4800 MT/s. Also supports Pentium Gold and Celeron. bios_flashback = Q-Flash Plus button (internal).",
     "discontinued": false,
@@ -5235,10 +5549,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5252,12 +5567,13 @@
     "price_read_on": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "source_url": "https://www.asrock.com/MB/Intel/B760M%20Pro-AD4/index.anz.asp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.asrock.com/mb/Intel/B760M%20Pro-AD4/index.asp"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "DDR4 OC up to 5333+ with 1 DIMM per channel single-rank; 2 DIMMs per channel dual-rank up to 4000+. No BIOS Flashback is listed on the spec page.",
     "discontinued": false,
@@ -5324,10 +5640,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": false,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5344,8 +5661,7 @@
     "extra_sources": [],
     "unverified": [
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "Only 2 DIMM slots (64GB max). x16 slot name not given on the tech spec page (PCIEX16 used as a label). Also supports Pentium Gold and Celeron. No BIOS FlashBack listed (EZ Flash 3 / CrashFree BIOS 3 only).",
     "discontinued": false,
@@ -5418,10 +5734,27 @@
       "bios_update_notes": "Per MSI's CPU support list: 12th and 13th Gen from BIOS 7D98vH0; 14th Gen needs 7D98vH4; Core i9-14900KS needs 7D98vH6.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": {
+        "Core i9-14900K": "7D98vH4",
+        "Core i7-14700K": "7D98vH4",
+        "Core i7-14700F": "7D98vH4",
+        "Core i5-14600K": "7D98vH4",
+        "Core i5-14400F": "7D98vH4",
+        "Core i3-14100F": "7D98vH4",
+        "Core i5-12400F": "7D98vH0",
+        "Core i3-14100": "7D98vH4",
+        "Core i5-14400": "7D98vH4",
+        "Core i5-14600KF": "7D98vH4",
+        "Core i5-14500": "7D98vH4",
+        "Core i3-12100F": "7D98vH0",
+        "Core i5-12400": "7D98vH0",
+        "Core i5-13400F": "7D98vH0",
+        "Core i7-14700KF": "7D98vH4"
+      }
     },
     "dimensions": {
       "width_mm": 305,
@@ -5439,8 +5772,7 @@
       "https://www.msi.com/api/v1/product/support/panel?product=B760-GAMING-PLUS-WIFI&type=cpu"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "DDR5 version (MSI also sells a separate B760 GAMING PLUS WIFI DDR4). usb_c_front_header from the spec page's '1x USB 5Gbps Type-C (front)' line. No Flash BIOS button is listed. Also supports Pentium Gold and Celeron.",
     "discontinued": false,
@@ -5505,10 +5837,11 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -5523,13 +5856,13 @@
     "price_note": "Price read on Newegg's In Stock + Sold-by-Newegg Intel motherboard listing. Newegg does not state the board revision (spec page used is rev 1.0).",
     "source_url": "https://www.gigabyte.com/Motherboard/B860M-D3HP-rev-10/sp",
     "extra_sources": [
-      "https://www.gigabyte.com/Motherboard/B860M-D3HP/sp"
+      "https://www.gigabyte.com/Motherboard/B860M-D3HP/sp",
+      "https://www.gigabyte.com/Motherboard/B860M-D3HP-rev-11/sp"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "Gigabyte's spec page lists Q-Flash and Smart Backup but not Q-Flash Plus, so bios_flashback = false. Wired LAN only (Realtek GbE), no Wi-Fi.",
     "discontinued": false,
@@ -5609,10 +5942,21 @@
       "bios_update_notes": "Per ASRock's CPU support list, every listed CPU, including Core Ultra 200S Plus (270K Plus, 250K/250KF Plus), is supported since BIOS 1.10, so no update is needed for current Core Ultra 200S chips.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x HDMI",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": [
+        "Core Ultra 9 285K",
+        "Core Ultra 7 270K Plus",
+        "Core Ultra 7 265K",
+        "Core Ultra 5 250K Plus",
+        "Core Ultra 5 245K",
+        "Core Ultra 5 225",
+        "Core Ultra 5 225F",
+        "Core Ultra 5 245KF",
+        "Core Ultra 5 250KF Plus"
+      ],
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 305,
@@ -5627,12 +5971,12 @@
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.asrock.com/mb/Intel/B860%20Challenger%20WiFi/index.asp",
     "extra_sources": [
-      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860%20Challenger%20WiFi"
+      "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B860%20Challenger%20WiFi",
+      "https://download.asrock.com/Manual/B860%20Challenger%20WiFi.pdf"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "DDR5 OC 8666+ only with 1 DIMM per channel single-rank; 2 DIMMs per channel dual-rank up to 5600+. Supports CUDIMM. Wi-Fi 7 needs Windows 11. ASRock's FAQ CPU list also names Core Ultra 200S Plus chips (e.g. 270K PLUS, 250K PLUS).",
     "discontinued": false,
@@ -5700,7 +6044,8 @@
       "video_outputs": "1x HDMI, 1x DisplayPort",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 170,

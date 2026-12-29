@@ -4,7 +4,9 @@
  * M.2 sticks lie flat on the motherboard, plugged into a slot, and move and scale with the board. 2.5" and 3.5" drives lie
  * in the bay on top of the power supply cover, whatever the board.
  */
+import { shroudTop } from "./plan";
 import type { Vec3 } from "./visualSpec";
+export { shroudTop };
 
 /** An M.2 2280 stick (80 x 22 mm) at the board's scale. */
 export const M2_SIZE = { length: 3.6, width: 1, thick: 0.07 };
@@ -30,9 +32,6 @@ export function m2Seat(slot: number, board: Vec3, boardSize: Vec3): { pos: Vec3;
   const sx = boardSize[0] / M2_BOARD[0], sy = boardSize[1] / M2_BOARD[1];
   return { pos: [board[0] + s[0] * sx, board[1] + s[1] * sy, board[2] + s[2]], scale: [sx, sy] };
 }
-
-/** Top of the power supply cover (parts.ts builds it at this height). */
-export const shroudTop = (caseH: number): number => -caseH / 2 + 4.7 * (caseH / 20);
 
 /** Underside centre of the nth drive in the bay. */
 export function baySeat(n: number, caseSize: Vec3): Vec3 {

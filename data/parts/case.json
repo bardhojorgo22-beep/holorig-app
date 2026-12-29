@@ -36,10 +36,82 @@
       "side_panel": "aluminum",
       "part_number": "FD-C-TER1N-01 (Graphite) / FD-C-TER1N-02 (Silver) / FD-C-TER1N-03 (Jade)",
       "volume_l": 11.4,
-      "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_thickness_mm": 72,
+      "max_gpu_width_mm": 145,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": null,
+      "layouts": [
+        {
+          "cooler": 77,
+          "gpu": 43,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 72,
+          "gpu": 48,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 67,
+          "gpu": 53,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 62,
+          "gpu": 58,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 57,
+          "gpu": 63,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 53,
+          "gpu": 67,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 48,
+          "gpu": 72,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 77,
+          "gpu": 33,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 72,
+          "gpu": 38,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 67,
+          "gpu": 43,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 62,
+          "gpu": 48,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 57,
+          "gpu": 53,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 53,
+          "gpu": 57,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 48,
+          "gpu": 62,
+          "gpu_tall": 145
+        }
+      ]
     },
     "dimensions": {
       "length_mm": 343,
@@ -96,8 +168,8 @@
       "side_panel": "mesh",
       "part_number": "FD-C-RID1N-12 (White, PCIe 4.0 riser)",
       "volume_l": 16.3,
-      "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_thickness_mm": 57,
+      "max_gpu_width_mm": 125,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -159,8 +231,8 @@
       "side_panel": "tempered glass",
       "part_number": "NR200PV2-KCNN-S00 (Black) / NR200PV2-WCNN-S00 (White)",
       "volume_l": 20.1,
-      "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_thickness_mm": 73,
+      "max_gpu_width_mm": 160,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -222,7 +294,9 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 55
+      }
     },
     "dimensions": {
       "length_mm": 326,
@@ -281,7 +355,17 @@
       "fan_mounts": 3,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -290,7 +374,24 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": null,
+      "with_atx_psu": {
+        "radiator_support": {
+          "front": [],
+          "top": [
+            120
+          ],
+          "rear": [],
+          "side": [],
+          "bottom": [
+            120
+          ]
+        },
+        "drive_bays": {
+          "3.5": 0,
+          "2.5": 2
+        }
+      }
     },
     "dimensions": {
       "length_mm": 342,
@@ -347,8 +448,8 @@
       "side_panel": null,
       "part_number": "CS-HYTE-REVOLT3-B (Black) / CS-HYTE-REVOLT3-W (White); -BP/-WP include a 700W PSU",
       "volume_l": 18.4,
-      "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_thickness_mm": 58,
+      "max_gpu_width_mm": 140,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -417,7 +518,17 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 3
+        "2.5": 3,
+        "mixes": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
@@ -828,7 +939,25 @@
       "fan_mounts": 4,
       "drive_bays": {
         "3.5": 3,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -894,7 +1023,21 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1025,7 +1168,21 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 6,
-        "2.5": 9
+        "2.5": 9,
+        "mixes": [
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            2,
+            9
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1034,7 +1191,10 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 87.5,
+        "bottom": 87.5
+      }
     },
     "dimensions": {
       "length_mm": 465,
@@ -1103,7 +1263,29 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 7
+        "2.5": 7,
+        "mixes": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            7
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1147,7 +1329,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 355,
-      "max_cooler_height_mm": 145,
+      "max_cooler_height_mm": 170,
       "radiator_support": {
         "front": [
           120,
@@ -1178,7 +1360,21 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
@@ -1186,7 +1382,7 @@
       "volume_l": 45.1,
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
-      "max_gpu_length_with_front_rad_mm": null,
+      "max_gpu_length_with_front_rad_mm": 300,
       "radiator_max_thickness_mm": null
     },
     "dimensions": {
@@ -1250,7 +1446,29 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 6
+        "2.5": 6,
+        "mixes": [
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            6
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1483,7 +1701,37 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 6,
-        "2.5": 8
+        "2.5": 8,
+        "mixes": [
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1529,6 +1777,7 @@
       "radiator_support": {
         "front": [],
         "top": [
+          280,
           360
         ],
         "rear": [
@@ -1557,7 +1806,10 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 56,
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 431.1,
@@ -1661,6 +1913,7 @@
       "radiator_support": {
         "front": [],
         "top": [
+          360,
           420
         ],
         "rear": [
@@ -1691,7 +1944,10 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 61,
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 525,
@@ -1754,7 +2010,21 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1829,16 +2099,33 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "glass (3-piece panoramic)",
       "part_number": "CS-HYTE-Y70TTI-WW / CS-HYTE-Y70TTI-WB / CS-HYTE-Y70TTI-BB / CS-HYTE-Y70TTI-RB",
       "volume_l": 70.7,
-      "max_gpu_thickness_mm": null,
+      "max_gpu_thickness_mm": 105,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 68,
+        "side": 125
+      }
     },
     "dimensions": {
       "length_mm": 470,
@@ -1903,16 +2190,32 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
       "part_number": "CS-HYTE-Y60-BW / CS-HYTE-Y60-B / CS-HYTE-Y60-BR / CS-HYTE-Y60-WW",
       "volume_l": 60,
-      "max_gpu_thickness_mm": null,
+      "max_gpu_thickness_mm": 75,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": null,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": {
+        "top": 55
+      }
     },
     "dimensions": {
       "length_mm": 456,
@@ -2053,7 +2356,7 @@
       "part_number": "AIR 903 MAX (EAN 4710562743470 / 4710562748970)",
       "volume_l": 54.2,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 190,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -2120,8 +2423,8 @@
       "included_fans": "4x 120mm Aspect 12 (3 front, 1 rear)",
       "fan_mounts": 6,
       "drive_bays": {
-        "3.5": 6,
-        "2.5": 2
+        "3.5": 3,
+        "2.5": 5
       },
       "front_usb_c": false,
       "side_panel": "tempered glass",
@@ -2204,14 +2507,36 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
       "part_number": "FD-C-MES3X-03 (Ambience Pro RGB Black TG Light Tint)",
       "volume_l": 72.6,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 189,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -2281,7 +2606,21 @@
       "fan_mounts": 9,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
@@ -2289,7 +2628,7 @@
       "volume_l": 61.4,
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
-      "max_gpu_length_with_front_rad_mm": null,
+      "max_gpu_length_with_front_rad_mm": 380,
       "radiator_max_thickness_mm": null
     },
     "dimensions": {
@@ -2484,14 +2823,24 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
       "part_number": "PH-XT523P1_BK01 (Black)",
       "volume_l": 51.8,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 184,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -2556,14 +2905,24 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
       "part_number": "PH-XT523P1_DBK01 (Black)",
       "volume_l": 51.8,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 184,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -2625,14 +2984,24 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "solid sound-dampening panels (no window)",
       "part_number": "PH-XT523PSC_BK01 (Black)",
       "volume_l": 51.8,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 184,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -2694,7 +3063,21 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 3
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -2718,7 +3101,9 @@
     "price_read_on": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
     "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3/"
+    ],
     "unverified": [
       "specs.side_panel"
     ],
@@ -2763,7 +3148,21 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 3
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -2787,7 +3186,9 @@
     "price_read_on": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3/"
+    ],
     "unverified": [
       "specs.side_panel"
     ],
@@ -2841,7 +3242,7 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 3
+        "2.5": 5
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3210,7 +3611,7 @@
       "part_number": "PH-EC370A_DBK01",
       "volume_l": 48.7,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 170,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },
@@ -3225,11 +3626,12 @@
     "price_url": "https://www.bestbuy.com/product/phanteks-eclipse-g370a-mid-tower-gaming-chassis-high-airflow-mesh-3x-m25-d-rgb-fans-black-black/J3Z8XVHSG3/sku/12242262",
     "in_stock": null,
     "source_url": "https://phanteks.com/product/eclipse-g370a-black/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://phanteks.com/product/eclipse-g370a/"
+    ],
     "unverified": [
       "specs.psu_form_factor",
       "specs.included_fans",
-      "specs.drive_bays",
       "dimensions.width_mm",
       "dimensions.height_mm"
     ],
@@ -3278,7 +3680,7 @@
       "part_number": "PH-XT525V_DBK01",
       "volume_l": 45.7,
       "max_gpu_thickness_mm": null,
-      "max_gpu_width_mm": null,
+      "max_gpu_width_mm": 175,
       "max_gpu_length_with_front_rad_mm": null,
       "radiator_max_thickness_mm": null
     },

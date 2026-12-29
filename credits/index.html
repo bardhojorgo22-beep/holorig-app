@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Credits and licences | HoloRig</title>
-  <meta name="description" content="The 3D models (CC-BY 4.0), parts data (TechFuelHQ, CC BY 4.0) and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, links and changes.">
+  <meta name="description" content="The 3D models (CC-BY 4.0), part data, shops and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, sources, licences and changes.">
   <link rel="canonical" href="%SITE_URL%/credits/">
   <meta name="theme-color" content="#07090e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HoloRig">
   <meta property="og:title" content="Credits and licences | HoloRig">
-  <meta property="og:description" content="The 3D models (CC-BY 4.0), parts data (TechFuelHQ, CC BY 4.0) and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, links and changes.">
+  <meta property="og:description" content="The 3D models (CC-BY 4.0), part data, shops and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, sources, licences and changes.">
   <meta property="og:url" content="%SITE_URL%/credits/">
   <meta property="og:image" content="%SITE_URL%/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="A white gaming PC with glass side panel, drawn in 3D by HoloRig">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Credits and licences | HoloRig">
-  <meta name="twitter:description" content="The 3D models (CC-BY 4.0), parts data (TechFuelHQ, CC BY 4.0) and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, links and changes.">
+  <meta name="twitter:description" content="The 3D models (CC-BY 4.0), part data, shops and lighting (Poly Haven, CC0) that HoloRig is built on, with authors, sources, licences and changes.">
   <meta name="twitter:image" content="%SITE_URL%/og.jpg">
 </head>
 <body>
@@ -61,9 +61,10 @@
     <p>The case lid, mesh front panel, PSU shroud, cables, RAM heat spreaders, ARGB strips, AIO radiator and pump, and the 2.5" drive are HoloRig's own code-built geometry.</p>
 
     <h2 id="data">Parts data</h2>
-    <p>All 358 parts were researched for HoloRig from <strong>official manufacturer pages only</strong>: product pages, spec sheets, manuals and CPU support lists. Every part links to its sources; values a maker page didn't confirm are marked "unconfirmed". Compatibility rules follow AMD, Intel, NVIDIA, PCI-SIG/ATX and board-maker documentation (cited in the project's research notes).</p>
-    <p>Spec sources, by site (number of links): amd.com (47), corsair.com (32), msi.com (31), kingston.com (20), gigabyte.com (19), bequiet.com (18), intel.com (18), asus.com (15), nzxt.com (15), images.teamgroupinc.com (13), lian-li.com (13), nvidia.com (13), asrock.com (12), fractal-design.com (11), download.semiconductor.samsung.com (10), arctic.de (9), noctua.at (9), rog.asus.com (8), download-2.msi.com (6), storage-asset.msi.com (6), montechpc.com (5), sandisk.com (5), seasonic.com (5), thermalright.com (5), coolermaster.com (4), documents.sandisk.com (4), download.asrock.com (4), sapphiretech.com (4), seagate.com (4), deepcool.com (3), hyte.com (3), powercolor.com (3), teamgroupinc.com (3), documents.westerndigital.com (2), idcooling.com (2), pny.com (2), samsung.com (2), sparkle.com.tw (2), support.nzxt.com (2), westerndigital.com (2), xfxforce.com (2), americas.lexar.com (1), download.gigabyte.com (1), es.seasonic.com (1), global.deepcool.com (1), in.msi.com (1), jonsbo.com (1), phanteks.com (1), resources.lexar.com (1), ssd.skhynix.com (1).</p>
-    <p>Reference prices were read from retailer listings (Newegg, Micro Center, B&H, Best Buy), each with the date it was checked. Prices older than 14 days are hidden.</p>
+    <p>The specs of all %PART_COUNT% parts come from <strong>the makers' own pages</strong>: product pages, spec sheets, manuals and CPU support lists. Every part links to its sources. A value we couldn't confirm there is marked "unconfirmed". The compatibility rules follow AMD, Intel, NVIDIA, PCI-SIG/ATX and board-maker documentation.</p>
+    <p>HoloRig's first version started from the <a href="https://techfuelhq.com/data/pc-part-prices-2026/" rel="noopener">TechFuelHQ PC Builder Parts Dataset</a> v2.4.0 by Lowell K. Wood IV, TechFuel HQ (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>). Those rows have since been replaced, part by part, with specs read from the makers' pages.</p>
+    <p>Where the specs were read, with the number of parts: %SPEC_SITES%.</p>
+    <p>Reference prices were read from these shops, each with the date it was checked: %SHOPS%. Prices older than %STALE_DAYS% days are hidden.</p>
     <p>Product names belong to their owners. HoloRig shows no brand logos or product photos and is not affiliated with any manufacturer or store. HoloRig does not use PCPartPicker data or any dataset scraped from it.</p>
 
     <h2 id="lighting">Lighting</h2>

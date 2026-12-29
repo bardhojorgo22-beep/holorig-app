@@ -4,7 +4,7 @@
  */
 import type { Build, Category } from "../logic/types";
 import type { Catalog } from "../logic/catalog";
-import { evaluate, psuSwap, withPart, type Evaluation } from "../logic/compat";
+import { evaluate, psuSwap, withPart, type EvalOptions, type Evaluation } from "../logic/compat";
 import { partName } from "../logic/catalog";
 import { formatMoney, shownPrice } from "../logic/prices";
 import { repairBuild } from "../logic/repair";
@@ -12,7 +12,7 @@ import { CATEGORY_INFO } from "./describe";
 import { icon } from "./icons";
 import { el, esc } from "./dom";
 
-export interface FixBarCtx { cat: Catalog; get(): { build: Build; ev: Evaluation }; apply(b: Build, changed: Category[]): void; /** The build before the last change. */ before?(): Build | null }
+export interface FixBarCtx { cat: Catalog; get(): { build: Build; ev: Evaluation }; apply(b: Build, changed: Category[]): void; /** The build before the last change. */ before?(): Build | null; /** "I need Wi-Fi": a fix must keep to it. */ opts?(): EvalOptions }
 
 const nameOf = (cat: Catalog, id: string | null) => { const p = id ? cat.get(id) : undefined; return p ? partName(p) : ""; };
 const money = (d: number | null) => (d === null ? "" : Math.abs(d) < 0.5 ? "Same price." : d > 0 ? `Adds ${formatMoney(d)}.` : `Saves ${formatMoney(-d)}.`);
@@ -36,7 +36,7 @@ function bar(html: string, cls: string): HTMLElement {
 export function showPsuBar(ctx: FixBarCtx): void {
   const { build, ev } = ctx.get();
   const issue = ev.issues.find((i) => i.severity === "warning" && /^(PSU|PWR)-/.test(i.code) && i.fix.includes("psu"));
-  const to = issue && psuSwap(build, ctx.cat);
+  const to = issue && psuSwap(build, ctx.cat, ctx.opts?.());
   if (!to) return hideFixBar();
   const price = shownPrice(to);
   const b = bar(`<div class="fb-t">${icon("warning")}<b>${esc(issue.title)}</b></div>
@@ -59,10 +59,10 @@ export function showFixBar(ctx: FixBarCtx, keep: Category | null): void {
   const { build, ev } = ctx.get();
   const errors = ev.issues.filter((i) => i.severity === "error");
   if (!errors.length) return hideFixBar();
-  const fix = repairBuild(build, ctx.cat, keep) ?? repairBuild(build, ctx.cat, null);
+  const opts = ctx.opts?.(), fix = repairBuild(build, ctx.cat, keep, opts) ?? repairBuild(build, ctx.cat, null, opts);
   // keeping the pick means changing several other parts: undoing the pick is the smaller step, so offer that first
-  const old = ctx.before?.() ?? null, back = keep && old && old[keep] && !evaluate(old, ctx.cat).errorCount ? old : null;
-  const other = keep && fix && fix.swaps.length > 1 ? back ?? smaller(repairBuild(build, ctx.cat, null), fix.swaps.length) : null;
+  const old = ctx.before?.() ?? null, back = keep && old && old[keep] && !evaluate(old, ctx.cat, opts).errorCount ? old : null;
+  const other = keep && fix && fix.swaps.length > 1 ? back ?? smaller(repairBuild(build, ctx.cat, null, opts), fix.swaps.length) : null;
   const kept = keep && fix && !fix.swaps.some((s) => s.category === keep) ? ` Keeps your ${label(keep)}.` : "";
   const plan = fix
     ? `<ul>${fix.swaps.map((s) => `<li><span>${esc(CATEGORY_INFO[s.category].label)}</span> ${esc(nameOf(ctx.cat, s.to))}</li>`).join("")}</ul><p>${esc(`${money(fix.delta)}${kept}`.trim())}</p>`
