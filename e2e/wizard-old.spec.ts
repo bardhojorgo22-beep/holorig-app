@@ -7,9 +7,7 @@ test("old prices: says how old, shows no total, keeps eBay in its own box, and l
     const ids = new URL(r.request().url()).searchParams.get("ids")!.split(",");
     return r.fulfill({ json: { live: true, pending: [], quotes: Object.fromEntries(ids.map((i) => [i, { amount: 123, url: "https://www.ebay.com/itm/1", at: new Date().toISOString() }])) } });
   });
-  await page.goto("/builder/?low=1&today=2027-02-10");
-  await page.getByRole("button", { name: /Build for me/ }).click();
-  await page.locator(".go").click();
+  await page.goto("/builder/?low=1&today=2027-02-10#guide=gaming-1440,2000");
   const res = page.locator(".wiz-result");
   await expect(res).toContainText("Picked with old prices", { timeout: 30_000 });
   await expect(res).toContainText(/last checked between .* days ago/);

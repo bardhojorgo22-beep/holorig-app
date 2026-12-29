@@ -19,7 +19,8 @@ import { applyFilters, defaultFilters, facets, Filters, sortOptions, activeFilte
 import { summaryLine, CATEGORY_INFO, specChips, specLines } from "../ui/describe";
 import { icon } from "../ui/icons";
 import { el, esc, term, sfx, toast, installRipple, installTips, installMenu, isMuted, setMuted, dialog, closeDialog, softwareGl, webglAvailable, startWhenIdle } from "../ui/dom";
-import { openWizard, openCompare, ToolCtx } from "../ui/tools";
+import { openWizard, openCompare, startGuide, ToolCtx } from "../ui/tools";
+import { parseGuide } from "../logic/guide-link";
 import { showPsuBar, showFixBar, hideFixBar, type FixBarCtx } from "../ui/fixbar";
 import { assembling, startAssembly, stopAssembly } from "../ui/assembly";
 import { canTakePhotos, photoOpen, takePhoto } from "../ui/photo";
@@ -934,6 +935,7 @@ const toolCtx: ToolCtx = {
   cat,
   current: () => build,
   apply: (b, label) => { keptFilters.clear(); setBuild(b, CATEGORIES.slice()); toast(label); },
+  show: (b, parts) => { view?.sync(resolve(b ?? build, cat)); view?.setStaged(b && parts ? parts : null); },
 };
 
 // ------------------------------------------------------------------ explode labels
@@ -1167,7 +1169,8 @@ function bindChrome(): void {
     toast(sffMode ? `SFF mode on: the case list starts with cases of ${SFF_MAX_LITRES} L or less` : "SFF mode off");
     if (sffMode) openPicker("case");
   });
-  if (/wizard/.test(location.hash)) setTimeout(() => openWizard(toolCtx), 50);
+  const guide = parseGuide(location.hash);
+  if (guide) setTimeout(() => startGuide(toolCtx, guide), 50);
   $("#undo").addEventListener("click", undo);
   $("#redo").addEventListener("click", redo);
   $("#next-part").addEventListener("click", (e) => openPicker((e.currentTarget as HTMLElement).dataset.cat as Category));
@@ -1262,6 +1265,8 @@ function bindChrome(): void {
     if (!typing && (e.key === "e" || e.key === "E") && !e.metaKey && !e.ctrlKey) ex.click();
   });
   window.addEventListener("hashchange", () => {
+    const g = parseGuide(location.hash);
+    if (g) { startGuide(toolCtx, g); return; }
     const b = buildFromHash(location.hash, cat);
     if (b && encodeBuild(b) !== encodeBuild(build)) setBuild(b, CATEGORIES.slice(), { sound: false });
   });
@@ -1320,5 +1325,5 @@ if (/[#&](add|preset)=/.test(location.hash)) history.replaceState(null, "", `${l
 if (addedOnLoad) setTimeout(() => toast(`Added ${partName(addedOnLoad!)} to your build`), 300);
 // let the list paint first, then fetch three.js + models
 // the page (list, prices, checks) paints first; three.js and the models load once the browser is idle
-if (!/[#&](s|b|add)=/.test(location.hash) || !document.referrer) startTour(tourActs);
+if (!parseGuide(location.hash) && (!/[#&](s|b|add)=/.test(location.hash) || !document.referrer)) startTour(tourActs);
 startWhenIdle(boot3d);

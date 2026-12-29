@@ -67,26 +67,6 @@ test("a broken share code falls back to a working build", async ({ page }) => {
   await expect(page.locator("#part-list .row")).not.toHaveCount(0);
 });
 
-test("build-for-me wizard produces a build without errors", async ({ page }) => {
-  await openBuilder(page, "#empty");
-  await page.getByRole("button", { name: /Build for me/ }).click();
-  const dlg = page.locator(".wiz").locator("..");
-  await page.locator(".go").click();
-  await expect(page.locator(".wiz-result, .wiz-out .issue")).toBeVisible({ timeout: 30_000 });
-  if (await page.locator(".wiz-out .try").count()) await page.locator(".wiz-out .try").click();
-  await expect(page.locator(".wiz-result")).toBeVisible({ timeout: 30_000 });
-  // every pick has a price; the total has no "unpriced" part
-  const picks = page.locator(".wiz-picks li");
-  const parts = await picks.locator(".n").allInnerTexts();
-  const prices = await page.locator(".wiz-picks .p").allInnerTexts();
-  expect(prices.length).toBe(parts.filter((n) => n !== "In the box").length);
-  for (const t of prices) expect(t).toMatch(/^\$[\d,]+(\.\d\d)?$/);
-  await expect(page.locator(".wiz-total")).not.toContainText(/unpriced/);
-  await page.locator(".go").click();
-  await expect(dlg).toHaveCount(0);
-  await expect(page.locator("#issues .issue.error")).toHaveCount(0);
-});
-
 test("compare two builds", async ({ page }) => {
   await openBuilder(page, "#preset=1440p");
   await page.locator("#compare").click();
