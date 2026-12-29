@@ -8,7 +8,7 @@ Asked by Joani: make HoloRig much better overnight. Never push or merge `main`, 
 | Wave | Work | State |
 |---|---|---|
 | 1 | Four first-visitor reviews: `docs/OVERNIGHT-REVIEW.md` | done |
-| 1 | Compatibility rules, spec data, tests (`engine`) | running |
+| 1 | Compatibility rules, spec data, tests (`engine`) | done, merged (89e5040) |
 | 1 | Prices: sources, dates, expiry (`prices`) | merged (1826ccf) |
 | 1 | 3D view: fun and fast (`scene`) | running |
 | 2 | Guided build and home page (`guided`) | merged up to da02909 (home page, guide, starters), last touches running |
