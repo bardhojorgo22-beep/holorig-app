@@ -101,7 +101,7 @@ export class Post {
 
   /** Everything with shaders of its own (compiled ahead by Stage.warmUp); the screen is only drawn to by the last step. */
   materials(): { inner: unknown[]; screen: THREE.Material | undefined } {
-    return { inner: [this.gtao, this.smaa, this.mat, this.outline], screen: (this.smaa as unknown as { _materialBlend?: THREE.Material })._materialBlend };
+    return { inner: [this.gtao, this.smaa, this.mat, this.outline].filter((x) => !!x), screen: (this.smaa as unknown as { _materialBlend?: THREE.Material })._materialBlend };
   }
 
   /** `w`, `h` in drawn pixels; `pr` = drawn pixels per CSS pixel. */

@@ -248,3 +248,21 @@ test("old prices disappear from the row and the details", async ({ page }) => {
   await expect(page.locator("#tab-1440p")).toContainText("Price being rechecked");
   await expect(page.locator("main")).not.toContainText("$");
 });
+
+test("How big? and Airflow: the PC next to a can, and which way the air goes, in words too", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const say = page.locator("#show-say");
+  await expect(say).toBeHidden();
+  await page.click("#show-size");
+  await expect(page.locator("#show-size")).toHaveAttribute("aria-pressed", "true");
+  await expect(say).toHaveText("46 cm tall, 22 cm wide, 46 cm deep, next to a 33 cl drinks can.");
+  await expect(page.locator("#show-canvas .tag3d:visible")).toHaveText("46 cm");
+  await page.click("#show-air");
+  await expect(say).toContainText("isn't a simulation");
+  await page.click("#show-size");
+  await expect(say).not.toContainText("can");
+  await expect(page.locator("#show-canvas .tag3d:visible")).toHaveCount(0);
+  await page.click("#show-air");
+  await expect(say).toBeHidden();
+});
