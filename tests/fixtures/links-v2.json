@@ -1,0 +1,70 @@
+{
+  "note": "Short links (#s=2.) as the site made them until 28 Dec 2026. Links people have sent must keep opening exactly these parts: never edit this file. If a part is ever dropped from the catalog, the test fails: keep the part instead.",
+  "links": [
+    {
+      "hash": "#s=2.6q54w..8t74p.wuk9s.i4cu1.djj0s.ysne9.e4ntk",
+      "names": [
+        "AMD Ryzen 5 5600X",
+        "ASUS PRIME B550M-K WIFI",
+        "PNY Performance DDR4 16GB (2x8GB) DDR4-3200 CL22",
+        "ASRock Intel Arc B570 Challenger 10GB OC",
+        "SanDisk Optimus 5100 500GB",
+        "ASRock PRO-650G",
+        "Phanteks Eclipse G370A, Black"
+      ]
+    },
+    {
+      "hash": "#s=2.5vmjo.b97lp.5f9fv.x2nxm.zpday.6l0h3.ysne9.e4ntk",
+      "names": [
+        "Intel Core Ultra 5 225F",
+        "Cooler Master Hyper 212 Black",
+        "ASRock B860 Challenger WiFi",
+        "Corsair Vengeance DDR5 16GB (2x8GB) DDR5-6000 CL36 Gray",
+        "ASRock Intel Arc B580 Challenger 12GB OC",
+        "SanDisk Optimus 5100 1TB",
+        "ASRock PRO-650G",
+        "Phanteks Eclipse G370A, Black"
+      ]
+    },
+    {
+      "hash": "#s=2.iejr1.uiwp9.k5byu.qsndj.xxef0.cjryq.yqk9f.4bimi",
+      "names": [
+        "AMD Ryzen 7 7800X3D",
+        "Thermalright Peerless Assassin 120 SE",
+        "ASRock X870 Steel Legend WiFi",
+        "Corsair Vengeance DDR5 32GB (2x16GB) DDR5-6000 CL38 Gray",
+        "NVIDIA GeForce RTX 5070 Founders Edition",
+        "SanDisk Optimus 5100 2TB",
+        "Corsair RM750e (2025)",
+        "Lian Li LANCOOL 207"
+      ]
+    },
+    {
+      "hash": "#s=2.mcakn.uiwp9.k5byu.qsndj.7kxre.cjryq.p2er7.oeq0z",
+      "names": [
+        "AMD Ryzen 7 9800X3D",
+        "Thermalright Peerless Assassin 120 SE",
+        "ASRock X870 Steel Legend WiFi",
+        "Corsair Vengeance DDR5 32GB (2x16GB) DDR5-6000 CL38 Gray",
+        "NVIDIA GeForce RTX 5090 Founders Edition",
+        "SanDisk Optimus 5100 2TB",
+        "NZXT C1200 Gold (ATX 3.1)",
+        "Lian Li LANCOOL 217"
+      ]
+    },
+    {
+      "hash": "#s=2.5vmjo.b97lp.5f9fv.x2nxm_2.zpday.6l0h3-6l0h3.ysne9.e4ntk",
+      "names": [
+        "Intel Core Ultra 5 225F",
+        "Cooler Master Hyper 212 Black",
+        "ASRock B860 Challenger WiFi",
+        "Corsair Vengeance DDR5 16GB (2x8GB) DDR5-6000 CL36 Gray",
+        "ASRock Intel Arc B580 Challenger 12GB OC",
+        "SanDisk Optimus 5100 1TB",
+        "SanDisk Optimus 5100 1TB",
+        "ASRock PRO-650G",
+        "Phanteks Eclipse G370A, Black"
+      ]
+    }
+  ]
+}

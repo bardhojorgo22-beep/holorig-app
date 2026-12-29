@@ -41,8 +41,10 @@ describe("totals with unpriced parts", () => {
     const sum = priceBuild(resolve(b, cat), defaultPriceProvider);
     expect(sum.unpricedCount).toBeGreaterThanOrEqual(1);
     const md = exportMarkdown(b, cat, evaluate(b, cat), defaultPriceProvider, "https://x.test/");
-    expect(md).toContain(`+ ${sum.unpricedCount} unpriced`);
-    expect(md).toContain("price coming soon");
+    // never a sum that reads like the price of the PC, and never "coming soon": nobody promised one
+    expect(md).toContain(`Not complete: ${sum.unpricedCount} of ${sum.lines.length} parts have no current price`);
+    expect(md).toContain("| No current price |");
+    expect(md).not.toMatch(/coming soon/i);
     expect(md).not.toMatch(/check price/i);
     const row = compareBuilds(b, RULES_BASE, cat).find((r) => r.label === "Total")!;
     expect(row.a).toContain("unpriced");

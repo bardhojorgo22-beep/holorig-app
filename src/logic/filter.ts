@@ -3,7 +3,8 @@ import type { Category, Part } from "./types";
 import { unconfirmedCompatFields } from "./types";
 import { partName } from "./catalog";
 import { classOf } from "./classes";
-import { shownPrice } from "./prices";
+import { inStock, shownPrice } from "./prices";
+import { colors, search } from "./search";
 
 export type SortKey = "price-asc" | "price-desc" | "name" | "perf" | "watts" | "capacity" | "litres" | "speed";
 
@@ -18,6 +19,18 @@ export interface Filters {
   speeds: number[];
   /** Memory kits and drives: total GB. */
   sizes: number[];
+  /** Colours the maker names (cases, coolers, memory...). */
+  colors: string[];
+  /** Power supplies: how the cables come. */
+  cables: string[];
+  /** "RGB" / "No RGB", for the categories whose makers say. */
+  rgb: string[];
+  /** Boards with Wi-Fi only. */
+  wifi: boolean;
+  /** Leave out what the shop had marked as out of stock. */
+  stock: boolean;
+  /** Cases: room for a graphics card at least this long (mm). Graphics cards: at most this long. */
+  cardMm: number | null;
   /** PSU: minimum wattage. */
   minWatts: number | null;
   /** Price ceiling (USD); null = any. Parts without a current price are hidden unless hideUnpriced is off. */
@@ -31,7 +44,7 @@ export interface Filters {
 }
 
 export function defaultFilters(): Filters {
-  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], speeds: [], sizes: [], minWatts: null, maxPrice: null, hideUnpriced: true, maxLitres: null, hideUnconfirmed: false, sort: "price-asc" };
+  return { q: "", brands: [], sockets: [], memory: [], forms: [], vram: [], speeds: [], sizes: [], colors: [], cables: [], rgb: [], wifi: false, stock: false, cardMm: null, minWatts: null, maxPrice: null, hideUnpriced: true, maxLitres: null, hideUnconfirmed: false, sort: "price-asc" };
 }
 
 const sockets = (p: Part): string[] => {
@@ -53,6 +66,13 @@ const form = (p: Part): string | null => {
   return null;
 };
 
+const CABLES: Record<string, string> = { full: "Fully modular", semi: "Semi-modular", none: "Fixed" };
+const cables = (p: Part): string | null => (p.category === "psu" ? CABLES[(p.specs as any).modular] ?? null : null);
+const rgb = (p: Part): string | null => { const v = (p.specs as any).rgb; return typeof v === "boolean" ? (v ? "RGB" : "No RGB") : null; };
+/** Card lengths worth a button: the longest card a case takes, or the length of a card. */
+export const CARD_MM = [250, 280, 300, 320, 340, 360] as const;
+const cardMm = (p: Part): number | null => (p.category === "case" ? (p.specs as any).max_gpu_length_mm : p.category === "gpu" ? (p.specs as any).length_mm : null) ?? null;
+
 /** Which filter facets a category offers, with their values from the data. */
 export function facets(parts: Part[], category: Category) {
   const uniq = <T>(xs: T[]) => [...new Set(xs)].sort() as T[];
@@ -67,6 +87,11 @@ export function facets(parts: Part[], category: Category) {
     forms: uniq(parts.map(form).filter((x): x is string => !!x)),
     vram: category === "gpu" ? uniq(parts.map((p) => (p.specs as any).vram_gb as number)).sort((a, b) => a - b) : [],
     watts: category === "psu" ? uniq(parts.map((p) => (p.specs as any).wattage_w as number)).sort((a, b) => a - b) : [],
+    colors: uniq(parts.flatMap(colors)),
+    cables: uniq(parts.map(cables).filter((x): x is string => !!x)),
+    rgb: uniq(parts.map(rgb).filter((x): x is string => !!x)),
+    wifi: category === "motherboard",
+    cardMm: category === "case" || category === "gpu" ? CARD_MM.filter((mm) => { const n = parts.filter((p) => { const v = cardMm(p); return v !== null && (category === "case" ? v >= mm : v <= mm); }).length; return n > 0 && n < parts.length; }) : [],
     maxPrice: prices.length ? Math.ceil(Math.max(...prices) / 50) * 50 : 0,
   };
 }
@@ -76,12 +101,9 @@ const watts = (p: Part) => (p.specs as any).wattage_w ?? (p.specs as any).board_
 const cap = (p: Part) => (p.specs as any).capacity_gb ?? (p.specs as any).vram_gb ?? (p.specs as any).cores ?? 0;
 
 export function applyFilters(parts: Part[], f: Filters): Part[] {
-  const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const { keep, maxPrice } = search(parts, f.q);
   const out = parts.filter((p) => {
-    if (words.length) {
-      const hay = `${partName(p)} ${Object.values(p.specs).join(" ")}`.toLowerCase();
-      if (!words.every((w) => hay.includes(w))) return false;
-    }
+    if (keep && !keep.has(p)) return false;
     if (f.brands.length && !f.brands.includes(p.brand)) return false;
     if (f.sockets.length && !sockets(p).some((s) => f.sockets.includes(s))) return false;
     if (f.memory.length && !memory(p).some((m) => f.memory.includes(m))) return false;
@@ -89,12 +111,19 @@ export function applyFilters(parts: Part[], f: Filters): Part[] {
     if (f.vram.length && !f.vram.includes((p.specs as any).vram_gb)) return false;
     if (f.speeds.length && !f.speeds.includes((p.specs as any).speed_mts)) return false;
     if (f.sizes.length && !f.sizes.includes((p.specs as any).capacity_gb)) return false;
+    if (f.colors.length && !colors(p).some((c) => f.colors.includes(c))) return false;
+    if (f.cables.length && !f.cables.includes(cables(p) ?? "")) return false;
+    if (f.rgb.length && !f.rgb.includes(rgb(p) ?? "")) return false;
+    if (f.wifi && !(p.specs as any).wifi) return false;
+    if (f.stock && !inStock(p)) return false;
+    if (f.cardMm !== null) { const v = cardMm(p); if (v === null || (p.category === "case" ? v < f.cardMm : v > f.cardMm)) return false; }
     if (f.minWatts !== null && ((p.specs as any).wattage_w ?? 0) < f.minWatts) return false;
     if (f.maxLitres !== null && p.category === "case" && ((p.specs as any).volume_l ?? Infinity) > f.maxLitres) return false;
     if (f.hideUnconfirmed && unconfirmedCompatFields(p).length) return false;
     const pr = shownPrice(p);
     if (pr === null) return !f.hideUnpriced;
     if (f.maxPrice !== null && pr > f.maxPrice) return false;
+    if (maxPrice !== null && pr > maxPrice) return false;
     return true;
   });
   const price = (p: Part, dir: 1 | -1) => { const v = shownPrice(p); return v === null ? Infinity : v * dir; };
@@ -112,11 +141,11 @@ export function applyFilters(parts: Part[], f: Filters): Part[] {
 }
 
 /** The groups of filter buttons. */
-export const CHIP_KEYS = ["brands", "sockets", "memory", "forms", "vram", "speeds", "sizes"] as const;
+export const CHIP_KEYS = ["brands", "sockets", "memory", "forms", "vram", "speeds", "sizes", "colors", "cables", "rgb"] as const;
 export type ChipKey = (typeof CHIP_KEYS)[number];
 
 /** How many filters are narrowing the list (search and sorting don't count). */
-export const activeFilters = (f: Filters): number => CHIP_KEYS.reduce((n, k) => n + f[k].length, 0) + (f.minWatts !== null ? 1 : 0) + (f.maxPrice !== null ? 1 : 0);
+export const activeFilters = (f: Filters): number => CHIP_KEYS.reduce((n, k) => n + f[k].length, 0) + (f.minWatts !== null ? 1 : 0) + (f.maxPrice !== null ? 1 : 0) + (f.cardMm !== null ? 1 : 0) + (f.wifi ? 1 : 0) + (f.stock ? 1 : 0);
 
 export function sortOptions(category: Category): { key: SortKey; label: string }[] {
   const base: { key: SortKey; label: string }[] = [
