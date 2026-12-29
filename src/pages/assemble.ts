@@ -12,7 +12,7 @@ import type { Cables } from "../scene/cables";
 import { disposeVisual, type PartKind, type PartVisual } from "../scene/parts";
 import { FLOOR_Y } from "../scene/stage";
 import type { View3D } from "../scene/view3d";
-import { ARRIVE, ARRIVE_S, CABLES_AT, DOOR, FROM, LEAVE, LEAVE_S, MORPH, SHOW_S, SWEEP, TO, clamp01, easeIn, easeOut, part, smooth } from "./show-plan";
+import { ARRIVE, ARRIVE_S, CABLES_AT, DOOR, FROM, LEAVE, LEAVE_S, MORPH, SHOW_S, SWEEP, TO, clamp01, easeIn, easeOut, part, smooth, stepOf } from "./show-plan";
 
 interface Fan { o: THREE.Object3D; scale: THREE.Vector3 }
 interface Old { kind: PartKind; holder: THREE.Group; seat: THREE.Vector3; visual: THREE.Object3D; copy: boolean }
@@ -22,6 +22,8 @@ const FAN_SPEED = 9, SPIN_UP_S = 0.9;
 
 export class Assembly {
   private t = -1;
+  /** When the last picture was made: the viewer's own time steps stop at a quarter of a second, however long it took. */
+  private last = 0;
   private rate = 1;
   private speed = FAN_SPEED;
   private spin = -1;
@@ -67,7 +69,7 @@ export class Assembly {
     }
     // after the viewer has placed everything for this frame, move it to where the show wants it
     const update = rig.update.bind(rig), settled = v.settled.bind(v);
-    rig.update = (dt: number) => { update(dt); this.step(dt); };
+    rig.update = (dt: number) => { update(dt); this.step(); };
     v.settled = () => this.t < 0 && settled();
   }
 
@@ -165,15 +167,15 @@ export class Assembly {
     this.rate = 1;
     stage.render(); // the new parts reach the graphics chip now, not one by one in the middle of the show
     this.t = 0;
+    this.last = performance.now();
     this.pose(0);
     this.done = new Promise((r) => (this.onDone = r));
     return this.done;
   }
 
-  private step(real: number): void {
-    const { rig, stage } = this.v;
-    // a slow frame slows the show down a little instead of skipping parts of it
-    const dt = Math.min(real, 0.05) * this.rate;
+  private step(): void {
+    const { rig, stage } = this.v, now = performance.now(), slow = stepOf((now - this.last) / 1000), dt = slow * this.rate;
+    this.last = now;
     if (this.t >= 0) {
       this.t += dt;
       this.speed = Math.max(0, this.speed - dt * FAN_SPEED * 3);
@@ -186,7 +188,7 @@ export class Assembly {
       this.speed = FAN_SPEED * (smooth(p / 0.6) * 1.5 - 0.5 * smooth((p - 0.6) / 0.4)); // a burst, then settling down
       if (p >= 1) { this.spin = -1; this.speed = FAN_SPEED; rig.powered = true; }
     }
-    if (!rig.powered) for (const [, pv] of this.kinds()) for (const r of pv.rotors) r.rotation.z += Math.min(real, 0.05) * this.speed;
+    if (!rig.powered) for (const [, pv] of this.kinds()) for (const r of pv.rotors) r.rotation.z += Math.min(slow, 0.05) * this.speed;
   }
 
   /** Everything where it is at this moment of the show. */

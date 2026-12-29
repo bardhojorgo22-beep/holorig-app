@@ -112,15 +112,21 @@ test("the show: parts land in the order of a real build, the case changes size s
   const run = await page.evaluate(async () => {
     const { rig, stage } = (window as unknown as Inside).holorig.view, seen: Record<string, number> = {}, floor: number[] = [];
     let empty = 0, n = 0;
+    // 20 pictures a second by this page's clock, so every part of the show is seen however slowly this computer draws
+    const clock = performance.now.bind(performance);
+    let at = clock();
+    performance.now = () => at;
     document.querySelector<HTMLElement>("#tab-sff-value")!.click();
     const t0 = performance.now();
     while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "sff-value" && performance.now() - t0 < 15000) {
       await new Promise((r) => requestAnimationFrame(r));
+      at += 50;
       n++;
       for (const [k, p] of rig.parts) if (k !== "PCCase" && p.pop.visible && !(k in seen)) seen[k] = n;
       if (!rig.parts.get("PCCase")!.pop.visible) empty++;
       floor.push(stage.pcRoot.position.y);
     }
+    performance.now = clock;
     return { order: Object.entries(seen).sort((a, b) => a[1] - b[1]).map((x) => x[0]), empty, floor, powered: rig.powered };
   });
   expect(run.order).toEqual(["Motherboard", "CPU", "CPUCooler", "RAM", "Storage", "GPU", "PSU"]);
@@ -265,4 +271,20 @@ test("How big? and Airflow: the PC next to a can, and which way the air goes, in
   await expect(page.locator("#show-canvas .tag3d:visible")).toHaveCount(0);
   await page.click("#show-air");
   await expect(say).toBeHidden();
+});
+
+test("a laptop that needs 0.6 s for every picture: a tapped PC is still there within seconds", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const took = await page.evaluate(async () => {
+    const { stage } = (window as unknown as Inside).holorig.view as unknown as { stage: { render(): void } }, draw = stage.render.bind(stage);
+    document.querySelector<HTMLElement>("#tab-budget")!.click(); // the first change also prepares some things
+    while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "budget") await new Promise((r) => setTimeout(r, 50));
+    let pictures = 0;
+    stage.render = () => { pictures++; const end = performance.now() + 600; while (performance.now() < end); draw(); };
+    document.querySelector<HTMLElement>("#tab-4k")!.click();
+    while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "4k") await new Promise((r) => setTimeout(r, 50));
+    return pictures;
+  });
+  expect(took).toBeLessThanOrEqual(7); // it was 25: one twentieth of a second of the show per picture, 15 seconds in all
 });

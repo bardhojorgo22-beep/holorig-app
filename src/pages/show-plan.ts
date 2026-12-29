@@ -6,6 +6,12 @@ type Inside = Exclude<PartKind, "PCCase" | "CaseSidePanel">;
 
 /** The whole show, in seconds. The fans spin up after it. */
 export const SHOW_S = 1.2;
+/**
+ * How far the show moves on for a picture that took `real` seconds. Up to 0.1 s a slow picture slows it down instead of
+ * skipping parts of it; on a computer slower than that it takes bigger steps, so it never runs at less than half speed
+ * (2.4 s, plus the last picture). Someone who taps a PC must not wait 20 seconds for it because their laptop draws slowly.
+ */
+export const stepOf = (real: number): number => Math.max(Math.min(real, 0.05), real / 2);
 /** Taking apart: last in, first out. */
 export const LEAVE_S = 0.32;
 /** Putting together, in the order of a real build. */
