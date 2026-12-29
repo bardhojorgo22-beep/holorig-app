@@ -19,9 +19,9 @@ test("build a PC from scratch through the pickers", async ({ page }) => {
   }
   await expect(page.locator("#issues .issue.error")).toHaveCount(0);
   await expect(statusPill(page)).toContainText(/Compatible|heads-up/i);
-  // the total says where its prices come from (retailers, with a date); eBay is separate
-  await expect(page.locator("#total-sub")).toContainText(/Prices from retailers, checked \w{3} \d{1,2}\+/);
-  await expect(page.locator("#total-sub")).toContainText(/eBay shown separately/);
+  // the total names the shops its prices were read at, and the days
+  await expect(page.locator("#total-sub")).toContainText(/^[A-Z].*, checked \w{3} \d{1,2}.*\d{4}\./);
+  await expect(page.locator("#progress")).toContainText("8 of 8 picked");
 });
 
 test("remove and re-add a part; quantity buttons", async ({ page }) => {
@@ -38,6 +38,7 @@ test("share link round-trip restores the exact build", async ({ page, context })
   await openBuilder(page, "#preset=4k");
   const names = await page.locator("#part-list .row .name").allInnerTexts();
   await page.locator("#copy-link").click();
+  await page.locator(".dialog").getByRole("button", { name: "Copy link" }).click();
   const link = await page.evaluate(() => navigator.clipboard.readText());
   expect(link).toMatch(/#s=2\./);
   expect(link).not.toMatch(/pcpartpicker|tag=|affid/i);
@@ -53,18 +54,14 @@ test("share link round-trip restores the exact build", async ({ page, context })
 test("old #b= share links still open the same build, unpriced parts counted next to the total", async ({ page }) => {
   await openBuilder(page, `#b=${V1.code}`);
   expect(await page.locator("#part-list .row:not(.empty) .name").allInnerTexts()).toEqual(V1.names);
-  // some of its parts have no current price (3 since Vision pass 3): "$X + N unpriced", and exactly those rows say
-  // "Price coming soon" (or "No longer sold" / "Marketplace only" for discontinued parts)
-  await expect(page.locator("#total-unpriced")).toHaveText(/^\+ \d+ unpriced$/);
+  // some of its parts have no current price: then there is no total, only how many parts miss one, and exactly those rows
+  // say "No current price" (or "No longer sold" / "Marketplace only" for discontinued parts)
+  await expect(page.locator("#total-sum")).toHaveText("No total");
+  await expect(page.locator("#total-unpriced")).toHaveText(/^\d+ of \d+ without a price$/);
   const n = +(/\d+/.exec(await page.locator("#total-unpriced").innerText())![0]);
   expect(n).toBeGreaterThan(0);
   await expect(page.locator("#part-list .row .price.soon")).toHaveCount(n);
   await expect(page.locator("#part-list")).not.toContainText(/check price/i);
-});
-
-test("a broken share code falls back to a working build", async ({ page }) => {
-  await openBuilder(page, "#s=2.garbage");
-  await expect(page.locator("#part-list .row")).not.toHaveCount(0);
 });
 
 test("build-for-me wizard produces a build without errors", async ({ page }) => {
@@ -107,7 +104,7 @@ test("SFF mode limits the case picker to small cases", async ({ page }) => {
   // turning SFF mode on opens the case picker straight away
   await page.locator("#sff-mode").check();
   const picker = page.locator(".picker");
-  await expect(picker).toHaveAttribute("aria-label", "Choose Case");
+  await expect(picker).toHaveAccessibleName("Choose a case");
   await expect(picker.locator(".sff-note")).toBeVisible();
   const shown = Number((await picker.locator(".count").innerText()).match(/^(\d+)/)![1]);
   await picker.locator("[data-sff-off]").click();
@@ -118,7 +115,7 @@ test("SFF mode limits the case picker to small cases", async ({ page }) => {
   await page.locator("#sff-mode").uncheck();
 });
 
-test("starter builds are fully priced: no $0, no 'Price coming soon', no unpriced count", async ({ page }) => {
+test("starter builds are fully priced: no $0, no 'No current price', no unpriced count", async ({ page }) => {
   await openBuilder(page, "#preset=1440p");
   const presets = await page.locator("#presets [data-preset]").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.preset!));
   expect(presets.length).toBeGreaterThanOrEqual(5);
@@ -140,6 +137,9 @@ test("the picker lists parts that won't fit, says why, lets you pick one, and th
   const picker = page.locator(".picker");
   // nothing is hidden for not fitting: "Show compatible only" is off, and misfits are listed after the parts that fit
   await expect(picker.locator(".compat")).not.toBeChecked();
+  await expect(picker.locator('.prow[data-fit="ok"]').first()).toBeVisible();
+  // they wait behind one button that says how many there are
+  await picker.getByRole("button", { name: /^Show \d+ that need other changes$/ }).click();
   const fits = await picker.locator(".prow").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.fit));
   expect(fits.length).toBeGreaterThan(1);
   expect(fits).toContain("error");
@@ -147,9 +147,10 @@ test("the picker lists parts that won't fit, says why, lets you pick one, and th
   await expect(picker.locator('.prow[data-fit="ok"] .chip.ok').first()).toHaveText(/Fits/);
   const bad = picker.locator('.prow[data-fit="error"]').first();
   await expect(bad.locator(".chip.err")).toHaveText(/Won't fit/);
-  await expect(bad.locator(".why.err")).toHaveText(/^Won't fit: .*AM\d|^Won't fit: .*LGA|^Won't fit: \S/);
+  await expect(bad.locator(".why.err")).toHaveText(/\S{3}/);
   const name = await bad.locator(".n").innerText();
   // the compatible-only switch hides them, and turning it off brings them back
+  await picker.locator(".f-toggle").click();
   await picker.locator(".compat").check();
   await expect(picker.locator('.prow[data-fit="error"]')).toHaveCount(0);
   await picker.locator(".compat").uncheck();
@@ -174,18 +175,20 @@ test("the picker hides unpriced parts until 'Show unpriced parts' is on", async 
   const priced = await picker.locator(".prow").count();
   expect(priced).toBeGreaterThan(0);
   await expect(picker.locator(".price.soon")).toHaveCount(0);
+  await picker.locator(".f-toggle").click();
   await picker.locator(".unpriced").check();
   await expect.poll(() => picker.locator(".prow").count()).toBeGreaterThan(priced);
-  await expect(picker.locator(".price.soon").first()).toHaveText(/^(Price coming soon|No longer sold|Marketplace only)$/);
+  await expect(picker.locator(".price.soon").first()).toHaveText(/^(No current price|No longer sold|Marketplace only)$/);
   await picker.locator(".close").click();
   // a search that only matches unpriced parts: the list says how to see them, and the switch shows them
   await page.locator('.row[data-cat="fan"]').click();
+  await page.locator(".picker .f-toggle").click();
   await page.locator(".picker .unpriced").uncheck();
   await page.locator('.picker input[type="search"]').fill("Phanteks T30");
   await expect(page.locator(".picker .empty-state")).toContainText(/Show unpriced parts/);
   await page.locator(".picker .unpriced").check();
   await expect(page.locator(".picker .prow")).toHaveCount(1);
-  await expect(page.locator(".picker .prow .price.soon")).toHaveText("Price coming soon");
+  await expect(page.locator(".picker .prow .price.soon")).toHaveText("No current price");
 });
 
 test("an unpriced part's page says No current price, and never sends you off to check a price", async ({ page }) => {

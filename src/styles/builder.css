@@ -335,7 +335,7 @@ html.modal-open, html.modal-open body { overflow: hidden; } /* the page under it
 .prow .seen { font-size: 13.5px; color: var(--muted); margin-top: 5px; }
 .prow .r { text-align: right; }
 .prow .price { font-weight: 750; font-size: 17px; font-variant-numeric: tabular-nums; }
-.prow .date { font-size: 13px; color: var(--muted); }
+.prow .date { font-size: 13px; color: var(--muted); } .prow .date .chip { margin-right: 7px; }
 .prow .pick { min-width: 72px; justify-content: center; }
 .prow:hover .pick:not(.on) { border-color: var(--accent); background: rgba(94, 234, 212, 0.16); }
 .prow > .info, .prow > .r { grid-row: 1 / 3; } .prow > .pick { align-self: end; }

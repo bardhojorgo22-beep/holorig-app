@@ -25,6 +25,20 @@ export async function openBuilder(page: Page, hash = "", query = "low=1") {
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
 }
 
+/**
+ * The same page without a 3D view (WebGL off: a picture takes its place), for tests about the list, the dialogs and the
+ * layout. Loads in a second instead of ten. `seen` = the first-visit card was closed before.
+ */
+export async function openFlat(page: Page, hash = "", seen = true, path = "/builder/") {
+  await page.addInitScript((seen) => {
+    if (seen && !localStorage.getItem("holorig.tour")) localStorage.setItem("holorig.tour", "done");
+    const g = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, t: string, ...a: unknown[]) { return /webgl/.test(t) ? null : (g as any).call(this, t, ...a); } as any;
+  }, seen);
+  await page.goto(`${path}${hash}`);
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+}
+
 /** Set a build through the page's test hook (scenario setup only; the checks under test go through the UI). */
 export async function setBuild(page: Page, b: Build) {
   await page.evaluate((x) => (window as unknown as { holorig: { setBuild(b: Build): void } }).holorig.setBuild(x), b);

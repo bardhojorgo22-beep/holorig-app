@@ -36,7 +36,7 @@ export function renderList(flash: Category[] = []): void {
     const items = partsIn(c);
     const sev = severityFor(c);
     // each problem is counted on one row only, so the chips add up to the summary line
-    const mine = S.ev.issues.filter((i) => i.severity === sev && i.code !== "MISSING" && ownerOf(i) === c).length;
+    const own = S.ev.issues.filter((i) => i.severity === sev && i.code !== "MISSING" && ownerOf(i) === c), mine = own.length;
     const rows = items.length ? items : [null];
     rows.forEach((it, idx) => {
       const row = el("div", `row${it ? "" : " empty"}${sev ? " " + sev : ""}${S.selected === c ? " sel" : ""}${flash.includes(c) ? " flash" : ""}`);
@@ -49,7 +49,7 @@ export function renderList(flash: Category[] = []): void {
         // the button is named by its visible text, so voice control and screen readers agree; "change" is its description
         row.innerHTML = `
           <div class="ico" aria-hidden="true">${icon(c)}</div>
-          <div class="mid"><div class="cat" id="row-${c}-${idx}">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
+          <div class="mid"><div class="cat" id="row-${c}-${idx}">${esc(catLabel)}${mine && idx === 0 ? `<span class="chip ${sev === "error" ? "err" : "warn"}">${mine > 1 ? `${mine} ` : ""}${sev === "error" ? "Problem" : own.some((i) => i.likelyError) ? "Likely problem" : "Heads-up"}${mine > 1 ? "s" : ""}</span>` : ""}</div>
             <button type="button" class="name" aria-describedby="row-${c}-${idx} row-change">${esc(partName(it.part))}</button><div class="specs">${speedChip(it.part)}${chipsHtml(it.part)}${slot ? `<span class="chip slot">${slot === "SATA" ? "SATA port" : `in ${esc(slot)}`}</span>` : ""}</div></div>
           <div class="right">${priceHtml(it.part, it.qty ?? 1)}
             ${qtyMax ? `<span class="qty" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer"${(it.qty ?? 1) <= 1 ? " disabled" : ""}>−</button><span>${it.qty}</span><button type="button" data-q="1" aria-label="One more"${(it.qty ?? 1) >= qtyMax ? " disabled" : ""}>+</button></span>` : ""}

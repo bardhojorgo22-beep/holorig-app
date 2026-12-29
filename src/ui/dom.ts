@@ -161,10 +161,15 @@ export function installMenu(): void {
   installThemeToggle();
   const b = document.querySelector<HTMLButtonElement>(".menu-btn");
   const nav = document.querySelector<HTMLElement>(".site-nav");
-  b?.addEventListener("click", () => {
-    const open = nav?.classList.toggle("open");
-    b.setAttribute("aria-expanded", String(!!open));
-  });
+  if (!b || !nav) return;
+  const set = (on: boolean) => { nav.classList.toggle("open", on); b.setAttribute("aria-expanded", String(on)); };
+  const isOpen = () => nav.classList.contains("open");
+  // focus goes into the menu, so the next Tab is its second link and not something on the page behind it
+  b.addEventListener("click", () => { set(!isOpen()); if (isOpen()) nav.querySelector<HTMLElement>("a")?.focus({ preventScroll: true }); });
+  const beside = (e: Event) => { if (isOpen() && !nav.contains(e.target as Node) && !b.contains(e.target as Node)) set(false); };
+  document.addEventListener("pointerdown", beside);
+  document.addEventListener("focusin", beside);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { set(false); b.focus(); e.stopPropagation(); } }, true);
 }
 
 // ------------------------------------------------------------------ dialogs
@@ -265,11 +270,14 @@ export function installThemeToggle(): void {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "btn small ghost theme-btn";
+  // a phone's address bar follows the header
+  const bar = document.querySelector('meta[name="theme-color"]'), dark = bar?.getAttribute("content") ?? "#07090e";
   const paint = () => {
     const light = root.dataset.theme === "light";
     b.innerHTML = light ? MOON : SUN;
     b.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
     b.title = b.getAttribute("aria-label")!;
+    bar?.setAttribute("content", light ? "#ffffff" : dark);
   };
   b.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";

@@ -9,7 +9,7 @@ test("a build picked before the 3D is ready is the one it shows", async ({ page 
   await page.goto("/builder/?low=1");
   await page.waitForFunction(() => document.querySelector("#canvas-host canvas"), null, { timeout: 20_000 });
   expect(await page.evaluate(() => document.body.dataset.ready)).toBeFalsy();
-  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await page.locator("[data-preset=budget]").click();
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 40_000 });
   const s = await page.evaluate(() => {
     const h = (window as any).holorig;

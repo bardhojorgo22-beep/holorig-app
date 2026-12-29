@@ -23,7 +23,7 @@ test("pulled apart: opening a part keeps every part in view, and the arrows open
   await page.keyboard.press("Escape");
   if (info.project.name !== "mobile") {
     await shown.filter({ hasText: /power supply/i }).locator(".sw").click();
-    await expect(page.locator(".picker h2")).toHaveText(/Choose power supply/);
+    await expect(page.locator(".picker h2")).toHaveText("Choose a power supply");
     await page.keyboard.press("Escape");
   }
   await expect(page.locator("#explode")).toHaveAttribute("aria-pressed", "true");
@@ -117,7 +117,7 @@ test("memory that doesn't fit: putting the old memory back comes first", async (
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.locator(".picker .prow").first().click();
   const bar = page.locator("#fix-bar");
-  await expect(bar.locator(".btn").first()).toHaveText("Put back my old memory");
+  await expect(bar.locator(".btn").first()).toContainText("Put back my old memory");
   await expect(bar).toContainText("Change the CPU and motherboard instead");
   await bar.locator(".btn").first().click();
   expect(await buildNow(page)).toBe(first);
@@ -164,7 +164,7 @@ test("memory that doesn't fit, with no old memory to go back to: memory that fit
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.locator(".picker .prow").first().click();
   const fix = page.locator("#fix-bar .btn").first();
-  await expect(fix).toHaveText("Use memory that fits");
+  await expect(fix).toContainText("Use memory that fits");
   await fix.click();
   await expect(row).toContainText("DDR5");
   await expect(page.locator("#status-pill")).toContainText("Compatible");
@@ -176,7 +176,7 @@ test("a starter build also forgets the filters", async ({ page }) => {
   await showFilters(page);
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await page.locator("[data-preset=budget]").click();
   await openList(page, "ram");
   await expect(page.locator(".fchip[aria-pressed='true']")).toHaveCount(0);
 });

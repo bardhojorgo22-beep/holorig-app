@@ -12,8 +12,8 @@ test("a first visit starts in beginner mode, and turning it off sticks", async (
 test("the verdict reads the same on the 3D view and above the list, and the row chips add up to it", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
   await page.goto("/builder/?low=1");
-  for (const name of ["Budget", "1080p gaming", "4K gaming", "Creator"]) {
-    await page.getByRole("button", { name, exact: true }).click();
+  for (const name of ["budget", "1080p", "4k", "workstation"]) {
+    await page.locator(`#presets [data-preset="${name}"]`).click();
     const verdict = (await page.locator(".verdict").innerText()).trim();
     expect((await page.locator("#status-pill").innerText()).trim()).toBe(verdict);
     const said = Number(/(\d+) heads-up/.exec(verdict)?.[1] ?? 0);
@@ -22,7 +22,6 @@ test("the verdict reads the same on the 3D view and above the list, and the row 
     await expect(page.locator("#issues .issue.info")).toHaveCount(0);
   }
   await expect(page.locator(".chip.speed").first()).toBeVisible();
-  await page.locator(".forget summary").click();
   await expect(page.locator(".forget")).toContainText("licence");
 });
 
@@ -36,13 +35,13 @@ test("without 3D there is a labelled picture and the builder still works", async
   await expect(page.locator(".skeleton.picture img")).toBeVisible();
   expect(await page.locator(".skeleton.picture img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".skeleton .txt")).toContainText("picture");
-  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await page.locator("[data-preset=budget]").click();
   await expect(page.locator("#part-list")).toContainText("5600X");
 });
 
 test("a card the power supply is too small for: one tap swaps the power supply, and Undo puts it back", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
-  await page.goto("/builder/?low=1");
+  await page.goto("/builder/?low=1#preset=1440p");
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 40_000 });
   await page.locator('.row[data-cat="gpu"]').click();
   await page.locator(".prow").filter({ hasText: "RTX 5080 Founders" }).first().click();

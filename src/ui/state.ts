@@ -103,10 +103,10 @@ export function missing(): Category[] {
 
 /** The same words and counts on the 3D view, above the list and on a shared build. "Compatible" only when nothing is wrong. */
 export function verdict(): string {
-  const many = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`, { errorCount: e, warningCount: w } = S.ev;
+  const many = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`, { errorCount: e, likelyErrorCount: l } = S.ev, w = S.ev.warningCount - l;
   const left = S.ev.issues.find((i) => i.code === "MISSING")?.parts.length ?? 0;
-  const bits = [...(e ? [`${many(e, "problem")} to fix`] : left ? [`${many(left, "part")} to go`] : []), ...(w ? [many(w, "heads-up")] : [])];
-  return bits.length ? bits.join(" · ") + (bits.length === 1 && w && !e && !left ? " to check" : "") : "Compatible";
+  const bits = [...(e ? [`${many(e, "problem")} to fix`] : left ? [`${many(left, "part")} to go`] : []), ...(l ? [many(l, "likely problem")] : []), ...(w ? [many(w, "heads-up")] : [])];
+  return bits.length ? bits.join(" · ") + (bits.length === 1 && !e && !left ? " to check" : "") : "Compatible";
 }
 
 export function severityFor(c: Category): "error" | "warning" | null {
@@ -119,10 +119,10 @@ export function severityFor(c: Category): "error" | "warning" | null {
   return s;
 }
 
-/** A label inside a sentence: "memory", but still "CPU". */
 /** "Choose a graphics card", "Compare graphics cards": the names in a sentence. */
 export const ONE: Record<Category, string> = { cpu: "a CPU", cooler: "a CPU cooler", motherboard: "a motherboard", ram: "memory", gpu: "a graphics card", storage: "a drive", psu: "a power supply", case: "a case", fan: "case fans" };
 export const MANY: Record<Category, string> = { cpu: "CPUs", cooler: "CPU coolers", motherboard: "motherboards", ram: "memory", gpu: "graphics cards", storage: "drives", psu: "power supplies", case: "cases", fan: "case fans" };
+/** A label inside a sentence: "memory", but still "CPU". */
 export const inText = (label: string): string => (/^[A-Z]{2}/.test(label) ? label : label.toLowerCase());
 export const labelOf = (c: Category): string => CATEGORY_INFO[c].label;
 export const nameOf = (id: string | null): string => { const p = id ? S.cat.get(id) : undefined; return p ? partName(p) : ""; };

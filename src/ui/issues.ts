@@ -84,7 +84,7 @@ const titleOf = (i: Issue): string => i.title.replace(/ \(unconfirmed spec\)$/, 
 
 /** `mode`: a card in the list (with fixes), the same folded to its title, or without fixes (a note, the part panel). */
 export function issueEl(i: Issue, mode: "open" | "folded" | "plain" = "plain"): HTMLElement {
-  const details = (i as { details?: string }).details, card = mode !== "plain";
+  const { details } = i, card = mode !== "plain";
   const d = card ? el("details", `issue ${i.severity}`) : el("div", `issue ${i.severity}`);
   if (d instanceof HTMLDetailsElement) d.open = mode === "open";
   d.dataset.rule = i.code;
@@ -121,7 +121,7 @@ export function renderIssues(): void {
   // which cards someone opened or closed stays that way while the problem is there
   const seen = new Map([...box.querySelectorAll<HTMLDetailsElement>("details.issue")].map((x) => [x.dataset.rule!, x.open]));
   box.innerHTML = "";
-  const rank = { error: 0, warning: 1, info: 2 }, serious = ev.issues.filter((i) => i.severity !== "info").sort((a, b) => rank[a.severity] - rank[b.severity]);
+  const rank = (i: Issue) => (i.severity === "error" ? 0 : i.likelyError ? 1 : 2), serious = ev.issues.filter((i) => i.severity !== "info").sort((a, b) => rank(a) - rank(b));
   const notes = ev.issues.filter((i) => i.severity === "info" && i.code !== "MISSING");
   box.append(el("div", `verdict ${ev.status}`, `${icon(ev.errorCount ? "error" : ev.warningCount ? "warning" : ev.status === "incomplete" ? "info" : "check")} ${esc(verdict())}`));
   serious.forEach((i, k) => box.append(issueEl(i, seen.get(i.code) ?? k === 0 ? "open" : "folded")));

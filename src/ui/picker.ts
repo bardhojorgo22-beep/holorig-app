@@ -43,7 +43,8 @@ export function closePicker(): void {
 const withPick = (c: Category, p: Part, slot?: number): Build =>
   c === "storage" && (slot === undefined || slot >= S.build.storage.length) ? { ...copyBuild(S.build), storage: [...S.build.storage, p.id].slice(0, MAX_STORAGE) } : withPart(S.build, c, p.id, slot ?? 0);
 
-export interface Fit { sev: "error" | "warning" | null; why: string; full: string }
+/** `likely`: it probably won't work, but a maker's page left out the number that would settle it. Listed with the misfits. */
+export interface Fit { sev: "error" | "warning" | null; likely?: boolean; why: string; full: string }
 /** Would it fit? With the reason in a few words, naming the mismatch itself ("AM4 board, your CPU is AM5"). */
 function check(c: Category, p: Part, slot?: number): Fit {
   const mine = evaluate(withPick(c, p, slot), S.cat, S.opts).issues.filter((i) => i.parts.includes(c) && i.severity !== "info" && i.code !== "MISSING");
@@ -61,9 +62,9 @@ function check(c: Category, p: Part, slot?: number): Fit {
   };
   const say = (i: Issue): Fit => {
     const first = i.message.split(/(?<=\.)\s/)[0];
-    return { sev: i.severity as "error" | "warning", why: crisp(i) ?? (first.length <= 90 ? first : i.title), full: `${i.title}. ${i.message}` };
+    return { sev: i.likelyError ? "error" : (i.severity as "error" | "warning"), likely: i.likelyError, why: crisp(i) ?? (first.length <= 90 ? first : i.title), full: `${i.title}. ${i.message}` };
   };
-  const worst = mine.find((i) => i.severity === "error") ?? mine[0];
+  const worst = mine.find((i) => i.severity === "error") ?? mine.find((i) => i.likelyError) ?? mine[0];
   return worst ? say(worst) : { sev: null, why: "", full: "" };
 }
 
@@ -151,7 +152,7 @@ export function openPicker(c: Category, slot?: number): void {
     row.setAttribute("role", "listitem");
     row.dataset.fit = chk.sev ?? "ok";
     row.dataset.id = p.id;
-    const badge = chk.sev === "error" ? `<span class="chip err">${small("error")} Won't fit</span>` : chk.sev === "warning" ? `<span class="chip warn">${small("warning")} Fits, with a heads-up</span>` : `<span class="chip ok">${small("check")} Fits</span>`;
+    const badge = chk.sev === "error" ? `<span class="chip err">${small("error")} ${chk.likely ? "Probably won't fit" : "Won't fit"}</span>` : chk.sev === "warning" ? `<span class="chip warn">${small("warning")} Fits, with a heads-up</span>` : `<span class="chip ok">${small("check")} Fits</span>`;
     const seen = SHOP ? null : lastSeenText(p);
     row.innerHTML = `
       <div class="info"><button type="button" class="n" aria-describedby="${id}">${esc(partName(p))}</button>${good.has(p.id) ? `<div class="good">${esc(good.get(p.id)!)}</div>` : ""}
