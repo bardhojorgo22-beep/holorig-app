@@ -824,9 +824,9 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
       if (w > 2.5 * power.loadW) {
         out.add({
           code: "PSU-WATT-HIGH", severity: "info", title: "Much bigger power supply than needed",
-          message: `${w} W for parts that draw about ${power.loadW} W. It works fine, but it costs more than it has to.`,
+          message: `${w} W for parts that draw about ${power.loadW} W. It works fine, but a smaller one may cost less.`,
           // nobody sells good ATX units much smaller than this
-          why: "You pay for watts you won't use.", howTo: `${aWatts(Math.max(450, power.recommendedW)).replace("a", "A")} unit is enough, unless you plan a bigger graphics card later.`,
+          why: "The PC only takes the watts its parts need. The rest isn't used.", howTo: `${aWatts(Math.max(450, power.recommendedW)).replace("a", "A")} unit is enough, unless you plan a bigger graphics card later.`,
           parts: ["psu"], fix: ["psu"],
         });
       }
