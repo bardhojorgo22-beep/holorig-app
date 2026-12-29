@@ -992,12 +992,14 @@ function aioAndCaseRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]):
         why: "A liquid cooler's radiator needs a mount of its size.", howTo: "Look up which radiators the case takes on the maker's page.", parts: ["cooler", "case"], fix: [],
       });
     } else if (!mount) {
-      const takes = describeRads(pc);
+      const takes = describeRads(pc), atx = atxInSmallCase(rb);
+      const parts: Category[] = atx ? ["cooler", "psu", "case"] : ["cooler", "case"];
       out.add({
         code: "AIO-FIT", severity: "error", title: "No room for this radiator",
-        message: `The case has no mount for a ${r} mm radiator (${takes ? `it takes ${takes}` : "it takes none"}).`,
-        why: "The radiator has to be screwed to a fan mount of its size.", howTo: `Pick ${takes ? "a liquid cooler with a smaller radiator, " : ""}an air cooler, or a case that takes ${r} mm.`,
-        parts: ["cooler", "case"], fix: ["cooler", "case"],
+        message: `${atx ? WITH_ATX + "the" : "The"} case has no mount for a ${r} mm radiator (${takes ? `it takes ${takes}` : "it takes none"}).`,
+        why: "The radiator has to be screwed to a fan mount of its size.",
+        howTo: atx ? "Pick a small SFX power supply, or an air cooler." : `Pick ${takes ? "a liquid cooler with a smaller radiator, " : ""}an air cooler, or a case that takes ${r} mm.`,
+        parts, fix: parts,
       }, [[pc, "specs.radiator_support"], [cooler, "specs.radiator_mm"]]);
     } else {
       out.add({
@@ -1221,6 +1223,10 @@ function aioAndCaseRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]):
   return radiator;
 }
 
+const WITH_ATX = "With a full-size ATX power supply, ";
+/** A case that gives up radiator and drive room for an ATX power supply, with one in it. */
+const atxInSmallCase = (rb: ResolvedBuild): boolean => rb.psu?.specs.form_factor === "ATX" && !!rb.case?.specs.with_atx_psu;
+
 /** 3.5" and 2.5" drives against the case's bays. Some bays take either size, so both sizes are checked together. */
 function bayRules(rb: ResolvedBuild, out: Collector): void {
   const pc = rb.case!, bays = pc.specs.drive_bays;
@@ -1236,14 +1242,18 @@ function bayRules(rb: ResolvedBuild, out: Collector): void {
     return;
   }
   const deps: Dep[] = [[pc, "specs.drive_bays"]];
-  const full = { why: "Each drive needs a bay or mount.", howTo: "Swap one for an M.2 drive (it goes on the motherboard), or pick a case with more bays.", parts: ["storage", "case"] as Category[], fix: ["storage", "case"] as Category[] };
+  const atx = atxInSmallCase(rb), cats: Category[] = atx ? ["storage", "psu", "case"] : ["storage", "case"];
+  const full = {
+    why: "Each drive needs a bay or mount.", parts: cats, fix: cats,
+    howTo: `Swap one for an M.2 drive (it goes on the motherboard), or pick ${atx ? "a small SFX power supply" : "a case with more bays"}.`,
+  };
   let ok = true;
   for (const [size, need, have] of [["3.5", n35, have35], ["2.5", n25, have25]] as const) {
     if (!need || need <= have!) continue;
     ok = false;
     out.add({
       code: "CASE-DRIVES", severity: "error", title: `Not enough ${size}" drive bays`,
-      message: `This case has ${have || "no"} bay${have === 1 ? "" : "s"} for ${size}" drives, and you picked ${need}.`, ...full,
+      message: `${atx ? WITH_ATX + "this" : "This"} case has ${have || "no"} bay${have === 1 ? "" : "s"} for ${size}" drives, and you picked ${need}.`, ...full,
     }, deps);
   }
   const mixes = bays!.mixes;
@@ -1362,6 +1372,8 @@ function pairingHint(rb: ResolvedBuild, out: Collector): void {
 
 // ---------------------------------------------------------------------------------------------- public
 export function checkBuild(rb: ResolvedBuild, opts: EvalOptions = {}): { issues: Issue[]; clearances: Clearance[]; drives: DriveSlot[]; radiator: Evaluation["radiator"]; power: PowerEstimate } {
+  // the case as it is with this power supply in it; every check below reads it from here
+  if (atxInSmallCase(rb)) rb = { ...rb, case: { ...rb.case!, specs: { ...rb.case!.specs, ...rb.case!.specs.with_atx_psu } } };
   const out = new Collector();
   const clearances: Clearance[] = [];
   const drives: DriveSlot[] = [];

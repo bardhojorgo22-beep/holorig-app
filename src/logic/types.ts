@@ -229,6 +229,8 @@ export interface CaseSpecs {
   radiator_max_thickness_mm: Partial<Record<RadPosition, number>> | null;
   /** Cases with a movable middle wall: each position's room in mm for the CPU cooler and the card (thickness, and height off the slot). */
   layouts?: { cooler: number; gpu: number; gpu_tall: number }[] | null;
+  /** What changes when a full-size ATX power supply goes in a case that normally takes SFX (Lian Li Q58). */
+  with_atx_psu?: Pick<CaseSpecs, "radiator_support" | "drive_bays"> | null;
 }
 
 export interface FanSpecs {
@@ -337,8 +339,8 @@ export function isUnverified(p: Part | null | undefined, path: string): boolean 
  * unverified list: trivia such as a part number or a boxed cooler's name doesn't earn a badge (the spec table
  * still marks every unconfirmed row).
  */
-// specs.video_outputs is left out on purpose: only one board has it confirmed, and it matters only for builds without
-// a graphics card, where the IGPU-BOARD-OUTPUT check says "unconfirmed" itself (DECISIONS 56).
+// specs.video_outputs is left out on purpose: it matters only for builds without a graphics card, where the
+// IGPU-BOARD-OUTPUT check says "unconfirmed" itself (DECISIONS 56).
 export const COMPAT_FIELDS = new Set([
   "specs.socket", "specs.tdp_w", "specs.max_power_w", "specs.memory_types", "specs.max_memory_speed_ddr5", "specs.max_memory_speed_ddr4",
   "specs.integrated_graphics", "specs.cooler_included", "specs.series",

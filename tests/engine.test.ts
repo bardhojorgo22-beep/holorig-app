@@ -122,6 +122,17 @@ describe("limits: exactly at the limit fits, one more doesn't", () => {
     expect([at(2, 2), at(1, 3), at(0, 4), at(2, 0)]).toEqual([null, null, null, null]);
     expect([at(2, 3), at(1, 4), at(3, 0), at(0, 5)]).toEqual(["error", "error", "error", "error"]);
   });
+  it("AIO-FIT and CASE-DRIVES: a full-size ATX power supply takes the radiator and drive room in the Lian Li Q58", () => {
+    const at = (psu: string, drives: string[] = []) => checkBuild({ ...base(), motherboard: null, cooler: mk("deepcool-lt520"), case: mk("lian-li-q58"), psu: mk(psu), storage: drives.map((d) => mk<"storage">(d)) });
+    const ssds = ["samsung-870-evo-1tb", "samsung-870-evo-2tb", "samsung-870-evo-500gb"];
+    expect(sev(at("corsair-sf750-2024", ssds), "AIO-FIT")).toBeNull();
+    expect(sev(at("corsair-sf750-2024", ssds), "CASE-DRIVES")).toBeNull();
+    const r = at("corsair-rm750e-2025", ssds);
+    expect(find(r, "AIO-FIT")).toMatchObject({ severity: "error", fix: ["cooler", "psu", "case"] });
+    expect(find(r, "AIO-FIT")!.message).toMatch(/^With a full-size ATX power supply, the case has no mount for a 240 mm radiator \(it takes top 120 mm, bottom 120 mm\)\.$/);
+    expect(sev(r, "CASE-DRIVES")).toBe("error");
+    for (const c of ["AIO-FIT", "CASE-DRIVES"] as const) for (const t of [find(r, c)!.message, find(r, c)!.howTo]) expect(sq(t), t).not.toBe(t);
+  });
   it("COOL-HEIGHT in a case with a movable wall: each fits alone, but not both", () => {
     const terra = pc({ max_cooler_height_mm: 77, max_gpu_thickness_mm: 72, expansion_slots: 3, layouts: [{ cooler: 77, gpu: 43, gpu_tall: 131 }, { cooler: 48, gpu: 72, gpu_tall: 131 }] });
     const at = (h: number, th: number) => find(run({ case: terra, cooler: mk("noctua-nh-l12s", { specs: { height_mm: h } }), gpu: card({ length_mm: 200 }, { thickness_mm: th, width_mm: 120 }) }), "COOL-HEIGHT");
