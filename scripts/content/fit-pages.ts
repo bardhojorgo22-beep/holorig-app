@@ -7,7 +7,7 @@ import { fitDrawing, fitHeight, fitWords, type FitData, type FitKind, type FitPa
 import { getPreset } from "../../src/logic/presets";
 import type { Part } from "../../src/logic/types";
 import { article } from "./article";
-import { chipOf, count, num, or, partLink, shortName, SOLD } from "./common";
+import { chipOf, count, num, or, partLink, shortName, SOLD, shareArt } from "./common";
 import { cat, esc } from "./kit";
 import { pair, reason } from "./pairs";
 
@@ -74,7 +74,7 @@ export function cardFitPage(): string {
   const short = stuck.filter((g) => g.specs.length_mm! <= F.lowest);
   const rad = Math.min(...SOLD("cooler").map((c) => c.specs.radiator_thickness_mm).filter((v): v is number => !!v));
   return article({
-    path: CARD_FIT_PATH, title: "Will my graphics card fit in my case? Check any pair", h1: "Will this graphics card fit my case?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
+    ...shareArt("case"), path: CARD_FIT_PATH, title: "Will my graphics card fit in my case? Check any pair", h1: "Will this graphics card fit my case?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
     description: `Pick your graphics card and your case and see it drawn to scale. ${F.cards.length} cards and ${CASES.length} cases, from the makers' own sizes: only ${F.bad.length} cases turn some cards away.`,
     lead: `Nearly always, yes: of our ${CASES.length} cases, ${clear.length} take every card we list. Only ${F.bad.length}, most of them small, turn some cards away.`,
     top: tool("card", F.cards, groups, [card, box]), side: drawing(fitOf(card, box)),
@@ -112,7 +112,7 @@ export function coolerFitPage(): string {
   const boxed = SOLD("cpu").filter((c) => c.specs.cooler_included), bare = SOLD("cpu").filter((c) => c.specs.cooler_included === false);
   const byCooler = [...new Set(boxed.map((c) => c.specs.cooler_name ?? "A basic cooler"))].map((n) => ({ n, l: boxed.filter((c) => (c.specs.cooler_name ?? "A basic cooler") === n) }));
   return article({
-    path: COOLER_FIT_PATH, title: "Will my CPU cooler fit in my case? Check any pair", h1: "Will this CPU cooler fit my case?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
+    ...shareArt("cooler"), path: COOLER_FIT_PATH, title: "Will my CPU cooler fit in my case? Check any pair", h1: "Will this CPU cooler fit my case?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
     description: `Pick your CPU cooler and your case and see it drawn to scale. ${F.air.length + F.aio.length} coolers and ${CASES.length} cases, from the makers' own sizes, and which CPUs come with a cooler.`,
     lead: `Compare the cooler's height with the tallest cooler your case takes. A normal tower (up to 159 mm) fits all but ${worst} of our ${CASES.length} cases; the biggest ones, ${num(tall.k.specs.height_mm!)} mm tall, miss out on ${tall.no.length}.`.replace("up to 159", `up to ${num(Math.max(...usual.map((r) => r.k.specs.height_mm!)))}`),
     top: tool("cooler", parts, groups, [first, box]), side: drawing(fitOf(first, box)),

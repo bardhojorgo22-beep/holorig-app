@@ -7,7 +7,7 @@ import { buyable, formatDateRange, formatMoney, shownPrice } from "../../src/log
 import { speedOf } from "../../src/logic/speed";
 import type { Part } from "../../src/logic/types";
 import { article } from "./article";
-import { byPrice, count, listPath, num, partLink, partPath, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, count, listPath, num, partLink, partPath, PRICE_NOTE, priceTag, shortName, SOLD, shareArt } from "./common";
 import { draw, figure } from "./draw";
 import { cat, esc, whileFresh } from "./kit";
 import { pair } from "./pairs";
@@ -68,7 +68,7 @@ export function biosPage(): string {
   const can = boards.filter((b) => flash(b) === "y"), cannot = boards.filter((b) => flash(b) === "n"), unsure = boards.filter((b) => flash(b) === "u");
   const cls = { o: "good", c: "good", m: "part", b: "bad", mix: "part", x: "bad" };
   return article({
-    path: BIOS_PATH, title: "Do I need a BIOS update for my CPU? Check your board", h1: "Do I need a BIOS update for this CPU?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
+    ...shareArt("motherboard"), path: BIOS_PATH, title: "Do I need a BIOS update for my CPU? Check your board", h1: "Do I need a BIOS update for this CPU?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
     description: `Pick your processor and motherboard and see whether the board may need a BIOS update first, which version it needs, and how to update it without a processor.`,
     lead: "Only when the processor is newer than the board. The PC then stays black until the board's own software, the BIOS, is updated, and many boards can do that from a USB stick.",
     top: `<form class="tool" data-tool="bios" aria-label="Check a pair">
@@ -144,14 +144,14 @@ export function boards9800Page(): string {
   const w = cpuPower(cpu).w, tests = speedOf(cpu);
   const priced = boards.map((b) => shownPrice(b)).filter((v): v is number => v !== null).sort((a, b) => a - b), days = boards.filter((b) => shownPrice(b) !== null).map((b) => b.price_checked!);
   return article({
-    path: BOARDS_9800_PATH, title: "Best motherboard for the Ryzen 7 9800X3D: what matters", h1: "Which motherboard for the Ryzen 7 9800X3D?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
+    ...shareArt("motherboard"), path: BOARDS_9800_PATH, title: "Best motherboard for the Ryzen 7 9800X3D: what matters", h1: "Which motherboard for the Ryzen 7 9800X3D?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
     description: `All ${boards.length} AM5 boards in our list for the Ryzen 7 9800X3D: size, Wi-Fi, SSD slots, dated prices, and which ones may need a BIOS update before the PC starts.`,
     lead: `Any AM5 board works, and a dearer one won't make your games faster. Pay for what you'll use, and look at the BIOS: ${maybe.length} of our ${boards.length} boards may need an update before this processor starts.`,
     side: figure(draw(first?.board ?? boards[0])),
     top: first ? whileFresh([first.board.price_checked!], `<ul class="picks">${pickCard(first)}</ul>`, "", "div") : "",
     body: `${picks.length > 1 ? whileFresh(picks.map((p) => p.board.price_checked!), `<h2>Other good choices</h2><ul class="picks">${picks.slice(1).map(pickCard).join("")}</ul>`, "", "div") : ""}
     <h2>All ${boards.length} boards</h2>
-    ${priced.length > 1 ? whileFresh(days, `They cost ${formatMoney(priced[0])} to ${formatMoney(priced.at(-1)!)} when we read their prices, between ${formatDateRange(days.slice().sort()[0], days.slice().sort().at(-1)!)}.`, "", "p") : ""}
+    ${priced.length > 1 ? whileFresh(days, `They cost ${formatMoney(priced[0])} to ${formatMoney(priced.at(-1)!)} when we read their prices, ${formatDateRange(days.slice().sort()[0], days.slice().sort().at(-1)!)}.`, "", "p") : ""}
     <table class="mini wide"><thead><tr><th>Board</th><th>Chipset</th><th>Size</th><th>Wi-Fi</th><th>BIOS update?</th><th class="pr">Price</th></tr></thead><tbody>${boards.map((b) => { const r = biosOf(cpu, b); return `<tr><th>${partLink(b, shortName(b))}</th><td>${b.specs.chipset}</td><td>${b.specs.form_factor}</td><td>${b.specs.wifi ?? "No"}</td><td class="${r.code === "m" ? "part" : "good"}">${r.code === "m" ? `Maybe${flash(b) === "y" ? "; a USB stick is enough" : "; needs a working CPU"}` : "Not likely"}</td><td class="pr">${priceTag(b)}</td></tr>`; }).join("")}</tbody></table>
     ${PRICE_NOTE}
     <h2>What matters</h2>

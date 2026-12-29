@@ -120,7 +120,7 @@ export function buildsIndex(): string {
       <h2>What each build is for</h2>
       <ul>${PRESETS.map((p) => `<li><a href="/builds/${p.id}/">${esc(BUILD_PAGES[p.id].title)}</a><span>${esc(p.blurb)}</span></li>`).join("")}</ul>
       <h2>By budget</h2>
-      <p class="pills">${BUDGETS.map((b) => `<a href="${budgetPath(b.usd)}">Under ${formatMoney(b.usd)}</a>`).join("")}<a href="${UNDER_PATH}">Under $800</a><a href="${COST_PATH}">What does a gaming PC cost?</a></p>
+      <ul>${[...BUDGETS.map((b) => [budgetPath(b.usd), `A gaming PC for under ${formatMoney(b.usd)}`, "The best the builder finds for the money, with the reason for every part."]), [UNDER_PATH, "A gaming PC for under $800", "What new parts cost at the least, and the parts worth keeping."], [COST_PATH, "What does a gaming PC cost?", "What each budget buys, and where the money goes."]].map(([h, t, d]) => `<li><a href="${h}">${esc(t)}</a><span>${esc(d)}</span></li>`).join("")}</ul>
       <p>None of these quite right? <a href="/builder/">Open the builder</a> and press <strong>Build for me</strong>: it picks parts for your budget. The 3D view shows sizes and layout. Colours and looks are generic, not the exact products.</p>
     </div>`,
     jsonld: [{ "@context": "https://schema.org", "@type": "ItemList", itemListElement: PRESETS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: BUILD_PAGES[p.id].title, url: `${SITE}/builds/${p.id}/` })) }],

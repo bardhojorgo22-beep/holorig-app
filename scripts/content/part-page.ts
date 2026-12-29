@@ -13,7 +13,7 @@ import { emptyBuild, type Category, type Part } from "../../src/logic/types";
 import { specLines } from "../../src/ui/describe";
 import { reportSpecUrl } from "../../src/ui/report";
 import { BUILD_PAGES } from "./builds";
-import { byPrice, chipOf, count, LISTS, listPath, num, or, partLink, partPath, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, chipOf, count, LISTS, listPath, num, or, partLink, partPath, PRICE_NOTE, priceTag, shortName, SOLD, shareArt } from "./common";
 import { draw, figure } from "./draw";
 import { termLink } from "./glossary-page";
 import { cat, crumbs, esc, page, priceBlock, SITE } from "./kit";
@@ -336,7 +336,7 @@ export function partPage(p: Part): string {
       </section>
     </div>`;
   return page({
-    path: partPath(p), title: partTitle(p), description: describe(p, said), body, nav: "parts",
+    path: partPath(p), title: partTitle(p), description: describe(p, said), body, nav: "parts", ...shareArt(p.category),
     jsonld: [crumbs([["Parts", "/parts/"], [list.title, listPath(p.category)], [name, partPath(p)]])], head: productData(p),
     // discontinued / marketplace-only: kept for old links, but not for search engines (and not in sitemap.xml)
     noindex: !!p.discontinued,

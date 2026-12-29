@@ -170,7 +170,7 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 34px 22px 44px; color: var(--muted); font-size: 15px; }
-.site-footer .inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+.site-footer .inner { max-width: 1196px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--text); }

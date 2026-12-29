@@ -12,6 +12,7 @@ import { GUIDES } from "./guides";
 import { guidePage, guidesIndex } from "./guide-page";
 import { cat, page } from "./kit";
 import { listPage, partsIndex } from "./list-page";
+import { pic } from "./pictures";
 import { chipPath, partPage } from "./part-page";
 import { listPath, partPath, SOLD } from "./common";
 import { PRESETS } from "../../src/logic/presets";
@@ -32,8 +33,10 @@ const priced = (l: Part[]) => newest(l.map((p) => p.price_checked));
 
 const notFound = (): string => page({
   path: "/404.html", title: "Page not found | HoloRig", description: "This page doesn't exist.", noindex: true,
-  body: `<h1>We can't find that page</h1><p class="lead">The link may be old, or the address has a typo.</p>
-  <p><a class="btn primary" href="/builder/">Open the builder</a> <a class="btn" href="/parts/">Parts</a> <a class="btn" href="/builds/">Builds</a> <a class="btn" href="/guides/">Guides</a></p>`,
+  body: `<div class="part-top"><div class="part-key"><h1>This part doesn't fit anywhere</h1><p class="lead">There's no page at this address. The link may be old, or it has a typo.</p>
+    <form class="find" action="/parts/" role="search"><input type="search" name="q" placeholder="Search ${cat.all().filter((p) => !p.discontinued).length} parts" aria-label="Search the parts" autocomplete="off"><button class="btn primary" type="submit">Search</button></form>
+    <p class="acts"><a class="btn" href="/builder/">Open the builder</a> <a class="btn" href="/builds/">Builds</a> <a class="btn" href="/guides/">Guides</a></p></div>
+    <figure class="shot">${pic("/guide-img/exploded.webp", 960, 640, "A PC that has come apart: case, cooler, processor, drive, power supply and graphics card floating in the air", { eager: true })}</figure></div>`,
 });
 
 export function allPages(): Page[] {

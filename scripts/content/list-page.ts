@@ -7,7 +7,7 @@ import { shownPrice, NO_PRICE } from "../../src/logic/prices";
 import { speedOf } from "../../src/logic/speed";
 import { CATEGORIES, type Category, type Part } from "../../src/logic/types";
 import { CATEGORY_INFO } from "../../src/ui/describe";
-import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, SOLD, shareArt } from "./common";
 import { crumbs, esc, page, SITE } from "./kit";
 import { CHIPS, chipPath } from "./part-page";
 import { pic } from "./pictures";
@@ -204,7 +204,7 @@ export function listPage(c: Category): string {
   const selects = t.filters.map((f, i) => (values[i].length < 2 ? "" : `<label>${f.label}<select name="${f.key}"><option value="">All</option>${values[i].map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>`)).join("");
   const sorts = `<label>Sort by<select name="sort"><option value="">Price, cheapest first</option>${t.cols.map((k, i) => (k.n ? `<option value="${i}">${k.head}</option>` : "")).join("")}<option value="name">Name</option></select></label>`;
   return page({
-    path, title: t.title, nav: "parts", description: t.description(n), jsonld: [
+    path, title: t.title, nav: "parts", ...shareArt(c), description: t.description(n), jsonld: [
       crumbs([["Parts", "/parts/"], [t.h1, path]]),
       { "@context": "https://schema.org", "@type": "ItemList", name: t.h1, numberOfItems: n, itemListElement: parts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: partName(p), url: `${SITE}${partPath(p)}` })) },
     ],

@@ -24,6 +24,9 @@ export interface Article {
   sources?: [string, string][];
   /** Links at the end: [text, address]. */
   next?: [string, string][];
+  /** The picture shown when the page is shared; without one, the site's own. */
+  image?: string;
+  imageAlt?: string;
   head?: string;
   main?: string;
   jsonld?: object[];
@@ -38,13 +41,13 @@ export const sheet = (lead: string, s: { side: string; main: string }): string =
     <div class="bp-cols"><div class="bp-side"><div class="bp-stick">${s.side}</div></div><div class="bp-main">${labelled(s.main)}</div></div>`;
 export function article(a: Article): string {
   return page({
-    path: a.path, title: a.title, description: a.description, nav: a.nav, head: a.head, main: a.main,
+    path: a.path, title: a.title, description: a.description, nav: a.nav, head: a.head, main: a.main, image: a.image, imageAlt: a.imageAlt,
     body: `<nav class="crumbs" aria-label="Breadcrumb">${a.crumbs.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join(" › ")}</nav>
     <h1>${esc(a.h1)}</h1>
     ${a.sheet ? sheet(a.lead, a.sheet) : a.side ? `<div class="part-top"><div class="part-key"><p class="lead">${a.lead}</p>${a.top ?? ""}</div>${a.side}</div>` : `<p class="lead">${a.lead}</p>${a.top ?? ""}`}
     ${labelled(a.body ?? "")}
     ${a.next?.length ? `<h2>Read next</h2><p class="pills">${a.next.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}</p>` : ""}
     ${a.sources?.length ? `<h2>Sources</h2><p>Checked on ${formatDate(a.updated)}:</p><ul class="links">${a.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>` : ""}`,
-    jsonld: [crumbs([...a.crumbs, [a.h1, a.path]]), { "@context": "https://schema.org", "@type": "Article", headline: a.h1, description: a.description, author: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, image: `${SITE}/og.jpg`, mainEntityOfPage: `${SITE}${a.path}`, datePublished: a.updated, dateModified: a.updated }, ...(a.jsonld ?? [])],
+    jsonld: [crumbs([...a.crumbs, [a.h1, a.path]]), { "@context": "https://schema.org", "@type": "Article", headline: a.h1, description: a.description, author: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, publisher: { "@type": "Organization", name: "HoloRig", url: `${SITE}/` }, image: `${SITE}${a.image ?? "/og.jpg"}`, mainEntityOfPage: `${SITE}${a.path}`, datePublished: a.updated, dateModified: a.updated }, ...(a.jsonld ?? [])],
   });
 }

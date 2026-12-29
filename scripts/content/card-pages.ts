@@ -11,7 +11,7 @@ import { speedOf } from "../../src/logic/speed";
 import { emptyBuild, type Part } from "../../src/logic/types";
 import { article } from "./article";
 import { BUILD_PAGES } from "./builds";
-import { byPrice, chipOf, count, listPath, num, or, partLink, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, chipOf, count, listPath, num, or, partLink, PRICE_NOTE, priceTag, shortName, SOLD, shareArt } from "./common";
 import { CARD_FIT_PATH, fitOf } from "./fit-pages";
 import { cat, esc, SITE, whileFresh } from "./kit";
 import { pair } from "./pairs";
@@ -56,6 +56,8 @@ export function cheapestPsu(name: string, watts: number): Part<"psu"> | null {
   return SOLD("psu").filter((p) => surely(p) && p.specs.form_factor === "ATX" && p.specs.wattage_w >= watts && cards.every((g) => pair(p, g).verdict === "yes")).sort(byPrice)[0] ?? null;
 }
 
+/** One chip with one processor: the sum and its drawing. */
+export const sumOf = (name: string, cpuId: string) => ({ est: powerFor(typical(chipFacts(name)), cpuId), art: sumDrawing(name, cpuId) });
 function sumDrawing(name: string, cpuId: string): string {
   const e = powerFor(typical(chipFacts(name)), cpuId), cpu = shortName(cat.get(cpuId)!).replace(/^(AMD|Intel) /, ""), k = 348 / Math.max(e.recommendedW, e.loadW * e.factor), seg = [[e.cpuW, 1, cpu], [e.gpuW, 2, name], [e.restW, 3, "Everything else"]] as [number, number, string][];
   let x = 16;
@@ -74,7 +76,7 @@ export function psuPage(): string {
   const groups = uniq(best.map((x) => x.psu)).filter((p): p is Part<"psu"> => !!p).map((p) => [p, best.filter((x) => x.psu === p).map((x) => x.f.name)] as const), none = best.filter((x) => !x.psu).map((x) => x.f.name);
   const cpu = (id: string) => cat.get(id) as Part<"cpu">, small = names.filter((f) => psuNeeds(f.name)[1].est.recommendedW <= 650);
   return article({
-    path: PSU_PATH, title: "Which power supply for which graphics card? A table", h1: "Which power supply for which graphics card?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
+    ...shareArt("psu"), path: PSU_PATH, title: "Which power supply for which graphics card? A table", h1: "Which power supply for which graphics card?", nav: "guides", crumbs: [["Guides", "/guides/"]], updated: "2026-12-29", main: "wide",
     description: `How many watts and which plugs each current graphics card needs, from an ${names[0].name} to the ${top.name}, with three kinds of processor and the sum behind it.`,
     lead: `Find your card in the table. With a normal gaming processor, 650 W is enough for ${small.length} of the ${names.length} chips below; only the ${top.name} needs ${psuNeeds(top.name)[1].est.recommendedW} W.`,
     side: sumDrawing("RTX 5070", "amd-ryzen-7-9800x3d"),
@@ -117,7 +119,7 @@ export function chipPage(name: string): string {
   const low = f.cards.filter(surely)[0], short = f.cards.filter((g) => g.specs.length_mm !== null).sort((a, b) => a.specs.length_mm! - b.specs.length_mm!)[0], shaky = f.cards.find((g) => unconfirmedOn(g) && shownPrice(g) !== null && (!low || shownPrice(g)! < shownPrice(low)!));
   const n = f.cards.length, brand = f.cards[0].specs.chip_maker;
   return article({
-    path, title: `${name}: every card compared, power supply, cases`.length <= 60 ? `${name}: every card compared, power supply, cases` : `${name}: all cards, power supply, cases`, h1: `${name}: every card compared`, nav: "parts", crumbs: [["Parts", "/parts/"], ["Graphics cards", listPath("gpu")]], updated: "2026-12-29", main: "wide",
+    ...shareArt("gpu"), path, title: `${name}: every card compared, power supply, cases`.length <= 60 ? `${name}: every card compared, power supply, cases` : `${name}: all cards, power supply, cases`, h1: `${name}: every card compared`, nav: "parts", crumbs: [["Parts", "/parts/"], ["Graphics cards", listPath("gpu")]], updated: "2026-12-29", main: "wide",
     description: fitText([`${n} ${name} cards side by side: ${range(f.lens, " mm")} long, with ${f.vram} GB of memory.`, "Which power supply they need, which cases they fit, and dated prices."]),
     lead: `${t ? `${t.short} in new games, with ${f.vram} GB of memory. ` : `It has ${f.vram} GB of memory. `}The cards below all play about equally fast, so buy the cheapest one that fits your case and that you can get.`,
     side: lengthBars(f),
@@ -154,7 +156,7 @@ export function versusPage(): string {
   const cost = gap !== null && cheap ? whileFresh(dates, `When we last looked that was the <b>${cheap.name}</b>: from ${formatMoney(shownPrice(low(cheap)!)!)}, against ${formatMoney(shownPrice(low(cheap === a ? b : a)!)!)} for the ${cheap === a ? b.name : a.name}. The difference, ${formatMoney(Math.round(Math.abs(gap)))}, is worth more in other parts.`, "Compare today's prices first.", "p") : "<p>Compare today's prices first.</p>";
   const fits = (f: ChipFacts) => `${SOLD("case").length - f.blocked.length} of ${SOLD("case").length}`;
   return article({
-    path: VS_PATH, title: "RTX 5070 Ti vs RX 9070 XT: price, size and power", h1: "RTX 5070 Ti or RX 9070 XT?", nav: "parts", crumbs: [["Parts", "/parts/"], ["Graphics cards", listPath("gpu")]], updated: "2026-12-29", main: "wide",
+    ...shareArt("gpu"), path: VS_PATH, title: "RTX 5070 Ti vs RX 9070 XT: price, size and power", h1: "RTX 5070 Ti or RX 9070 XT?", nav: "parts", crumbs: [["Parts", "/parts/"], ["Graphics cards", listPath("gpu")]], updated: "2026-12-29", main: "wide",
     description: `The real cards side by side: ${a.cards.length} with the RTX 5070 Ti and ${b.cards.length} with the RX 9070 XT. Dated prices, length, power, plugs, and what each does that the other doesn't.`,
     lead: answer, top: cost, side: `<figure class="draw"><svg viewBox="0 0 380 176" class="dw" role="img" aria-label="${esc(`Length: ${a.name} ${range(a.lens, " mm")}, ${b.name} ${range(b.lens, " mm")}. Power: ${a.watts} W and ${b.watts} W.`)}">${[["Length", a.lens, b.lens, 360, " mm"], ["Power", a.cards.map((g) => g.specs.board_power_w), b.cards.map((g) => g.specs.board_power_w), 360, " W"]].map(([h, x, y, m, u], i) => { const k = 280 / (m as number), at = i * 88; return `<text x="16" y="${at + 14}" class="dw-n">${h}</text>${[[a.name, x], [b.name, y]].map(([nm, l], j) => { const lo = Math.min(...(l as number[])), hi = Math.max(...(l as number[])), yy = at + 24 + j * 26; return `<rect x="16" y="${yy}" width="${(hi * k).toFixed(1)}" height="16" rx="3" class="sr${j + 1}" opacity="0.35"/><rect x="16" y="${yy}" width="${(lo * k).toFixed(1)}" height="16" rx="3" class="sr${j + 1}"/><text x="${(24 + hi * k).toFixed(1)}" y="${yy + 13}" class="dw-r">${hi === lo ? num(lo) : `${num(lo)}-${num(hi)}`}${u}</text><title>${nm}</title>`; }).join("")}`; }).join("")}</svg><figcaption><span class="key sr1"></span>${a.name} <span class="key sr2"></span>${b.name}. The pale end is the range between the smallest and the biggest card.</figcaption></figure>`,
     body: `<h2>Side by side</h2>

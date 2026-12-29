@@ -22,6 +22,8 @@ export const LISTS: Record<Category, { slug: string; title: string; one: string;
   fan: { slug: "case-fans", title: "Case fans", one: "case fan", many: "case fans" },
 };
 export const listPath = (c: Category): string => `/parts/${LISTS[c].slug}/`;
+/** The picture shown when a page about this kind of part is shared: one of each kind from our 3D view, not the product. */
+export const shareArt = (c: Category): { image: string; imageAlt: string } => ({ image: `/og/${LISTS[c].slug}.jpg`, imageAlt: `${LISTS[c].one[0].toUpperCase()}${LISTS[c].one.slice(1)}, drawn in 3D by HoloRig` });
 export const partPath = (p: Part): string => `/parts/${p.id}/`;
 
 /** "3 boards", "1 board". */
