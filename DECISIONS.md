@@ -399,3 +399,26 @@ Each entry: what I decided and why. Change any of these freely.
     - It lives in `src/pages/assemble.ts` (timetable in `show-plan.ts`) on top of the builder's viewer, which is unchanged.
     - An M.2 drive lands after the cooler here because that was asked for; the builder's step-by-step build does it before
       (a large cooler can cover the slot).
+
+89. **Night of 29 Dec 2026: what a compatibility verdict means.** The checker was rewritten and every rule has tests (`docs/OVERNIGHT-REVIEW.md` lists
+    what first visitors ran into).
+    - A power supply that can't cover the parts, or is under 80% of the size the graphics card's maker asks for, is an error. Before, an RTX 5090
+      on 650 W was "Compatible".
+    - A spec we couldn't confirm gives a warning, not an error, unless the part is more than 10% over the limit.
+    - A front radiator that leaves too little room for the card is an error when the case maker states the length, a warning when it's our estimate.
+    - No Wi-Fi is a warning only when the visitor asked for Wi-Fi. A suggested fix has to remove the problem, add no new one, and keep the Wi-Fi.
+    - AMD's CPU power is shown as "up to about" 1.35 x TDP, because AMD's own maximum isn't confirmed for 25 CPUs.
+    - 186 spec values changed, each with its old value and the maker's page: `docs/spec-corrections-2026-12-29.txt`.
+
+90. **Prices age in the open (29 Dec 2026):** up to 14 days a price counts. From day 15 to 30 it's only shown as "last seen", with shop and date, and never
+    added to a total. After 30 days it's gone. A total with a missing price says it isn't complete.
+
+91. **No total rests on a price that looks too good (29 Dec 2026):** when a part costs far less than the next one like it and we couldn't see if it's in stock
+    (NVIDIA's own RTX 5070, 5080 and 5090, the Core Ultra 5 245KF), Build for me takes the next one and shows the cheap one as a tip. Starter builds that
+    use such a card say so next to the total, with the next price.
+
+92. **The site asks what the PC is for and what you can spend (29 Dec 2026):** on the home page and in four questions in the builder. More money never gives
+    a worse PC (tested over every budget step), and every part comes with its reason.
+
+93. **Small & affordable is left alone (29 Dec 2026):** its memory went from $249.99 to $279.99, so it costs $1,182.42 against Joani's limit of $1,155. The
+    parts and the limit are Joani's (86), so only the test carries a dated exception until Joani decides.

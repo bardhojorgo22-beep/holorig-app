@@ -2,6 +2,7 @@
  * How each category and part is described in the UI: labels, beginner blurbs (from the Lens' PART_INFO),
  * compact spec chips for lists, and the full spec table for the spec card. Each spec carries a glossary key.
  */
+import { cpuPower } from "../logic/power";
 import type { Category, Part } from "../logic/types";
 
 export interface CategoryInfo {
@@ -187,7 +188,11 @@ export function specLines(p: Part): SpecLine[] {
 /** 2-4 compact chips for list rows. */
 export function specChips(p: Part): { text: string; term?: string }[] {
   switch (p.category) {
-    case "cpu": { const s = (p as Part<"cpu">).specs; return [{ text: s.socket, term: "socket" }, { text: `${s.cores}C/${s.threads}T`, term: "cores" }, { text: `${s.max_power_w ?? s.tdp_w} W`, term: s.max_power_w ? "max_power" : "tdp" }]; }
+    case "cpu": {
+      const s = (p as Part<"cpu">).specs, { w, source } = cpuPower(p as Part<"cpu">);
+      // full-load power for both brands: Intel lists it, AMD's is worked out from the TDP, so the two can be compared
+      return [{ text: s.socket, term: "socket" }, { text: `${s.cores}C/${s.threads}T`, term: "cores" }, { text: `up to ${source === "listed" ? "" : "about "}${Math.round(w)} W`, term: "max_power" }];
+    }
     case "cooler": { const s = (p as Part<"cooler">).specs; return [
       { text: s.type === "aio" ? `${s.radiator_mm ?? "?"} mm AIO` : s.low_profile ? "Low profile" : "Air tower", term: s.type === "aio" ? "radiator" : undefined },
       ...(s.type === "air" ? [{ text: s.height_mm ? `${s.height_mm} mm tall` : "height ?", term: "height" }] : []),

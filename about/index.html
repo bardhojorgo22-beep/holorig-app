@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About HoloRig: how the PC compatibility checks work</title>
-  <meta name="description" content="How HoloRig decides whether PC parts fit together, estimates the power a build needs, dates its prices and sources every spec from the maker's own page.">
+  <meta name="description" content="How HoloRig decides whether PC parts fit together, estimates the power a build needs, dates its prices, and links every part to the makers' pages its specs come from.">
   <link rel="canonical" href="%SITE_URL%/about/">
   <meta name="theme-color" content="#07090e">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -48,8 +48,8 @@
     <p>HoloRig is built by an 18-year-old student. It grew out of the HoloRig AR Lens, a 3D PC you can place on your desk in augmented reality; this website brings the same idea to any browser. The <a href="https://github.com/bardhojorgo22-beep/holorig-app" rel="noopener">source is on GitHub</a>.</p>
 
     <h2>Where the specs come from</h2>
-    <p><strong>Specs come from official maker pages only:</strong> product pages, spec sheets and manuals from AMD, Intel, NVIDIA, ASUS, MSI, Gigabyte, ASRock, Corsair, Noctua, Fractal Design, Lian Li, Samsung, Kingston and the other makers. Every part links to the page its specs came from. When a value isn't stated there, we leave it blank and mark it <span class="badge-unconf">unconfirmed</span>; we never guess.</p>
-    <p>The catalogue has <strong>%PART_COUNT% parts</strong>. We don't use PCPartPicker data or anything scraped from it. Spotted a wrong spec? Every part has a <strong>Report wrong spec</strong> link, or <a href="https://github.com/bardhojorgo22-beep/holorig-app/issues" rel="noopener">open an issue on GitHub</a>.</p>
+    <p><strong>Specs come from the makers' own pages:</strong> product pages, spec sheets and manuals from AMD, Intel, NVIDIA, ASUS, MSI, Gigabyte, ASRock, Corsair, Noctua, Fractal Design, Lian Li, Samsung, Kingston and the other makers. Every part links to the pages its specs came from. When the maker doesn't state a value, we leave it blank. The few values we found only elsewhere, such as in a review, are shown with the mark <span class="badge-unconf">unverified</span>. We never guess.</p>
+    <p>The catalogue has <strong>%PART_COUNT% parts</strong>: %SOLD_COUNT% that you can still buy new, and %OLD_COUNT% that the shops we use don't sell any more, kept so that old builds still open. We don't use PCPartPicker data or anything scraped from it. Spotted a wrong spec? Every part has a <strong>Report wrong spec</strong> link, or <a href="https://github.com/bardhojorgo22-beep/holorig-app/issues" rel="noopener">open an issue on GitHub</a>.</p>
 
     <h2>How the checks work</h2>
     <p>Every time you change a part, HoloRig runs %RULE_COUNT% checks against the specs on file, based on AMD, Intel, NVIDIA and board-maker documentation:</p>

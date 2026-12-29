@@ -394,11 +394,16 @@
       "max_gpu_length_mm": 335,
       "max_cooler_height_mm": 140,
       "radiator_support": {
-        "front": null,
-        "top": null,
-        "rear": null,
-        "side": null,
-        "bottom": null
+        "front": [],
+        "top": [],
+        "rear": [],
+        "side": [
+          120,
+          140,
+          240,
+          280
+        ],
+        "bottom": []
       },
       "psu_form_factor": [
         "SFX",
@@ -416,7 +421,10 @@
       "side_panel": null,
       "part_number": "CS-HYTE-REVOLT3-B (Black) / CS-HYTE-REVOLT3-W (White); -BP/-WP include a 700W PSU",
       "max_gpu_width_mm": 140,
-      "max_gpu_thickness_mm": 58
+      "max_gpu_thickness_mm": 58,
+      "radiator_max_thickness_mm": {
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 253,
@@ -428,9 +436,10 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://hyte.com/store/revolt-3/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://hyte.com/store/revolt-3/cs-hyte-revolt3-w"
+    ],
     "unverified": [
-      "specs.radiator_support",
       "specs.max_psu_length_mm",
       "specs.included_fans",
       "specs.fan_mounts",
@@ -737,8 +746,22 @@
       "included_fans": null,
       "fan_mounts": 9,
       "drive_bays": {
-        "3.5": null,
-        "2.5": null
+        "3.5": 2,
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -754,10 +777,11 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011265-ww/2500x-mid-tower-dual-chamber-pc-case-black-cc-9011265-ww",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/cases/corsair-2500-series/"
+    ],
     "unverified": [
-      "specs.included_fans",
-      "specs.drive_bays"
+      "specs.included_fans"
     ],
     "in_stock": null,
     "price_note": "CC-9011265-WW appears discontinued: Best Buy 6578155 'no longer available in new condition', B&H 1832549 'No Longer Available' (stored copy 2026-09-20). Best Buy J39Q… listing is a different part (CC-9011287-WW, marketplace)"
@@ -3083,8 +3107,8 @@
       "included_fans": "3x 120mm RS120 PWM (location not stated by Corsair)",
       "fan_mounts": 9,
       "drive_bays": {
-        "3.5": null,
-        "2.5": null
+        "3.5": 1,
+        "2.5": 3
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3101,10 +3125,10 @@
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
-    "extra_sources": [],
-    "unverified": [
-      "specs.drive_bays"
+    "extra_sources": [
+      "https://www.corsair.com/us/en/s/pc-case-comparison"
     ],
+    "unverified": [],
     "price_note": "Read on Corsair's own US store, In Stock",
     "notes": "Max GPU 400mm, 375mm with front fans installed. fan_mounts counts 120mm positions (top 3, front 3, bottom 2, rear 1). Corsair spec table lists no drive bay counts.",
     "price_read_on": null
@@ -3149,8 +3173,14 @@
       "included_fans": "3x 120mm RS120-R ARGB (location not stated by Corsair)",
       "fan_mounts": 10,
       "drive_bays": {
-        "3.5": null,
-        "2.5": null
+        "3.5": 2,
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3167,10 +3197,10 @@
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
-    "extra_sources": [],
-    "unverified": [
-      "specs.drive_bays"
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/cases/3500x-mid-tower-case/"
     ],
+    "unverified": [],
     "price_read_on": null,
     "price_note": "Read on Corsair's own US store, In Stock",
     "notes": "E-ATX up to 305x277mm. fan_mounts counts 120mm positions (top 3, side 3, bottom 3, rear 1). Dimensions listed by Corsair without units (mm). Corsair spec table lists no drive bay counts."
@@ -3220,8 +3250,22 @@
       "included_fans": "3x 120mm RS120 PWM (location not stated by Corsair)",
       "fan_mounts": 12,
       "drive_bays": {
-        "3.5": null,
-        "2.5": null
+        "3.5": 2,
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -3238,10 +3282,10 @@
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
     "in_stock": true,
     "source_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
-    "extra_sources": [],
-    "unverified": [
-      "specs.drive_bays"
+    "extra_sources": [
+      "https://www.corsair.com/us/en/explorer/diy-builder/cases/corsair-frame-4000-series/"
     ],
+    "unverified": [],
     "price_read_on": null,
     "price_note": "Read on Corsair's own US store, In Stock",
     "notes": "E-ATX up to 305x277mm; 7 horizontal or 3 vertical slots. fan_mounts counts 120mm positions (top 3, front 3, side 3, rear 1, bottom 2). Dimensions listed without units (mm). Corsair spec table lists no drive bay counts."
@@ -3303,9 +3347,7 @@
     ],
     "unverified": [
       "specs.psu_form_factor",
-      "specs.included_fans",
-      "dimensions.width_mm",
-      "dimensions.height_mm"
+      "specs.included_fans"
     ],
     "price_read_on": "https://www.newegg.com/p/pl?N=50060115+100007583+8000",
     "price_note": "Read on Newegg listing filtered to sold-by-Newegg (Add to cart). $39.99 after $10 mail-in rebate; listing showed $4.99 shipping. Newegg PH-EC370A-DBK01 = Phanteks PH-EC370A_DBK01.",

@@ -9,7 +9,8 @@ import { evaluate } from "../src/logic/compat";
 import { classOf } from "../src/logic/classes";
 import { availablePresets, ddr4Saving, fullyPriced, presetNote, PRESETS, presetBuild, starterBuild, STARTER_PRESET } from "../src/logic/presets";
 import { pricedVersion } from "../src/logic/priced";
-import { buyable, priceBuild, defaultPriceProvider } from "../src/logic/prices";
+import { buyable, formatMoney, priceBuild, defaultPriceProvider } from "../src/logic/prices";
+import { riskyPrice } from "../src/logic/priceRisk";
 import type { Build, Part } from "../src/logic/types";
 import { cat, TODAY } from "./helpers";
 
@@ -37,10 +38,7 @@ function expectGood(b: Build | null, label: string, c: Catalog = cat, today = TO
  */
 const WAITING: Record<string, { total: number; why: string }> = {
   "sff-value": { total: 1182.42, why: "WAITING FOR JOANI since 2026-12-29: over his $1,155 limit (DECISIONS 86). Corsair's 16 GB DDR5 kit went from $249.99 to $279.99 on 2026-12-29" },
-  "1080p": { total: 1313.86, why: "WAITING FOR A DECISION since 2026-12-29: over $1,290, the same Corsair kit went from $249.99 to $279.99" },
 };
-/** Waiting since 2026-12-29 too: NZXT's page no longer shows a price for the 4K build's power supply, so it has none. */
-const NO_PRICE: Record<string, { part: string; swappedFor: string }> = { "4k": { part: "nzxt-c1200-gold-atx-3-1", swappedFor: "corsair-rm1000e-2025" } };
 
 function expectWithin(id: string, total: number, limit: number) {
   const w = WAITING[id];
@@ -53,13 +51,6 @@ describe("presets today", () => {
   for (const p of PRESETS) {
     it(`${p.label}: as written, complete, compatible and fully priced`, () => {
       expect(p.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      const gone = NO_PRICE[p.id];
-      if (gone) {
-        expect(cat.get(gone.part)!.price_usd, `${gone.part} has a price again: delete its line in NO_PRICE`).toBeNull();
-        expect(pricedVersion(p.build, cat, TODAY).swaps).toEqual([{ category: "psu", from: gone.part, to: gone.swappedFor }]);
-        expectGood(presetBuild(p, cat, TODAY), p.label);
-        return;
-      }
       expectGood(p.build, p.label);
       expect(priceBuild(resolve(p.build, cat), defaultPriceProvider).unpricedCount).toBe(0);
       // written with priced parts, so nothing needs swapping on its check date
@@ -106,7 +97,7 @@ describe("presets today", () => {
     // $882 with the 2026-12-28 prices: the Arc B570 went from $250 to $290, the G370A case from $50 to $70 (DECISIONS 83, 84)
     expect(t("budget")).toBeLessThanOrEqual(890);
     expect(t("1080p")).toBeGreaterThanOrEqual(1000);
-    expectWithin("1080p", t("1080p"), 1290); // $1,284 with the 2026-12-28 prices and the ASRock board (DECISIONS 85)
+    expectWithin("1080p", t("1080p"), 1290); // $1,274: its memory went from $250 to $280 on 2026-12-29, so it uses the cooler in the CPU's box and a cheaper 1 TB drive
   });
   it("Budget uses DDR4 and says what that saves, computed from the data", () => {
     const b = presetBuild(PRESETS.find((p) => p.id === "budget")!, cat, TODAY)!;
@@ -120,8 +111,21 @@ describe("presets today", () => {
     const cheapest = ddr5.sort((x, y) => x.price_usd! - y.price_usd!)[0];
     const c2 = new Catalog(cat.all().map((x) => (x.id === cheapest.id ? ({ ...x, price_usd: kit.price_usd! + 40 } as Part) : x)));
     expect(ddr4Saving(b, c2, TODAY)).toBe(40);
-    // DDR5 builds get no note
-    expect(presetNote(presetBuild(PRESETS.find((p) => p.id === "1440p")!, cat, TODAY)!, cat, TODAY)).toBeNull();
+    // DDR5 builds get no note about it
+    expect(ddr4Saving(PRESETS.find((p) => p.id === "1440p")!.build, cat, TODAY)).toBeNull();
+    expect(presetNote(PRESETS.find((p) => p.id === "1080p")!.build, cat, TODAY)).toBeNull();
+  });
+  it("a total that rests on a price Build for me wouldn't count on says so, with the price of the next card", () => {
+    for (const { preset, build } of availablePresets(cat, TODAY)) {
+      const risk = riskyPrice(cat.get(build.gpu), cat, TODAY), note = presetNote(build, cat, TODAY) ?? "";
+      if (risk) expect(note, preset.id).toContain(`Next cheapest: ${formatMoney(risk.nextPrice)}`);
+      else expect(note, preset.id).not.toContain("Next cheapest");
+      expect(riskyPrice(cat.get(build.cpu), cat, TODAY), `${preset.id}: no starter rests on a CPU price we doubt`).toBeNull();
+    }
+  });
+  it("the 4K build's power supply is what NVIDIA asks for, and enough for all of it", () => {
+    const b = PRESETS.find((p) => p.id === "4k")!.build, w = cat.get(b.psu, "psu")!.specs.wattage_w, p = evaluate(b, cat).power;
+    expect(w).toBeGreaterThanOrEqual(Math.max(p.gpuRecW, p.recommendedW));
   });
   it("every preset opens with no warning (Budget too since 2026-12-26: its board supports the 5600X from its first BIOS)", () => {
     for (const { preset, build } of availablePresets(cat, TODAY)) {
@@ -155,6 +159,21 @@ describe("presets as prices age", () => {
       }
     });
   }
+  it("a swap never breaks what the name promises: on any day of the next month it's within its price and size, or its own parts", () => {
+    for (let d = 0; d < 34; d++) {
+      const day = new Date(Date.parse("2026-12-29") + d * 864e5).toISOString().slice(0, 10);
+      for (const { preset: p, build } of availablePresets(cat, day)) {
+        if (JSON.stringify(build) === JSON.stringify(p.build)) continue;
+        const rb = resolve(build, cat), sum = [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case].reduce((t, x) => t + (x ? x.price_usd! : 0), 0);
+        if (p.maxUsd) expect(sum, `${p.id} @ ${day}`).toBeLessThanOrEqual(p.maxUsd);
+        if (p.maxLitres) expect(rb.case!.specs.volume_l, `${p.id} @ ${day}`).toBeLessThanOrEqual(p.maxLitres);
+      }
+    }
+    // the case that made this a rule: from 2 January its board has no price, and the only other small one makes it $1,263
+    const small = PRESETS.find((p) => p.id === "sff-value")!;
+    expect(presetBuild(small, cat, "2027-01-02")).toEqual(small.build);
+    expect(fullyPriced(small.build, cat, "2027-01-02")).toBe(false);
+  });
   it("when a preset part loses its price, the closest priced part takes its place", () => {
     // pretend the 1440p graphics card went out of stock
     const p = PRESETS.find((x) => x.id === "1440p")!;

@@ -270,6 +270,14 @@ describe("PWR-GPU-PIGTAIL", () => {
   it("advises separate cables for a 3 x 8-pin card", () => {
     fires("PWR-GPU-PIGTAIL", "info", run({ gpu: mk("powercolor-red-devil-radeon-rx-9070-xt-16gb"), psu: mk("msi-mpg-a1000g-pcie5") }));
   });
+  it("doesn't ask for separate cables the power supply doesn't have", () => {
+    const at = (psu: string) => run({ gpu: mk("sapphire-pulse-radeon-rx-9070-xt-16gb"), psu: mk(psu) });
+    const one = at("thermaltake-smart-bx3-pro-750w"); // two plugs on one cable
+    expect(find(one, "PWR-GPU-8PIN")).toMatchObject({ severity: "warning", title: "Two plugs would share one cable" });
+    expect(find(one, "PWR-GPU-PIGTAIL")).toBeUndefined();
+    expect(find(at("corsair-sf850-2024"), "PWR-GPU-8PIN")).toBeUndefined(); // three cables, one plug each
+    expect(find(at("corsair-sf850-2024"), "PWR-GPU-PIGTAIL")?.severity).toBe("info");
+  });
 });
 describe("PWR-GPU-16PIN-SEAT", () => {
   it("reminds to seat the 16-pin plug fully", () => {

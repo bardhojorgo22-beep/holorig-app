@@ -4,7 +4,7 @@
  */
 import { catalog } from "../../src/logic/catalog";
 import { buyerNotes } from "../../src/logic/price-note";
-import { formatDate, formatMoney, inStock, LAST_SEEN_DAYS, lastSeenLater, lastSeenText, listingUrl, NO_PRICE, shownPrice, STALE_DAYS } from "../../src/logic/prices";
+import { ageDays, formatDate, formatMoney, inStock, LAST_SEEN_DAYS, lastSeenLater, lastSeenText, listingUrl, NO_PRICE, shownPrice, STALE_DAYS } from "../../src/logic/prices";
 import type { Part } from "../../src/logic/types";
 
 export const cat = catalog();
@@ -111,4 +111,9 @@ export function priceBlock(p: Part): string {
  */
 export const STALE_SCRIPT = `<script>(function(){var q=/[?&]today=(\\d{4}-\\d\\d-\\d\\d)/.exec(location.search),n=Math.max(Date.now(),q?Date.parse(q[1]):0);document.querySelectorAll("[data-checked]").forEach(function(e){var a=Math.floor((n-Date.parse(e.getAttribute("data-checked")))/864e5),s=e.getAttribute("data-stale"),g=e.getAttribute("data-gone");if(!(a>${STALE_DAYS}))return;if(!s){e.remove();return}e.innerHTML=a>${LAST_SEEN_DAYS}&&g!==null?g:s;e.removeAttribute("data-checked")})})()</script>`;
 /** HTML that is only true while its prices are current. `dates`: when each price in it was checked. */
-export const whileFresh = (dates: string[], html: string, stale = "", tag = "span"): string => `<${tag} data-checked="${dates.slice().sort()[0]}" data-stale="${esc(stale)}">${html}</${tag}>`;
+export function whileFresh(dates: string[], html: string, stale = "", tag = "span"): string {
+  const oldest = dates.slice().sort()[0];
+  // built after that day already: the page says it itself, without waiting for the script
+  if (!oldest || ageDays(oldest) > STALE_DAYS) return stale ? `<${tag}>${stale}</${tag}>` : "";
+  return `<${tag} data-checked="${oldest}" data-stale="${esc(stale)}">${html}</${tag}>`;
+}

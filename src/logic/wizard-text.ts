@@ -5,7 +5,7 @@
  */
 import { resolve, type Catalog, type ResolvedBuild } from "./catalog";
 import type { UseCase, Wishes } from "./guide-link";
-import { cpuPower, estimatePower } from "./power";
+import { cpuPower, estimatePower, FACTOR_OTHER, roundUpTo50 } from "./power";
 import { ddr4Saving } from "./presets";
 import { buyable, formatMoney, shownPrice } from "./prices";
 import { chipKey } from "./priceRisk";
@@ -110,5 +110,21 @@ export function gets(b: Build, cat: Catalog, use: UseCase): string[] {
   if (rb.ram && rb.storage[0]) out.push(`${rb.ram.part.specs.capacity_gb} GB of memory and ${size(rb.storage[0].specs.capacity_gb)} of storage`);
   else if (rb.ram) out.push(`${rb.ram.part.specs.capacity_gb} GB of memory`);
   if (rb.motherboard) out.push(rb.motherboard.specs.wifi ? "Wi-Fi built in" : "No Wi-Fi: it needs a network cable or an adapter");
+  return out;
+}
+
+/** What a part you already have must be able to do to go with the rest. Only what the makers' figures say. */
+export function ownParts(b: Build, cat: Catalog, wishes: Wishes): { category: Category; why: string }[] {
+  const rb = resolve(b, cat), have = wishes.have ?? [], out: { category: Category; why: string }[] = [], len = rb.case?.specs.max_gpu_length_mm;
+  if (have.includes("gpu")) out.push({ category: "gpu", why: len && rb.psu ? `It can be up to ${len} mm long and use up to ${OWN_GPU.watts} W.` : len ? `It can be up to ${len} mm long.` : rb.psu ? `It can use up to ${OWN_GPU.watts} W.` : "Pick it in the builder and we check that it fits." });
+  if (have.includes("storage")) out.push({ category: "storage", why: rb.motherboard?.specs.sata_ports ? "The board takes M.2 drives, and SATA drives with a cable." : "The board takes M.2 drives." });
+  if (have.includes("psu")) {
+    const p = estimatePower(rb), w = roundUpTo50(Math.max((p.loadW + (rb.gpu ? 0 : have.includes("gpu") ? OWN_GPU.watts : 0)) * FACTOR_OTHER, p.gpuRecW)), g = rb.gpu?.specs;
+    out.push({ category: "psu", why: `It has to give at least ${w} W.${g?.connector_16pin_needed ? " The graphics card needs a 16-pin cable, or the adapter in its box." : g?.pcie_8pin_needed ? ` The graphics card needs ${g.pcie_8pin_needed} PCIe 8-pin plug${g.pcie_8pin_needed === 1 ? "" : "s"}.` : ""}` });
+  }
+  if (have.includes("case")) {
+    const g = rb.gpu?.specs.length_mm, h = rb.cooler?.specs.type === "air" ? rb.cooler.specs.height_mm : null, ff = rb.motherboard?.specs.form_factor;
+    out.push({ category: "case", why: `It has to take ${ff === "ATX" || ff === "E-ATX" ? "an" : "a"} ${ff} board${g ? `${h ? "," : " and"} a graphics card of ${g} mm` : ""}${h ? ` and a cooler ${h} mm tall` : ""}.` });
+  }
   return out;
 }

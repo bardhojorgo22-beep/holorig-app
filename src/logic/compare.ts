@@ -1,57 +1,68 @@
-/** Two builds side by side: price, power, clearances and the parts. Pure. */
-import type { Catalog } from "./catalog";
+/** Two builds side by side: what they cost, whether they fit together, and part by part what's in them. Pure. */
+import type { Catalog, ResolvedBuild } from "./catalog";
 import { resolve, partName } from "./catalog";
-import { evaluate, Clearance } from "./compat";
+import { evaluate, type Clearance, type Evaluation } from "./compat";
 import { classOf } from "./classes";
-import { defaultPriceProvider, formatMoney, priceBuild, totalText } from "./prices";
-import type { Build } from "./types";
+import { defaultPriceProvider, formatMoney, priceBasis, priceBuild, shownPrice, totalText, wholeTotal } from "./prices";
+import { speedOf } from "./speed";
+import type { Build, Part } from "./types";
 
 export interface CompareRow {
   label: string;
   a: string;
   b: string;
-  /** Which side is better on this row, when "better" is clear-cut (null = no winner / not comparable). */
+  /** What the part costs today; "" when it has no current price, or when the row isn't a part. */
+  aPrice: string;
+  bPrice: string;
+  /** Which side is really better: only a lower total, fewer problems, or a faster chip. More watts, litres or millimetres is just different. */
   better: "a" | "b" | null;
-  group: "summary" | "clearance" | "parts";
+  group: "summary" | "parts" | "clearance";
 }
 
 const gb = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(1)} TB` : `${n} GB`);
-const STATUS = { ok: "Compatible", warning: "Compatible, with heads-ups", error: "Has problems", incomplete: "Incomplete" } as const;
-const spareText = (c: Clearance | undefined) => (!c ? "—" : c.spare >= 0 ? `${Math.round(c.spare)} ${c.unit} spare` : `${Math.round(-c.spare)} ${c.unit} too big`);
+const status = (e: Evaluation): string => {
+  const n = e.errorCount, w = e.warningCount;
+  return n ? `${n} problem${n === 1 ? "" : "s"} to fix` : e.status === "incomplete" ? "Parts missing" : w ? `Fits, ${w} thing${w === 1 ? "" : "s"} to know` : "Everything fits";
+};
+const spare = (c: Clearance | undefined) => (!c ? "—" : c.spare >= 0 ? `${Math.round(c.spare)} ${c.unit} spare` : `${Math.round(-c.spare)} ${c.unit} too big`);
 
 export function compareBuilds(a: Build, b: Build, cat: Catalog): CompareRow[] {
-  const ra = resolve(a, cat), rb = resolve(b, cat);
-  const ea = evaluate(a, cat), eb = evaluate(b, cat);
+  const ra = resolve(a, cat), rb = resolve(b, cat), ea = evaluate(a, cat), eb = evaluate(b, cat);
   const pa = priceBuild(ra, defaultPriceProvider), pb = priceBuild(rb, defaultPriceProvider);
-  const num = (x: number, y: number, higher: boolean): "a" | "b" | null => (x === y ? null : (x > y) === higher ? "a" : "b");
+  const more = (x: number, y: number): "a" | "b" | null => (x === y ? null : x > y ? "a" : "b"), less = (x: number, y: number) => more(y, x);
   const rows: CompareRow[] = [];
-  const row = (group: CompareRow["group"], label: string, av: string, bv: string, better: "a" | "b" | null = null) => rows.push({ group, label, a: av, b: bv, better });
-  const total = (p: typeof pa) => totalText(p.total, p.unpricedCount);
+  const row = (group: CompareRow["group"], label: string, av: string, bv: string, better: "a" | "b" | null = null, aPrice = "", bPrice = "") => rows.push({ group, label, a: av, b: bv, aPrice, bPrice, better });
+  const cost = (parts: (Part | null | undefined)[], qty = 1) => { const p = parts.map((x) => (x ? shownPrice(x) : null)); return p.length && p.every((x) => x !== null) ? formatMoney(p.reduce((t, x) => t! + x!, 0)! * qty) : ""; };
 
-  row("summary", "Total", total(pa), total(pb), pa.unpricedCount || pb.unpricedCount ? null : num(pa.total, pb.total, false));
-  row("summary", "Compatibility", STATUS[ea.status], STATUS[eb.status], ea.errorCount === eb.errorCount ? null : num(ea.errorCount, eb.errorCount, false));
-  row("summary", "Estimated load", `~${ea.power.loadW} W`, `~${eb.power.loadW} W`, num(ea.power.loadW, eb.power.loadW, false));
-  row("summary", "Recommended PSU", `${ea.power.recommendedW} W`, `${eb.power.recommendedW} W`);
+  row("summary", "Total", totalText(pa.total, pa.unpricedCount), totalText(pb.total, pb.unpricedCount), wholeTotal(pa) && wholeTotal(pb) ? less(pa.total, pb.total) : null);
+  row("summary", "Compatibility", status(ea), status(eb), less(ea.errorCount, eb.errorCount));
 
+  const chip = (p: Part | null, text: string) => (p ? `${partName(p)} (${text})${speedOf(p) ? `. ${speedOf(p)!.short}.` : ""}` : "");
+  const cpu = (r: ResolvedBuild) => chip(r.cpu, `${r.cpu?.specs.cores} cores`) || "—";
+  row("parts", "CPU", cpu(ra), cpu(rb), ra.cpu && rb.cpu ? more(classOf(ra.cpu) ?? 0, classOf(rb.cpu) ?? 0) : null, cost([ra.cpu]), cost([rb.cpu]));
+  const gpu = (r: ResolvedBuild) => chip(r.gpu, `${r.gpu?.specs.vram_gb} GB`) || (r.cpu?.specs.integrated_graphics ? "Built-in graphics" : "—");
+  row("parts", "Graphics", gpu(ra), gpu(rb), more(ra.gpu ? classOf(ra.gpu) ?? 0 : 0, rb.gpu ? classOf(rb.gpu) ?? 0 : 0), cost([ra.gpu]), cost([rb.gpu]));
+  const ram = (r: ResolvedBuild) => (r.ram ? `${r.ram.part.specs.capacity_gb * r.ram.qty} GB ${r.ram.part.specs.type}-${r.ram.part.specs.speed_mts}` : "—");
+  row("parts", "Memory", ram(ra), ram(rb), null, cost([ra.ram?.part], ra.ram?.qty), cost([rb.ram?.part], rb.ram?.qty));
+  const sto = (r: ResolvedBuild) => (r.storage.length ? gb(r.storage.reduce((s, d) => s + d.specs.capacity_gb, 0)) : "—");
+  row("parts", "Storage", sto(ra), sto(rb), null, cost(ra.storage), cost(rb.storage));
+  const board = (r: ResolvedBuild) => (r.motherboard ? `${partName(r.motherboard)} (${r.motherboard.specs.wifi ? "with Wi-Fi" : "no Wi-Fi"})` : "—");
+  row("parts", "Motherboard", board(ra), board(rb), null, cost([ra.motherboard]), cost([rb.motherboard]));
+  const psu = (r: ResolvedBuild) => (r.psu ? `${partName(r.psu)} (${r.psu.specs.wattage_w} W)` : "—");
+  row("parts", "Power supply", psu(ra), psu(rb), null, cost([ra.psu]), cost([rb.psu]));
+  const box = (r: ResolvedBuild) => (r.case ? `${partName(r.case)}${r.case.specs.volume_l ? ` (${Math.round(r.case.specs.volume_l)} litres)` : ""}` : "—");
+  row("parts", "Case", box(ra), box(rb), null, cost([ra.case]), cost([rb.case]));
+  const cooler = (r: ResolvedBuild) => (r.cooler ? partName(r.cooler) : r.cpu?.specs.cooler_included ? "In the CPU's box" : "—");
+  row("parts", "Cooling", cooler(ra), cooler(rb), null, cost([ra.cooler]), cost([rb.cooler]));
+
+  row("clearance", "Estimated load", `~${ea.power.loadW} W`, `~${eb.power.loadW} W`);
+  row("clearance", "Recommended PSU", `${ea.power.recommendedW} W`, `${eb.power.recommendedW} W`);
   for (const id of ["gpu-length", "cooler-height", "psu-length", "gpu-slots"] as const) {
     const ca = ea.clearances.find((c) => c.id === id), cb = eb.clearances.find((c) => c.id === id);
-    if (!ca && !cb) continue;
-    row("clearance", (ca ?? cb)!.label, spareText(ca), spareText(cb), ca && cb ? num(ca.spare, cb.spare, true) : null);
+    if (ca || cb) row("clearance", (ca ?? cb)!.label, spare(ca), spare(cb));
   }
-
-  const cpu = (r: typeof ra) => (r.cpu ? `${partName(r.cpu)} (${r.cpu.specs.cores} cores)` : "—");
-  row("parts", "CPU", cpu(ra), cpu(rb), ra.cpu && rb.cpu ? num(classOf(ra.cpu) ?? 0, classOf(rb.cpu) ?? 0, true) : null);
-  const gpu = (r: typeof ra) => (r.gpu ? `${partName(r.gpu)} (${r.gpu.specs.vram_gb} GB)` : r.cpu?.specs.integrated_graphics ? "Built-in graphics" : "—");
-  row("parts", "Graphics", gpu(ra), gpu(rb), num(ra.gpu ? classOf(ra.gpu) ?? 0 : 0, rb.gpu ? classOf(rb.gpu) ?? 0 : 0, true));
-  const ramGb = (r: typeof ra) => (r.ram ? r.ram.part.specs.capacity_gb * r.ram.qty : 0);
-  const ram = (r: typeof ra) => (r.ram ? `${ramGb(r)} GB ${r.ram.part.specs.type}-${r.ram.part.specs.speed_mts}` : "—");
-  row("parts", "Memory", ram(ra), ram(rb), num(ramGb(ra), ramGb(rb), true));
-  const sto = (r: typeof ra) => r.storage.reduce((s, d) => s + d.specs.capacity_gb, 0);
-  row("parts", "Storage", sto(ra) ? gb(sto(ra)) : "—", sto(rb) ? gb(sto(rb)) : "—", num(sto(ra), sto(rb), true));
-  const psu = (r: typeof ra) => (r.psu ? `${r.psu.specs.wattage_w} W ${r.psu.specs.efficiency ?? ""}`.trim() : "—");
-  row("parts", "Power supply", psu(ra), psu(rb));
-  const pcCase = (r: typeof ra) => (r.case ? `${partName(r.case)} (${r.case.specs.type}${r.case.specs.volume_l ? `, ${r.case.specs.volume_l} L` : ""})` : "—");
-  row("parts", "Case", pcCase(ra), pcCase(rb));
-  row("parts", "Cooling", ra.cooler ? partName(ra.cooler) : "—", rb.cooler ? partName(rb.cooler) : "—");
   return rows;
 }
+
+/** Whose prices a build's total is made of, and when they were read. "" on a shop's own pages, or with no price at all. */
+export const basisOf = (b: Build, cat: Catalog): string => priceBasis(priceBuild(resolve(b, cat), defaultPriceProvider));
