@@ -1,8 +1,9 @@
 /** Builder tools in dialogs: Compare, and the way in to "Build for me" (ui/wizard.ts). */
 import type { Catalog } from "../logic/catalog";
-import { compareBuilds } from "../logic/compare";
+import { basisOf, compareBuilds } from "../logic/compare";
 import { availablePresets } from "../logic/presets";
 import { listSaved } from "../logic/saved";
+import { currentShop } from "../logic/shop";
 import type { Build, Category } from "../logic/types";
 import { closeDialog, dialog, esc } from "./dom";
 
@@ -21,24 +22,31 @@ export interface ToolCtx {
 export function openCompare(ctx: ToolCtx): void {
   const saved = listSaved();
   const sources: { key: string; label: string; build: Build }[] = [
-    { key: "current", label: "Current build", build: ctx.current() },
-    ...availablePresets(ctx.cat).map(({ preset: p, build }) => ({ key: `p:${p.id}`, label: `Preset: ${p.label}`, build })),
+    { key: "current", label: "Your build now", build: ctx.current() },
     ...saved.map((s) => ({ key: `s:${s.id}`, label: `Saved: ${s.name}`, build: s.build })),
+    ...availablePresets(ctx.cat).map(({ preset: p, build }) => ({ key: `p:${p.id}`, label: p.label, build })),
   ];
+  // your own build against the last one you saved, or else against a starter that isn't the same PC
+  const same = JSON.stringify(ctx.current()), other = sources.find((s) => s.key !== "current" && JSON.stringify(s.build) !== same) ?? sources[0];
   const opts = (sel: string) => sources.map((s) => `<option value="${esc(s.key)}"${s.key === sel ? " selected" : ""}>${esc(s.label)}</option>`).join("");
   const d = dialog(`<h2>Compare builds</h2>
-    <div class="cmp-pick"><label>A <select class="a" aria-label="Build A">${opts("current")}</select></label><label>B <select class="b" aria-label="Build B">${opts(saved[0] ? `s:${saved[0].id}` : "p:1440p")}</select></label></div>
-    <div class="cmp-table"></div>
-    <div class="row-btns"><button class="btn close">Close</button><button class="btn use-b">Open B in the builder</button></div>`, "wide");
+    <div class="cmp-pick"><label><span>First</span> <select class="a" aria-label="First build">${opts("current")}</select></label><label><span>Second</span> <select class="b" aria-label="Second build">${opts(other.key)}</select></label></div>
+    <div class="cmp-table" aria-live="polite"></div>
+    <div class="row-btns"><button class="btn close">Close</button><button class="btn use-b">Open the second build</button></div>`, "wide");
   const a = d.querySelector<HTMLSelectElement>(".a")!, b = d.querySelector<HTMLSelectElement>(".b")!;
-  const get = (k: string) => sources.find((s) => s.key === k)!.build;
+  const get = (k: string) => sources.find((s) => s.key === k)!;
+  const HEAD = { summary: "", parts: "The parts", clearance: "Power and space" };
   const draw = () => {
-    const rows = compareBuilds(get(a.value), get(b.value), ctx.cat);
-    d.querySelector(".cmp-table")!.innerHTML = `<table class="cmp"><thead><tr><th></th><th>A</th><th>B</th></tr></thead><tbody>${rows.map((r) => `<tr><th>${esc(r.label)}</th><td class="${r.better === "a" ? "win" : ""}">${esc(r.a)}</td><td class="${r.better === "b" ? "win" : ""}">${esc(r.b)}</td></tr>`).join("")}</tbody></table>
-      <p class="wiz-fine">Green marks the better side where it's clear-cut (cheaper, stronger class, more memory). Performance classes are a rough guide, not benchmarks.</p>`;
+    const A = get(a.value), B = get(b.value), rows = compareBuilds(A.build, B.build, ctx.cat);
+    const cell = (text: string, price: string, win: boolean) => `<td class="${win ? "win" : ""}"><span>${esc(text)}</span>${price ? `<b class="cp">${esc(price)}</b>` : ""}${win ? '<span class="sr-only"> (better)</span>' : ""}</td>`;
+    const basis = currentShop() ? [] : [A, B].map((s) => [s.label, basisOf(s.build, ctx.cat)]).filter(([, t]) => t);
+    d.querySelector(".cmp-table")!.innerHTML = `<table class="cmp"><thead><tr><th scope="col"><span class="sr-only">What</span></th><th scope="col">${esc(A.label)}</th><th scope="col">${esc(B.label)}</th></tr></thead>
+      ${(["summary", "parts", "clearance"] as const).map((g) => `<tbody>${HEAD[g] ? `<tr class="cmp-h"><th scope="rowgroup" colspan="3">${HEAD[g]}</th></tr>` : ""}${rows.filter((r) => r.group === g).map((r) => `<tr class="${r.label === "Total" ? "cmp-t" : ""}"><th scope="row">${esc(r.label)}</th>${cell(r.a, r.aPrice, r.better === "a")}${cell(r.b, r.bPrice, r.better === "b")}</tr>`).join("")}</tbody>`).join("")}</table>
+      ${basis.map(([n, t]) => `<p class="cmp-basis"><b>${esc(n)}</b> <span>${esc(t)}</span></p>`).join("")}
+      <p class="wiz-fine">Green is the cheaper total or the faster chip. The rest is different, not better or worse.</p>`;
   };
   a.addEventListener("change", draw);
   b.addEventListener("change", draw);
-  d.querySelector(".use-b")!.addEventListener("click", () => { closeDialog(); ctx.apply(get(b.value), "Opened build B"); });
+  d.querySelector(".use-b")!.addEventListener("click", () => { closeDialog(); ctx.apply(get(b.value).build, "Opened the second build"); });
   draw();
 }

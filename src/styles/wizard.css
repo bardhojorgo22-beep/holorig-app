@@ -150,3 +150,25 @@
 }
 @media (prefers-reduced-motion: reduce) { .dialog.guide { animation: none; } .g-bar i, .g-choice, .dialog.guide.beside { transition: none; } }
 :root[data-theme="light"] .dialog.guide .g-range { accent-color: #0f766e; } /* a lighter one gets a near-black track in Chrome */
+
+/* Compare (ui/tools.ts): three columns that always fit, also on a small phone */
+.dialog .cmp { table-layout: fixed; }
+.dialog .cmp th, .dialog .cmp td { overflow-wrap: anywhere; hyphens: auto; }
+.dialog .cmp thead th { position: sticky; top: -22px; z-index: 1; padding-top: 12px; background: var(--glass-strong); color: var(--text); font-size: 15px; letter-spacing: 0; text-transform: none; }
+.dialog .cmp thead th:first-child, .dialog .cmp tbody th:not([colspan]) { width: 21%; }
+.dialog .cmp .cmp-h th { padding-top: 22px; color: var(--text); font-size: 16px; font-weight: 700; }
+.dialog .cmp .cmp-t td { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dialog .cmp .cp { display: block; margin-top: 2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dialog .cmp-pick { grid-template-columns: 1fr 1fr; }
+.dialog .cmp-pick label { flex-direction: column; align-items: stretch; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.dialog .cmp-pick select { min-height: 46px; width: 100%; font-size: 16px; color: var(--text); }
+.dialog .cmp-basis { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.dialog .cmp-basis b { color: var(--text-2); }
+@media (max-width: 560px) {
+  .dialog .cmp { font-size: 14px; }
+  .dialog .cmp th, .dialog .cmp td { padding: 8px 5px; }
+  .dialog .cmp thead th:first-child, .dialog .cmp tbody th:not([colspan]) { width: 26%; padding-left: 0; }
+  .dialog .cmp thead th { font-size: 14px; }
+  .dialog .cmp .cmp-t td { font-size: 17px; }
+}
+@media (forced-colors: active) { .dialog .cmp .win { outline: 2px solid Highlight; outline-offset: -2px; } }

@@ -77,6 +77,7 @@ test("compare two builds", async ({ page }) => {
     await page.locator("select.b").selectOption(v!);
   });
   await expect(table.locator("tbody tr")).not.toHaveCount(0);
+  await expect(page.locator(".cmp-basis").first()).toContainText(/checked .*20\d\d/); // whose prices, and from when
   const before = await page.locator("#part-list .row .name").allInnerTexts();
   await page.locator(".use-b").click();
   await expect.poll(() => page.locator("#part-list .row .name").allInnerTexts()).not.toEqual(before);

@@ -1,8 +1,10 @@
 /** "Build for me" on a computer: the questions, the result, links straight to it, and the shop pages in Albanian. */
-import { expect, test } from "./fixtures";
+import { expect as strict, test } from "./fixtures";
 import type { Page } from "@playwright/test";
 
 const guide = (page: Page) => page.locator(".dialog.guide");
+test.describe.configure({ timeout: 240_000 }); // the 3D view next to it is drawn by the processor here, so a click can take seconds
+const expect = strict.configure({ timeout: 60_000 });
 const title = (page: Page) => guide(page).locator("h2");
 const open = async (page: Page, hash = "#guide", path = "/builder/") => { await page.goto(`${path}?low=1${hash}`); await expect(guide(page)).toBeVisible(); };
 const usd = (t: string) => +t.replace(/[^\d.]/g, "");
@@ -19,7 +21,7 @@ test("from the first question to a PC in 3D: every answer is one click, and the 
   await expect(guide(page).locator(".wiz-amt")).toHaveText("$1,000");
   await expect(guide(page).locator(".g-live")).toContainText("What $1,000 gets you today");
   await expect(guide(page).locator(".g-live")).toContainText("New games at 1080p");
-  await page.getByRole("button", { name: "Next" }).click();
+  await guide(page).getByRole("button", { name: "Next" }).click();
   await guide(page).getByText("Wi-Fi", { exact: true }).click();
   await page.getByRole("button", { name: "Show my PC" }).click();
   await expect(title(page)).toHaveText("Here's your PC");
@@ -128,6 +130,6 @@ test("the shop pages: the same guide in the shop's currency, and all of it in Al
   await read();
   const text = seen.join("\n");
   expect(text).not.toContain("$");
-  const english = text.split("\n").filter((l) => /\b(the|your|you|with|and|for|this|what|it|of|to|in|is)\b/i.test(l) && !/\b(të|për|dhe|me|një|nga)\b/i.test(l));
+  const english = text.split("\n").filter((l) => /(?<!\p{L})(the|your|you|with|and|for|this|what|it|of|to|in|is)(?!\p{L})/iu.test(l));
   expect(english).toEqual([]);
 });

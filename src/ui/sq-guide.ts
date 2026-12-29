@@ -7,6 +7,9 @@ type Say = (text: string) => string;
 type Rule = [RegExp, (sq: Say, ...m: string[]) => string];
 
 export const GUIDE_EXACT: { [en: string]: string } = {
+  "Your build now": "PC-ja jote tani", "First": "E para", "Second": "E dyta", "First build": "PC-ja e parë", "Second build": "PC-ja e dytë", "Open the second build": "Hap PC-në e dytë", "Opened the second build": "U hap PC-ja e dytë",
+  "The parts": "Pjesët", "Power and space": "Energjia dhe hapësira", "Everything fits": "Gjithçka përshtatet", "Parts missing": "Mungojnë pjesë", "In the CPU's box": "Në kutinë e CPU-së", "Built-in graphics": "Grafikë e integruar", "What": "Çfarë", "(better)": "(më mirë)",
+  "Green is the cheaper total or the faster chip. The rest is different, not better or worse.": "Jeshile është totali më i lirë ose çipi më i shpejtë. Të tjerat janë thjesht ndryshe.",
   "Your PC": "PC-ja jote",
   "What will you use it for?": "Për çfarë do ta përdorësh?",
   "Pick the one that matters most.": "Zgjidh atë që ka më shumë rëndësi.",
@@ -155,6 +158,14 @@ const SENTENCES: Rule[] = [
   [/^The graphics card needs a 16-pin cable, or the adapter in its box\.$/, () => "Karta grafike kërkon kabllo 16-pin, ose adaptorin në kutinë e saj."],
   [/^The graphics card needs (\d+) PCIe 8-pin plugs?\.$/, (_, n) => `Karta grafike kërkon ${n1(n, "fole", "fole")} PCIe 8-pin.`],
   [/^It has to take an? (\S+) board(?:, a graphics card of ([\d.]+) mm)?(?:,| and)? ?(?:a cooler ([\d.]+) mm tall)?\.$/, (_, f, g, h) => `Duhet të pranojë pllakë ${f}${g ? `, kartë grafike ${g} mm` : ""}${h ? `${g ? " dhe" : ","} ftohës ${h} mm të lartë` : ""}.`],
+  // Compare
+  [/^(\d+) problems? to fix$/, (_, n) => `${n1(n, "problem", "probleme")} për t'u rregulluar`],
+  [/^Fits, (\d+) things? to know$/, (_, n) => `Përshtatet, ${n1(n, "gjë", "gjëra")} për t'u ditur`],
+  [/^(.+) \((\d+) cores\)\.$/, (_, x, n) => `${x} (${n} bërthama).`],
+  [/^(.+) \((\d+) cores\)$/, (_, x, n) => `${x} (${n} bërthama)`],
+  [/^(.+) \((with|no) Wi-Fi\)$/, (_, x, w) => `${x} (${w === "no" ? "pa" : "me"} Wi-Fi)`],
+  [/^(.+) \((\d+) litres\)$/, (_, x, n) => `${x} (${n} litra)`],
+  [/^(Smooth at \S+|Among the fastest for games|Very fast in games|Fast in games|Good for everyday gaming)\.$/, (sq, s) => `${sq(s)}.`],
   // the questions
   [/^Question (\d+) of (\d+)$/, (_, a, b) => `Pyetja ${a} nga ${b}`],
   [/^PCs from about (.+) today$/, (_, x) => `Sot nga rreth ${x}`],
