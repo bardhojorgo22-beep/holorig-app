@@ -7,10 +7,11 @@ import "../styles/base.css";
 import "../styles/builds.css";
 import { buildPicture } from "../logic/pictures";
 import type { Category } from "../logic/types";
-import { litePack, wantsLite } from "../scene/lite";
+import { start3d } from "../scene/lite";
 import type { MoodId } from "../scene/moods";
 import type { View3D } from "../scene/view3d";
-import { installMenu, softwareGl, startWhenIdle, webglAvailable } from "../ui/dom";
+import { checkGl } from "../scene/gl";
+import { installMenu, startWhenIdle } from "../ui/dom";
 import { icon } from "../ui/icons";
 
 installMenu();
@@ -143,12 +144,13 @@ function picture(why: string): void {
 }
 
 async function boot3d(): Promise<void> {
-  if (!webglAvailable()) return picture("This browser has 3D turned off, so this is a picture.");
+  const gl = await checkGl();
+  if (!gl.ok) return picture("This browser has 3D turned off, so this is a picture.");
   stage.classList.add("loading");
-  if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
+  start3d(import.meta.env.BASE_URL); // starts with the 3D code, not after it
   const [{ View3D }, { Assembly }, { moodOf }, { catalog, resolve }, { getPreset }, { evaluate }] = await Promise.all([import("../scene/view3d"), import("./assemble"), import("../scene/moods"), import("../logic/catalog"), import("../logic/presets"), import("../logic/compat")]);
   const cat = catalog(), build = (id: string) => getPreset(id)!.build;
-  const soft = softwareGl && !params.has("low"); // no graphics chip: a still picture that costs little
+  const soft = gl.soft && !params.has("low"); // no graphics chip: a still picture that costs little
   const v = new View3D({ host, low: params.get("low") === "1" || soft, soft, base: import.meta.env.BASE_URL, pinQuality: params.get("q") === "high", onPick: (c) => light(c === part ? null : c) });
   const dress = (id: string, cut = true) => {
     v.setRadiatorMount(evaluate(build(id), cat).radiator?.mount ?? null);

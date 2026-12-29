@@ -87,7 +87,7 @@ describe("CPU-LGA1700-BIOS", () => {
   it("warns that a 600-series board needs a BIOS for 13th/14th gen", () => {
     const mb = mk<"motherboard">("msi-pro-b760m-a-ddr4-ii", { specs: { chipset: "B660" } });
     const i = fires("CPU-LGA1700-BIOS", "warning", run({ cpu: mk("intel-core-i5-14600k"), motherboard: mb, ram: DDR4_RAM }));
-    expect(i.title).toMatch(/before this CPU will boot/);
+    expect(i.title).toMatch(/before this CPU will start/);
   });
   it("is a softer warning for 14th gen on a 700-series board", () => {
     const i = fires("CPU-LGA1700-BIOS", "warning", run({ cpu: mk("intel-core-i5-14600k"), motherboard: mk("msi-pro-b760m-a-ddr4-ii"), ram: DDR4_RAM }));
@@ -95,7 +95,7 @@ describe("CPU-LGA1700-BIOS", () => {
   });
 });
 describe("CPU-LGA1700-0X12B", () => {
-  it("warns every 13th/14th gen CPU needs the 0x12B microcode", () => {
+  it("warns that the affected 13th/14th gen chips need the 0x12B microcode", () => {
     fires("CPU-LGA1700-0X12B", "warning", run({ cpu: mk("intel-core-i5-14600k"), motherboard: mk("msi-pro-b760m-a-ddr4-ii"), ram: DDR4_RAM }));
   });
   it("not for 12th gen", () => {
@@ -289,9 +289,18 @@ describe("PSU-WATT-ERROR", () => {
     expect(i.message).toMatch(/\d+ W/);
   });
   it("is unconfirmed when only the estimated AMD CPU figure tips it over", () => {
-    const i = find(run({ psu: mk("corsair-rm750e-2025", { specs: { wattage_w: 400 } }) }), "PSU-WATT-ERROR")!;
-    expect(i.severity).toBe("warning");
-    expect(i.unconfirmed).toBe(true);
+    // 9800X3D 120 W TDP (about 162 W at full boost) + 250 W card + 65 W: 435 W is certain, 477 W is estimated
+    const gpu = mk("asus-prime-geforce-rtx-5070-12gb-oc", { specs: { recommended_psu_w: 500 } });
+    const psu = (w: number) => find(run({ gpu, psu: mk("corsair-rm750e-2025", { specs: { wattage_w: w } }) }), "PSU-WATT-ERROR");
+    expect(psu(435)).toMatchObject({ severity: "warning", unconfirmed: true, likelyError: true });
+    expect(psu(434)).toMatchObject({ severity: "error" });
+    expect(psu(477)).toBeUndefined();
+  });
+  it("stays an error far below the card maker's figure, whatever the CPU really draws", () => {
+    for (const w of [650, 750]) {
+      const r = run({ gpu: mk("nvidia-geforce-rtx-5090-founders-edition"), psu: mk("corsair-rm750e-2025", { specs: { wattage_w: w } }) });
+      expect(find(r, "PSU-WATT-ERROR"), `RTX 5090 on ${w} W`).toMatchObject({ severity: "error" });
+    }
   });
 });
 describe("PSU-WATT-GPU-REC", () => {
@@ -372,8 +381,11 @@ describe("AIO-THICKNESS", () => {
 });
 describe("AIO-GPU-LENGTH + AIO-PUMP-HIGH", () => {
   const r = () => run({ cooler: mk("arctic-liquid-freezer-iii-360", { specs: { radiator_thickness_mm: 38 } }), case: mk("fractal-design-north"), gpu: mk("msi-geforce-rtx-5070-ti-16g-gaming-trio-oc") });
-  it("warns that a front radiator may hit a long card", () => {
-    fires("AIO-GPU-LENGTH", "warning", r());
+  it("is an error when the case maker gives the room left behind a front radiator (300 mm in the North)", () => {
+    fires("AIO-GPU-LENGTH", "error", r());
+  });
+  it("only warns when we estimate that room ourselves", () => {
+    fires("AIO-GPU-LENGTH", "warning", run({ cooler: mk("arctic-liquid-freezer-iii-360", { specs: { radiator_thickness_mm: 38 } }), case: mk("fractal-design-north", { specs: { max_gpu_length_with_front_rad_mm: null } }), gpu: mk("msi-geforce-rtx-5070-ti-16g-gaming-trio-oc") }));
   });
   it("notes tubes-down placement for a front radiator", () => {
     fires("AIO-PUMP-HIGH", "info", r());
@@ -402,8 +414,8 @@ describe("CASE-GPU-SLOTS", () => {
   });
 });
 describe("CASE-GPU-WIDTH", () => {
-  it("warns when the card is taller than the case allows", () => {
-    fires("CASE-GPU-WIDTH", "warning", run({ case: mk("lian-li-lancool-207", { specs: { max_gpu_width_mm: 100 } }), gpu: mk("asus-prime-geforce-rtx-5070-12gb-oc", { dimensions: { width_mm: 126 } }) }));
+  it("errors when the card is taller than the case allows: the panel can't close", () => {
+    fires("CASE-GPU-WIDTH", "error", run({ case: mk("lian-li-lancool-207", { specs: { max_gpu_width_mm: 100 } }), gpu: mk("asus-prime-geforce-rtx-5070-12gb-oc", { dimensions: { width_mm: 126 } }) }));
   });
 });
 describe("CASE-PSU-FF", () => {
@@ -493,9 +505,9 @@ describe("IGPU-BOARD-OUTPUT", () => {
   });
 });
 describe("WIFI", () => {
-  it("notes a board without Wi-Fi when you asked for it", () => {
+  it("warns about a board without Wi-Fi, only when you asked for it", () => {
     const mb = mk<"motherboard">("msi-mag-x870e-tomahawk-wifi", { specs: { wifi: null } });
-    fires("WIFI", "info", run({ motherboard: mb }, { wantWifi: true }));
+    fires("WIFI", "warning", run({ motherboard: mb }, { wantWifi: true }));
     expect(find(run({ motherboard: mb }), "WIFI")).toBeUndefined();
   });
 });
@@ -509,6 +521,13 @@ describe("GPU-PCIE-GEN", () => {
     const mb = mk<"motherboard">("msi-mag-x870e-tomahawk-wifi");
     mb.specs.pcie_x16_slots[0].pcie_gen = 4;
     fires("GPU-PCIE-GEN", "info", run({ motherboard: mb }));
+  });
+});
+
+describe("GPU-REBAR", () => {
+  it("tells Intel Arc owners to turn on Resizable BAR, and nobody else", () => {
+    fires("GPU-REBAR", "info", run({ gpu: mk("asrock-intel-arc-b580-challenger-12gb-oc") }));
+    expect(find(run(), "GPU-REBAR")).toBeUndefined();
   });
 });
 

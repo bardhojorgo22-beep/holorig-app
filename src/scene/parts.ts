@@ -7,13 +7,14 @@
  * Axes as in the Lens: x right (case front = +X), y up, z toward the viewer. Units: cm (the PC is a
  * roughly half-scale desk model, like the Lens).
  */
-import { BAY_DRIVE, M2_SIZE, shroudTop } from "./drives";
+import { BAY_DRIVE, M2_SIZE } from "./drives";
+import { CM, FLAT, shroudTop, type AirCooler, type CaseFan, type Radiator } from "./plan";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { Geo } from "./geo";
-import { litePack, wantsLite } from "./lite";
-import { PartUniforms, ThemeUniforms, applyFinish, globalUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
+import { files, forget, wantsLite } from "./lite";
+import { PartUniforms, ThemeUniforms, applyFinish, hqActive, globalUniforms, makePartUniforms, patchMaterial, perforationTexture, stripMaterial, solidMaterial } from "./materials";
 
 export type PartKind = "PCCase" | "CaseSidePanel" | "Motherboard" | "CPU" | "CPUCooler" | "RAM" | "GPU" | "PSU" | "Storage";
 export type ModelKey = PartKind | "Fan";
@@ -31,15 +32,22 @@ export const DEFAULT_PART_SIZE_CM: { [K in PartKind]: [number, number, number] }
   Storage: [4.4, 3, 0.4],
 };
 
+/** The fan model's frame, and how thick it is (cm); a 25 mm fan is as thick as the model at 120 mm. */
+const FAN_CM = 5.9;
+/** The tower cooler's model without its fan: along the board, across it, and out from it; and how far its foot is from its origin. */
+const TOWER: [number, number, number] = [3.92, 6.04, 7.51], FOOT = -1.76;
+
+/** The graphics card's model: length, height and thickness, and the opening of its middle fan (between these two). */
+const CARD = { size: [11, 5.44, 2.56], from: -1.54, to: 1.92 };
+
 /** How one part should look, derived from its data (see visualSpec.ts). */
 export interface VisualOpts {
   /** RAM: number of sticks. */
   sticks?: number;
-  /** PCCase: visible case fans, and whether they are RGB. */
-  fanCount?: number;
-  fanRgb?: boolean;
-  /** CPUCooler. */
-  cooler?: { type: "air" | "aio"; lowProfile: boolean; radiatorFans: number; rgb: boolean; mount?: "top" | "front" | "side" | "bottom" | "rear"; headroom?: number };
+  /** PCCase: its fans, in the case's own coordinates. */
+  fans?: CaseFan[];
+  /** CPUCooler: a tower or flat cooler, or an all-in-one's radiator (its centre measured from the CPU). */
+  cooler?: { air?: AirCooler; radiator?: Radiator; rgb: boolean };
   /** RAM: lit heat-spreaders. */
   rgb?: boolean;
   /** GPU: fans on the cooler shroud (1-3). */
@@ -48,36 +56,19 @@ export interface VisualOpts {
   drives?: ("m2" | "2.5")[];
 }
 
-interface SubModel {
-  model: ModelKey;
-  pos: [number, number, number];
-  rot?: [number, number, number];
-  scale?: number;
-}
 interface RealSpec {
   fit: "uniform" | "box";
   axis?: 0 | 1 | 2;
-  subs?: SubModel[];
   colMul?: number;
   matte?: boolean;
 }
-
-/** Case fan mounts (Lens RealModels.CASE_FANS + two top mounts), in the 20 x 20 x 9.5 cm case frame. */
-const CASE_FAN_MOUNTS: SubModel[] = [
-  { model: "Fan", pos: [8.95, 6.45, -0.4], rot: [0, 90, 0] },
-  { model: "Fan", pos: [8.95, 0, -0.4], rot: [0, 90, 0] },
-  { model: "Fan", pos: [8.95, -6.45, -0.4], rot: [0, 90, 0] },
-  { model: "Fan", pos: [-9.25, 5.6, -0.4], rot: [0, -90, 0] },
-  { model: "Fan", pos: [-1.2, 9.05, -0.4], rot: [90, 0, 0] },
-  { model: "Fan", pos: [5.2, 9.05, -0.4], rot: [90, 0, 0] },
-];
 
 const SPECS: { [K in PartKind]: RealSpec } = {
   PCCase: { fit: "box", colMul: 0.6 },
   CaseSidePanel: { fit: "box" },
   Motherboard: { fit: "box" },
   CPU: { fit: "uniform", axis: 0 },
-  CPUCooler: { fit: "box", subs: [{ model: "Fan", pos: [2.6, 0, 2.75], rot: [0, 90, 0], scale: 0.97 }] },
+  CPUCooler: { fit: "box" },
   RAM: { fit: "uniform", axis: 1 },
   GPU: { fit: "uniform", axis: 0 },
   PSU: { fit: "uniform", axis: 0, matte: true, colMul: 0.72 },
@@ -187,7 +178,7 @@ export class PartFactory {
     this.models = models;
   }
 
-  /** Loads every GLB in parallel; resolves when all are in. */
+  /** Loads every model (in one download, or file by file when that fails); resolves when all are in. */
   async load(base: string, onProgress?: (f: number) => void, full = false): Promise<Map<ModelKey, THREE.Group>> {
     const loader = new GLTFLoader();
     // models are meshopt-compressed (scripts/optimize-models.mjs); decode in two workers, off the main thread.
@@ -196,20 +187,25 @@ export class PartFactory {
     loader.setMeshoptDecoder(MeshoptDecoder);
     let done = 0;
     const models = new Map<ModelKey, THREE.Group>();
-    const lite = !full && wantsLite() ? await litePack(base) : null;
+    const set = !full && wantsLite() ? "lite" : "full";
+    // most of the wait is the download, the rest is unpacking the parts
+    const pack = await files(base, set, onProgress && ((f) => onProgress(f * 0.8)));
     await Promise.all(
       MODEL_KEYS.map(async (k) => {
-        const small = lite?.get(k);
-        const gltf = small ? await loader.parseAsync(small, "") : await loader.loadAsync(`${base}models/${k}.glb`);
+        const bytes = pack?.get(k);
+        const gltf = bytes ? await loader.parseAsync(bytes, "") : await loader.loadAsync(`${base}models/${k}.glb`);
         gltf.scene.traverse((o) => {
           const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
           for (const t of [m?.map, m?.normalMap, m?.roughnessMap, m?.metalnessMap, m?.emissiveMap]) if (t) t.anisotropy = 8; // sharp at an angle
         });
+        if (k === "Fan") faceOut(gltf.scene);
+        if (k === "PCCase" && hqActive()) grainInCm(gltf.scene);
         models.set(k, gltf.scene);
         done++;
-        onProgress?.(done / MODEL_KEYS.length);
+        onProgress?.(0.8 + (0.2 * done) / MODEL_KEYS.length);
       })
     );
+    forget(set);
     if (!full) this.models = models;
     return models;
   }
@@ -257,9 +253,13 @@ export class PartFactory {
     const u = spec.fit === "uniform" ? [sx, sy, sz][spec.axis || 0] : Math.min(sx, sy, sz);
     const own = spec.fit === "box" ? new THREE.Vector3(sx, sy, sz) : new THREE.Vector3(u, u, u);
     if (kind === "GPU") {
-      // length drives the scale; thickness (slots) and height follow the card within limits that keep fans round
-      own.y = u * Math.max(0.9, Math.min(1.12, sy / u));
-      own.z = u * Math.max(0.7, Math.min(1.6, sz / u));
+      // real length, height and thickness, within limits that keep the fans round. A card with two fans is the same model
+      // with (most of) the middle taken out
+      const ky = size.y / CARD.size[1], cut = opts.gpuFans === 2 ? Math.max(0, Math.min(CARD.to - CARD.from, CARD.size[0] - (0.9 * size.x) / ky)) : 0;
+      own.x = size.x / (CARD.size[0] - cut);
+      own.y = own.x * Math.max(0.88, Math.min(1.12, ky / own.x));
+      own.z = own.x * Math.max(0.55, Math.min(1.6, size.z / CARD.size[2] / own.x));
+      pv.visual.userData.cut = cut;
     }
 
     if (kind === "RAM") {
@@ -269,26 +269,20 @@ export class PartFactory {
       pv.visual.scale.z = k;
       pv.visual.position.z = ((k - 1) * DEFAULT_PART_SIZE_CM.RAM[2]) / 2; // grow away from the board
       if (opts.rgb === false) pv.uniforms.uRgbPart.value = 0;
-    } else if (kind === "CPUCooler" && opts.cooler?.type === "aio") {
-      this.buildAio(pv, opts.cooler);
+    } else if (kind === "CPUCooler" && opts.cooler?.radiator) {
+      this.buildAio(pv, opts.cooler.radiator, opts.cooler.rgb);
+    } else if (kind === "CPUCooler" && opts.cooler?.air) {
+      this.buildAir(pv, opts.cooler.air, opts.cooler.rgb);
     } else if (kind === "Storage") {
       this.buildDrives(pv, opts.drives?.length ? opts.drives : ["m2"]);
     } else {
       const h = this.place(pv.visual, kind, new THREE.Vector3(), undefined, own);
       this.restyle(h, kind, kind, spec, pv);
-      for (const s of spec.subs || []) {
-        const ps = spec.fit === "box" ? new THREE.Vector3(s.pos[0] * sx, s.pos[1] * sy, s.pos[2] * sz) : new THREE.Vector3(s.pos[0] * u, s.pos[1] * u, s.pos[2] * u);
-        // the cooler fan keeps its round shape when the tower is squashed (low profile)
-        const k = (s.scale || 1) * (spec.fit === "box" ? Math.min(sx, Math.max(sy, 0.45)) : u);
-        const fh = this.place(pv.visual, s.model, ps, s.rot, new THREE.Vector3(k, k, k));
-        this.restyle(fh, kind, s.model, spec, pv);
-      }
-      if (kind === "CPUCooler" && opts.cooler && !opts.cooler.rgb) pv.uniforms.uRgbPart.value = 0;
-      if (kind === "GPU") this.gpuFanCount(pv, Math.max(1, Math.min(3, opts.gpuFans ?? 3)));
+      if (kind === "GPU") this.gpuFans(pv, h, Math.max(1, Math.min(3, opts.gpuFans ?? 3)), pv.visual.userData.cut as number);
     }
     if (kind === "PCCase") {
       this.caseRig = this.buildCaseExtras(pv, size.x, size.y, size.z);
-      this.buildCaseFans(pv, size, opts.fanCount ?? 4, opts.fanRgb ?? false);
+      this.buildCaseFans(pv, opts.fans ?? []);
     }
     if (kind === "PSU") this.psuOverlay(pv, size.x);
     pv.visual.traverse((o) => {
@@ -323,7 +317,9 @@ export class PartFactory {
       if (kind === "PCCase" && model === "PCCase") {
         m.metalness = 0.04;
         m.roughness = 0.6;
-        applyFinish(m, "powder", 3);
+        applyFinish(m, "powder", 4, 1);
+      } else if (model === "Fan") {
+        m.metalness = 0.12; // plastic, not the polished metal of the model (its blades mirrored the room in brown)
       } else if (spec.matte) {
         m.metalness = 0.12;
         m.roughness = 0.68;
@@ -362,33 +358,47 @@ export class PartFactory {
   }
 
   // ------------------------------------------------------------- GPU: 1-3 fans
-  /** The model has three rotors (FAN_z_0..2, end to end). Fewer fans: hide the extras and cap their openings with solid shroud plates. */
-  private gpuFanCount(pv: PartVisual, n: number): void {
+  /**
+   * The model has three fans, end to end. Fewer: the extra ones go, with a plate over what is left of their opening.
+   * `cut` (cm of the model) is how much of the middle is taken out, so a short card has two big fans side by side.
+   */
+  private gpuFans(pv: PartVisual, holder: THREE.Group, n: number, cut: number): void {
     if (n >= 3) return;
     const rotors = pv.rotors.filter((r) => r.name.startsWith("FAN_z_")).sort((a, b) => a.name.localeCompare(b.name));
     if (rotors.length !== 3) return;
-    // keep the outer two for 2 fans, the middle one for 1 fan
-    const hide = n === 2 ? [rotors[1]] : [rotors[0], rotors[2]];
-    const plate = solidMaterial(pv.uniforms, 0x1b1d21, 0.42, 0.55);
-    const ring = solidMaterial(pv.uniforms, 0x2b2e34, 0.35, 0.7);
-    for (const r of hide) {
+    const { from, to } = CARD, keep = 1 - cut / (to - from);
+    // model metres; the middle closes up, both halves move in
+    const x = (v: number) => { const c = v * 100; return (c < from ? c + cut / 2 : c > to ? c - cut / 2 : from + cut / 2 + (c - from) * keep) / 100; };
+    if (cut > 0) holder.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      if (rotors.includes(m)) { m.position.x = x(m.position.x); return; }
+      // the file keeps positions as small integers with the scale on the mesh: work in the model's own units
+      const geo = m.geometry.clone(), src = geo.attributes.position, pos = new Float32Array(src.count * 3), p = new THREE.Vector3();
+      m.updateMatrix();
+      for (let i = 0; i < src.count; i++) { p.fromBufferAttribute(src, i).applyMatrix4(m.matrix); p.x = x(p.x); p.toArray(pos, i * 3); }
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.computeBoundingSphere();
+      geo.boundingBox = null;
+      m.geometry = geo;
+      m.userData.ownGeometry = true;
+      m.position.set(0, 0, 0);
+      m.scale.set(1, 1, 1);
+    });
+    const plate = solidMaterial(pv.uniforms, 0x1b1d21, 0.42, 0.55), trim = solidMaterial(pv.uniforms, 0x2b2e34, 0.35, 0.7);
+    // two fans: the outer ones stay; one: the middle one
+    for (const r of n === 2 ? [rotors[1]] : [rotors[0], rotors[2]]) {
       r.visible = false;
-      pv.rotors = pv.rotors.filter((x) => x !== r);
-      const box = new THREE.Box3().setFromObject(r);
-      const sz = box.getSize(new THREE.Vector3());
-      const radius = Math.max(sz.x, sz.y) * 0.5;
-      const c = box.getCenter(new THREE.Vector3());
-      const local = pv.visual.worldToLocal(c.clone());
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.98, radius * 0.98, Math.max(0.04, sz.z * 0.5), 40).rotateX(Math.PI / 2), plate);
-      cap.position.copy(local);
-      const trim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.62, radius * 0.035, 8, 40), ring);
-      trim.position.copy(local);
-      trim.position.z += sz.z * 0.26;
-      for (const m of [cap, trim]) {
-        m.castShadow = m.receiveShadow = true;
-        m.userData.partKind = "GPU";
-        pv.visual.add(m);
-      }
+      pv.rotors = pv.rotors.filter((o) => o !== r);
+      const wide = r === rotors[1] ? keep : 1;
+      if (wide < 0.15) continue;
+      const g = new Geo();
+      g.cyl(plate, [0, 0, 0.62], "z", 1.75, 0.3, 40);
+      for (const k of [0.36, 0.66]) g.ring(trim, [0, 0, 0.94], "z", 1.6 * k, 0.035, 40);
+      const cap = g.build("GPU_Plate"), s = holder.scale;
+      cap.position.set(r.position.x * s.x, r.position.y * s.y, 0);
+      cap.scale.set((s.x / 100) * wide, s.y / 100, s.z / 100);
+      pv.visual.add(cap);
     }
   }
 
@@ -413,54 +423,97 @@ export class PartFactory {
     pv.visual.add(g.build("RAM_Overlay"));
   }
 
-  // ------------------------------------------------------------- AIO: pump on the CPU + radiator under the lid
-  private buildAio(pv: PartVisual, c: NonNullable<VisualOpts["cooler"]>): void {
+  // ------------------------------------------------------------- air coolers: tower with its fans, or a flat one
+  /** A fan of `size` cm blowing along `axis`, `flat` = how thick it is compared to a normal one. */
+  private fan(pv: PartVisual, at: THREE.Vector3, axis: "x" | "y" | "z", size: number, theme: "Fan" | "FanDark", flat = 1): THREE.Group {
+    const k = size / FAN_CM, rot: Record<string, [number, number, number]> = { x: [0, 90, 0], y: [90, 0, 0], z: [0, 0, 0] };
+    const h = this.place(pv.visual, "Fan", at, rot[axis], new THREE.Vector3(k, k, k * flat));
+    this.restyle(h, pv.kind, "Fan", SPECS[pv.kind], pv, theme);
+    return h;
+  }
+
+  private buildAir(pv: PartVisual, c: AirCooler, rgb: boolean): void {
+    if (c.boxed) return this.buildBoxed(pv, c);
+    // the size includes the fans: they sit on the side of a tower, and on top of a flat cooler
+    const [deep, wide, high] = c.size, thick = 25 * CM, flat = c.low ? (high < 60 * CM ? 0.6 : 1) : 1;
+    const block = new THREE.Vector3(c.low ? deep : Math.max(1.4, deep - c.fans * thick), wide, c.low ? high - thick * flat : high);
+    const s = new THREE.Vector3(block.x / TOWER[0], block.y / TOWER[1], block.z / TOWER[2]);
+    const h = this.place(pv.visual, "CPUCooler", new THREE.Vector3(0, 0, FOOT - FOOT * s.z), undefined, s);
+    this.restyle(h, "CPUCooler", "CPUCooler", SPECS.CPUCooler, pv);
+    const top = FOOT + high;
+    if (c.low) this.fan(pv, new THREE.Vector3(0, 0, top - (thick * flat) / 2), "z", Math.min(c.fan, deep), "FanDark", flat);
+    else for (let i = 0; i < c.fans; i++) this.fan(pv, new THREE.Vector3((i ? -1 : 1) * (block.x / 2 + thick / 2), 0, top - Math.min(c.fan, high) / 2), "x", c.fan, "FanDark");
+    if (!rgb) pv.uniforms.uRgbPart.value = 0;
+  }
+
+  /** The cooler from the CPU's box: a round block of fins with a fan on top, blowing down. No particular product. */
+  private buildBoxed(pv: PartVisual, c: AirCooler): void {
+    const u = pv.uniforms, g = new Geo(), R = c.size[0] / 2, z0 = FOOT, z1 = FOOT + c.size[2];
+    const alu = solidMaterial(u, 0xb9bdc4, 0.38, 0.85), black = solidMaterial(u, 0x17181b, 0.5, 0.1);
+    g.cyl(alu, [0, 0, z0 + 0.12], "z", R * 0.5, 0.12, 28);
+    g.cyl(alu, [0, 0, z0 + 0.8], "z", R * 0.34, 0.62, 28);
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2, r = R * 0.62;
+      g.boxRotZ(alu, [Math.cos(a) * r, Math.sin(a) * r, z0 + 0.88], R * 0.62, 0.05, 1.05, a);
+    }
+    // the fan's frame, with four feet to screw it down
+    g.tube(black, [0, 0, z1 - 0.52], R, R - 0.16, 1.0, 40);
+    for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) g.cyl(black, [x * R * 0.74, y * R * 0.74, z1 - 0.95], "z", 0.24, 0.42, 14);
+    for (let i = 0; i < 3; i++) g.boxRotZ(black, [Math.cos((i * Math.PI * 2) / 3) * R * 0.6, Math.sin((i * Math.PI * 2) / 3) * R * 0.6, z1 - 0.9], R * 0.75, 0.1, 0.08, (i * Math.PI * 2) / 3);
+    pv.visual.add(g.build("Boxed_Cooler"));
+    // the blades of the fan model, without its square frame
+    const f = this.fan(pv, new THREE.Vector3(0, 0, z1 - 0.52), "z", (R - 0.18) * 2 * 1.06, "FanDark", 0.8), drop: THREE.Object3D[] = [];
+    f.traverse((o) => { if ((o as THREE.Mesh).isMesh && !pv.rotors.some((r) => r === o || r.getObjectById(o.id))) drop.push(o); });
+    for (const o of drop) { for (const k of [...o.children]) o.parent!.attach(k); o.removeFromParent(); ((o as THREE.Mesh).material as THREE.Material).dispose(); }
+    pv.uniforms.uRgbPart.value = 0;
+  }
+
+  // ------------------------------------------------------------- AIO: pump on the CPU + radiator where it's mounted
+  private buildAio(pv: PartVisual, r: Radiator, rgb: boolean): void {
     const u = pv.uniforms;
     const g = new Geo();
     const pumpBody = solidMaterial(u, 0x1a1c20, 0.35, 0.5);
     const pumpCap = solidMaterial(u, 0x2a2d33, 0.25, 0.7);
     const rad = solidMaterial(u, 0x1c1e22, 0.55, 0.6);
-    const fins = this.paint(u, "CaseMetal", "lo", 0.5, 6);
+    const fins = this.paint(u, "CaseMetal", "lo", 0.5, 44);
     const tube = solidMaterial(u, 0x111214, 0.7, 0);
     // pump block over the CPU (cooler slot origin sits on the CPU, z toward the viewer)
-    g.cyl(pumpBody, [0, 0, 0.6], "z", 1.25, 0.6, 32);
-    g.cyl(pumpCap, [0, 0, 1.25], "z", 1.05, 0.08, 32);
-    if (c.rgb) g.ring(stripMaterial(u, RGB_PHASE.CPUCooler || 0, 3.4), [0, 0, 1.3], "z", 0.95, 0.07, 32);
-    const fans = Math.max(1, c.radiatorFans);
-    const L = fans * 3.05 + 0.6;
-    const rz = 0.6;
-    // where the compatibility check mounted it: under the lid (top, default) or behind the front panel
-    // (front; side and bottom mounts are drawn at the front too). Slot origin = case (2, 5.5, -1.7), front = +x.
-    const front = c.mount === "front" || c.mount === "side" || c.mount === "bottom";
-    if (!front) {
-      // the radiator's top face sits just under the lid; its fans hang below it
-      const ry = Math.min(2.9, (c.headroom ?? 3.6) - 0.7), rx0 = -2 - L / 2 + 1.5;
-      g.cbox(rad, rx0, ry, rz - 2.2, rx0 + L, ry + 0.7, rz + 1.6, 0.08);
-      g.box(fins, rx0 + 0.3, ry + 0.02, rz - 2.0, rx0 + L - 0.3, ry + 0.68, rz + 1.4);
-      const hose = Math.max(0.2, ry - 1.3);
-      g.cyl(tube, [-0.6, 1.3 + hose / 2, 0.9], "y", 0.16, hose, 10);
-      g.cyl(tube, [0.6, 1.3 + hose / 2, 0.9], "y", 0.16, hose, 10);
-      pv.visual.add(g.build("AIO"));
-      for (let i = 0; i < fans; i++) {
-        const fx = rx0 + 0.3 + 1.5 + i * 3.05;
-        const h = this.place(pv.visual, "Fan", new THREE.Vector3(fx, ry - 0.45, rz - 0.3), [90, 0, 0], new THREE.Vector3(0.95, 0.95, 0.95));
-        this.restyle(h, "CPUCooler", "Fan", SPECS.CPUCooler, pv, "FanDark");
-      }
-    } else {
-      const rx = 5.4, cy = -4.2, ry0 = cy - L / 2;
-      g.cbox(rad, rx, ry0, rz - 2.2, rx + 0.7, ry0 + L, rz + 1.6, 0.08);
-      g.box(fins, rx + 0.02, ry0 + 0.3, rz - 2.0, rx + 0.68, ry0 + L - 0.3, rz + 1.4);
-      // hoses run across to the radiator, tubes at the bottom (pump above the radiator top: no trapped air)
-      g.cyl(tube, [2.7, -0.5, 0.9], "x", 0.16, 5.4, 10);
-      g.cyl(tube, [2.7, 0.5, 0.9], "x", 0.16, 5.4, 10);
-      pv.visual.add(g.build("AIO"));
-      for (let i = 0; i < fans; i++) {
-        const fy = ry0 + 0.3 + 1.5 + i * 3.05;
-        const h = this.place(pv.visual, "Fan", new THREE.Vector3(rx - 0.45, fy, rz - 0.3), [0, 90, 0], new THREE.Vector3(0.95, 0.95, 0.95));
-        this.restyle(h, "CPUCooler", "Fan", SPECS.CPUCooler, pv, "FanDark");
-      }
+    g.cyl(pumpBody, [0, 0, -0.6], "z", 1.25, 1.1, 32);
+    g.cyl(pumpCap, [0, 0, 0.55], "z", 1.05, 0.08, 32);
+    if (rgb) g.ring(stripMaterial(u, RGB_PHASE.CPUCooler || 0, 3.4), [0, 0, 0.6], "z", 0.95, 0.07, 32);
+    // the radiator: its long side along the lid or floor, or up the front, side or back
+    const c = new THREE.Vector3(...r.centre), ax = { x: 0, y: 1, z: 2 }[r.axis], long = r.axis === "y" ? 0 : 1, across = 3 - ax - long;
+    const half = new THREE.Vector3().setComponent(ax, r.thick / 2).setComponent(long, r.length / 2).setComponent(across, r.width / 2);
+    const lo = c.clone().sub(half), hi = c.clone().add(half);
+    g.cbox(rad, lo.x, lo.y, lo.z, hi.x, hi.y, hi.z, 0.08);
+    const f0 = lo.clone().addScalar(0.2).setComponent(ax, lo.getComponent(ax) - 0.01), f1 = hi.clone().subScalar(0.2).setComponent(ax, hi.getComponent(ax) + 0.01);
+    f0.setComponent(long, lo.getComponent(long) + 0.6); f1.setComponent(long, hi.getComponent(long) - 0.6);
+    g.box(fins, f0.x, f0.y, f0.z, f1.x, f1.y, f1.z);
+    // its fans, on the side that faces the inside of the case
+    const inward = r.at === "floor" || r.at === "side" || r.at === "rear" ? 1 : -1, off = inward * (r.thick / 2 + (25 * CM) / 2);
+    for (let i = 0; i < r.fans; i++) {
+      const p = c.clone();
+      p.setComponent(ax, p.getComponent(ax) + off);
+      p.setComponent(long, p.getComponent(long) + (i - (r.fans - 1) / 2) * r.fan);
+      this.fan(pv, p, r.axis, r.fan, "FanDark");
     }
-    if (!c.rgb) pv.uniforms.uRgbPart.value = 0;
+    // two hoses from the pump: to the near end of a radiator that lies down, to the side of one that stands up
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    for (const s of [-0.4, 0.4]) {
+      let path: THREE.Vector3[];
+      if (long === 0) {
+        const x = Math.abs(lo.x) < Math.abs(hi.x) ? lo.x + 0.3 : hi.x - 0.3, z = Math.max(c.z, 0.9) + s, up = r.at === "top" ? -1 : 1;
+        path = [V(s, 0.35, 0.1), V(s, 0.35, 1.4), V(x, c.y + up * 1.8, z), V(x, c.y + up * 0.1, z)];
+      } else if (r.at === "side") {
+        path = [V(0.35, s, 0.1), V(0.5, s, 1.3), V(lo.x * 0.6, r.hoses * 0.6 + s, Math.max(c.z + 1.6, 1.2)), V(lo.x - 0.5, r.hoses + s, c.z + 0.2), V(lo.x + 0.05, r.hoses + s, c.z)];
+      } else {
+        const z = hi.z;
+        path = [V(0.35, s, 0.1), V(0.7, s, 1.5), V(c.x * 0.55, r.hoses * 0.3 + s, z + 0.7), V(c.x - 0.6, r.hoses + 0.9 + s, z + 0.9), V(c.x, r.hoses + s, z + 0.55), V(c.x, r.hoses + s, z - 0.05)];
+      }
+      g.add(tube, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(path, false, "centripetal"), 40, 0.19, 10, false));
+    }
+    pv.visual.add(g.build("AIO"));
+    if (!rgb) pv.uniforms.uRgbPart.value = 0;
   }
 
   // ------------------------------------------------------------- storage: M.2 sticks and/or 2.5" drives
@@ -500,19 +553,11 @@ export class PartFactory {
     pv.visual.userData.drives = nodes;
   }
 
-  // ------------------------------------------------------------- case fans (count + RGB follow the picked fans)
-  private buildCaseFans(pv: PartVisual, size: THREE.Vector3, count: number, rgb: boolean): void {
-    const sx = size.x / 20, sy = size.y / 20, sz = size.z / 9.5;
-    const k = Math.min(sx, sy, sz);
-    const n = Math.max(0, Math.min(CASE_FAN_MOUNTS.length, count));
-    for (let i = 0; i < n; i++) {
-      const s = CASE_FAN_MOUNTS[i];
-      // smaller cases get fewer front fans (they fall outside the shorter front panel)
-      if (size.y < 18 && i === 2) continue;
-      const pos = new THREE.Vector3(s.pos[0] * sx, s.pos[1] * sy, s.pos[2] * sz);
-      const h = this.place(pv.visual, "Fan", pos, s.rot, new THREE.Vector3(k, k, k));
-      this.restyle(h, "PCCase", "Fan", SPECS.PCCase, pv, rgb ? "Fan" : "FanDark");
-      if (!rgb) h.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && m.emissive) m.emissiveIntensity = 0; });
+  // ------------------------------------------------------------- case fans (the ones it comes with and the picked ones)
+  private buildCaseFans(pv: PartVisual, fans: CaseFan[]): void {
+    for (const f of fans) {
+      const h = this.fan(pv, new THREE.Vector3(...f.pos), f.axis, f.size, f.rgb ? "Fan" : "FanDark", f.at === "floor" ? FLAT : 1);
+      if (!f.rgb) h.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && m.emissive) m.emissiveIntensity = 0; });
     }
   }
 
@@ -524,8 +569,8 @@ export class PartFactory {
     const sx = W / 20, sy = H / 20, sz = D / 9.5;
     const p0 = RGB_PHASE.PCCase || 0;
     const PAINT = this.paint(u, "PCCase", "hi", 0.35);
-    const PAINT_PERF_FINE = this.paint(u, "PCCase", "hi", 0.45, 22);
-    const METAL_PERF = this.paint(u, "CaseMetal", "hi", 0.4, 3);
+    const PAINT_PERF_FINE = this.paint(u, "PCCase", "hi", 0.45, 36);
+    const METAL_PERF = this.paint(u, "CaseMetal", "hi", 0.4, 44);
     const CABLE = solidMaterial(u, new THREE.Color().setRGB(0.27, 0.28, 0.3, THREE.SRGBColorSpace), 0.55);
     const PLUG = solidMaterial(u, new THREE.Color().setRGB(0.2, 0.205, 0.22, THREE.SRGBColorSpace), 0.45, 0.2);
     const EDGE_SHADE = solidMaterial(u, new THREE.Color().setRGB(0.62, 0.625, 0.635, THREE.SRGBColorSpace), 0.6);
@@ -716,14 +761,54 @@ function makeFloorGlow(x0: number, x1: number, z0: number, z1: number, y: number
   return m;
 }
 
+/**
+ * A second set of texture coordinates for the powder grain, measured in cm (1 = 20 cm, like the panels made in geo.ts):
+ * the model's own are squeezed on the narrow pillars, where the grain came out like wood.
+ */
+function grainInCm(root: THREE.Object3D): void {
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    const { position: p, normal } = m.geometry.attributes, uv = new Float32Array(p.count * 2), v = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).multiplyScalar(100 / 20);
+      n.fromBufferAttribute(normal, i);
+      const x = Math.abs(n.x), y = Math.abs(n.y), z = Math.abs(n.z);
+      uv.set(x >= y && x >= z ? [v.z, v.y] : y >= z ? [v.x, v.z] : [v.x, v.y], i * 2);
+    }
+    m.geometry.setAttribute("uv1", new THREE.BufferAttribute(uv, 2));
+  });
+}
+
+/**
+ * The fan's blades were saved inside out: their triangles turn one way, their normals point the other. Drawn from both
+ * sides, that put the light of the lamp behind the PC on their front (brown blades). Turn those triangles round.
+ */
+function faceOut(root: THREE.Object3D): void {
+  const [a, b, c, n, s] = [0, 0, 0, 0, 0].map(() => new THREE.Vector3());
+  root.traverse((o) => {
+    const g = (o as THREE.Mesh).isMesh ? (o as THREE.Mesh).geometry : null;
+    if (!g?.index) return;
+    const { position: p, normal } = g.attributes, ix = g.index;
+    for (let i = 0; i < ix.count; i += 3) {
+      const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)];
+      a.fromBufferAttribute(p, t[0]); b.fromBufferAttribute(p, t[1]).sub(a); c.fromBufferAttribute(p, t[2]).sub(a);
+      n.set(0, 0, 0);
+      for (const v of t) n.add(s.fromBufferAttribute(normal, v));
+      if (b.cross(c).dot(n) < 0) { ix.setX(i + 1, t[2]); ix.setX(i + 2, t[1]); }
+    }
+  });
+}
+
 function disposeTree(o: THREE.Object3D): void {
   o.traverse((c) => {
     const m = c as THREE.Mesh;
     if (!m.isMesh) return;
-    // GLB geometries are shared by every clone: dispose only the cloned materials (and merged extras)
+    // GLB geometries are shared by every clone: dispose only the cloned materials (and merged or reshaped geometry)
     const mats = Array.isArray(m.material) ? m.material : [m.material];
     for (const mm of mats) mm.dispose();
-    if (!c.parent?.name.startsWith("Real_") && !isGlbDescendant(c)) m.geometry.dispose();
+    if (m.userData.ownGeometry || (!c.parent?.name.startsWith("Real_") && !isGlbDescendant(c))) m.geometry.dispose();
   });
 }
 

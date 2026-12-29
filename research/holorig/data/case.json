@@ -34,7 +34,81 @@
       },
       "front_usb_c": true,
       "side_panel": "aluminum",
-      "part_number": "FD-C-TER1N-01 (Graphite) / FD-C-TER1N-02 (Silver) / FD-C-TER1N-03 (Jade)"
+      "part_number": "FD-C-TER1N-01 (Graphite) / FD-C-TER1N-02 (Silver) / FD-C-TER1N-03 (Jade)",
+      "max_gpu_thickness_mm": 72,
+      "max_gpu_width_mm": 145,
+      "layouts": [
+        {
+          "cooler": 77,
+          "gpu": 43,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 72,
+          "gpu": 48,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 67,
+          "gpu": 53,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 62,
+          "gpu": 58,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 57,
+          "gpu": 63,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 53,
+          "gpu": 67,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 48,
+          "gpu": 72,
+          "gpu_tall": 131
+        },
+        {
+          "cooler": 77,
+          "gpu": 33,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 72,
+          "gpu": 38,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 67,
+          "gpu": 43,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 62,
+          "gpu": 48,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 57,
+          "gpu": 53,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 53,
+          "gpu": 57,
+          "gpu_tall": 145
+        },
+        {
+          "cooler": 48,
+          "gpu": 62,
+          "gpu_tall": 145
+        }
+      ]
     },
     "dimensions": {
       "length_mm": 343,
@@ -87,7 +161,9 @@
       },
       "front_usb_c": true,
       "side_panel": "mesh",
-      "part_number": "FD-C-RID1N-12 (White, PCIe 4.0 riser)"
+      "part_number": "FD-C-RID1N-12 (White, PCIe 4.0 riser)",
+      "max_gpu_thickness_mm": 57,
+      "max_gpu_width_mm": 125
     },
     "dimensions": {
       "length_mm": 374,
@@ -141,7 +217,9 @@
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "NR200PV2-KCNN-S00 (Black) / NR200PV2-WCNN-S00 (White)"
+      "part_number": "NR200PV2-KCNN-S00 (Black) / NR200PV2-WCNN-S00 (White)",
+      "max_gpu_thickness_mm": 73,
+      "max_gpu_width_mm": 160
     },
     "dimensions": {
       "length_mm": 372,
@@ -193,7 +271,10 @@
       },
       "front_usb_c": true,
       "side_panel": "aluminum",
-      "part_number": "A4H2OX5 (Black) / A4H2OA5 (Silver)"
+      "part_number": "A4H2OX5 (Black) / A4H2OA5 (Silver)",
+      "radiator_max_thickness_mm": {
+        "top": 55
+      }
     },
     "dimensions": {
       "length_mm": 326,
@@ -250,11 +331,38 @@
       "fan_mounts": 3,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "Q58X3 / Q58W3 (PCIe 3.0 riser), Q58X4 / Q58W4 (PCIe 4.0 riser)"
+      "part_number": "Q58X3 / Q58W3 (PCIe 3.0 riser), Q58X4 / Q58W4 (PCIe 4.0 riser)",
+      "with_atx_psu": {
+        "radiator_support": {
+          "front": [],
+          "top": [
+            120
+          ],
+          "rear": [],
+          "side": [],
+          "bottom": [
+            120
+          ]
+        },
+        "drive_bays": {
+          "3.5": 0,
+          "2.5": 2
+        }
+      }
     },
     "dimensions": {
       "length_mm": 342,
@@ -306,7 +414,9 @@
       },
       "front_usb_c": true,
       "side_panel": null,
-      "part_number": "CS-HYTE-REVOLT3-B (Black) / CS-HYTE-REVOLT3-W (White); -BP/-WP include a 700W PSU"
+      "part_number": "CS-HYTE-REVOLT3-B (Black) / CS-HYTE-REVOLT3-W (White); -BP/-WP include a 700W PSU",
+      "max_gpu_width_mm": 140,
+      "max_gpu_thickness_mm": 58
     },
     "dimensions": {
       "length_mm": 253,
@@ -370,7 +480,17 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 3
+        "2.5": 3,
+        "mixes": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
@@ -735,7 +855,25 @@
       "fan_mounts": 4,
       "drive_bays": {
         "3.5": 3,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -793,7 +931,21 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -906,11 +1058,29 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 6,
-        "2.5": 9
+        "2.5": 9,
+        "mixes": [
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            2,
+            9
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "O11DEX (Black) / O11DEW (White) / O11DEG (Grey)"
+      "part_number": "O11DEX (Black) / O11DEW (White) / O11DEG (Grey)",
+      "radiator_max_thickness_mm": {
+        "top": 87.5,
+        "bottom": 87.5
+      }
     },
     "dimensions": {
       "length_mm": 465,
@@ -976,7 +1146,29 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 7
+        "2.5": 7,
+        "mixes": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            0,
+            7
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1012,7 +1204,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 355,
-      "max_cooler_height_mm": 145,
+      "max_cooler_height_mm": 170,
       "radiator_support": {
         "front": [
           120,
@@ -1043,11 +1235,26 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
-      "part_number": "FD-C-NOR1C-03 (Chalk White, mesh side)"
+      "part_number": "FD-C-NOR1C-03 (Chalk White, mesh side)",
+      "max_gpu_length_with_front_rad_mm": 300
     },
     "dimensions": {
       "length_mm": 447,
@@ -1108,7 +1315,29 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 6
+        "2.5": 6,
+        "mixes": [
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            6
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1316,7 +1545,37 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 6,
-        "2.5": 8
+        "2.5": 8,
+        "mixes": [
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1354,6 +1613,7 @@
       "radiator_support": {
         "front": [],
         "top": [
+          280,
           360
         ],
         "rear": [
@@ -1377,7 +1637,11 @@
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "CC-H53FB-01 (Black) / CC-H53FW-01 (White)"
+      "part_number": "CC-H53FB-01 (Black) / CC-H53FW-01 (White)",
+      "radiator_max_thickness_mm": {
+        "top": 56,
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 431.1,
@@ -1469,6 +1733,7 @@
       "radiator_support": {
         "front": [],
         "top": [
+          360,
           420
         ],
         "rear": [
@@ -1494,7 +1759,11 @@
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "CM-H73FB-01 (Black) / CM-H73FW-01 (White)"
+      "part_number": "CM-H73FB-01 (Black) / CM-H73FW-01 (White)",
+      "radiator_max_thickness_mm": {
+        "top": 61,
+        "side": 60
+      }
     },
     "dimensions": {
       "length_mm": 525,
@@ -1554,7 +1823,21 @@
       "fan_mounts": 11,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -1622,11 +1905,30 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "glass (3-piece panoramic)",
-      "part_number": "CS-HYTE-Y70TTI-WW / CS-HYTE-Y70TTI-WB / CS-HYTE-Y70TTI-BB / CS-HYTE-Y70TTI-RB"
+      "part_number": "CS-HYTE-Y70TTI-WW / CS-HYTE-Y70TTI-WB / CS-HYTE-Y70TTI-BB / CS-HYTE-Y70TTI-RB",
+      "max_gpu_thickness_mm": 105,
+      "radiator_max_thickness_mm": {
+        "top": 68,
+        "side": 125
+      }
     },
     "dimensions": {
       "length_mm": 470,
@@ -1689,11 +1991,29 @@
       "fan_mounts": 8,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "CS-HYTE-Y60-BW / CS-HYTE-Y60-B / CS-HYTE-Y60-BR / CS-HYTE-Y60-WW"
+      "part_number": "CS-HYTE-Y60-BW / CS-HYTE-Y60-B / CS-HYTE-Y60-BR / CS-HYTE-Y60-WW",
+      "max_gpu_thickness_mm": 75,
+      "radiator_max_thickness_mm": {
+        "top": 55
+      }
     },
     "dimensions": {
       "length_mm": 456,
@@ -1819,7 +2139,8 @@
       },
       "front_usb_c": true,
       "side_panel": null,
-      "part_number": "AIR 903 MAX (EAN 4710562743470 / 4710562748970)"
+      "part_number": "AIR 903 MAX (EAN 4710562743470 / 4710562748970)",
+      "max_gpu_width_mm": 190
     },
     "dimensions": {
       "length_mm": 478,
@@ -1882,8 +2203,8 @@
       "included_fans": "4x 120mm Aspect 12 (3 front, 1 rear)",
       "fan_mounts": 6,
       "drive_bays": {
-        "3.5": 6,
-        "2.5": 2
+        "3.5": 3,
+        "2.5": 5
       },
       "front_usb_c": false,
       "side_panel": "tempered glass",
@@ -1959,11 +2280,34 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 4,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "FD-C-MES3X-03 (Ambience Pro RGB Black TG Light Tint)"
+      "part_number": "FD-C-MES3X-03 (Ambience Pro RGB Black TG Light Tint)",
+      "max_gpu_width_mm": 189
     },
     "dimensions": {
       "length_mm": 575,
@@ -2028,11 +2372,26 @@
       "fan_mounts": 9,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 4
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "mesh",
-      "part_number": "FD-C-NOR1X-03 (Chalk White Mesh)"
+      "part_number": "FD-C-NOR1X-03 (Chalk White Mesh)",
+      "max_gpu_length_with_front_rad_mm": 380
     },
     "dimensions": {
       "length_mm": 503,
@@ -2208,11 +2567,22 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "PH-XT523P1_BK01 (Black)"
+      "part_number": "PH-XT523P1_BK01 (Black)",
+      "max_gpu_width_mm": 184
     },
     "dimensions": {
       "length_mm": 450,
@@ -2273,11 +2643,22 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 5
+        "2.5": 5,
+        "mixes": [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            5
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "PH-XT523P1_DBK01 (Black)"
+      "part_number": "PH-XT523P1_DBK01 (Black)",
+      "max_gpu_width_mm": 184
     },
     "dimensions": {
       "length_mm": 450,
@@ -2335,11 +2716,22 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 2
+        "2.5": 2,
+        "mixes": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": "solid sound-dampening panels (no window)",
-      "part_number": "PH-XT523PSC_BK01 (Black)"
+      "part_number": "PH-XT523PSC_BK01 (Black)",
+      "max_gpu_width_mm": 184
     },
     "dimensions": {
       "length_mm": 450,
@@ -2396,7 +2788,21 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 3
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -2415,7 +2821,9 @@
     "price_read_on": "https://newegg.com/p/pl?N=100007583+50001333&Submit=ENE",
     "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart.",
     "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3/"
+    ],
     "unverified": [
       "specs.side_panel"
     ],
@@ -2458,7 +2866,21 @@
       "fan_mounts": 6,
       "drive_bays": {
         "3.5": 2,
-        "2.5": 3
+        "2.5": 4,
+        "mixes": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ]
       },
       "front_usb_c": true,
       "side_panel": null,
@@ -2477,7 +2899,9 @@
     "price_read_on": "https://newegg.com/p/pl?N=100007583+50001333&Submit=ENE",
     "price_note": "Newegg Cooler Master listing: sold by Newegg, Add to cart.",
     "source_url": "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3.html",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.coolermaster.com/en-global/products/qube-340-q300l-v3/"
+    ],
     "unverified": [
       "specs.side_panel"
     ],
@@ -2529,7 +2953,7 @@
       "fan_mounts": 10,
       "drive_bays": {
         "3.5": 1,
-        "2.5": 3
+        "2.5": 5
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
@@ -2860,7 +3284,8 @@
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "PH-EC370A_DBK01"
+      "part_number": "PH-EC370A_DBK01",
+      "max_gpu_width_mm": 170
     },
     "dimensions": {
       "length_mm": 465,
@@ -2873,11 +3298,12 @@
     "price_url": "https://www.newegg.com/phanteks-micro-atx-cases-steel-chassis-tempered-glass-window-abs-plastic-window-abs-plastic-black-ph-ec370a-dbk01/p/N82E16811854145",
     "in_stock": true,
     "source_url": "https://phanteks.com/product/eclipse-g370a-black/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://phanteks.com/product/eclipse-g370a/"
+    ],
     "unverified": [
       "specs.psu_form_factor",
       "specs.included_fans",
-      "specs.drive_bays",
       "dimensions.width_mm",
       "dimensions.height_mm"
     ],
@@ -2921,7 +3347,8 @@
       },
       "front_usb_c": true,
       "side_panel": "tempered glass",
-      "part_number": "PH-XT525V_DBK01"
+      "part_number": "PH-XT525V_DBK01",
+      "max_gpu_width_mm": 175
     },
     "dimensions": {
       "length_mm": 452,

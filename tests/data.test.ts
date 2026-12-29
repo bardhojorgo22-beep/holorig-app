@@ -206,20 +206,30 @@ describe("compare + rename", () => {
 });
 
 describe("page claims match the engine", () => {
+  // about/ and credits/ quote %RULE_COUNT% and %PART_COUNT%, filled in from the data at build time (scripts/content/facts.ts)
+  const quoted = (html: string, f: Record<string, string>) => html.replace(/%([A-Z_]+)%/g, (all, k: string) => f[k] ?? all);
   it("the number of checks on the home and about pages is the number of rules", async () => {
     const { readFileSync } = await import("node:fs");
     const { RULE_IDS } = await import("../src/logic/compat");
+    const { facts } = await import("../scripts/content/facts");
     for (const f of ["index.html", "about/index.html"]) {
-      const html = readFileSync(f, "utf8");
+      const html = quoted(readFileSync(f, "utf8"), facts(cat));
       const m = [...html.matchAll(/(\d+) (?:compatibility )?checks/g)].map((x) => +x[1]);
       expect(m.length, f).toBeGreaterThan(0);
       for (const n of m) expect(n, f).toBe(RULE_IDS.length);
     }
   });
-  it("the part count on the about page matches the catalog", async () => {
+  it("part counts, shops and spec sources on the about and credits pages come from the catalog", async () => {
     const { readFileSync } = await import("node:fs");
-    const html = readFileSync("about/index.html", "utf8");
-    const n = +(/(\d+) parts/.exec(html)?.[1] ?? 0);
-    expect(n).toBe(CATEGORIES.reduce((s, c) => s + cat.list(c).length, 0));
+    const { facts } = await import("../scripts/content/facts");
+    const f = facts(cat), all = CATEGORIES.reduce((s, c) => s + cat.list(c).length, 0);
+    for (const page of ["about/index.html", "credits/index.html"]) {
+      const html = quoted(readFileSync(page, "utf8"), f);
+      const n = [...html.matchAll(/(\d+) parts/g)].map((x) => +x[1]);
+      expect(n.length, page).toBeGreaterThan(0);
+      for (const x of n) expect(x, page).toBe(all);
+      expect(html, page).not.toMatch(/%(?!SITE_URL)[A-Z_]+%/);
+    }
+    for (const p of cat.all()) if (p.price_usd !== null) expect(f.SHOPS.replaceAll("&amp;", "&").split(", ")).toContain(p.price_source);
   });
 });

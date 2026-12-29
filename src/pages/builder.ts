@@ -23,7 +23,7 @@ import { foldFixBarOnScroll, hideFixBar, showFixBar, showPsuBar, type FixBarCtx 
 import { icon } from "../ui/icons";
 import { renderIssues } from "../ui/issues";
 import { updateLabels } from "../ui/labels3d";
-import { closeTop, isOpen, setAddress } from "../ui/layers";
+import { closeLayer, closeTop, isOpen, openLayer, setAddress } from "../ui/layers";
 import { installLook, look } from "../ui/look";
 import { myBuildsDialog, saveDialog } from "../ui/mybuilds";
 import { closeCard, renderCard, showCard } from "../ui/partcard";
@@ -37,7 +37,7 @@ import { act, check, inText, isEmpty, labelOf, missing, S, store, stored, verdic
 import * as tools from "../ui/tools";
 import { budgetDialog, renderTotal, totalOf } from "../ui/total";
 import { endTour, startTour } from "../ui/tour";
-import { litePack, wantsLite } from "../scene/lite";
+import { start3d } from "../scene/lite";
 
 pretendToday(location.search);
 const SHOP = currentShop();
@@ -214,7 +214,7 @@ act.compare = () => tools.openCompare(toolCtx);
 
 // ------------------------------------------------------------------ build for me
 /** Things around the PC the page shows while the guide is open: the answer so far in 3D, and Back one question at a time. */
-const toolCtx: tools.ToolCtx & { show(b: Build | null, parts?: Category[]): void } = {
+const toolCtx: tools.ToolCtx & { layer: { open(id: string, close: () => void): void; close(id: string): void }; show(b: Build | null, parts?: Category[]): void } = {
   cat: S.cat,
   current: () => S.build,
   apply: (b, label) => {
@@ -224,6 +224,7 @@ const toolCtx: tools.ToolCtx & { show(b: Build | null, parts?: Category[]): void
     S.budget = now;
     load(b, label);
   },
+  layer: { open: openLayer, close: closeLayer },
   show: (b, parts) => { S.view?.sync(resolve(b ?? S.build, S.cat)); S.view?.setStaged(b && parts ? parts : null); },
 };
 type Guide = (ctx: tools.ToolCtx, p?: GuideParams) => void;
@@ -441,7 +442,7 @@ async function boot3d(): Promise<void> {
       document.body.classList.add("low");
       $("#low-toggle").textContent = "Full graphics";
     }
-    if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
+    start3d(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     const view = (S.view = new View3D({
       host: $("#canvas-host"),

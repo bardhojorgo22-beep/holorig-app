@@ -44,10 +44,9 @@ function nameDifferences(names: string[]): string[] {
   return words.map((w, i) => w.filter((t) => words.every((o, j) => j === i || !o.includes(t))).slice(0, 3).join(" "));
 }
 
-const slotOf = (s: FixSuggestion): number => (s as { slot?: number }).slot ?? (s.category === "storage" ? Math.max(0, S.build.storage.length - 1) : 0);
 /** The part a swap replaces. */
 function replaced(s: FixSuggestion): Part | null {
-  const c = s.category, b = S.build, id = c === "ram" || c === "fan" ? b[c]?.id : c === "storage" ? b.storage[slotOf(s)] : b[c];
+  const c = s.category, b = S.build, id = c === "ram" || c === "fan" ? b[c]?.id : c === "storage" ? b.storage[s.slot] : b[c];
   return (id && S.cat.get(id)) || null;
 }
 /** "$20 more", so nobody has to work it out. */
@@ -60,7 +59,7 @@ function fixButton(s: FixSuggestion, p: Part, extra: string): HTMLElement {
   const b = el("button", "fix-btn", `${icon(s.category)}<span class="fx"><span class="n">${esc(partName(p))}</span><span class="s">${esc(line)}</span></span>${v !== null ? `<span class="p"><b>${formatMoney(v)}</b>${old !== null ? `<small>${esc(moreOrLess(v - old))}</small>` : ""}</span>` : ""}`);
   b.type = "button";
   b.addEventListener("click", () => {
-    act.setBuild(withPart(S.build, s.category, s.partId, slotOf(s)), [s.category]);
+    act.setBuild(withPart(S.build, s.category, s.partId, s.slot), [s.category]);
     toast(`Swapped in ${partName(p)}`);
   });
   return b;

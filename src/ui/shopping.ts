@@ -3,10 +3,10 @@
  * it (kept in this browser), what a parts list leaves out, and a version for paper. Free site only: on a shop's page you
  * send the build to that shop instead.
  */
-import { buyerNote } from "../logic/buyer-note";
+import { buyerNotes } from "../logic/price-note";
 import { partName } from "../logic/catalog";
 import { HAVE_EXTRAS } from "../logic/guide-link";
-import { defaultPriceProvider as prices, formatDate, formatMoney, lastSeenText, NO_PRICE, priceToday, type PriceLine } from "../logic/prices";
+import { defaultPriceProvider as prices, formatDate, formatMoney, lastSeenText, NO_PRICE, priceToday, type PriceLine, shownPrice } from "../logic/prices";
 import { CATEGORY_INFO } from "./describe";
 import { closeDialog, dialog, el, esc, smooth, toast } from "./dom";
 import { icon } from "./icons";
@@ -33,7 +33,7 @@ export function items(): Item[] {
       buy: buy && { store: buy.store, url: buy.url, exact: !!exact },
       price: line.total === null ? NO_PRICE : formatMoney(line.total),
       from: at ? `${at.source}, ${formatDate(at.checked)}, ${stock}` : p.discontinued ? "The shops we use no longer sell it new." : lastSeenText(p) ?? "Look it up in the shop.",
-      note: buyerNote(p),
+      note: shownPrice(p) === null ? null : buyerNotes(p).join(" ") || null,
     };
   });
 }

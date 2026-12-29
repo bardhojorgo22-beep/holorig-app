@@ -1,7 +1,7 @@
 /** The part panel: a drawer over the right sidebar (a bottom sheet on phones), never over the 3D view. */
 import { hydrateEbay } from "../logic/ebay";
 import { partName } from "../logic/catalog";
-import { buyerNote } from "../logic/buyer-note";
+import { buyerNotes } from "../logic/price-note";
 import { defaultPriceProvider as prices, formatDate, formatMoney, inStock, lastSeenText } from "../logic/prices";
 import { currentShop } from "../logic/shop";
 import { speedOf } from "../logic/speed";
@@ -64,7 +64,7 @@ export function renderCard(c: Category): void {
   const priceBlock = q
     ? `<div class="pd-amount"><span class="price">${formatMoney(q.amount * qty)}</span>${qty > 1 ? `<span class="qty-x">${qty} × ${formatMoney(q.amount)}</span>` : ""}${inStock(p) ? "" : OOS}</div>
        <div class="checked">${SHOP ? shopPriceLine() : `Checked ${esc(formatDate(q.checked))} at ${esc(q.source)}${p.in_stock === true ? ", in stock then" : p.in_stock === false ? ", out of stock then" : ". Stock not checked"}`}</div>
-       ${buyerNote(p) ? `<p class="nb">${esc(buyerNote(p)!)}</p>` : ""}
+       ${buyerNotes(p).map((n) => `<p class="nb">${esc(n)}</p>`).join("")}
        ${exact ? `<a class="btn primary pd-buy" href="${esc(exact.url)}" target="_blank" rel="noopener nofollow">View at ${esc(exact.store)} ${icon("external")}</a>` : ""}
        ${SHOP ? "" : `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`}`
     : p.discontinued
