@@ -47,6 +47,8 @@ test("everything you tap has room for a finger", async ({ page }) => {
   await page.locator(".picker .close").tap();
   for (const b of ["#shopping", "#copy-link", "#save"]) {
     await page.locator(b).tap();
+    // it opens growing from 98%: measure it once it stands still
+    await page.locator(".dialog").evaluate((d) => Promise.all(d.getAnimations().map((a) => a.finished)));
     expect(await small(page, ".dialog"), b).toEqual([]);
     await page.locator(".dialog .close").first().tap();
   }

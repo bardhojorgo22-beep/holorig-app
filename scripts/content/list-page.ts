@@ -7,8 +7,9 @@ import { shownPrice, NO_PRICE } from "../../src/logic/prices";
 import { speedOf } from "../../src/logic/speed";
 import { CATEGORIES, type Category, type Part } from "../../src/logic/types";
 import { CATEGORY_INFO } from "../../src/ui/describe";
-import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, chipOf, count, LISTS, listPath, or, partPath, PRICE_NOTE, priceTag, shortName, shareArt, SOLD, whilePriced } from "./common";
 import { crumbs, esc, page, SITE } from "./kit";
+import { CHIPS, chipPath } from "./part-page";
 import { pic } from "./pictures";
 
 /** One fact column: heading, what the cell says, and the number it sorts by (bigger first when `big`). */
@@ -36,7 +37,7 @@ export const LIST_TEXT: Record<Category, ListText> = {
     description: (n) => `${n} processors side by side: socket, cores, how fast they are in games, and dated shop prices. Filter by socket or brand, then see which boards fit.`,
     lead: "For a gaming PC, six or eight cores are plenty: put the rest of the money into the graphics card. The socket decides which motherboards you can use, so pick the processor first.",
     more: "A processor without built-in graphics needs a graphics card, or the screen stays black.",
-    links: [["What is a CPU socket?", "/guides/what-is-a-cpu-socket/"], ["Do I need a BIOS update?", "/guides/do-i-need-a-bios-update/"]],
+    links: [["What is a CPU socket?", "/guides/what-is-a-cpu-socket/"], ["Do I need a BIOS update?", "/guides/do-i-need-a-bios-update/"], ["Which CPUs come with a cooler?", "/guides/will-my-cpu-cooler-fit/#in-the-box"]],
     cols: [
       { head: "Socket", cell: (p: P<"cpu">) => p.specs.socket },
       { head: "Cores", cell: (p: P<"cpu">) => String(p.specs.cores), n: (p: P<"cpu">) => p.specs.cores, big: true },
@@ -158,7 +159,7 @@ export const LIST_TEXT: Record<Category, ListText> = {
     links: [["Air or liquid?", "/guides/air-cooler-vs-aio/"], ["Will my CPU cooler fit?", "/guides/will-my-cpu-cooler-fit/"], ["How to apply thermal paste", "/guides/how-to-apply-thermal-paste/"]],
     cols: [
       { head: "Type", cell: (p: P<"cooler">) => (p.specs.type === "aio" ? "Liquid" : p.specs.low_profile ? "Low air" : "Air tower") },
-      { head: "Size", cell: (p: P<"cooler">) => (p.specs.type === "aio" ? `${p.specs.radiator_mm} mm radiator` : `${p.specs.height_mm} mm tall`), n: (p: P<"cooler">) => (p.specs.type === "aio" ? 1000 + (p.specs.radiator_mm ?? 0) : p.specs.height_mm ?? 999) },
+      { head: "Size", cell: (p: P<"cooler">) => (p.specs.type === "aio" ? `${p.specs.radiator_mm} mm radiator` : p.specs.height_mm === null ? "Height not published" : `${p.specs.height_mm} mm tall`), n: (p: P<"cooler">) => (p.specs.type === "aio" ? 1000 + (p.specs.radiator_mm ?? 0) : p.specs.height_mm ?? 999) },
       { head: "Fans", cell: (p: P<"cooler">) => (p.specs.fan_size_mm ? `${p.specs.fan_count ?? "?"}× ${p.specs.fan_size_mm} mm` : "Not stated"), n: (p: P<"cooler">) => (p.specs.fan_count ?? 0) * (p.specs.fan_size_mm ?? 0), big: true },
     ],
     filters: [
@@ -201,9 +202,9 @@ export function listPage(c: Category): string {
     return `<tr role="row"${data} data-s="${sort}"><th scope="row" role="rowheader"><a href="${partPath(p)}">${esc(shortName(p))}</a></th>${t.cols.map((k) => `<td role="cell" data-h="${k.head}">${k.cell(p as never)}</td>`).join("")}<td role="cell" class="pr">${priceCell(p)}</td></tr>`;
   }).join("\n");
   const selects = t.filters.map((f, i) => (values[i].length < 2 ? "" : `<label>${f.label}<select name="${f.key}"><option value="">All</option>${values[i].map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>`)).join("");
-  const sorts = `<label>Sort by<select name="sort"><option value="">Price, cheapest first</option>${t.cols.map((k, i) => (k.n ? `<option value="${i}">${k.head}</option>` : "")).join("")}<option value="name">Name</option></select></label>`;
+  const sorts = `<label>Sort by<select name="sort"><option value="">Lowest price</option>${t.cols.map((k, i) => (k.n ? `<option value="${i}">${k.head}</option>` : "")).join("")}<option value="name">Name</option></select></label>`;
   return page({
-    path, title: t.title, nav: "parts", description: t.description(n), jsonld: [
+    path, title: t.title, nav: "parts", ...shareArt(c), description: t.description(n), jsonld: [
       crumbs([["Parts", "/parts/"], [t.h1, path]]),
       { "@context": "https://schema.org", "@type": "ItemList", name: t.h1, numberOfItems: n, itemListElement: parts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: partName(p), url: `${SITE}${partPath(p)}` })) },
     ],
@@ -214,15 +215,16 @@ export function listPage(c: Category): string {
     <p>${esc(t.more)}</p>
     <p class="pills">${t.links.map(([a, h]) => `<a href="${h}">${esc(a)}</a>`).join("")}</p></div>
     ${pic(`/parts-img/${c}.webp`, 640, 427, "", { eager: true, cls: "list-pic" })}</div>
+    ${c === "gpu" ? `<h2>By chip</h2><p>Many makers sell the same chip. These pages compare every card with it:</p><p class="pills">${[...CHIPS].sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((x) => `<a href="${chipPath(x)}">${esc(x)}</a>`).join("")}<a href="${listPath("gpu")}rtx-5070-ti-vs-rx-9070-xt/">RTX 5070 Ti or RX 9070 XT?</a></p><h2>Every card</h2>` : ""}
     <form class="pl-tools" data-list="${c}" aria-label="Sort and filter">${selects}${sorts}<label class="check"><input type="checkbox" name="priced" value="1"> Only with a price</label><button class="btn small ghost" type="reset">Clear</button><output class="pl-count" data-one="${esc(L.one)}" data-many="${esc(L.many)}">${count(n, L.one, L.many)}</output></form>
-    <table class="plist" role="table"><caption class="sr-only">${esc(t.h1)}, cheapest in stock first</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th>${t.cols.map((k) => `<th scope="col" role="columnheader"${k.big ? ' data-big="1"' : ""}>${k.head}</th>`).join("")}<th scope="col" role="columnheader" class="pr">Price</th></tr></thead>
+    <table class="plist" role="table"><caption class="sr-only">${esc(t.h1)}${whilePriced(parts, ", cheapest in stock first")}</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th>${t.cols.map((k) => `<th scope="col" role="columnheader"${k.big ? ' data-big="1"' : ""}>${k.head}</th>`).join("")}<th scope="col" role="columnheader" class="pr">Price</th></tr></thead>
     <tbody role="rowgroup">
 ${rows}
 </tbody></table>
     <p class="pl-none" hidden>Nothing in the list matches all of that. Take one filter off.</p>
     ${PRICE_NOTE}
     <p class="cta"><a class="btn primary" href="/builder/">Try one in the builder</a> <a class="btn" href="/builds/">See ready-made builds</a></p>
-    <p class="note">Every ${esc(L.one)} here is one we checked against its maker's own page. It isn't every ${esc(L.one)} there is.</p>`,
+    <p class="note">The sizes and specs come from the makers' own pages, linked on each part's page. This isn't every ${esc(L.one)} there is.</p>`,
   });
 }
 
@@ -243,6 +245,6 @@ export function partsIndex(): string {
     <details class="all" id="all"><summary>Show all ${n} parts by name</summary>
     ${all}
     </details>
-    <p class="note">Every part here was checked against its maker's own page. Prices are read by hand from shops, carry a date, and disappear after 14 days. <a href="/credits/">Where our data comes from</a>.</p>`,
+    <p class="note">These are the parts you can still buy new. Their specs come from the makers' own pages, linked on each part's page. Prices are read from shops, carry a date, and disappear after 14 days. <a href="/credits/">Where our data comes from</a>.</p>`,
   });
 }

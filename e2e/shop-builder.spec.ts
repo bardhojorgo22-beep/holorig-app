@@ -14,8 +14,8 @@ test("a shop's builder opens, and has the shop's way to buy instead of ours", as
   await expect(page.locator(".picker")).not.toContainText(/Best Buy|Newegg|Amazon/);
 });
 
-/** Words that only turn up in our English sentences. Names and specs of parts are the same in every language. */
-const ENGLISH = /\b(the|your|you|and|with|that|this|what|which|pick|choose|show|hide|close|back|open|copy|save|share|parts?|builds?|price|total|look|remove|change|compare|clear|search|lowest|good|fits?|power|start|empty|ready|more|details|needs?|other|problems?|heads-up|stock|cores|spare|any)\b/i;
+/** Words that only turn up in our English sentences ("problem" and "total" are Albanian words too). Names and specs of parts are the same in every language. */
+const ENGLISH = /\b(the|your|you|and|with|that|this|what|which|pick|choose|show|hide|close|back|open|copy|save|share|parts?|builds?|price|look|remove|change|compare|clear|search|lowest|good|fits?|power|start|empty|ready|more|details|needs?|other|problems|heads-up|stock|cores|spare|any)\b/i;
 const english = (page: Page) => page.evaluate((src) => {
   const re = new RegExp(src, "i"), out: string[] = [], skip = "script, style, noscript, textarea, [data-asis], .shell, .n, .name, .skeleton, .stage-foot, .site-header, h3, #spec-card tbody td, .cmp thead, .cmp td, .chip";
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

@@ -364,3 +364,11 @@ After the merge (same day):
   256 px, about a third of the triangles. Compared side by side at phone size, assembled and exploded: no visible difference.
 - Desktop: 61 → 82-83 fps by computing GTAO at half resolution. Pixel ratio stays at 1.25 (smooth edges).
 - Browser test for the head tags, sitemap, expiring prices and build links: `e2e/pages.spec.ts`.
+
+## 2026-12-29: the night run (branch `overnight`)
+- Four first-visitor reviews first (a beginner with $1,000, phones and accessibility, a PCPartPicker regular, someone from a search), then the work split
+  by area, each in its own git worktree, merged one by one into `overnight`. Nothing went to `main` or the live site.
+- Browser tests draw 3D on the processor. With six jobs side by side the load was about 100 on 16 cores and 90-second limits ran out on single clicks,
+  so a timeout alone proves nothing: failing tests are run again alone, next to the original version.
+- A merge once went to the preview with the home page's 3D stuck on its still picture (shader preparation tripped over a step that page doesn't have).
+  Fixed the same hour; a browser test now opens the home page in full quality.

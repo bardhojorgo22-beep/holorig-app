@@ -262,7 +262,7 @@ export function startGuide(ctx: ToolCtx, params?: string | GuideParams | null): 
     const swap = (s: Step | null, less: boolean) => {
       if (!s) return "";
       const by = Math.abs(Math.round((s.total - r.totalUsd) * 100) / 100), what = changes(r.build, s.build, cat);
-      return `<button type="button" class="g-swap" data-at="${s.total}"><b>${less ? `Save ${formatMoney(by)}` : `Add ${formatMoney(by)}`}</b><span>${what.slice(0, 2).map((w) => `<span>${esc(w)}</span>`).join("<br>")}</span></button>`;
+      return `<button type="button" class="g-swap" data-at="${s.total}"><b>${less ? `Save ${formatMoney(by)}` : `Add ${formatMoney(by)}`}</b><span>${what.map((w) => `<span>${esc(w)}</span>`).join("<br>")}</span></button>`;
     };
     const left = -over, money = formatMoney;
     const leftText = a.at !== null || a.lucky ? "" : !r.stronger ? "This is the best PC we'd pick for this. Spending more wouldn't make it clearly better."
@@ -296,8 +296,9 @@ export function startGuide(ctx: ToolCtx, params?: string | GuideParams | null): 
   function tip(safe: WizardResult): void {
     const l = luckyBuild(a.at ?? a.budget!, a.use!, cat, a.wishes), box = body.querySelector<HTMLElement>(".g-tip");
     if (!l || !box) return;
-    const k = l.risks[0], p = cat.get(k.id)!;
-    box.innerHTML = `<b>Worth a look before you buy</b><p>${esc(partName(p))} was ${formatMoney(k.price)} at ${esc(storeName(p))} on ${formatDate(p.price_checked!)}, but we couldn't see if it's in stock. If you can get it, ${formatMoney(l.totalUsd)} buys a better PC: ${esc(changes(safe.build, l.build, cat).slice(0, 2).join(", "))}.</p><button type="button" class="btn small">Show me that PC</button>`;
+    const k = l.risks[0], p = cat.get(k.id)!, what = changes(safe.build, l.build, cat), less = Math.round((safe.totalUsd - l.totalUsd) * 100) / 100;
+    const then = what.length ? `${formatMoney(l.totalUsd)} buys a ${l.quality[3] < safe.quality[3] ? "faster PC with a smaller drive" : "better PC"}: ${what.join(", ")}` : `an equally good PC costs ${formatMoney(l.totalUsd)}, ${formatMoney(less)} less`;
+    box.innerHTML = `<b>Worth a look before you buy</b><p>${esc(partName(p))} was ${formatMoney(k.price)} at ${esc(storeName(p))} on ${formatDate(p.price_checked!)}, but we couldn't see if it's in stock. If you can get it, ${esc(then)}.</p><button type="button" class="btn small">Show me that PC</button>`;
     box.hidden = false;
     box.querySelector("button")!.addEventListener("click", () => { a.lucky = true; go("result"); });
   }
@@ -314,7 +315,7 @@ export function startGuide(ctx: ToolCtx, params?: string | GuideParams | null): 
     }
     const was = now ? null : suggestOldBudget(a.budget!, use, cat, a.wishes), s = now ?? was, wishes = a.wishes.wifi || a.wishes.small || a.wishes.quiet;
     const cheapest = now ? ladder(use, cat, a.wishes)[0].total : 0;
-    ask(s ? "That's not quite enough" : "Nothing fits all of that", "", `<div class="wiz-out"><div class="issue warning"><div class="t">${icon("warning")}<span>${esc(useLabel)}, ${formatMoney(a.budget!)}</span></div>
+    ask(s ? "That's not quite enough" : "Nothing fits all of that", "", `<div class="wiz-out"><div class="issue warning"><div class="t">${icon("warning")}<span><span>${esc(useLabel)}</span>, ${formatMoney(a.budget!)}</span></div>
       <div class="m">${now ? `The cheapest PC for this costs ${formatMoney(cheapest)} today.` : was ? `Going by our last known prices, which are out of date, this needs a budget of about ${formatMoney(was)}.` : wishes ? "We have no parts for that combination. Try it with fewer wishes." : "We don't have enough current prices to pick a PC for you today. The starter builds still work: close this and pick one, then change anything you like."}</div></div>
       ${s ? `<button type="button" class="btn try">Use ${formatMoney(s)}</button>` : ""}</div>`);
     body.querySelector(".try")?.addEventListener("click", () => { a.budget = s!; again(); go("result"); });
@@ -366,7 +367,7 @@ function oldPriceHtml(r: OldPriceResult, budget: number, { cat }: ToolCtx): stri
     const old = part && r.expired.includes(part.id);
     const url = part && listingUrl(part);
     const price = !part ? "" : old
-      ? `<div class="old">Price ${days(part.price_checked!)} old, last checked ${formatDate(part.price_checked!)}${url ? ` · <a href="${esc(url)}" target="_blank" rel="noopener nofollow">See today's price at ${esc(storeName(part))}</a>` : ""}</div>`
+      ? `<div class="old">Price ${days(part.price_checked!)} old, last checked ${formatDate(part.price_checked!)}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener nofollow">See today's price at ${esc(storeName(part))}</a>` : ""}</div>`
       : `<div class="old">${formatMoney(shownPrice(part)!)}, checked ${formatDate(part.price_checked!)}</div>`;
     return `<li><span class="ico">${icon(p.category)}</span><div><div class="c">${esc(CATEGORY_INFO[p.category].label)}</div><div class="n">${part ? esc(partName(part)) : "In the box"}</div><div class="w">${esc(p.why)}</div>${price}${old ? `<div data-ebay="${esc(part.id)}" data-ebay-style="line"></div>` : ""}</div></li>`;
   };
@@ -374,7 +375,8 @@ function oldPriceHtml(r: OldPriceResult, budget: number, { cat }: ToolCtx): stri
     <div class="wiz-old"><b>${icon("warning")}Picked with old prices</b>
       <p>${n === all ? "All of these" : `${n} of these ${all}`} prices are out of date. The shops were last checked ${when}.</p>
       <p>We used those prices to aim for ${formatMoney(budget)}, but today it could cost more, and some parts may be sold out. That's why there's no total. The parts do fit together.</p></div>
-    ${r.note ? `<p class="wiz-note">${esc(r.note)}</p>` : ""}
+    ${r.note ? `<p class="wiz-note${/yet:/.test(r.note) ? "" : " calm"}">${esc(r.note)}</p>` : ""}
+    <h3>The parts, and why</h3>
     <ul class="wiz-picks">${r.picks.map(row).join("")}</ul>
     <p class="wiz-fine">eBay offers are live and shown separately. We didn't use them to pick parts.</p>
   </div>`;

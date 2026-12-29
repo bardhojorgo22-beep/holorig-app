@@ -21,6 +21,7 @@
 .wiz-old p { margin: 6px 0 0; color: var(--text); font-size: 15px; }
 .wiz-picks .old { margin-top: 5px; font-size: 13.5px; color: var(--warn-text); }
 .old-prices .wiz-picks { max-height: none; }
+.wiz-picks .old a { display: table; padding: 4px 0; }
 .wiz-fine { font-size: 13px !important; color: var(--faint) !important; }
 .dialog.guide {
   inset: 0; width: auto; max-height: none; transform: none; padding: 0; border: 0; border-radius: 0; overflow: hidden;
@@ -194,7 +195,7 @@
   .bcmp, .bcmp thead, .bcmp tbody { display: block; }
   .bcmp tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
   .bcmp th, .bcmp td { border: 0; }
-  .bcmp thead tr { position: sticky; top: -22px; z-index: 1; background: var(--glass-strong); }
+  .bcmp thead { position: sticky; top: -22px; z-index: 1; background: var(--glass-strong); }
   .bcmp thead th { position: static; background: none; }
   .bcmp thead th:first-child { position: absolute; }
   .bcmp tbody th { grid-column: 1 / -1; padding: 9px 8px 0; font-size: 13.5px; }

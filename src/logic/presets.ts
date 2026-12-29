@@ -51,7 +51,7 @@ export const PRESETS: Preset[] = [
   {
     id: "1080p",
     label: "1080p gaming",
-    blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F with its boxed cooler, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD on a current Intel socket.",
+    blurb: "High settings at 1080p: a 10-core Core Ultra 5 225F with its boxed cooler, a 12 GB Intel Arc B580, DDR5 and a 1 TB SSD.",
     checked: "2026-12-29",
     build: {
       cpu: "intel-core-ultra-5-225f",

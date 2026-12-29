@@ -8,4 +8,5 @@ installMenu();
 if (document.querySelector("[data-ebay]")) void import("../logic/ebay").then((m) => m.hydrateEbay());
 
 // sorting, filters and the parts search: only the list pages download them
+if (document.querySelector(".tool")) void import("./tools");
 if (document.querySelector(".pl-tools, .find")) void import("./parts-list");
