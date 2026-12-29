@@ -2015,10 +2015,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.socket",
-      "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.lane_sharing_rules"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
@@ -4138,7 +4136,7 @@
       "wifi": "Wi-Fi 6E",
       "bluetooth": "Bluetooth 5.3",
       "lan": "2.5GbE (Intel)",
-      "bios_flashback": null,
+      "bios_flashback": false,
       "cpu_support": [
         "Core 14th Gen",
         "Core 13th Gen",
@@ -4166,7 +4164,6 @@
     "extra_sources": [],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_flashback",
       "specs.bios_update_notes",
       "specs.part_number"
     ],
@@ -4452,7 +4449,7 @@
       "wifi": "Wi-Fi 6E",
       "bluetooth": "Bluetooth 5.3",
       "lan": "2.5GbE (Realtek RTL8125BG)",
-      "bios_flashback": null,
+      "bios_flashback": false,
       "cpu_support": [
         "Core 14th Gen",
         "Core 13th Gen",
@@ -4495,11 +4492,11 @@
     "source_url": "https://asrock.com/MB/Intel/B760M Pro RS WiFi/index.us.asp",
     "extra_sources": [
       "https://www.asrock.com/mb/productGet.asp?cat=CPU&Model=B760M%20Pro%20RS%20WiFi",
-      "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf"
+      "https://download.asrock.com/Manual/B760M%20Pro%20RS.pdf",
+      "https://www.asrock.com/MB/Intel/B760M%20Pro%20RS%20WiFi/"
     ],
     "unverified": [
       "specs.lane_sharing_notes",
-      "specs.bios_flashback",
       "specs.part_number"
     ],
     "in_stock": true,

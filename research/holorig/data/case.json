@@ -3347,9 +3347,7 @@
     ],
     "unverified": [
       "specs.psu_form_factor",
-      "specs.included_fans",
-      "dimensions.width_mm",
-      "dimensions.height_mm"
+      "specs.included_fans"
     ],
     "price_read_on": "https://www.newegg.com/p/pl?N=50060115+100007583+8000",
     "price_note": "Read on Newegg listing filtered to sold-by-Newegg (Add to cart). $39.99 after $10 mail-in rebate; listing showed $4.99 shipping. Newegg PH-EC370A-DBK01 = Phanteks PH-EC370A_DBK01.",

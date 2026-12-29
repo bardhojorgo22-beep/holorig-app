@@ -3674,9 +3674,7 @@
     ],
     "unverified": [
       "specs.psu_form_factor",
-      "specs.included_fans",
-      "dimensions.width_mm",
-      "dimensions.height_mm"
+      "specs.included_fans"
     ],
     "price_read_on": null,
     "price_note": "From a price list checked by hand, 2026-12-28; stock not shown",
