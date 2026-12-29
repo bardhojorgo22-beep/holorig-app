@@ -50,14 +50,14 @@ export class Post {
       toneMapped: false,
       uniforms: {
         tScene: { value: this.target.texture }, tGlow: { value: o.glow }, tShade: { value: this.gtao?.gtaoMap ?? null }, uShade: { value: 0 },
-        tMask: { value: this.outline?.texture ?? null }, uLine: { value: 0 }, uTexel: { value: new THREE.Vector2(1, 1) }, uLineColor: { value: o.line },
+        tMask: { value: this.outline?.texture ?? null }, uLine: { value: 0 }, uTexel: { value: new THREE.Vector2(1, 1) }, uLineColor: { value: o.line }, uLit: { value: 0 },
         toneMappingExposure: { value: r.toneMappingExposure },
       },
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
       fragmentShader: `
         varying vec2 vUv;
         uniform sampler2D tScene; uniform sampler2D tGlow; uniform sampler2D tShade; uniform sampler2D tMask;
-        uniform float uShade; uniform float uLine; uniform vec2 uTexel; uniform vec3 uLineColor;
+        uniform float uShade; uniform float uLine; uniform float uLit; uniform vec2 uTexel; uniform vec3 uLineColor;
         #include <tonemapping_pars_fragment>
         void main(){
           vec3 c = texture2D(tScene, vUv).rgb;
@@ -65,16 +65,18 @@ export class Post {
           if (uLine > 0.0) {
             // the pixels just outside the part's silhouette
             vec2 o = uTexel * uLine;
-            float near = 0.0;
-            near = max(near, texture2D(tMask, vUv + vec2(o.x, 0.0)).r);
-            near = max(near, texture2D(tMask, vUv - vec2(o.x, 0.0)).r);
-            near = max(near, texture2D(tMask, vUv + vec2(0.0, o.y)).r);
-            near = max(near, texture2D(tMask, vUv - vec2(0.0, o.y)).r);
-            near = max(near, texture2D(tMask, vUv + o * 0.7071).r);
-            near = max(near, texture2D(tMask, vUv - o * 0.7071).r);
-            near = max(near, texture2D(tMask, vUv + vec2(o.x, -o.y) * 0.7071).r);
-            near = max(near, texture2D(tMask, vUv + vec2(-o.x, o.y) * 0.7071).r);
-            c = mix(c, uLineColor, near * (1.0 - texture2D(tMask, vUv).r));
+            vec2 near = vec2(0.0); // x: a part with an error, y: the part pointed at
+            near = max(near, texture2D(tMask, vUv + vec2(o.x, 0.0)).rg);
+            near = max(near, texture2D(tMask, vUv - vec2(o.x, 0.0)).rg);
+            near = max(near, texture2D(tMask, vUv + vec2(0.0, o.y)).rg);
+            near = max(near, texture2D(tMask, vUv - vec2(0.0, o.y)).rg);
+            near = max(near, texture2D(tMask, vUv + o * 0.7071).rg);
+            near = max(near, texture2D(tMask, vUv - o * 0.7071).rg);
+            near = max(near, texture2D(tMask, vUv + vec2(o.x, -o.y) * 0.7071).rg);
+            near = max(near, texture2D(tMask, vUv + vec2(-o.x, o.y) * 0.7071).rg);
+            near *= 1.0 - texture2D(tMask, vUv).rg;
+            c = mix(c, vec3(0.8, 0.93, 1.0), near.y * uLit);
+            c = mix(c, uLineColor, near.x);
           }
           // the blurred glow only: the bloom pass's own output also holds its low-resolution input, which drew every
           // light a second time in coarse steps
@@ -116,6 +118,7 @@ export class Post {
     this.stale = true;
   }
   private lineWidth = 1;
+  private lit = 0;
 
   /** Samples per pixel in the scene buffer. Returns true if that changed. */
   setSamples(n: number): boolean {
@@ -134,8 +137,13 @@ export class Post {
       this.stale = false;
     }
     u.uShade.value = this.gtao && this.shade ? SHADE : 0;
-    u.uLine.value = this.outline?.count ? this.lineWidth : 0;
-    if (this.outline?.count) this.outline.render(r);
+    // the soft line needs to know what is in front: the corner shading's buffer has that
+    const mask = this.outline, depth = this.gtao && this.shade ? (this.gtao as unknown as { depthTexture?: THREE.Texture }).depthTexture ?? null : null;
+    const soft = !!mask?.litCount && !!depth;
+    this.lit = soft ? Math.min(0.75, this.lit + 0.12) : 0;
+    u.uLit.value = this.lit;
+    u.uLine.value = mask?.count || soft ? this.lineWidth : 0;
+    if (mask && (mask.count || soft)) mask.render(r, depth);
     r.setRenderTarget(this.flat);
     this.quad.render(r);
     this.smaa.render(r, this.flat, this.flat, 0, false);

@@ -383,6 +383,14 @@ export class Stage {
   private look: Look | null = null;
   private fade: { from: Look; to: Look; t: number } | null = null;
   private mode: RgbMode = "subtle";
+  private gain = 1;
+
+  /** Strength of the two lamps in the case; 1 = normal (they dip and come back when the PC is switched on). */
+  setLampGain(g: number): void {
+    if (g === this.gain) return;
+    this.gain = g;
+    if (this.look) this.applyLook(this.look);
+  }
 
   /** Change the light. Fades over unless `instant`. */
   setMood(m: Mood, instant = false): void {
@@ -405,6 +413,8 @@ export class Stage {
   private applyLook(k: Look): void {
     for (const n of LAMP_KEYS) { this.lamps[n].color.copy(k.lamps[n].color); this.lamps[n].intensity = k.lamps[n].power; }
     if (this.mode === "off") { this.lamps.lamp.color.set(0xfff1e0); this.lamps.lamp.intensity = 60; this.lamps.glow.intensity = 0; }
+    this.lamps.lamp.intensity *= this.gain;
+    this.lamps.glow.intensity *= this.gain;
     globalUniforms.uRgbColor.value.copy(k.leds[0]);
     globalUniforms.uRgbColor2.value.copy(k.leds[1]);
     this.floorMat.uniforms.uBase.value.copy(k.floor);
@@ -425,8 +435,8 @@ export class Stage {
       const h = globalUniforms.uTime.value * 0.05;
       this.lamps.lamp.color.setHSL((h + 0.55) % 1, 1, 0.5);
       this.lamps.glow.color.setHSL((h + 0.85) % 1, 1, 0.5);
-      this.lamps.lamp.intensity = 120;
-      this.lamps.glow.intensity = 100;
+      this.lamps.lamp.intensity = 120 * this.gain;
+      this.lamps.glow.intensity = 100 * this.gain;
     }
     this.controls.update(dt);
   }
@@ -450,6 +460,16 @@ export class Stage {
   /** A thin red outline around the parts with an error. An empty list costs nothing. */
   setOutlined(errors: THREE.Object3D[]): void {
     this.post?.outline?.setSelected(errors);
+  }
+
+  /** The part you point at or picked: a soft light line around what you can see of it. */
+  setLit(parts: THREE.Object3D[]): void {
+    this.post?.outline?.setLit(parts);
+  }
+
+  /** Parts with the soft line (tests). */
+  get litCount(): number {
+    return this.post?.outline?.litCount ?? 0;
   }
 
   /** Rebuilt parts have new meshes: put them on the outline layer too. */
