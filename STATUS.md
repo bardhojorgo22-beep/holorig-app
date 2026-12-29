@@ -1,5 +1,22 @@
 # Status
 
+## Overnight (29 Dec 2026, started 02:50): RUNNING, branch `overnight` only
+Asked by Joani: make HoloRig much better overnight. Never push or merge `main`, no live deploy, no change to the submission.
+**To resume after a usage limit:** read this section, `git log overnight`, then `git worktree list`. Each helper works in
+`/home/hp/hr-wt/<name>` (detached); its commits get merged into `overnight` here. Reviews are written up in `docs/OVERNIGHT-REVIEW.md`.
+
+| Wave | Work | State |
+|---|---|---|
+| 1 | Four first-visitor reviews (beginner, phone + accessibility + speed, PCPartPicker regular, search + design) | running |
+| 1 | Compatibility rules, spec data, tests (`engine`) | running |
+| 1 | Prices: sources, dates, expiry (`prices`) | running |
+| 1 | 3D view: fun and fast (`scene`) | running |
+| 2 | Guided build and home page (`guided`) | after the reviews |
+| 2 | Builder, phone layout, sharing, accessibility (`builder`) | after the reviews |
+| 2 | Search pages, guides, part pages (`content`) | after the reviews |
+| 3 | Merge, full tests, second round of reviews, fixes, repeat | |
+| 4 | UPDATE for Jarvis, preview link, screenshots | |
+
 **2026-12-27, later:** branch `easier-v1` (DECISIONS 80), waiting for Joani to try it. Not merged.
 
 **2026-12-27:** `shops-v1` is merged into `main` with Joani's yes: the free site has the new look (`photo-mode` is included),
