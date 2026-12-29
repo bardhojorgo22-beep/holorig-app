@@ -18,7 +18,7 @@ test("choosing a build swaps the PC, its name, price, parts and builder link", a
   await expect(page.locator(".show-panel:visible")).toHaveCount(1); // the old words are gone once they have faded
   const p = page.locator("#build-sff");
   await expect(p.locator("h2")).toHaveText("Small form factor");
-  await expect(p.locator(".cost")).toContainText(/\$[\d,]+\.\d\d|being rechecked/);
+  await expect(p.locator(".cost")).toContainText(/\$[\d,]+\.\d\d|No current price/);
   await expect(p.locator(".pt")).toHaveCount(7);
   await expect.poll(() => inView(page)).toEqual(["intel-core-ultra-5-225f", "fractal-design-terra"]);
   await expect(page).toHaveURL(/#sff$/);
@@ -245,7 +245,7 @@ test("phone: the PC takes under half the screen, a thumb on it can still scroll,
 test("old prices disappear from the row and the details", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-03-01T12:00:00Z"));
   await page.goto("/builds/?low=1");
-  await expect(page.locator("#tab-1440p")).toContainText("Price being rechecked");
+  await expect(page.locator("#tab-1440p")).toContainText("No current price");
   await expect(page.locator("main")).not.toContainText("$");
 });
 
