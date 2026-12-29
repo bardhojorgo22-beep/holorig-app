@@ -87,6 +87,7 @@ for (const c of CATS) {
       s.lane_sharing_rules = o.lane_sharing_rules ?? (s.lane_sharing_rules ?? null);
       s.cudimm_support = o.cudimm_support ?? null;
       s.first_bios_cpus ??= null;
+      s.min_bios ??= null;
       s.video_outputs ??= null;
       for (const slot of s.m2_slots ?? []) {
         const so = o.m2?.[slot.name] ?? {};
@@ -105,7 +106,7 @@ for (const c of CATS) {
     if (c === "case") {
       const d = p.dimensions;
       s.volume_l = d.length_mm && d.width_mm && d.height_mm ? Math.round((d.length_mm * d.width_mm * d.height_mm) / 1e5) / 10 : null;
-      for (const f of ["max_gpu_thickness_mm", "max_gpu_width_mm", "max_gpu_length_with_front_rad_mm", "radiator_max_thickness_mm"]) s[f] ??= null;
+      for (const f of ["max_gpu_thickness_mm", "max_gpu_width_mm", "max_gpu_length_with_front_rad_mm", "radiator_max_thickness_mm", "layouts"]) s[f] ??= null;
     }
   }
   writeFileSync(join(OUT, `${c}.json`), JSON.stringify(items, null, 2) + "\n");

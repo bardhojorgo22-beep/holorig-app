@@ -462,7 +462,8 @@
         }
       ],
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 234,
@@ -551,7 +552,8 @@
       "video_outputs": "1x HDMI, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 244,
@@ -632,7 +634,8 @@
       "video_outputs": "1x HDMI 2.1, 1x D-Sub (VGA)",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 226,
@@ -713,7 +716,8 @@
       "video_outputs": "1x HDMI 2.1, 1x VGA",
       "lane_sharing_rules": null,
       "cudimm_support": null,
-      "first_bios_cpus": null
+      "first_bios_cpus": null,
+      "min_bios": null
     },
     "dimensions": {
       "width_mm": 226,

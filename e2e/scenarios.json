@@ -7,7 +7,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": "arctic-liquid-freezer-iii-280",
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -23,24 +23,48 @@
     "fixable": true
   },
   {
+    "code": "AIO-GPU-LENGTH",
+    "preset": "workstation",
+    "category": "case",
+    "partId": "fractal-design-north",
+    "build": {
+      "cpu": "amd-ryzen-9-9950x",
+      "cooler": "arctic-liquid-freezer-iii-360",
+      "motherboard": "asrock-x870-steel-legend-wifi",
+      "ram": {
+        "id": "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40",
+        "qty": 1
+      },
+      "gpu": "nvidia-geforce-rtx-5080-founders-edition",
+      "storage": [
+        "samsung-990-pro-2tb",
+        "sandisk-optimus-5100-2tb"
+      ],
+      "psu": "corsair-rm1000e-2025",
+      "case": "fractal-design-north",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
     "code": "CASE-DRIVES",
     "preset": "sff",
     "category": "storage",
     "partId": "seagate-barracuda-2tb",
     "build": {
-      "cpu": "amd-ryzen-7-9700x",
-      "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": null,
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
       "ram": {
         "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
-      "gpu": "sapphire-pulse-radeon-rx-9070-xt-16gb",
+      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
       "storage": [
         "seagate-barracuda-2tb"
       ],
       "psu": "corsair-sf750-2024",
-      "case": "fractal-design-ridge",
+      "case": "fractal-design-terra",
       "fan": null
     },
     "fixable": true
@@ -51,9 +75,9 @@
     "category": "gpu",
     "partId": "msi-geforce-rtx-5070-ti-16g-gaming-trio-oc",
     "build": {
-      "cpu": "amd-ryzen-7-9700x",
-      "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": null,
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
       "ram": {
         "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
@@ -63,7 +87,7 @@
         "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-sf750-2024",
-      "case": "fractal-design-ridge",
+      "case": "fractal-design-terra",
       "fan": null
     },
     "fixable": true
@@ -72,21 +96,44 @@
     "code": "CASE-GPU-SLOTS",
     "preset": "sff",
     "category": "gpu",
-    "partId": "asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc",
+    "partId": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
     "build": {
-      "cpu": "amd-ryzen-7-9700x",
-      "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": null,
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
       "ram": {
         "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
-      "gpu": "asus-tuf-gaming-geforce-rtx-5070-ti-16gb-oc",
+      "gpu": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
       "storage": [
         "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-sf750-2024",
-      "case": "fractal-design-ridge",
+      "case": "fractal-design-terra",
+      "fan": null
+    },
+    "fixable": true
+  },
+  {
+    "code": "CASE-GPU-WIDTH",
+    "preset": "sff",
+    "category": "gpu",
+    "partId": "xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition",
+    "build": {
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": null,
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
+      "ram": {
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
+        "qty": 1
+      },
+      "gpu": "xfx-swift-radeon-rx-9070-xt-triple-fan-gaming-edition",
+      "storage": [
+        "sandisk-optimus-5100-2tb"
+      ],
+      "psu": "corsair-sf750-2024",
+      "case": "fractal-design-terra",
       "fan": null
     },
     "fixable": true
@@ -99,7 +146,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -120,19 +167,19 @@
     "category": "psu",
     "partId": "corsair-cx650",
     "build": {
-      "cpu": "amd-ryzen-7-9700x",
-      "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asus-rog-strix-b850-i-gaming-wifi",
+      "cpu": "intel-core-ultra-5-225f",
+      "cooler": null,
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
       "ram": {
         "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
-      "gpu": "sapphire-pulse-radeon-rx-9070-xt-16gb",
+      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
       "storage": [
         "sandisk-optimus-5100-2tb"
       ],
       "psu": "corsair-cx650",
-      "case": "fractal-design-ridge",
+      "case": "fractal-design-terra",
       "fan": null
     },
     "fixable": true
@@ -162,23 +209,23 @@
   },
   {
     "code": "COOL-HEIGHT",
-    "preset": "1080p",
-    "category": "case",
-    "partId": "fractal-design-north",
+    "preset": "sff",
+    "category": "cooler",
+    "partId": "noctua-nh-d15-g2",
     "build": {
       "cpu": "intel-core-ultra-5-225f",
-      "cooler": "cooler-master-hyper-212-black",
-      "motherboard": "gigabyte-b860m-d3hp",
+      "cooler": "noctua-nh-d15-g2",
+      "motherboard": "asus-rog-strix-b860-i-gaming-wifi",
       "ram": {
-        "id": "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
-      "gpu": "asrock-intel-arc-b580-challenger-12gb-oc",
+      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
       "storage": [
-        "kingston-nv3-1tb"
+        "sandisk-optimus-5100-2tb"
       ],
-      "psu": "asrock-pro-650g",
-      "case": "fractal-design-north",
+      "psu": "corsair-sf750-2024",
+      "case": "fractal-design-terra",
       "fan": null
     },
     "fixable": true
@@ -191,7 +238,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": "noctua-nh-l9a-am5",
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -214,7 +261,7 @@
     "build": {
       "cpu": "amd-ryzen-7-5700x3d",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -237,7 +284,7 @@
     "build": {
       "cpu": "intel-core-i7-14700f",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -254,23 +301,23 @@
   },
   {
     "code": "PSU-WATT-ERROR",
-    "preset": "1080p",
+    "preset": "1440p",
     "category": "gpu",
     "partId": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
     "build": {
-      "cpu": "intel-core-ultra-5-225f",
-      "cooler": "cooler-master-hyper-212-black",
-      "motherboard": "gigabyte-b860m-d3hp",
+      "cpu": "amd-ryzen-7-7800x3d",
+      "cooler": "thermalright-peerless-assassin-120-se",
+      "motherboard": "asrock-x870-steel-legend-wifi",
       "ram": {
-        "id": "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36",
+        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
         "qty": 1
       },
       "gpu": "asus-rog-astral-geforce-rtx-5090-32gb-oc",
       "storage": [
-        "kingston-nv3-1tb"
+        "sandisk-optimus-5100-2tb"
       ],
-      "psu": "asrock-pro-650g",
-      "case": "phanteks-eclipse-g370a-black",
+      "psu": "corsair-rm750e-2025",
+      "case": "lian-li-lancool-207",
       "fan": null
     },
     "fixable": true
@@ -283,7 +330,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -306,7 +353,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "pny-performance-ddr4-16gb-3200-cl22-md16gk2d43200-tb",
         "qty": 1
@@ -329,7 +376,7 @@
     "build": {
       "cpu": "amd-ryzen-5-5600x",
       "cooler": null,
-      "motherboard": "asrock-b550m-hdv",
+      "motherboard": "asus-prime-b550m-k-wifi",
       "ram": {
         "id": "teamgroup-t-force-delta-rgb-ddr5-96gb-6000-cl30-ff3d596g6000hc30ddc01",
         "qty": 1
@@ -387,29 +434,6 @@
       ],
       "psu": "corsair-rm1000e-2025",
       "case": "corsair-frame-4000d-rs-black",
-      "fan": null
-    },
-    "fixable": true
-  },
-  {
-    "code": "STO-M2-SIZE",
-    "preset": "1440p",
-    "category": "motherboard",
-    "partId": "gigabyte-a620m-s2h",
-    "build": {
-      "cpu": "amd-ryzen-7-7800x3d",
-      "cooler": "thermalright-peerless-assassin-120-se",
-      "motherboard": "gigabyte-a620m-s2h",
-      "ram": {
-        "id": "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38",
-        "qty": 1
-      },
-      "gpu": "nvidia-geforce-rtx-5070-founders-edition",
-      "storage": [
-        "sandisk-optimus-5100-2tb"
-      ],
-      "psu": "corsair-rm750e-2025",
-      "case": "lian-li-lancool-207",
       "fan": null
     },
     "fixable": true

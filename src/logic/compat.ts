@@ -31,7 +31,7 @@ export const RULE_IDS = [
   "AIO-FIT", "AIO-POSITION", "AIO-THICKNESS", "AIO-GPU-LENGTH", "AIO-PUMP-HIGH",
   "CASE-MB", "CASE-GPU-LEN", "CASE-GPU-SLOTS", "CASE-GPU-WIDTH", "CASE-PSU-FF", "CASE-PSU-LEN", "CASE-FANS", "CASE-DRIVES", "CASE-USBC",
   "ITX-M2-BACK", "ITX-COOLER-POWER", "ITX-THERMALS", "ITX-CABLES",
-  "IGPU-NEEDED", "IGPU-BOARD-OUTPUT", "WIFI", "OS-TPM", "GPU-PCIE-GEN",
+  "IGPU-NEEDED", "IGPU-BOARD-OUTPUT", "WIFI", "OS-TPM", "GPU-PCIE-GEN", "GPU-REBAR",
 ] as const;
 export type RuleId = (typeof RULE_IDS)[number] | "MISSING" | "UNKNOWN" | "PAIRING";
 
@@ -52,6 +52,10 @@ export interface Issue {
   fix: Category[];
   /** The check relied on a spec the maker's page didn't confirm (an error became a warning). */
   unconfirmed?: boolean;
+  /** The maker's own words behind it (a board's whole BIOS list): long, for a "show the full list" link. */
+  details?: string;
+  /** It would be an error if that spec is right: "probably won't work", never "compatible". */
+  likelyError?: boolean;
 }
 
 export interface Clearance {
@@ -88,6 +92,8 @@ export interface Evaluation {
   status: BuildStatus;
   errorCount: number;
   warningCount: number;
+  /** Warnings that are errors if the unconfirmed spec behind them is right (counted in warningCount too). */
+  likelyErrorCount: number;
 }
 
 export interface EvalOptions {
@@ -103,6 +109,10 @@ export const PSU_TIGHT_MM = 20;
 export const RAD_FAN_MM = 25;
 /** One expansion slot is 20.32 mm (0.8 in). */
 export const SLOT_MM = 20.32;
+/** Above this a CPU counts as very hot: the "around 250 W" chips and the 219-230 W ones, not a 181 W Core i5-14600K. */
+export const HOT_CPU_W = 200;
+/** An air cooler at least this deep (fans included) has two towers or two fans. */
+export const TWO_TOWER_MM = 100;
 /** CPU and GPU classes this far apart get the rough-guide pairing hint. */
 export const PAIRING_GAP = 2;
 
@@ -134,6 +144,7 @@ class Collector {
       issue.unconfirmed = true;
       if (issue.severity === "error") {
         issue.severity = "warning";
+        issue.likelyError = true;
         issue.title = `${issue.title} (unconfirmed spec)`;
         issue.message += " The maker's page didn't confirm one of the specs this check uses, so treat it as a strong warning and check before you buy.";
       }
@@ -142,6 +153,9 @@ class Collector {
     return issue;
   }
 }
+
+/** Over the limit by so much that no correction of an unconfirmed size would make it fit: stays an error. */
+export const farOver = (size: number, limit: number) => size > limit * 1.1;
 
 const chipsetNum = (c: string) => +(/\d{3}/.exec(c)?.[0] ?? 0);
 const pcieGen = (s: string | null | undefined) => {
@@ -158,11 +172,13 @@ function slotUnavailable(slot: M2Slot, cpu: Part<"cpu"> | null): boolean {
   return slot.unavailable_with.some((w) => w === cpu.specs.family || cpu.model.includes(w));
 }
 
+/** Radiators are rows of 120 or 140 mm fans, so a longer mount also takes a shorter radiator with the same fans. */
+const RAD_ALSO_FITS: Record<number, number[]> = { 120: [240, 360, 480], 140: [280, 420], 240: [360, 480], 280: [420], 360: [480] };
 /** Where a radiator of r mm can go in this case, best position first (doc AIO-POSITION order). */
 export function radiatorOptions(c: Part<"case">, r: number | null): RadPosition[] {
   if (!r) return [];
-  const rs = c.specs.radiator_support ?? {};
-  return RAD_ORDER.filter((pos) => (rs[pos] ?? []).includes(r));
+  const rs = c.specs.radiator_support ?? {}, ok = [r, ...(RAD_ALSO_FITS[r] ?? [])];
+  return RAD_ORDER.filter((pos) => (rs[pos] ?? []).some((x) => ok.includes(x)));
 }
 
 // ------------------------------------------------------------------------------------- AM4 matrix [S3]
@@ -195,12 +211,14 @@ const AM4_CHIPSET = (c: string) => c.replace(/S$/, ""); // X570S behaves as X570
 // ---------------------------------------------------------------------------------------------- rules
 function cpuRules(rb: ResolvedBuild, out: Collector): void {
   const { cpu, motherboard: mb } = rb;
-  if (cpu && (cpu.specs.family === "Core 13th Gen" || cpu.specs.family === "Core 14th Gen")) {
+  // The chips Intel gave two extra years of warranty for it (support article 000024255): every i7 and i9, and of the
+  // i5 only the 13600K/KF and 14600K/KF. The other i5 and the i3 aren't on that list.
+  if (cpu && (cpu.specs.family === "Core 13th Gen" || cpu.specs.family === "Core 14th Gen") && /\bi[79]\b|\bi5-1[34]600KF?\b/.test(cpu.model)) {
     out.add({
       code: "CPU-LGA1700-0X12B", severity: "warning", title: "Update the BIOS for this CPU's stability fix",
-      message: `Intel says every 13th and 14th gen desktop Core CPU, including the ${name(cpu)}, needs a BIOS with microcode 0x12B or newer to prevent the "Vmin Shift" instability.`,
-      why: "Without the update, these CPUs can become unstable over time.",
-      howTo: "Install the board maker's latest BIOS (with microcode 0x12B or newer) before you use the PC.",
+      message: `The ${name(cpu)} is one of the 13th and 14th gen chips with a known fault that can slowly make them unstable. A BIOS update (microcode 0x12B or newer) prevents it.`,
+      why: "The update prevents the fault, but it can't repair a chip that's already unstable.",
+      howTo: "Install the board maker's newest BIOS as soon as the PC starts, before you play or work on it.",
       parts: ["cpu"], fix: [],
     }, [[cpu, "specs.series"]]);
   }
@@ -216,44 +234,44 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
     }, [[cpu, "specs.socket"], [mb, "specs.socket"]]);
     return;
   }
-  const biosWarnings: Issue[] = [];
   const family = fam(cpu);
   const chip = ms.chipset;
-  const notesMention = !!ms.bios_update_notes && (family ? ms.bios_update_notes.includes(family.replace(" Gen", "")) || ms.bios_update_notes.includes(cpu.model.replace(/^\S+ \S+ /, "")) : false);
-  const biosNote = ms.bios_update_notes ? ` The board maker says: "${ms.bios_update_notes}"` : "";
+  if (cs.socket === "AM5" && family === "Ryzen 8000") {
+    const off = (ms.m2_slots ?? []).filter((s) => slotUnavailable(s, cpu)).map((s) => s.name);
+    out.add({
+      code: "CPU-AM5-RYZEN8000-LANES", severity: "info", title: "Ryzen 8000 chips have fewer data lanes",
+      message: `With the ${name(cpu)}, the graphics card slot runs at ${/\b8[35]00/.test(cpu.model) ? "x4" : "x8"} instead of x16${off.length ? `, and ${andList(off)} ${off.length > 1 ? "don't" : "doesn't"} work` : ""}.`,
+      why: "Ryzen 8000 chips have fewer PCIe lanes than Ryzen 7000/9000.", howTo: "Fine for most builds. For a fast graphics card or many drives, pick a Ryzen 7000 or 9000.",
+      parts: ["cpu", "motherboard"], fix: ["cpu"],
+    });
+  }
+  // the maker lists this CPU from the board's very first BIOS: nothing to update
+  if (ms.first_bios_cpus?.includes(cpu.model)) return;
+
+  const biosWarnings: Issue[] = [];
+  const min = ms.min_bios?.[cpu.model]; // from the maker's CPU list
+  const needs = min === "beta" ? " So far the board's maker only lists a beta (test) BIOS for this CPU." : min ? ` This CPU needs BIOS ${min} or newer on this board.` : "";
+  const details = ms.bios_update_notes ?? undefined;
+  const OLD_BIOS = "The BIOS is the board's built-in software. With an old one, the PC won't start with this CPU.";
+  const UPDATE = "Ask the shop which BIOS the board has, or update it before you fit the CPU.";
+  const warn = (code: RuleId, title: string, message: string, howTo: string, extra: Partial<Issue> = {}) => biosWarnings.push(out.add({
+    code, severity: "warning", title, message: message + needs, why: OLD_BIOS, howTo, parts: ["motherboard", "cpu"], fix: ["motherboard"], details, ...extra,
+  }, [[mb, "specs.chipset"]]));
+
   if (cs.socket === "AM5") {
-    if (["A620", "B650", "B650E", "X670", "X670E"].includes(chip) && (family === "Ryzen 8000" || family === "Ryzen 9000")) {
-      biosWarnings.push(out.add({
-        code: "CPU-AM5-BIOS", severity: "warning", title: "This board may need a BIOS update",
-        message: `${chip} boards came out before ${family} CPUs. AMD says 600-series boards may need a BIOS update for them. Check the board's CPU support list for the minimum BIOS.${biosNote}`,
-        why: "With an older BIOS the PC won't start with this CPU.", howTo: "Update the BIOS before installing the CPU, or pick an 800-series board (B850, X870).",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.chipset"]]));
-    } else if (notesMention && /^(X870E?|B850|B840)$/.test(chip)) {
-      // 800-series boards launched with Ryzen 7000/9000 support; the makers' CPU lists (Vision pass 3) name the first
-      // BIOS for every CPU, so a mention is a "check the version" note, not a warning (DECISIONS 58)
+    if (/^(A620|B650E?|X670E?)$/.test(chip) && (family === "Ryzen 8000" || family === "Ryzen 9000")) {
+      warn("CPU-AM5-BIOS", "This board may need a BIOS update", `${chip} boards came out before ${family} CPUs, so an older one may need a BIOS update first.`,
+        `${UPDATE} Or pick an 800-series board (B850, X870).`);
+    } else if (min) {
+      // The board already runs this CPU family from the start; the maker's list names a later BIOS for this chip.
+      // Boards on sale have had it for a while, so it's a note, not a warning (DECISIONS 58).
       out.add({
         code: "CPU-AM5-BIOS", severity: "info", title: "Check the BIOS version for this CPU",
-        message: `The board maker's CPU list names a minimum BIOS for this CPU. Boards sold today almost always ship with it.${biosNote}`,
-        why: "With an older BIOS the PC won't start with this CPU.",
+        message: `The board maker's CPU list names a minimum BIOS for this CPU: ${min}. Boards sold today usually ship with it.`,
+        why: OLD_BIOS,
         howTo: `If the PC doesn't start, update the BIOS.${ms.bios_flashback ? " This board has BIOS Flashback, so you can do it from a USB stick without a working CPU." : ""}`,
-        parts: ["motherboard", "cpu"], fix: [],
+        parts: ["motherboard", "cpu"], fix: [], details,
       }, [[mb, "specs.bios_update_notes"]]);
-    } else if (notesMention) {
-      biosWarnings.push(out.add({
-        code: "CPU-AM5-BIOS", severity: "warning", title: "This board may need a BIOS update",
-        message: `The board maker lists a minimum BIOS for this CPU.${biosNote}`,
-        why: "With an older BIOS the PC won't start with this CPU.", howTo: "Update the BIOS before installing the CPU.",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.bios_update_notes"]]));
-    }
-    if (family === "Ryzen 8000") {
-      out.add({
-        code: "CPU-AM5-RYZEN8000-LANES", severity: "info", title: "Fewer PCIe lanes with Ryzen 8000",
-        message: "Some M.2 slots and full graphics-card bandwidth aren't available with Ryzen 8000 APUs on this board. Check the manual.",
-        why: "Ryzen 8000 chips have fewer PCIe lanes than Ryzen 7000/9000.", howTo: "Fine for most builds; for many drives or a fast GPU, pick a Ryzen 7000/9000.",
-        parts: ["cpu", "motherboard"], fix: ["cpu"],
-      });
     }
   }
   if (cs.socket === "AM4") {
@@ -262,70 +280,47 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
     const v = col && row ? row[col] : null;
     if (v === N) {
       out.add({
-        code: "CPU-AM4-MATRIX", severity: "error", title: "AMD doesn't support this CPU on this chipset",
-        message: `AMD's AM4 table marks ${family} as unsupported on ${chip} boards.`,
-        why: "The board's BIOS can't run this CPU.", howTo: "Pick a board with a newer AM4 chipset (B550, X570).",
+        code: "CPU-AM4-MATRIX", severity: "error", title: "This board's chipset can't run this CPU",
+        message: `AMD's own table says ${chip} boards don't support the ${name(cpu)}.`,
+        why: "It fits the socket, but the PC won't start.", howTo: "Pick a B550 or X570 board, or another CPU.",
         parts: ["cpu", "motherboard"], fix: ["motherboard", "cpu"],
       }, [[mb, "specs.chipset"]]);
     } else if (v === B) {
-      biosWarnings.push(out.add({
-        code: "CPU-AM4-300-BETA", severity: "warning", title: "Needs a special BIOS from the board maker",
-        message: `${chip} boards need a specific BIOS for ${family}. Not every 300-series board got one. Check this exact board's CPU support list.${biosNote}`,
-        why: "Without that BIOS the PC won't start.", howTo: "Check the board's CPU list, or pick a B550/X570 board.",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.chipset"]]));
-    } else if (v === Y && col === "5000" && !ms.first_bios_cpus?.includes(cpu.model) && /^(X470|B450|X570|B550|A520)$/.test(AM4_CHIPSET(chip))) {
-      biosWarnings.push(out.add({
-        code: "CPU-AM4-5000-BIOS", severity: "warning", title: "May need a BIOS update for Ryzen 5000",
-        message: `${chip} boards made before Ryzen 5000 came out may need a BIOS update first.${biosNote}`,
-        why: "An old BIOS won't start with a Ryzen 5000 CPU.", howTo: "Check the BIOS version (shops often list it) or update it first.",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.chipset"]]));
+      warn("CPU-AM4-300-BETA", "Needs a special BIOS from the board maker", `${chip} boards are older than this CPU, and not every one got a BIOS for it.`,
+        "Look for this CPU on the board's CPU support list, or pick a B550 or X570 board.");
+    } else if (v === Y && col === "5000" && /^(X470|B450|X570|B550|A520)$/.test(AM4_CHIPSET(chip))) {
+      warn("CPU-AM4-5000-BIOS", "May need a BIOS update for Ryzen 5000", `${chip} boards made before Ryzen 5000 came out may need a BIOS update first.`, UPDATE);
     }
   }
   if (cs.socket === "LGA1700") {
     const n = chipsetNum(chip);
-    const gen13or14 = family === "Core 13th Gen" || family === "Core 14th Gen";
-    if (n >= 600 && n < 700 && gen13or14) {
-      biosWarnings.push(out.add({
-        code: "CPU-LGA1700-BIOS", severity: "warning", title: "Needs a BIOS update before this CPU will boot",
-        message: `Intel says ${chip} boards need a BIOS update to boot ${family} CPUs. Update before installing the new CPU.${biosNote}`,
-        why: "With the old BIOS the PC won't start.", howTo: "Update the BIOS first, or pick a 700-series board.",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.chipset"]]));
+    const late = family === "Core 13th Gen" || family === "Core 14th Gen";
+    if (n >= 600 && n < 700 && late) {
+      warn("CPU-LGA1700-BIOS", "Needs a BIOS update before this CPU will start", `Intel says ${chip} boards need a BIOS update to start with ${family} CPUs.`,
+        `${UPDATE} Or pick a 700-series board (B760, Z790).`);
     } else if (n >= 700 && n < 800 && family === "Core 14th Gen") {
-      biosWarnings.push(out.add({
-        code: "CPU-LGA1700-BIOS", severity: "warning", title: "May need a BIOS update",
-        message: `Early ${chip} boards predate 14th gen CPUs and may need a BIOS update first.${biosNote}`,
-        why: "With an old BIOS the PC won't start.", howTo: "Check the board's BIOS version or update it first.",
-        parts: ["motherboard", "cpu"], fix: ["motherboard"],
-      }, [[mb, "specs.chipset"]]));
+      warn("CPU-LGA1700-BIOS", "May need a BIOS update", `The first ${chip} boards are older than 14th gen CPUs, so an early one may need a BIOS update first.`, UPDATE);
     }
   }
   if (cs.socket === "LGA1851" && family === "Core Ultra 200S Plus") {
-    biosWarnings.push(out.add({
-      code: "CPU-LGA1851-PLUS-BIOS", severity: "warning", title: "Update the BIOS first",
-      message: `Core Ultra 200S Plus CPUs need an updated BIOS on 800-series boards (released from about March 2026).${biosNote}`,
-      why: "Boards with an older BIOS won't start with this CPU.", howTo: "Update the BIOS before installing the CPU.",
-      parts: ["motherboard", "cpu"], fix: ["motherboard"],
-    }, [[mb, "specs.chipset"]]));
+    warn("CPU-LGA1851-PLUS-BIOS", "Update the BIOS first", "Core Ultra 200S Plus CPUs need a newer BIOS on 800-series boards (from about March 2026).", UPDATE);
   }
-  if (biosWarnings.length) {
-    const fb = ms.bios_flashback;
-    const msg = fb === true
-      ? "This board has BIOS Flashback, so you can update it from a USB stick without a compatible CPU."
-      : fb === false
-        ? "This board has no BIOS Flashback. You'd need an older supported CPU, or a shop, to update it, unless it already ships with a new BIOS."
-        : "We don't know if this board has BIOS Flashback. Check before you buy.";
-    for (const w of biosWarnings) w.howTo += ` ${msg}`;
-    out.add({
-      code: "BIOS-FLASHBACK", severity: "info", title: fb ? "BIOS Flashback: you can update without a CPU" : "No BIOS Flashback on this board",
-      message: msg,
-      why: "A BIOS update normally needs a CPU the old BIOS already supports.",
-      howTo: fb ? "Put the BIOS file on a USB stick, plug it into the marked port and press the Flashback button." : "Ask the shop to update it, or pick a board with BIOS Flashback.",
-      parts: ["motherboard"], fix: fb ? [] : ["motherboard"],
-    }, [[mb, "specs.bios_flashback"]]);
-  }
+  if (!biosWarnings.length) return;
+  const fb = ms.bios_flashback;
+  const msg = fb === true
+    ? "This board has BIOS Flashback, so you can update it from a USB stick before the CPU works."
+    : fb === false
+      ? "This board has no BIOS Flashback, so updating an old one takes an older CPU that already works in it, or a shop."
+      : "We don't know if this board has BIOS Flashback (updating from a USB stick without a working CPU).";
+  for (const w of biosWarnings) w.howTo += ` ${msg}`;
+  out.add({
+    code: "BIOS-FLASHBACK", severity: "info",
+    title: fb ? "You can update this board without a CPU" : fb === false ? "No BIOS Flashback on this board" : "BIOS Flashback not confirmed",
+    message: msg,
+    why: "A BIOS update normally needs a CPU the board already knows.",
+    howTo: fb ? "Put the BIOS file on a USB stick, plug it into the marked port on the back and press the Flashback button." : fb === false ? "Ask the shop to update it, or pick a board with BIOS Flashback." : "Look for a Flashback button on the board maker's page, or ask the shop to update it.",
+    parts: ["motherboard"], fix: fb ? [] : ["motherboard"],
+  });
 }
 
 function ramRules(rb: ResolvedBuild, out: Collector): void {
@@ -340,10 +335,13 @@ function ramRules(rb: ResolvedBuild, out: Collector): void {
       code: "RAM-MIXED-KITS", severity: "warning", title: "Two kits instead of one",
       message: `You have ${kit.qty} kits. Mixing kits isn't guaranteed to work, even if they're the same model.`,
       why: "Kits are tested as a set; two kits may not run at the rated speed together.",
-      howTo: `Buy one kit with all ${sticks} sticks (${totalGb} GB) instead.`,
+      howTo: `Buy one kit that has all ${totalGb} GB in the box instead.`,
       parts: ["ram"], fix: ["ram"],
     });
   }
+  // the board's own limit (its fastest listed memory, overclocked): faster kits work, but slower than you paid for
+  const boardMax = mb && mb.specs.memory_type === rs.type ? mb.specs.max_memory_speed_mts : null;
+  const overBoard = boardMax != null && rs.speed_mts > boardMax;
   if (mb) {
     const ms = mb.specs;
     if (rs.type !== ms.memory_type) {
@@ -358,7 +356,7 @@ function ramRules(rb: ResolvedBuild, out: Collector): void {
       out.add({
         code: "RAM-STICKS", severity: "error", title: "Too many memory sticks",
         message: `${sticks} sticks, but the board has ${ms.dimm_slots} slots.`,
-        why: "There's nowhere to put the extra sticks.", howTo: `Use a kit with ${ms.dimm_slots} sticks or fewer (bigger sticks for more GB).`,
+        why: "There's nowhere to put the extra sticks.", howTo: `Pick a kit with ${ms.dimm_slots} sticks or fewer. For more GB, get bigger sticks.`,
         parts: ["ram", "motherboard"], fix: ["ram"],
       }, [[mb, "specs.dimm_slots"]]);
     }
@@ -366,17 +364,25 @@ function ramRules(rb: ResolvedBuild, out: Collector): void {
       out.add({
         code: "RAM-CAPACITY", severity: "error", title: "More memory than the board supports",
         message: `${totalGb} GB, but the board supports up to ${ms.max_memory_gb} GB.`,
-        why: "The board can't use memory over its limit.", howTo: `Stay at ${ms.max_memory_gb} GB or less.`,
+        why: "The PC may not start with more than that.", howTo: `Pick ${ms.max_memory_gb} GB or less.`,
         parts: ["ram", "motherboard"], fix: ["ram"],
       }, [[mb, "specs.max_memory_gb"]]);
+    }
+    if (overBoard) {
+      out.add({
+        code: "RAM-SPEED-OVER-SPEC", severity: "warning", title: "Memory is faster than this board can run",
+        message: `This kit is ${rs.speed_mts} MT/s, but the board only goes up to ${boardMax} MT/s. It works, at the slower speed.`,
+        why: "You'd pay for speed this board can't use.", howTo: `Pick a ${boardMax} MT/s kit, or a board that lists ${rs.speed_mts} MT/s.`,
+        parts: ["ram", "motherboard"], fix: ["ram", "motherboard"],
+      }, [[mb, "specs.max_memory_speed_mts"]]);
     }
     if (ms.chipset === "A620" && cpu) {
       const spec = rs.type === "DDR5" ? cpu.specs.max_memory_speed_ddr5 : cpu.specs.max_memory_speed_ddr4;
       if (spec && rs.speed_mts > spec) {
         out.add({
-          code: "RAM-A620-OC", severity: "info", title: "A620 boards: EXPO only on some models",
-          message: `AMD says A620 supports memory overclocking (EXPO) only on select boards. This ${rs.speed_mts} MT/s kit may run at ${spec} MT/s.`,
-          why: "Without EXPO the kit runs at the CPU's official speed.", howTo: "Check the board supports EXPO, or pick a B650/B850 board.",
+          code: "RAM-A620-OC", severity: "info", title: "This memory may run slower on an A620 board",
+          message: `AMD says only some A620 boards can run memory above the CPU's official speed (EXPO). This ${rs.speed_mts} MT/s kit may run at ${spec} MT/s.`,
+          why: "It still works, just slower than the box says.", howTo: "Look for EXPO on the board maker's page, or pick a B650 or B850 board.",
           parts: ["ram", "motherboard"], fix: ["motherboard"],
         });
       }
@@ -384,73 +390,151 @@ function ramRules(rb: ResolvedBuild, out: Collector): void {
     if (rs.cudimm === true) {
       if (ms.socket !== "LGA1851") {
         out.add({
-          code: "RAM-CUDIMM", severity: "info", title: "CUDIMM memory on a non-Core Ultra platform",
-          message: "CUDIMM kits on other platforms run without the clock driver's benefit (bypass mode), if supported. Check the board's memory list (QVL).",
-          why: "You pay for a feature this platform doesn't use.", howTo: "A regular DDR5 kit does the same job here.",
+          code: "RAM-CUDIMM", severity: "info", title: "This memory is made for Core Ultra CPUs",
+          message: "It's a CUDIMM kit: its sticks have an extra clock chip that only Core Ultra PCs use. Elsewhere it runs without it, if the board supports it.",
+          why: "You'd pay for a feature this PC doesn't use.", howTo: "Pick a regular DDR5 kit. It does the same job here.",
           parts: ["ram"], fix: ["ram"],
         });
       } else if (ms.cudimm_support === false) {
         out.add({
-          code: "RAM-CUDIMM", severity: "warning", title: "Board doesn't list CUDIMM support",
-          message: "This kit is CUDIMM, but the board doesn't list CUDIMM support.",
-          why: "It may not run at its rated speed, or at all.", howTo: "Pick a board with CUDIMM support, or a regular DDR5 kit.",
+          code: "RAM-CUDIMM", severity: "warning", title: "This board doesn't list this kind of memory",
+          message: "This is a CUDIMM kit (sticks with an extra clock chip), and the board's maker doesn't list CUDIMM support.",
+          why: "It may run slower than the box says, or not at all.", howTo: "Pick a regular DDR5 kit, or a board that lists CUDIMM.",
           parts: ["ram", "motherboard"], fix: ["ram", "motherboard"],
         });
       }
     }
   }
-  if (cpu) {
-    const cs = cpu.specs;
-    if (!cs.memory_types.includes(rs.type)) {
+  if (!cpu) return;
+  const cs = cpu.specs;
+  if (!cs.memory_types.includes(rs.type)) {
+    out.add({
+      code: "RAM-TYPE", severity: "error", title: "CPU doesn't support this memory type",
+      message: `The ${name(cpu)} supports ${cs.memory_types.join(" and ")}, not ${rs.type}.`,
+      why: "The CPU can't use it, so the PC won't start.", howTo: `Pick a ${cs.memory_types.join(" or ")} kit.`,
+      parts: ["ram", "cpu"], fix: ["ram"],
+    }, [[cpu, "specs.memory_types"]]);
+  }
+  if (cs.max_memory_gb != null && totalGb > cs.max_memory_gb) {
+    out.add({
+      code: "RAM-CAPACITY", severity: "error", title: "More memory than the CPU supports",
+      message: `${totalGb} GB, but the CPU supports up to ${cs.max_memory_gb} GB.`,
+      why: "The PC may not start with more than that.", howTo: `Pick ${cs.max_memory_gb} GB or less.`,
+      parts: ["ram", "cpu"], fix: ["ram"],
+    }, [[cpu, "specs.max_memory_gb"]]);
+  }
+  const amd = cpu.brand === "AMD";
+  const has = (p: RegExp) => rs.profiles.some((x) => p.test(x));
+  const spec = rs.type === "DDR5" ? cs.max_memory_speed_ddr5 : cs.max_memory_speed_ddr4;
+  if (spec && rs.speed_mts > spec && !overBoard) {
+    const profile = amd && has(/EXPO/) ? "EXPO" : has(/XMP/) ? "XMP" : "EXPO/XMP";
+    out.add({
+      code: "RAM-SPEED-OVER-SPEC", severity: "info", title: `Turn on ${profile} for the full speed`,
+      message: `This kit is faster than the CPU's official ${rs.type}-${spec}. Turn on its ${profile} profile in the BIOS to get ${rs.speed_mts} MT/s. Speeds above the official one usually work, but aren't guaranteed.`,
+      why: "Until you do, the memory runs at a slower, safe speed.", howTo: `Press Del or F2 when the PC starts, turn on ${profile}, then save and restart.`,
+      parts: ["ram"], fix: [],
+    });
+  }
+  // EXPO only exists for DDR5; on AM4 every kit is XMP and that's normal
+  if (rs.type === "DDR5" && rs.profiles.length && (amd ? !has(/EXPO/) : !has(/XMP/))) {
+    out.add({
+      code: "RAM-PROFILE-MISMATCH", severity: "info", title: amd ? "This memory is tuned for Intel" : "This memory is tuned for AMD",
+      message: amd ? "It has a speed profile for Intel (XMP) but none for AMD (EXPO). Most XMP kits work on AMD, but EXPO kits are tested for it." : "It has a speed profile for AMD (EXPO) but none for Intel (XMP). Most EXPO kits work on Intel, but XMP kits are tested for it.",
+      why: "The full speed may not work on the first try.", howTo: amd ? "If you haven't bought it yet, prefer a kit with EXPO." : "If you haven't bought it yet, prefer a kit with XMP.",
+      parts: ["ram", "cpu"], fix: ["ram"],
+    });
+  }
+  if (sticks >= 4) {
+    const four = cs.max_memory_speed_2dpc ?? (cs.family === "Ryzen 9000" ? 3600 : null);
+    if (four ? rs.speed_mts > four : spec ? rs.speed_mts > spec : false) {
       out.add({
-        code: "RAM-TYPE", severity: "error", title: "CPU doesn't support this memory type",
-        message: `The ${name(cpu)} supports ${cs.memory_types.join(" and ")}, not ${rs.type}.`,
-        why: "The CPU's memory controller can't use it.", howTo: `Pick a ${cs.memory_types.join(" or ")} kit.`,
-        parts: ["ram", "cpu"], fix: ["ram"],
-      }, [[cpu, "specs.memory_types"]]);
-    }
-    if (cs.max_memory_gb != null && totalGb > cs.max_memory_gb) {
-      out.add({
-        code: "RAM-CAPACITY", severity: "error", title: "More memory than the CPU supports",
-        message: `${totalGb} GB, but the CPU supports up to ${cs.max_memory_gb} GB.`,
-        why: "The CPU can't use memory over its limit.", howTo: `Stay at ${cs.max_memory_gb} GB or less.`,
-        parts: ["ram", "cpu"], fix: ["ram"],
-      }, [[cpu, "specs.max_memory_gb"]]);
-    }
-    const spec = rs.type === "DDR5" ? cs.max_memory_speed_ddr5 : cs.max_memory_speed_ddr4;
-    if (spec && rs.speed_mts > spec) {
-      out.add({
-        code: "RAM-SPEED-OVER-SPEC", severity: "info", title: "Turn on EXPO/XMP for the full speed",
-        message: `This kit runs above the CPU's official ${rs.type}-${spec}. Turn on its EXPO/XMP profile in the BIOS to reach ${rs.speed_mts} MT/s. The rated speed isn't guaranteed.`,
-        why: "New memory starts at a safe default speed.", howTo: "One BIOS setting: EXPO (AMD) or XMP (Intel).",
-        parts: ["ram"], fix: [],
+        code: "RAM-4DIMM", severity: "warning", title: "Four sticks run slower",
+        message: four
+          ? `With 4 sticks the CPU's official speed is ${rs.type}-${four}. Expect to run well below the kit's ${rs.speed_mts} MT/s.`
+          : `With 4 sticks, expect to run below the kit's ${rs.speed_mts} MT/s.`,
+        why: "More sticks are harder for the CPU to run fast.", howTo: "Pick a kit with 2 bigger sticks for the same number of GB.",
+        parts: ["ram"], fix: ["ram"],
       });
-    }
-    const profiles = rs.profiles.join(" ");
-    const amd = cpu.brand === "AMD";
-    if (rs.profiles.length && (amd ? !/EXPO/.test(profiles) : !/XMP/.test(profiles))) {
-      out.add({
-        code: "RAM-PROFILE-MISMATCH", severity: "info", title: amd ? "XMP-only kit on AMD" : "EXPO-only kit on Intel",
-        message: amd ? "Most XMP kits work on AMD, but EXPO kits are tested for it." : "Most EXPO kits work on Intel boards, but XMP kits are tested for them.",
-        why: "The speed profile may not load cleanly on the other platform.", howTo: amd ? "Prefer a kit with EXPO." : "Prefer a kit with XMP.",
-        parts: ["ram", "cpu"], fix: ["ram"],
-      });
-    }
-    if (sticks >= 4) {
-      const twoDpc = cs.max_memory_speed_2dpc ?? (cs.family === "Ryzen 9000" ? 3600 : null);
-      if (twoDpc ? rs.speed_mts > twoDpc : spec ? rs.speed_mts > spec : false) {
-        out.add({
-          code: "RAM-4DIMM", severity: "warning", title: "Four sticks run slower",
-          message: twoDpc
-            ? `With 4 sticks the official speed is ${rs.type}-${twoDpc}. Expect to run well below the kit's ${rs.speed_mts} MT/s.`
-            : `With 4 sticks, expect to run well below the kit's ${rs.speed_mts} MT/s. Intel says extra sticks per channel may lower the maximum speed.`,
-          why: "Two sticks per channel load the memory controller more.", howTo: "Use a 2-stick kit with bigger sticks for the same capacity.",
-          parts: ["ram"], fix: ["ram"],
-        });
-      }
     }
   }
 }
+
+/** M.2 speed as one number, so "Gen4 x2" and "Gen3 x4" compare (each generation doubles, x2 halves). */
+const laneSpeed = (gen: number, lanes: number) => (2 ** gen * lanes) / 4;
+/** Does this slot have a screw point for the drive? 25 mm wide slots (2580) take 22 mm drives of the same length. */
+const takesLength = (s: M2Slot, len: string | null) => !len || s.sizes.split("/").some((x) => x === len || (x.startsWith("25") && `22${x.slice(2)}` === len));
+/** A drive shorter than the slot goes in, but needs a screw point (or an adapter) nearer the plug. */
+const shorterThanSlot = (s: M2Slot, len: string) => s.sizes.split("/").some((x) => +x.slice(2) > +len.slice(2));
+const EFFECT_ORDER = ["disabled", "x2", "x4", "half_bandwidth", "x8"];
+
+/** One M.2 drive and the slot it gets (null = left out). */
+interface Seat { drive: Part<"storage">; slot: M2Slot | null; /** The slot's PCIe generation with this CPU. */ gen: number; lenOk: boolean; sataOk: boolean }
+
+/**
+ * The best slot for every M.2 drive at once. Placing them one by one can give away the only slot another drive fits,
+ * or switch off something for nothing, so this tries every way (a build has at most 4 drives) and keeps the best one.
+ * Most important first: no drive left out (else the slowest one), enough SATA ports left, no adapter needed, nothing taken from the graphics
+ * card or USB4, full drive speed, nothing else switched off, no slot on the back. Ties go to the board's first slots,
+ * fastest drive first, so the order you add drives in never matters.
+ */
+function seatDrives(rb: ResolvedBuild, usable: M2Slot[], rules: LaneRule[], m2: Part<"storage">[]): Seat[] {
+  const ports = rb.motherboard!.specs.sata_ports;
+  const sataNeeded = rb.storage.length - m2.length;
+  const cpuGen = pcieGen(rb.cpu?.specs.pcie_version) ?? 9;
+  const seat = (drive: Part<"storage">, slot: M2Slot | null): Seat | null => {
+    if (!slot) return { drive, slot, gen: 0, lenOk: true, sataOk: true };
+    const len = m2Length(drive), lenOk = takesLength(slot, len), sataOk = !isSataDrive(drive) || slot.sata === true;
+    if (!(lenOk || shorterThanSlot(slot, len!)) || !(sataOk || slot.sata === null)) return null;
+    return { drive, slot, gen: slot.source === "CPU" ? Math.min(slot.pcie_gen, cpuGen) : slot.pcie_gen, lenOk, sataOk };
+  };
+  const cost = (seats: Seat[]): number[] => {
+    const fired = rules.length ? firedRules(seats, rules) : rules;
+    const costly = (r: LaneRule) => r.affects === "USB4_REAR" || slowsGpu(rb, r);
+    const kinds = (want: boolean) => !fired.length ? 0 : new Set(fired.filter((r) => costly(r) === want).map((r) => r.affects)).size;
+    return [
+      seats.reduce((t, s) => t + (s.slot ? 0 : laneSpeed(s.drive.specs.pcie_gen ?? 0, 4)), 0),
+      ports === null ? 0 : Math.max(0, sataNeeded - (ports - switchedOff(fired, ports))),
+      seats.filter((s) => s.slot && !(s.lenOk && s.sataOk)).length,
+      kinds(true),
+      seats.reduce((t, s) => t + (s.slot && !isSataDrive(s.drive) ? Math.max(0, laneSpeed(s.drive.specs.pcie_gen ?? 0, 4) - laneSpeed(s.gen, s.slot.lanes)) : 0), 0),
+      kinds(false),
+      seats.filter((s) => s.slot?.location === "back").length,
+    ];
+  };
+  const less = (a: number[], b: number[]) => { const i = a.findIndex((x, k) => x !== b[k]); return i >= 0 && a[i] < b[i]; };
+  let best: Seat[] | null = null, bestCost: number[] = [];
+  const walk = (i: number, seats: Seat[], out: number) => {
+    if (i === m2.length) {
+      const c = cost(seats);
+      if (!best || less(c, bestCost)) { best = seats.slice(); bestCost = c; }
+      return;
+    }
+    for (const slot of usable) {
+      if (seats.some((s) => s.slot === slot)) continue;
+      const s = seat(m2[i], slot);
+      if (s) walk(i + 1, [...seats, s], out);
+    }
+    if (out > 0) walk(i + 1, [...seats, seat(m2[i], null)!], out - 1);
+  };
+  // leave out as few drives as possible: none, then one, and so on
+  for (let out = 0; !best; out++) walk(0, [], out);
+  return best;
+}
+
+/** The sharing rules these drives set off. */
+function firedRules(seats: Seat[], rules: LaneRule[]): LaneRule[] {
+  return rules.filter((r) => seats.some((s) => s.slot?.name === r.when_used && (!r.only_sata_drive || isSataDrive(s.drive))));
+}
+/** SATA ports the drives switch off. Ports keep the maker's numbers (a 4-port MSI board has SATA_5 to SATA_8). */
+function switchedOff(fired: LaneRule[], ports: number): number {
+  const off = new Set(fired.filter((r) => r.affects.startsWith("SATA") && r.effect === "disabled").flatMap((r) => r.affects.split(",")));
+  return Math.min(off.size, ports);
+}
+/** Cards that only use 8 lanes lose nothing when the slot drops to x8. */
+function slowsGpu(rb: ResolvedBuild, r: LaneRule): boolean {
+  return !!rb.gpu && r.affects === rb.motherboard?.specs.pcie_x16_slots?.[0]?.name && !(r.effect === "x8" && /\bx8\b/.test(rb.gpu.specs.pcie_interface ?? ""));
+}
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[]): void {
   const { motherboard: mb, cpu } = rb;
@@ -458,9 +542,9 @@ function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[])
   for (const d of drives) {
     if (d.specs.pcie_gen === 5 && d.specs.heatsink === true) {
       out.add({
-        code: "STO-GEN5-HEATSINK", severity: "warning", title: "Check room for this drive's heatsink",
-        message: `The ${name(d)} has its own heatsink. It may replace the board's and can clash with a large air cooler or the graphics card.`,
-        why: "Gen5 drive heatsinks are tall.", howTo: "Put it in a slot away from the CPU cooler, or pick the version without a heatsink.",
+        code: "STO-GEN5-HEATSINK", severity: "warning", title: "Check there's room for this drive's heatsink",
+        message: `The ${name(d)} has its own heatsink. It goes in place of the board's M.2 cover, and can bump into a big air cooler or the graphics card.`,
+        why: "Heatsinks on Gen5 drives are tall.", howTo: "Put it in an M.2 slot away from the CPU cooler, or pick the version without a heatsink.",
         parts: ["storage"], fix: [],
       });
     }
@@ -472,138 +556,142 @@ function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[])
   const offByCpu = slots.length - usable.length;
   const rules = ms.lane_sharing_rules ?? [];
   const primary = ms.pcie_x16_slots?.[0]?.name ?? null;
-  const m2Drives = drives.filter(isM2).sort((a, b) => (b.specs.pcie_gen ?? 0) - (a.specs.pcie_gen ?? 0));
-  const sataBayDrives = drives.filter((d) => !isM2(d));
-  const sataNeeded = sataBayDrives.length;
+  // fastest first, then by id: the same drives in another order get the same slots
+  const m2 = drives.filter(isM2).sort((a, b) => (b.specs.pcie_gen ?? 0) - (a.specs.pcie_gen ?? 0) || a.id.localeCompare(b.id));
+  const sataNeeded = drives.length - m2.length;
+  const seats = seatDrives(rb, usable, rules, m2);
 
-  // Step 1: M.2 drives, best slot each
-  const taken = new Set<string>();
-  const fired: { rule: LaneRule; drive: Part<"storage"> }[] = [];
-  const penalty = (slot: M2Slot, drive: Part<"storage">) => {
-    let p = 0;
-    for (const r of rules.filter((x) => x.when_used === slot.name && (!x.only_sata_drive || isSataDrive(drive)))) {
-      const hitsGpu = r.affects === primary && !!rb.gpu;
-      const hitsSata = r.affects.startsWith("SATA") && sataNeeded > 0;
-      p = Math.max(p, hitsGpu || hitsSata ? 2 : 1);
-    }
-    return p;
-  };
-  for (const d of m2Drives) {
+  for (const { drive: d, slot, gen, lenOk, sataOk } of seats) {
+    if (!slot) continue;
     const len = m2Length(d);
-    const sata = isSataDrive(d);
-    const candidates = usable
-      .filter((s) => !taken.has(s.name))
-      .map((s) => ({ s, sizeOk: !len || s.sizes.split("/").includes(len), sataOk: !sata || s.sata === true }))
-      .filter((c) => (c.sizeOk || len === "2230") && (c.sataOk || (sata && c.s.sata === null)));
-    candidates.sort((a, b) =>
-      Number(b.sizeOk) - Number(a.sizeOk) || Number(b.sataOk) - Number(a.sataOk) || penalty(a.s, d) - penalty(b.s, d) ||
-      Number(b.s.pcie_gen >= (d.specs.pcie_gen ?? 0)) - Number(a.s.pcie_gen >= (d.specs.pcie_gen ?? 0)) || b.s.pcie_gen - a.s.pcie_gen);
-    const pick = candidates[0];
-    if (!pick) {
-      drivesOut.push({ driveId: d.id, slot: null });
-      continue;
-    }
-    taken.add(pick.s.name);
-    drivesOut.push({ driveId: d.id, slot: pick.s.name, slotGen: pick.s.pcie_gen });
-    for (const r of rules) if (r.when_used === pick.s.name && (!r.only_sata_drive || sata)) fired.push({ rule: r, drive: d });
-    if (!pick.sizeOk) {
+    if (!lenOk) {
       out.add({
-        code: "STO-M2-SIZE", severity: "warning", title: "Short 2230 drive needs a mount",
-        message: `${pick.s.name} lists ${pick.s.sizes}, not 2230. A 2230 drive only fits with a 2230 standoff position or an adapter.`,
-        why: "Without a screw point the drive can't be held down.", howTo: "Check the board for a 2230 position, or use a 2230-to-2280 adapter.",
+        code: "STO-M2-SIZE", severity: "warning", title: "Short drive: check the screw point",
+        message: `The ${name(d)} is ${+len!.slice(2)} mm long, and ${slot.name} lists screw points for M.2 ${slot.sizes}. It only stays flat with a ${len} screw point or an adapter.`,
+        why: "Without a screw the drive pops up and comes loose.", howTo: `Look for "${len}" next to the slot, or buy a small ${len}-to-2280 adapter.`,
         parts: ["storage", "motherboard"], fix: ["storage"],
-      });
+      }, [[mb, "specs.m2_slots"]]);
     }
-    if (sata && pick.s.sata !== true) {
+    if (!sataOk) {
       out.add({
-        code: "STO-M2-SATA", severity: "warning", title: "Unconfirmed: M.2 SATA support (unconfirmed spec)",
-        message: `This is an M.2 SATA drive, and the board doesn't say whether ${pick.s.name} supports SATA mode.`,
-        why: "A SATA M.2 drive isn't detected in an NVMe-only slot.", howTo: "Check the manual, or use an NVMe drive.",
+        code: "STO-M2-SATA", severity: "warning", title: "Check that the M.2 slot takes this drive",
+        message: `This is an M.2 SATA drive, and the board's maker doesn't say if ${slot.name} works with SATA drives.`,
+        why: "Many M.2 slots only work with NVMe drives. A SATA one stays invisible in them.", howTo: "Look up \"M.2 SATA\" in the board's manual, or pick an NVMe drive.",
         parts: ["storage", "motherboard"], fix: ["storage"], unconfirmed: true,
       });
     }
-    if ((d.specs.pcie_gen ?? 0) > pick.s.pcie_gen && !sata) {
+    const want = d.specs.pcie_gen ?? 0;
+    if (!isSataDrive(d) && laneSpeed(want, 4) > laneSpeed(gen, slot.lanes)) {
+      const half = want <= gen; // the generation is fine, the slot has fewer lanes
       out.add({
-        code: "STO-GEN-DOWN", severity: "info", title: `Runs at PCIe ${pick.s.pcie_gen}.0 speed`,
-        message: `The ${name(d)} is a Gen${d.specs.pcie_gen} drive in a Gen${pick.s.pcie_gen} slot (${pick.s.name}). It works, at Gen${pick.s.pcie_gen} speed.`,
-        why: "PCIe is backward compatible; the slot sets the speed.",
-        howTo: `Nothing to do: you'd only notice when copying very large files.${pick.s.pcie_gen === 4 ? " If you haven't bought it yet, a Gen4 drive usually costs less." : ""}`,
+        code: "STO-GEN-DOWN", severity: "info", title: half ? "This M.2 slot runs the drive at half speed" : `Runs at PCIe ${gen}.0 speed`,
+        message: half
+          ? `The ${name(d)} is in ${slot.name}, which has half the usual lanes (x${slot.lanes}). It works, at about half its top speed.`
+          : gen < slot.pcie_gen
+            ? `The ${name(d)} is a Gen${want} drive, and this CPU runs ${slot.name} at Gen${gen}. It works, at Gen${gen} speed.`
+            : `The ${name(d)} is a Gen${want} drive in a Gen${gen} slot (${slot.name}). It works, at Gen${gen} speed.`,
+        why: "Newer drives work in older slots; the slot sets the speed.",
+        howTo: `Nothing to do: you'd only notice when copying very large files.${gen === 4 && want === 5 ? " If you haven't bought it yet, a Gen4 drive usually costs less." : ""}`,
         parts: ["storage"], fix: ["storage"],
       });
     }
-    if (pick.s.location === "back") {
+    if (slot.location === "back") {
       out.add({
         code: "ITX-M2-BACK", severity: "info", title: "This M.2 slot is on the back of the board",
-        message: `${pick.s.name} is on the back. Install the drive before mounting the board. There's no airflow there, so pick a cool-running drive.`,
-        why: "You can't reach it once the board is in the case.", howTo: "Fit the drive first.",
+        message: `${slot.name} is on the back, so fit the drive before you screw the board into the case.`,
+        why: "You can't reach it once the board is in.", howTo: "Fit this drive first. There's little airflow there, so a cool-running drive is best.",
         parts: ["storage", "motherboard"], fix: [],
       });
     }
   }
-  // Step 4: too many M.2 drives
-  const unplaced = drivesOut.filter((x) => x.slot === null);
-  if (unplaced.length) {
-    const tooMany = m2Drives.length > usable.length;
-    const wrong = m2Drives.filter((d) => unplaced.some((u) => u.driveId === d.id));
-    if (tooMany) {
-      out.add({
-        code: "STO-M2-COUNT", severity: "error", title: "More M.2 drives than slots",
-        message: `${m2Drives.length} M.2 drives, but the board has ${usable.length} usable M.2 slot${usable.length === 1 ? "" : "s"}${offByCpu ? ` (${offByCpu} more ${offByCpu === 1 ? "is" : "are"} unavailable with this CPU)` : ""}.`,
-        why: "Each M.2 drive needs its own slot.", howTo: "Use fewer, bigger drives, or a board with more M.2 slots.",
-        parts: ["storage", "motherboard"], fix: ["motherboard", "storage"],
-      }, [[mb, "specs.m2_slots"]]);
-    } else {
-      for (const d of wrong) {
-        const sata = isSataDrive(d);
-        out.add(sata
-          ? { code: "STO-M2-SATA", severity: "error", title: "No M.2 slot takes SATA drives", message: `The ${name(d)} is an M.2 SATA drive, and no free slot on this board supports SATA mode.`, why: "The drive won't be detected.", howTo: "Use an NVMe M.2 drive instead.", parts: ["storage", "motherboard"], fix: ["storage", "motherboard"] }
-          : { code: "STO-M2-SIZE", severity: "error", title: "Drive is too long for the M.2 slots", message: `The ${name(d)} is ${d.specs.form_factor}; the free slots take ${usable.filter((s) => !taken.has(s.name)).map((s) => s.sizes).join(", ") || "nothing"}.`, why: "There's no screw point that far out.", howTo: "Pick an M.2 2280 drive.", parts: ["storage", "motherboard"], fix: ["storage"] },
-          [[mb, "specs.m2_slots"]]);
+
+  // drives without a slot: the drive fits no slot on this board, or the slots are used up
+  const noSlot = seats.filter((s) => !s.slot).map((s) => s.drive);
+  const fitsSomewhere = (d: Part<"storage">) => usable.some((s) => (takesLength(s, m2Length(d)) || shorterThanSlot(s, m2Length(d)!)) && (!isSataDrive(d) || s.sata !== false));
+  const full = m2.length > usable.length;
+  if (full && noSlot.some(fitsSomewhere) || (noSlot.length && !usable.length)) {
+    out.add({
+      code: "STO-M2-COUNT", severity: "error", title: "More M.2 drives than slots",
+      message: `${m2.length} M.2 drive${m2.length === 1 ? "" : "s"}, but the board has ${usable.length} usable M.2 slot${usable.length === 1 ? "" : "s"}${offByCpu ? ` (${offByCpu} more ${offByCpu === 1 ? "doesn't" : "don't"} work with this CPU)` : ""}.`,
+      why: "Each M.2 drive needs its own slot.", howTo: "Use fewer, bigger drives, or a board with more M.2 slots.",
+      parts: ["storage", "motherboard"], fix: ["motherboard", "storage"],
+    }, [[mb, "specs.m2_slots"]]);
+  }
+  const free = usable.filter((s) => !seats.some((x) => x.slot === s));
+  for (const d of usable.length ? noSlot : []) {
+    if (full && fitsSomewhere(d)) continue;
+    const pool = free.length ? free : usable;
+    const tooLong = !pool.some((s) => takesLength(s, m2Length(d)) || shorterThanSlot(s, m2Length(d)!));
+    out.add(!tooLong
+      ? {
+        code: "STO-M2-SATA", severity: "error", title: "No M.2 slot takes this drive",
+        message: `The ${name(d)} is an M.2 SATA drive, and no free M.2 slot on this board works with SATA drives.`,
+        why: "It plugs in, but the PC won't see it.", howTo: "Pick an NVMe M.2 drive instead.", parts: ["storage", "motherboard"], fix: ["storage", "motherboard"],
       }
-    }
+      : {
+        code: "STO-M2-SIZE", severity: "error", title: "Drive is too long for the M.2 slots",
+        message: `The ${name(d)} is ${d.specs.form_factor}; the free slots take ${[...new Set(pool.map((s) => s.sizes))].join(", ")}.`,
+        why: "There's no screw point that far out.", howTo: "Pick an M.2 2280 drive.", parts: ["storage", "motherboard"], fix: ["storage"],
+      }, [[mb, "specs.m2_slots"]]);
   }
-  // Step 2: SATA drives on the ports left
-  const disabledSata = new Set<number>();
-  for (const { rule } of fired) if (rule.affects.startsWith("SATA") && rule.effect === "disabled") for (const x of rule.affects.split(",")) disabledSata.add(+x.replace(/\D/g, ""));
-  if (ms.sata_ports != null) {
-    const usablePorts = ms.sata_ports - [...disabledSata].filter((n) => n <= ms.sata_ports!).length;
-    if (sataNeeded > usablePorts) {
-      out.add({
-        code: "STO-SATA-PORTS", severity: "error", title: "Not enough SATA ports",
-        message: `${sataNeeded} SATA drive${sataNeeded > 1 ? "s" : ""}, but only ${usablePorts} usable SATA port${usablePorts === 1 ? "" : "s"}${disabledSata.size ? ` (${disabledSata.size} switched off by an M.2 drive)` : ""}.`,
-        why: "Each SATA drive needs its own port.", howTo: "Use an M.2 drive instead of a SATA one, or a board with more SATA ports.",
-        parts: ["storage", "motherboard"], fix: ["storage", "motherboard"],
-      }, [[mb, "specs.sata_ports"]]);
-    }
-    for (const d of sataBayDrives) drivesOut.push({ driveId: d.id, slot: "SATA" });
+
+  // SATA drives on the ports that are left
+  const fired = firedRules(seats, rules);
+  const off = ms.sata_ports === null ? 0 : switchedOff(fired, ms.sata_ports);
+  const portsLeft = ms.sata_ports === null ? null : ms.sata_ports - off;
+  if (portsLeft !== null && sataNeeded > portsLeft) {
+    out.add({
+      code: "STO-SATA-PORTS", severity: "error", title: "Not enough SATA ports",
+      message: `${sataNeeded} SATA drive${sataNeeded > 1 ? "s" : ""}, but only ${portsLeft} usable SATA port${portsLeft === 1 ? "" : "s"}${off ? ` (${off} switched off by an M.2 drive)` : ""}.`,
+      why: "Each SATA drive plugs into its own port on the board.", howTo: "Swap a SATA drive for an M.2 one, or pick a board with more SATA ports.",
+      parts: ["storage", "motherboard"], fix: ["storage", "motherboard"],
+    }, [[mb, "specs.sata_ports"]]);
+  } else if (portsLeft === null && sataNeeded) {
+    out.add({
+      code: "UNKNOWN", severity: "info", title: "Can't check the SATA ports", message: "We don't have this board's number of SATA ports on file.",
+      why: "Each SATA drive plugs into its own port on the board.", howTo: "Count the SATA ports on the board maker's page.", parts: ["storage", "motherboard"], fix: [],
+    });
   }
-  // Steps 3 and 5: tell the user what the chosen slots switch off
-  const seen = new Set<string>();
-  for (const { rule } of fired) {
-    const key = `${rule.when_used}>${rule.affects}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+
+  // one entry per drive, in the build's order
+  const left = seats.slice();
+  let sataUsed = 0;
+  for (const d of drives) {
+    if (!isM2(d)) { drivesOut.push({ driveId: d.id, slot: portsLeft === null || sataUsed++ < portsLeft ? "SATA" : null }); continue; }
+    const s = left.splice(left.findIndex((x) => x.drive.id === d.id), 1)[0];
+    drivesOut.push(s.slot ? { driveId: d.id, slot: s.slot.name, slotGen: s.gen } : { driveId: d.id, slot: null });
+  }
+
+  // what the used slots switch off or slow down: once per thing, the worst effect when two drives hit the same one
+  for (const affects of new Set(fired.map((r) => r.affects))) {
+    const same = fired.filter((r) => r.affects === affects);
+    const effect = EFFECT_ORDER.find((e) => same.some((r) => r.effect === e))!;
+    const from = andList([...new Set(same.map((r) => r.when_used))]);
+    const drive = same.length > 1 ? `Drives in ${from} share` : `A drive in ${from} shares`;
     const deps: Dep[] = [[mb, "specs.lane_sharing_rules"]];
-    if (rule.affects === primary && /x\d/.test(rule.effect) && rb.gpu) {
+    if (affects === primary) {
+      if (!rb.gpu || !slowsGpu(rb, same.find((r) => r.effect === effect)!)) continue;
       out.add({
-        code: "LANE-GPU-X8", severity: "info", title: `Graphics slot runs at ${rule.effect}`,
-        message: `A drive in ${rule.when_used} shares lanes with the main graphics slot (${primary}), so it runs at ${rule.effect}.`,
-        why: "The board splits the CPU's lanes between them.", howTo: "The performance hit is usually small on PCIe 5.0. Move the drive to another slot to keep x16.",
+        code: "LANE-GPU-X8", severity: "info", title: `Graphics card runs at ${effect}`,
+        message: `${drive} data lanes with the graphics card's slot (${primary}), so the card runs at ${effect} instead of x16.`,
+        why: "The board splits the CPU's data lanes between them.", howTo: "Fine for most people: the difference in games is usually small. With fewer M.2 drives the card keeps all its lanes.",
         parts: ["storage", "motherboard", "gpu"], fix: [],
       }, deps);
-    } else if (rule.affects === "USB4_REAR") {
+    } else if (affects === "USB4_REAR") {
       out.add({
-        code: "LANE-USB4", severity: "info", title: "Rear USB4 ports share bandwidth",
-        message: `A drive in ${rule.when_used} shares bandwidth with the rear USB 40Gbps ports: both run at half speed (or the BIOS can give the drive full speed and switch the ports off).`,
-        why: "They share the same PCIe lanes.", howTo: "Use another M.2 slot if you need full USB4 speed.",
+        code: "LANE-USB4", severity: "info", title: "Rear USB4 ports run at half speed",
+        message: `${drive} data lanes with the fast USB4 ports on the back, so both run at half speed.`,
+        why: "They use the same data lanes.", howTo: "Only matters if you use fast USB4 drives or docks. A BIOS setting can give the drive full speed, but it turns those ports off.",
         parts: ["storage", "motherboard"], fix: [],
       }, deps);
     } else {
-      const what = rule.affects.startsWith("SATA") ? `SATA ports ${rule.affects.replace(/SATA_/g, "").replace(",", " and ")}` : `slot ${rule.affects}`;
+      const sata = affects.startsWith("SATA"), many = affects.includes(",");
+      const what = sata ? `SATA port${many ? "s" : ""} ${andList(affects.replace(/SATA_/g, "").split(","))}` : `slot ${affects}`;
       out.add({
-        code: "LANE-OTHER", severity: "info", title: `${rule.when_used} ${rule.effect === "disabled" ? "switches off" : "slows down"} ${what}`,
-        message: `With a drive in ${rule.when_used}, ${what} ${rule.effect === "disabled" ? "is disabled" : rule.effect === "half_bandwidth" ? "runs at half bandwidth" : `runs at ${rule.effect}`}.`,
-        why: "The board shares lanes between them.", howTo: "Only matters if you plan to use that slot or port.",
+        code: "LANE-OTHER", severity: "info", title: `${from} ${effect === "disabled" ? "switches off" : "slows down"} ${what}`,
+        message: `With a drive in ${from}, ${what} ${effect === "disabled" ? (many ? "are disabled" : "is disabled") : `${many ? "run" : "runs"} at ${effect === "half_bandwidth" ? "half speed" : effect}`}.`,
+        why: "The board shares its data lanes between them.",
+        howTo: sata && sataNeeded ? "Plug your SATA drives into the other SATA ports." : "Only matters if you plan to use that slot or port.",
         parts: ["storage", "motherboard"], fix: [],
       }, deps);
     }
@@ -616,63 +704,72 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
     const g = gpu.specs;
     // 8-pin plugs actually used: the card's own, or the adapter's when the PSU has no native 16-pin cable
     const usesAdapter = !!g.connector_16pin_needed && !!psu && (psu.specs.connector_12v2x6_count ?? 0) < 1;
-    const plugs = g.pcie_8pin_needed + g.pcie_6pin_needed || (usesAdapter ? g.adapter_8pin_count ?? Math.ceil((g.connector_16pin_watts ?? g.board_power_w) / 150) : 0);
+    const adapterPlugs = g.adapter_8pin_count ?? Math.ceil((g.connector_16pin_watts ?? g.board_power_w) / 150);
+    const own = g.pcie_8pin_needed + g.pcie_6pin_needed;
+    const plugs = own || (usesAdapter ? adapterPlugs : 0);
     if (g.connector_16pin_needed) {
       out.add({
-        code: "PWR-GPU-16PIN-SEAT", severity: "info", title: "Seat the 16-pin plug fully",
+        code: "PWR-GPU-16PIN-SEAT", severity: "info", title: "Push the 16-pin plug in fully",
         message: "Push the 16-pin plug in all the way until it clicks, with no gap.", why: "A half-seated 16-pin plug can overheat.",
-        howTo: "Check it again after cable management.", parts: ["gpu"], fix: [],
+        howTo: "Look at it again after you've tidied the cables.", parts: ["gpu"], fix: [],
       });
     }
     if (g.board_power_w > 225 && plugs >= 2) {
       out.add({
-        code: "PWR-GPU-PIGTAIL", severity: "info", title: "Use separate cables for each 8-pin plug",
-        message: `This card draws ${g.board_power_w} W. Use a separate PSU cable for each 8-pin plug${usesAdapter ? " on the adapter" : ""}; don't use both ends of one daisy-chained cable.`,
-        why: "Seasonic recommends separate PCIe cables for cards above 225 W.", howTo: "Run one cable per plug.", parts: ["gpu", "psu"], fix: [],
+        code: "PWR-GPU-PIGTAIL", severity: "info", title: "Use a separate cable for each 8-pin plug",
+        message: `This card draws ${g.board_power_w} W. Use a separate PSU cable for each 8-pin plug${usesAdapter ? " on the adapter" : ""}; don't use both ends of one cable.`,
+        why: "One cable can get too hot with this much power. Seasonic advises separate cables for cards above 225 W.", howTo: "Run one cable from the power supply to each plug.", parts: ["gpu", "psu"], fix: [],
       });
     }
     if (psu) {
       const p = psu.specs;
-      const cables = p.pcie_8pin_cables ?? p.pcie_8pin_count;
-      const needed8 = g.pcie_8pin_needed + g.pcie_6pin_needed;
-      if (needed8 > 0) {
-        if (cables == null) {
-          out.add({ code: "UNKNOWN", severity: "info", title: "Can't check the PSU's PCIe cables", message: "We don't have this power supply's 8-pin PCIe count on file.", why: "The card needs " + needed8 + " PCIe plugs.", howTo: "Check the PSU's cable list.", parts: ["psu", "gpu"], fix: ["psu"] });
-        } else if (cables < needed8) {
+      // plugs on all cables together, and cables that run on their own (a cable can carry two plugs)
+      const psuPlugs = p.pcie_8pin_count ?? p.pcie_8pin_cables, cables = p.pcie_8pin_cables ?? p.pcie_8pin_count;
+      if (own > 0) {
+        const s = own > 1 ? "s" : "";
+        if (psuPlugs == null || cables == null) {
+          out.add({ code: "UNKNOWN", severity: "info", title: "Can't check the PSU's PCIe plugs", message: "We don't have this power supply's number of 8-pin PCIe plugs on file.", why: `The card needs ${own} PCIe plug${s}.`, howTo: "Count the PCIe (or VGA) plugs on the PSU maker's page.", parts: ["psu", "gpu"], fix: [] });
+        } else if (psuPlugs < own) {
           out.add({
-            code: "PWR-GPU-8PIN", severity: "error", title: "Not enough PCIe power cables",
-            message: `The card needs ${needed8} PCIe plug${needed8 > 1 ? "s" : ""} (${g.power_connectors.join(", ")}); the PSU has ${cables}.`,
-            why: "Without every plug connected, the card won't start.", howTo: `Pick a power supply with at least ${needed8} PCIe 8-pin cables.`,
+            code: "PWR-GPU-8PIN", severity: "error", title: "Not enough PCIe power plugs",
+            message: `The card needs ${own} PCIe plug${s} (${g.power_connectors.join(", ")}); the PSU has ${psuPlugs}.`,
+            why: "Without every plug connected, the card won't start.", howTo: `Pick a power supply with at least ${own} PCIe 8-pin plug${s}.`,
             parts: ["psu", "gpu"], fix: ["psu"],
           }, [[psu, "specs.pcie_8pin_count"], [gpu, "specs.power_connectors"]]);
+        } else if (cables < own && g.board_power_w > 225) {
+          out.add({
+            code: "PWR-GPU-8PIN", severity: "warning", title: "Two plugs would share one cable",
+            message: `The card needs ${own} PCIe plugs, and this PSU has ${psuPlugs} plugs on ${cables} cable${cables === 1 ? "" : "s"}.`,
+            why: `One cable can get too hot with a ${g.board_power_w} W card.`, howTo: `Pick a power supply with ${own} separate PCIe cables.`,
+            parts: ["psu", "gpu"], fix: ["psu"],
+          }, [[psu, "specs.pcie_8pin_cables"]]);
         }
       }
       if (g.connector_16pin_needed) {
         const need = g.connector_16pin_watts;
-        if ((p.connector_12v2x6_count ?? 0) >= 1) {
+        if (!usesAdapter) {
           if (need && p.connector_16pin_watts != null && p.connector_16pin_watts < need) {
             out.add({
-              code: "PWR-GPU-16PIN", severity: "error", title: "The PSU's 16-pin cable is rated too low",
+              code: "PWR-GPU-16PIN", severity: "error", title: "The PSU's 16-pin cable is too weak for this card",
               message: `The card needs a ${need} W 16-pin cable; this PSU's is rated ${p.connector_16pin_watts} W.`,
-              why: "The card limits itself or won't start on a lower-rated cable.", howTo: "Pick a PSU with a 600 W 12V-2x6 cable.",
+              why: "The card slows down or won't start on a weaker cable.", howTo: `Pick a power supply with a ${need > 450 ? 600 : need} W 16-pin (12V-2x6) cable.`,
               parts: ["psu", "gpu"], fix: ["psu"],
             }, [[psu, "specs.connector_16pin_watts"]]);
           }
         } else {
-          const adapterPlugs = g.adapter_8pin_count ?? Math.ceil((need ?? g.board_power_w) / 150);
           const deps: Dep[] = [[psu, "specs.connector_12v2x6_count"], [psu, "specs.pcie_8pin_count"], [gpu, "specs.connector_16pin_watts"]];
           if (cables != null && cables >= adapterPlugs) {
             out.add({
-              code: "PWR-GPU-16PIN", severity: "warning", title: "Use the 16-pin adapter from the box",
-              message: `The card has a 16-pin plug and this PSU has no native 16-pin cable. Use the adapter in the box with ${adapterPlugs} separate 8-pin cables (the PSU has ${cables}).`,
-              why: "It works, but adapters are bulky and must be fully seated.", howTo: "Or pick an ATX 3.1 PSU with a native 12V-2x6 cable.",
+              code: "PWR-GPU-16PIN", severity: "warning", title: "You'll need the 16-pin adapter from the card's box",
+              message: `The card has a 16-pin plug and this PSU has no 16-pin cable. The adapter in the card's box needs ${adapterPlugs} separate 8-pin cables (the PSU has ${cables}).`,
+              why: "It works, but adapters are bulky and must be pushed in fully.", howTo: "Easier: pick a power supply with its own 16-pin (12V-2x6) cable.",
               parts: ["psu", "gpu"], fix: ["psu"],
             }, deps);
           } else {
             out.add({
               code: "PWR-GPU-16PIN", severity: "error", title: "PSU can't power this card's 16-pin plug",
-              message: `No native 16-pin cable, and ${cables ?? "an unknown number of"} 8-pin cables where the adapter needs ${adapterPlugs}.`,
-              why: "The card won't get enough power to start.", howTo: "Pick a power supply with a native 12V-2x6 cable.",
+              message: `This PSU has no 16-pin cable, and the adapter in the card's box needs ${adapterPlugs} separate 8-pin cables${cables == null ? "" : ` (the PSU has ${cables})`}.`,
+              why: "The card won't get enough power to start.", howTo: "Pick a power supply with its own 16-pin (12V-2x6) cable.",
               parts: ["psu", "gpu"], fix: ["psu"],
             }, deps);
           }
@@ -680,9 +777,9 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
       }
       if (g.board_power_w >= 300 && !isAtx3(psu)) {
         out.add({
-          code: "PSU-ATX3-RECOMMEND", severity: "info", title: "An ATX 3.x PSU is recommended",
-          message: "For a card this power-hungry, an ATX 3.x PSU with a native 12V-2x6 cable is recommended. NVIDIA recommends PCIe CEM 5.1 power supplies.",
-          why: "ATX 3.x units are built for the short power spikes modern cards create.", howTo: "Pick an ATX 3.1 power supply.",
+          code: "PSU-ATX3-RECOMMEND", severity: "info", title: "A newer (ATX 3) power supply is safer here",
+          message: `This card draws ${g.board_power_w} W with short spikes above that. ATX 3.0 and 3.1 power supplies are built for those spikes; this one isn't listed as ATX 3.`,
+          why: "On an older design, a big spike can switch the PC off.", howTo: "If you haven't bought it yet, pick an ATX 3.1 power supply.",
           parts: ["psu", "gpu"], fix: ["psu"],
         }, [[psu, "specs.atx_version"]]);
       }
@@ -690,45 +787,73 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
   }
   if (psu && power.loadW > 0) {
     const w = psu.specs.wattage_w;
-    // The CPU figure is an estimate for most AMD chips (unverified). It only makes the check "unconfirmed" when
-    // it decides the outcome: if the graphics card plus the rest already exceed the PSU, the CPU doesn't matter.
-    const cpuDecides = w >= power.gpuW + power.restW;
+    const gpuRec = gpu?.specs.recommended_psu_w;
+    // The CPU figure is an estimate for most AMD chips (unverified). It only makes the check "unconfirmed" when it
+    // decides the outcome: a PSU below the load with the CPU at its listed TDP, or far below the card maker's figure,
+    // is too weak whatever the CPU's real maximum is.
+    const cpuDecides = w >= power.gpuW + power.restW + (rb.cpu?.specs.tdp_w ?? 0) && w >= 0.8 * (gpuRec ?? 0);
     const deps: Dep[] = [...(cpuDecides ? ([[rb.cpu, "specs.max_power_w"]] as Dep[]) : []), [gpu, "specs.board_power_w"]];
     const breakdown = power.breakdown.map((l) => `${l.label} ${l.watts} W`).join(" + ");
     if (w < power.loadW) {
       out.add({
         code: "PSU-WATT-ERROR", severity: "error", title: "Power supply is too weak",
-        message: `Estimated load ~${power.loadW} W (${breakdown}), but the PSU is ${w} W.`,
-        why: "The PC can shut down under load or not start.", howTo: `Pick at least a ${power.recommendedW} W power supply.`,
+        message: `Your parts can draw about ${power.loadW} W (${breakdown}), but the PSU gives ${w} W.`,
+        why: "The PC can switch off while you play, or not start at all.", howTo: `Pick at least a ${power.recommendedW} W power supply.`,
         parts: ["psu", "gpu", "cpu"], fix: ["psu"],
       }, deps);
     } else {
-      const gpuRec = gpu?.specs.recommended_psu_w;
-      if (gpuRec && w < gpuRec) {
+      if (gpu && gpuRec && w < gpuRec) {
         out.add({
           code: "PSU-WATT-GPU-REC", severity: "warning", title: "Below the card maker's PSU size",
-          message: `${gpu ? name(gpu) : "The card"}'s maker recommends a ${gpuRec} W power supply; this one is ${w} W.`,
-          why: "Makers size this for power spikes and a typical system.", howTo: `Pick a ${Math.max(gpuRec, power.recommendedW)} W power supply.`,
+          message: `${name(gpu)}'s maker recommends a ${gpuRec} W power supply; this one is ${w} W.`,
+          why: "Card makers leave room for short power spikes and the rest of the PC.", howTo: `Pick a ${Math.max(gpuRec, power.recommendedW)} W power supply.`,
           parts: ["psu", "gpu"], fix: ["psu"],
         }, [[gpu, "specs.recommended_psu_w"]]);
       } else if (w < power.recommendedW) {
         out.add({
-          code: "PSU-WATT-LOW", severity: "warning", title: "Not much power headroom",
-          message: `Estimated load ~${power.loadW} W × ${power.factor} headroom = ${power.recommendedW} W recommended; this PSU is ${w} W.`,
-          why: "Graphics cards spike above their rating, and PSUs run best well below their limit.", howTo: `Pick a ${power.recommendedW} W power supply.`,
+          code: "PSU-WATT-LOW", severity: "warning", title: "Not much power to spare",
+          message: `Your parts can draw about ${power.loadW} W. With room to spare that takes ${power.recommendedW} W; this PSU is ${w} W.`,
+          why: "Graphics cards spike above their rating, and a PSU near its limit gets loud or shuts off.", howTo: `Pick a ${power.recommendedW} W power supply.`,
           parts: ["psu"], fix: ["psu"],
         }, deps);
       }
       if (w > 2.5 * power.loadW) {
         out.add({
           code: "PSU-WATT-HIGH", severity: "info", title: "Much bigger power supply than needed",
-          message: `${w} W for a ~${power.loadW} W load. Fine, but it costs more and runs at low load.`,
-          why: "You pay for watts you won't use.", howTo: `A ${power.recommendedW} W unit is enough.`,
+          message: `${w} W for parts that draw about ${power.loadW} W. It works fine, but it costs more than it has to.`,
+          // nobody sells good ATX units much smaller than this
+          why: "You pay for watts you won't use.", howTo: `A ${Math.max(450, power.recommendedW)} W unit is enough, unless you plan a bigger graphics card later.`,
           parts: ["psu"], fix: ["psu"],
         });
       }
     }
   }
+}
+
+/**
+ * Height of the coolers that come in a CPU's box. Intel: "up to 47 mm" (support articles 000089190 and 000100172).
+ * AMD's own listing gives the Wraith Prism 93 mm; it publishes no height for the Stealth (54 mm as measured by
+ * reviewers), so checks that depend on that one only warn.
+ */
+const BOXED_COOLER_MM: Record<string, { mm: number; confirmed: boolean }> = {
+  "Intel Laminar RM1": { mm: 47, confirmed: true }, "Intel Laminar RM2": { mm: 47, confirmed: true },
+  "AMD Wraith Prism": { mm: 93, confirmed: true }, "AMD Wraith Stealth": { mm: 54, confirmed: false },
+};
+/** The air cooler in this build: the picked one, or the one from the CPU's box. */
+function airCooler(rb: ResolvedBuild): { height: number | null; boxed: string | null; confirmed: boolean } | null {
+  const { cpu, cooler } = rb;
+  if (cooler) return cooler.specs.type === "air" ? { height: cooler.specs.height_mm, boxed: null, confirmed: !cooler.unverified.includes("specs.height_mm") } : null;
+  if (!cpu || cpu.specs.cooler_included !== true) return null;
+  const known = BOXED_COOLER_MM[cpu.specs.cooler_name ?? ""];
+  return { height: known?.mm ?? null, boxed: cpu.specs.cooler_name ?? "boxed cooler", confirmed: !!known?.confirmed };
+}
+/** How thick a card is: the maker's mm figure, else its slot count. */
+const gpuThickness = (gpu: Part<"gpu">) => gpu.dimensions.thickness_mm ?? (gpu.specs.slot_thickness ? gpu.specs.slot_thickness * SLOT_MM : null);
+/** Slots a card covers: the maker's figure, else from its thickness (a 41 mm card still sits in 2 slots). */
+function gpuSlots(gpu: Part<"gpu">): { need: number; text: string } | null {
+  const { slot_thickness: s } = gpu.specs, th = gpu.dimensions.thickness_mm;
+  if (s != null) return { need: Math.ceil(s - 1e-6), text: `The card takes ${Math.round(s * 10) / 10} slots` };
+  return th ? { need: Math.ceil(th / SLOT_MM - 0.1), text: `The card is ${mm(th)} thick, about ${Math.round((th / SLOT_MM) * 10) / 10} slots` } : null;
 }
 
 function coolerRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]): void {
@@ -740,36 +865,34 @@ function coolerRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]): voi
       out.add({
         code: "COOL-STOCK", severity: "error", title: "This CPU doesn't come with a cooler",
         message: `The ${name(cpu)} has no cooler in the box. Add one.`,
-        why: "A CPU can't run without a cooler.", howTo: "Add a CPU cooler that lists this socket.",
+        why: "A CPU can't run without a cooler.", howTo: `Add a CPU cooler that lists ${cpu.specs.socket}.`,
         parts: ["cpu", "cooler"], fix: ["cooler"],
       }, [[cpu, "specs.cooler_included"]]);
     } else if (ci === true) {
       out.add({
         code: "COOL-STOCK", severity: "info", title: "Uses the boxed cooler",
-        message: `The ${name(cpu)} comes with ${cpu.specs.cooler_name ?? "a cooler"}. Fine for normal use; a bigger cooler runs quieter.`,
+        message: `The ${name(cpu)} comes with ${cpu.specs.cooler_name ? `the ${cpu.specs.cooler_name} cooler` : "a cooler"}. Fine for normal use; a bigger cooler runs quieter.`,
         why: "Boxed coolers are basic.", howTo: "Optional: add a tower cooler.", parts: ["cooler"], fix: [],
       });
     } else {
       out.add({
-        code: "COOL-STOCK", severity: "warning", title: "Cooler in the box: not stated",
-        message: `The maker's page doesn't say whether the ${name(cpu)} comes with a cooler. Most unlocked and high-end CPUs don't.`,
+        code: "COOL-STOCK", severity: "warning", title: "Check if a cooler comes in the box",
+        message: `The maker's page doesn't say whether the ${name(cpu)} comes with a cooler. Most fast CPUs don't.`,
         why: "Without a cooler the CPU can't run.", howTo: "Add a CPU cooler to be safe.",
         parts: ["cpu", "cooler"], fix: ["cooler"], unconfirmed: true,
       });
     }
   }
-  if (!cooler) return;
-  const k = cooler.specs;
-  if (cpu) {
-    const sock = cpu.specs.socket;
+  if (cooler && cpu) {
+    const k = cooler.specs, sock = cpu.specs.socket;
     if (!k.supported_sockets.includes(sock)) {
       const am = sock === "AM5" && k.supported_sockets.includes("AM4");
       const lga = sock === "LGA1851" && k.supported_sockets.includes("LGA1700");
       if (am || lga) {
         out.add({
-          code: "COOL-SOCKET", severity: "warning", title: "Check the cooler supports " + sock,
-          message: am ? "AM5 uses AM4 cooler mounting, but this cooler doesn't list AM5. Check the maker confirms AM5." : "LGA1851 uses the same mounting as LGA1700 for most coolers, but this one doesn't list LGA1851. Check the maker's list.",
-          why: "The mounting kit must fit the socket.", howTo: `Pick a cooler that lists ${sock}.`,
+          code: "COOL-SOCKET", severity: "warning", title: `Check that the cooler fits ${sock}`,
+          message: am ? "Most AM4 coolers also fit AM5, but this one's maker doesn't list AM5." : "Most LGA1700 coolers also fit LGA1851, but this one's maker doesn't list LGA1851.",
+          why: "If the mounting kit doesn't fit, the cooler can't be used.", howTo: `Ask the cooler's maker, or pick a cooler that lists ${sock}.`,
           parts: ["cooler", "cpu"], fix: ["cooler"],
         }, [[cooler, "specs.supported_sockets"]]);
       } else {
@@ -781,58 +904,74 @@ function coolerRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]): voi
         }, [[cooler, "specs.supported_sockets"]]);
       }
     }
-    if (k.tdp_rating_w != null && k.tdp_rating_w < cpuW) {
+    // no maker rating says how small is too small, so this is the rule of thumb from our own cooler guide
+    const small = k.type === "aio" ? (k.radiator_mm ?? 240) < 240 : (k.fan_count ?? 1) < 2 && (cooler.dimensions.depth_mm ?? 0) < TWO_TOWER_MM;
+    if (cpuW > HOT_CPU_W && small && !k.low_profile) {
       out.add({
-        code: "COOL-TDP", severity: "info", title: "Cooler may struggle at full boost",
-        message: `The cooler is rated ${k.tdp_rating_w} W; the CPU can draw ~${cpuW} W. Cooler ratings aren't standardised, so treat this as a rough guide.`,
-        why: "An undersized cooler runs loud and the CPU boosts less.", howTo: "Pick a bigger cooler for sustained heavy work.",
+        code: "COOL-TDP", severity: "warning", title: "Small cooler on a very hot CPU",
+        message: `This CPU can draw about ${cpuW} W at full load. As a rule of thumb, that needs a bigger cooler than this one.`,
+        why: "The CPU gets hot, the fan gets loud, and the CPU slows itself down.", howTo: "Pick a big air cooler with two towers, or a 280 or 360 mm liquid cooler.",
+        parts: ["cooler", "cpu"], fix: ["cooler"],
+      });
+    } else if (k.tdp_rating_w != null && k.tdp_rating_w < cpuW) {
+      out.add({
+        code: "COOL-TDP", severity: "info", title: "Cooler may get loud with this CPU",
+        message: `The cooler is rated ${k.tdp_rating_w} W; the CPU can draw about ${cpuW} W. Cooler ratings aren't standardised, so treat this as a rough guide.`,
+        why: "With a small cooler the fan gets loud and the CPU slows down a little.", howTo: "Fine for games. For hours of rendering or exporting, pick a bigger cooler.",
         parts: ["cooler", "cpu"], fix: ["cooler"],
       });
     }
     if (k.low_profile && cpuW > 150) {
       out.add({
-        code: "ITX-COOLER-POWER", severity: "warning", title: "Low-profile cooler on a high-power CPU",
-        message: `A low-profile cooler on a CPU that can draw ~${cpuW} W will run hot and loud.`,
-        why: "Small coolers can't move that much heat.", howTo: "Pick a lower-power CPU or a bigger cooler if the case allows.",
+        code: "ITX-COOLER-POWER", severity: "warning", title: "Small cooler on a power-hungry CPU",
+        message: `A low cooler on a CPU that can draw about ${cpuW} W will run hot and loud.`,
+        why: "Small coolers can't move that much heat, so the CPU slows itself down.", howTo: "Pick a CPU that uses less power, or a bigger cooler if the case has room.",
         parts: ["cooler", "cpu"], fix: ["cooler", "cpu"],
       });
     }
   }
-  if (k.type === "air") {
-    if (pc && k.height_mm != null && pc.specs.max_cooler_height_mm != null) {
-      const spare = pc.specs.max_cooler_height_mm - k.height_mm;
-      clear.push({ id: "cooler-height", label: "Cooler height", value: k.height_mm, limit: pc.specs.max_cooler_height_mm, unit: "mm", spare });
-      const deps: Dep[] = [[cooler, "specs.height_mm"], [pc, "specs.max_cooler_height_mm"]];
+  const air = airCooler(rb);
+  if (air && pc) {
+    const { height: h, boxed } = air, max = pc.specs.max_cooler_height_mm;
+    const what = boxed ? "Boxed cooler" : "Cooler", parts: Category[] = [boxed ? "cpu" : "cooler", "case"];
+    if (h != null && max != null) {
+      const spare = Math.round((max - h) * 10) / 10;
+      clear.push({ id: "cooler-height", label: "Cooler height", value: h, limit: max, unit: "mm", spare });
+      const unsure = (i: Issue) => { if (!air.confirmed) { i.unconfirmed = true; if (i.severity === "error") { i.severity = "warning"; i.likelyError = true; } } return i; };
+      const deps: Dep[] = [[boxed ? null : cooler, "specs.height_mm"], [pc, "specs.max_cooler_height_mm"]];
       if (spare < 0) {
-        out.add({
-          code: "COOL-HEIGHT", severity: "error", title: "Cooler is too tall for the case",
-          message: `Cooler ${mm(k.height_mm)} / case max ${mm(pc.specs.max_cooler_height_mm)}: too tall by ${mm(-spare)}.`,
-          why: "The side panel won't close.", howTo: `Pick a cooler under ${mm(pc.specs.max_cooler_height_mm)}, or a wider case.`,
-          parts: ["cooler", "case"], fix: ["cooler", "case"],
-        }, deps);
-      } else if (spare <= COOLER_TIGHT_MM) {
+        const i = out.add({
+          code: "COOL-HEIGHT", severity: "error", title: boxed ? "The CPU's boxed cooler is too tall for this case" : "Cooler is too tall for the case",
+          message: `${what} ${mm(h)} / case max ${mm(max)}: too tall by ${mm(-spare)}.`,
+          why: "The side panel won't close.", howTo: boxed ? `Add a cooler of ${mm(max)} or less, or pick a wider case.` : `Pick a cooler of ${mm(max)} or less, or a wider case.`,
+          parts, fix: ["cooler", "case"],
+        }, farOver(h, max) ? [] : deps);
+        if (boxed) unsure(i);
+      } else if (spare <= COOLER_TIGHT_MM && !boxed) {
         out.add({
           code: "COOL-HEIGHT", severity: "warning", title: "Cooler fits, but only just",
-          message: `Cooler ${mm(k.height_mm)} / case max ${mm(pc.specs.max_cooler_height_mm)} = ${mm(spare)} spare.`,
-          why: "Very tight: the panel may press on the fan.", howTo: "A slightly shorter cooler is safer.",
-          parts: ["cooler", "case"], fix: ["cooler"],
+          message: `Cooler ${mm(h)} / case max ${mm(max)} = ${mm(spare)} spare.`,
+          why: "The side panel may press on the cooler.", howTo: "A slightly shorter cooler is safer.",
+          parts, fix: ["cooler"],
         }, deps);
       }
-    } else if (pc && k.height_mm == null) {
-      out.add({ code: "UNKNOWN", severity: "info", title: "Can't check cooler height", message: "The cooler's height isn't on file, so we can't check it fits the case.", why: "Tall coolers can stop the side panel closing.", howTo: "Check the cooler's height against the case's limit.", parts: ["cooler", "case"], fix: [] });
+    } else if (h == null && (max == null || max < 170)) {
+      out.add({ code: "UNKNOWN", severity: "info", title: "Can't check cooler height", message: `We don't have the ${boxed ? "boxed cooler" : "cooler"}'s height on file, so we can't check it fits the case.`, why: "A cooler that's too tall stops the side panel closing.", howTo: `Compare the cooler's height with the case's limit${max ? ` (${mm(max)})` : ""} on the makers' pages.`, parts, fix: [] });
+    } else if (h != null && max == null) {
+      out.add({ code: "UNKNOWN", severity: "info", title: "Can't check cooler height", message: `We don't have this case's cooler limit on file. The cooler is ${mm(h)} tall.`, why: "A cooler that's too tall stops the side panel closing.", howTo: "Look up the case's maximum cooler height on the maker's page.", parts, fix: [] });
     }
-    const ram = rb.ram?.part;
-    if (ram && k.ram_clearance_mm != null && ram.specs.height_mm != null) {
-      const spare = k.ram_clearance_mm - ram.specs.height_mm;
-      clear.push({ id: "ram-cooler", label: "RAM under the cooler", value: ram.specs.height_mm, limit: k.ram_clearance_mm, unit: "mm", spare });
-      if (spare < 0) {
-        out.add({
-          code: "COOL-RAM", severity: "warning", title: "RAM is taller than the cooler's clearance",
-          message: `RAM ${mm(ram.specs.height_mm)} / cooler clearance ${mm(k.ram_clearance_mm)}: ${mm(-spare)} too tall. You may need to raise the front fan, which adds to the cooler's height.`,
-          why: "The fan or fins sit over the RAM slots.", howTo: "Pick lower-profile RAM or a cooler with more clearance.",
-          parts: ["ram", "cooler"], fix: ["ram", "cooler"],
-        }, [[ram, "specs.height_mm"], [cooler, "specs.ram_clearance_mm"]]);
-      }
+  }
+  const ram = rb.ram?.part, k = cooler?.specs;
+  if (ram && k?.type === "air" && k.ram_clearance_mm != null && ram.specs.height_mm != null) {
+    const spare = Math.round((k.ram_clearance_mm - ram.specs.height_mm) * 10) / 10;
+    clear.push({ id: "ram-cooler", label: "RAM under the cooler", value: ram.specs.height_mm, limit: k.ram_clearance_mm, unit: "mm", spare });
+    if (spare < 0) {
+      out.add({
+        code: "COOL-RAM", severity: "warning", title: "Memory is taller than the space under the cooler",
+        message: `Memory ${mm(ram.specs.height_mm)} / room under the cooler ${mm(k.ram_clearance_mm)}: ${mm(-spare)} too tall. You can slide the front fan up, but then the cooler gets taller too.`,
+        why: "The cooler's fan hangs over the memory slots.", howTo: "Pick memory without tall fins, or a cooler with more room.",
+        parts: ["ram", "cooler"], fix: ["ram", "cooler"],
+      }, [[ram, "specs.height_mm"], [cooler, "specs.ram_clearance_mm"]]);
     }
   }
 }
@@ -845,47 +984,58 @@ function aioAndCaseRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]):
     const r = cooler.specs.radiator_mm;
     const opts = radiatorOptions(pc, r);
     const mount = opts[0] ?? null;
+    const rs = pc.specs.radiator_support;
     radiator = { mount, options: opts };
-    if (!opts.length) {
+    if (r == null || !rs || Object.values(rs).every((x) => x == null)) {
+      out.add({
+        code: "UNKNOWN", severity: "info", title: "Can't check that the radiator fits", message: r == null ? "We don't have this cooler's radiator size on file." : "We don't have this case's radiator sizes on file.",
+        why: "A liquid cooler's radiator needs a mount of its size.", howTo: "Look up which radiators the case takes on the maker's page.", parts: ["cooler", "case"], fix: [],
+      });
+    } else if (!mount) {
+      const takes = describeRads(pc), atx = atxInSmallCase(rb);
+      const parts: Category[] = atx ? ["cooler", "psu", "case"] : ["cooler", "case"];
       out.add({
         code: "AIO-FIT", severity: "error", title: "No room for this radiator",
-        message: `The case has no mount for a ${r} mm radiator (it takes ${describeRads(pc) || "none listed"}).`,
-        why: "The radiator has to be screwed to a fan mount of its size.", howTo: "Pick an AIO with a smaller radiator, an air cooler, or a case that takes it.",
-        parts: ["cooler", "case"], fix: ["cooler", "case"],
+        message: `${atx ? WITH_ATX + "the" : "The"} case has no mount for a ${r} mm radiator (${takes ? `it takes ${takes}` : "it takes none"}).`,
+        why: "The radiator has to be screwed to a fan mount of its size.",
+        howTo: atx ? "Pick a small SFX power supply, or an air cooler." : `Pick ${takes ? "a liquid cooler with a smaller radiator, " : ""}an air cooler, or a case that takes ${r} mm.`,
+        parts, fix: parts,
       }, [[pc, "specs.radiator_support"], [cooler, "specs.radiator_mm"]]);
     } else {
       out.add({
         code: "AIO-POSITION", severity: "info", title: `Radiator goes at the ${mount}`,
         message: `Fits at: ${opts.join(", ")}.${mount === "top" ? " Top mount is usually best." : ""}`,
-        why: "The radiator needs a mount of its size.", howTo: "We placed it in the best spot in 3D.", parts: ["cooler", "case"], fix: [],
+        why: "The radiator needs a mount of its size.", howTo: "The 3D view shows it in the best spot.", parts: ["cooler", "case"], fix: [],
       });
       if (mount === "front" || mount === "bottom") {
         out.add({
-          code: "AIO-PUMP-HIGH", severity: "info", title: mount === "front" ? "Front radiator: tubes at the bottom" : "Bottom radiator: least recommended",
-          message: mount === "front" ? "Mount it with the tubes at the bottom, and don't make the pump the highest point of the loop." : "Keep the radiator's end tank higher than the pump if you can.",
-          why: "Air collects at the highest point; if that's the pump, it gets noisy.", howTo: "Follow the orientation above.", parts: ["cooler"], fix: [],
+          code: "AIO-PUMP-HIGH", severity: "info", title: mount === "front" ? "Front radiator: tubes at the bottom" : "Bottom radiator: the pump may get noisy",
+          message: mount === "front" ? "Mount it with the tubes at the bottom, and don't make the pump the highest point of the loop." : "With the radiator at the bottom, air bubbles rise into the pump on the CPU.",
+          why: "Air collects at the highest point; if that's the pump, it gets noisy.", howTo: mount === "front" ? "Turn the radiator so the tubes come out at the bottom." : "If the case allows it, use the top or the side instead.", parts: ["cooler"], fix: [],
         });
       }
       frontRad = mount === "front";
-      const t = pc.specs.radiator_max_thickness_mm?.[mount!];
+      const t = pc.specs.radiator_max_thickness_mm?.[mount];
       const radT = cooler.specs.radiator_thickness_mm;
       if (t != null && radT != null && radT + RAD_FAN_MM > t) {
         out.add({
           code: "AIO-THICKNESS", severity: "warning", title: "Radiator and fans may be too thick",
           message: `Radiator ${mm(radT)} + fans ${RAD_FAN_MM} mm = ${mm(radT + RAD_FAN_MM)}; the case allows ${mm(t)} at the ${mount}.`,
-          why: "It can clash with the board's heatsinks or the RAM.", howTo: "Pick a thinner radiator or another position.",
-          parts: ["cooler", "case"], fix: ["cooler"],
+          why: "It can hit the motherboard or the memory.", howTo: "Pick a liquid cooler with a thinner radiator, or another case.",
+          parts: ["cooler", "case"], fix: ["cooler", "case"],
         });
       }
     }
   }
   if (!pc) return radiator;
   const cs = pc.specs;
+  const small = cs.type === "SFF" || cs.type === "Mini-ITX";
   if (mb && !cs.motherboard_support.includes(mb.specs.form_factor)) {
+    const takes = cs.motherboard_support.filter((x) => /^(E-ATX|ATX|Micro-ATX|Mini-ITX)$/.test(x));
     out.add({
       code: "CASE-MB", severity: "error", title: "Motherboard doesn't fit this case",
-      message: `${mb.specs.form_factor} board; the case takes ${cs.motherboard_support.join(", ")}.`,
-      why: "The screw holes and the size don't match.", howTo: `Pick a ${cs.motherboard_support.join(" or ")} board, or a bigger case.`,
+      message: `${mb.specs.form_factor} board; the case takes ${takes.join(", ")}.`,
+      why: "The screw holes and the size don't match.", howTo: `Pick a ${takes.join(" or ")} board, or a bigger case.`,
       parts: ["motherboard", "case"], fix: ["case", "motherboard"],
     }, [[mb, "specs.form_factor"], [pc, "specs.motherboard_support"]]);
   }
@@ -902,157 +1052,217 @@ function aioAndCaseRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]):
       const spare = Math.round((limit - len) * 10) / 10;
       clear.push({ id: "gpu-length", label: "Graphics card length", value: len, limit, unit: "mm", spare, note });
       const deps: Dep[] = [[gpu, "specs.length_mm"], [pc, "specs.max_gpu_length_mm"]];
-      if (spare < 0 && estimatedFront && len <= (cs.max_gpu_length_mm ?? 0)) {
+      // without the front radiator the card would fit: a shorter card or another cooler both solve it
+      const radiatorsFault = frontRad && len <= cs.max_gpu_length_mm!;
+      if (spare < 0 && estimatedFront && radiatorsFault) {
         out.add({
           code: "AIO-GPU-LENGTH", severity: "warning", title: "Front radiator may hit the graphics card",
           message: `Card ${mm(len)}; case max ${mm(cs.max_gpu_length_mm!)}, about ${mm(limit)} with a front radiator and fans: ${mm(-spare)} short.`,
-          why: "A front radiator takes space from the graphics card.", howTo: "Check the case's front-radiator GPU limit, or pick a shorter card.",
+          why: "A front radiator takes space from the graphics card.", howTo: `Pick a card of ${mm(Math.floor(limit))} or less, or an air cooler.`,
           parts: ["gpu", "cooler", "case"], fix: ["gpu", "cooler"],
         });
       } else if (spare < 0) {
         out.add({
-          code: frontRad ? "AIO-GPU-LENGTH" : "CASE-GPU-LEN", severity: "error", title: "Graphics card is too long for the case",
+          code: radiatorsFault ? "AIO-GPU-LENGTH" : "CASE-GPU-LEN", severity: "error", title: radiatorsFault ? "The front radiator leaves too little room for the graphics card" : "Graphics card is too long for the case",
           message: `GPU ${mm(len)} / case max ${mm(limit)}${note ? ` (${note})` : ""}: too long by ${mm(-spare)}.`,
-          why: "The card won't fit between the slot and the front of the case.", howTo: `Pick a card under ${mm(limit)}, or a bigger case.`,
-          parts: ["gpu", "case"], fix: ["gpu", "case"],
-        }, deps);
+          why: "The card won't fit between the slot and the front of the case.", howTo: `Pick a card of ${mm(limit)} or less, ${radiatorsFault ? "an air cooler" : "or a bigger case"}${radiatorsFault ? ", or a bigger case" : ""}.`,
+          parts: radiatorsFault ? ["gpu", "cooler", "case"] : ["gpu", "case"], fix: radiatorsFault ? ["gpu", "cooler", "case"] : ["gpu", "case"],
+        }, farOver(len, limit) ? [] : deps);
       } else if (spare < GPU_TIGHT_MM) {
         out.add({
           code: "CASE-GPU-LEN", severity: "warning", title: "Graphics card fits, but it's tight",
           message: `GPU ${mm(len)} / case max ${mm(limit)} = ${mm(spare)} spare. The power cable may need room.`,
-          why: "Tight fits make cabling and airflow harder.", howTo: "A shorter card or roomier case is easier to build.",
+          why: "It's harder to get in, and air has less room to flow.", howTo: "A shorter card or a roomier case is easier to build in.",
           parts: ["gpu", "case"], fix: ["gpu"],
         }, deps);
       }
-    } else if (len == null) {
-      out.add({ code: "UNKNOWN", severity: "info", title: "Can't check the graphics card's length", message: "This card's length isn't on file.", why: "Long cards don't fit small cases.", howTo: "Check the card's length against the case's limit.", parts: ["gpu", "case"], fix: [] });
+    } else {
+      out.add({
+        code: "UNKNOWN", severity: "info", title: "Can't check the graphics card's length", message: len == null ? "We don't have this card's length on file." : `We don't have this case's graphics card limit on file. The card is ${mm(len)} long.`,
+        why: "Long cards don't fit small cases.", howTo: "Compare the card's length with the case's limit on the makers' pages.", parts: ["gpu", "case"], fix: [],
+      });
     }
-    const slots = gpu.specs.slot_thickness;
-    if (slots != null && cs.expansion_slots != null) {
-      const need = Math.ceil(slots - 1e-6);
+    const th = gpu.dimensions.thickness_mm, maxTh = cs.max_gpu_thickness_mm;
+    const slots = gpuSlots(gpu);
+    let tooThick = false;
+    if (th != null && maxTh != null) {
+      // the case maker's mm limit is exact; the slot count is only a stand-in for it
+      const spare = Math.round((maxTh - th) * 10) / 10;
+      clear.push({ id: "gpu-thickness", label: "Graphics card thickness", value: th, limit: maxTh, unit: "mm", spare });
+      if (spare < 0) {
+        tooThick = true;
+        out.add({
+          code: "CASE-GPU-SLOTS", severity: "error", title: "Graphics card is too thick for the case",
+          message: `Card ${mm(th)} / case max ${mm(maxTh)}: too thick by ${mm(-spare)}.`,
+          why: "The card's cooler won't fit.", howTo: `Pick a card up to ${mm(maxTh)} thick, or a bigger case.`, parts: ["gpu", "case"], fix: ["gpu", "case"],
+        }, [[gpu, "dimensions.thickness_mm"], [pc, "specs.max_gpu_thickness_mm"]]);
+      }
+    } else if (slots && cs.expansion_slots != null) {
+      const { need, text } = slots;
       clear.push({ id: "gpu-slots", label: "Graphics card slots", value: need, limit: cs.expansion_slots, unit: "slots", spare: cs.expansion_slots - need });
       if (need > cs.expansion_slots) {
+        tooThick = true;
         out.add({
           code: "CASE-GPU-SLOTS", severity: "error", title: "Graphics card is too thick for the case",
-          message: `The card takes ${slots} slots (${need}); the case has ${cs.expansion_slots} expansion slot${cs.expansion_slots === 1 ? "" : "s"}.`,
-          why: "The card's cooler won't fit.", howTo: `Pick a card of ${cs.expansion_slots} slots or less.`,
+          message: `${text}; the case has room for ${cs.expansion_slots}.`,
+          why: "The card's cooler won't fit.", howTo: `Pick a card of ${cs.expansion_slots} slots or less, or a bigger case.`,
           parts: ["gpu", "case"], fix: ["gpu", "case"],
-        }, [[gpu, "specs.slot_thickness"], [pc, "specs.expansion_slots"]]);
+        }, [[gpu, gpu.specs.slot_thickness != null ? "specs.slot_thickness" : "dimensions.thickness_mm"], [pc, "specs.expansion_slots"]]);
       }
-    }
-    const th = gpu.dimensions.thickness_mm;
-    if (th != null && cs.max_gpu_thickness_mm != null) {
-      const spare = cs.max_gpu_thickness_mm - th;
-      clear.push({ id: "gpu-thickness", label: "Graphics card thickness", value: th, limit: cs.max_gpu_thickness_mm, unit: "mm", spare });
-      if (spare < 0) {
-        out.add({
-          code: "CASE-GPU-SLOTS", severity: "error", title: "Graphics card is too thick for the case",
-          message: `Card ${mm(th)} thick / case max ${mm(cs.max_gpu_thickness_mm)}: ${mm(-spare)} too thick.`,
-          why: "The card's cooler won't fit.", howTo: "Pick a slimmer card.", parts: ["gpu", "case"], fix: ["gpu", "case"],
-        }, [[gpu, "dimensions.thickness_mm"]]);
-      }
+    } else if (small) {
+      out.add({
+        code: "UNKNOWN", severity: "info", title: "Can't check the graphics card's thickness", message: "We don't have this card's thickness on file, and small cases only take slim cards.",
+        why: "A thick card's cooler won't fit.", howTo: "Compare the card's thickness with the case's limit on the makers' pages.", parts: ["gpu", "case"], fix: [],
+      });
     }
     const wd = gpu.dimensions.width_mm;
     if (wd != null && cs.max_gpu_width_mm != null) {
-      const spare = cs.max_gpu_width_mm - wd;
+      const spare = Math.round((cs.max_gpu_width_mm - wd) * 10) / 10;
       clear.push({ id: "gpu-width", label: "Graphics card height", value: wd, limit: cs.max_gpu_width_mm, unit: "mm", spare });
       if (spare < 0) {
         out.add({
-          code: "CASE-GPU-WIDTH", severity: "warning", title: "Graphics card is too tall for the case",
-          message: `Card ${mm(wd)} off the slot / case max ${mm(cs.max_gpu_width_mm)}: ${mm(-spare)} too tall.`,
-          why: "The power plug or side panel will hit it.", howTo: "Pick a lower-profile card.", parts: ["gpu", "case"], fix: ["gpu"],
-        }, [[gpu, "dimensions.width_mm"]]);
+          code: "CASE-GPU-WIDTH", severity: "error", title: "Graphics card is too tall for the case",
+          message: `Card ${mm(wd)} / case max ${mm(cs.max_gpu_width_mm)}: too tall by ${mm(-spare)}, measured up from the motherboard.`,
+          why: "The side panel won't close over it.", howTo: `Pick a card up to ${mm(cs.max_gpu_width_mm)} tall, or a wider case.`, parts: ["gpu", "case"], fix: ["gpu", "case"],
+        }, [[gpu, "dimensions.width_mm"], [pc, "specs.max_gpu_width_mm"]]);
       }
+    }
+    // cases with a movable middle wall: room given to the card is taken from the CPU cooler
+    const h = airCooler(rb)?.height, t = gpuThickness(gpu);
+    if (cs.layouts && h != null && t != null && !tooThick && h <= (cs.max_cooler_height_mm ?? 0) && !cs.layouts.some((l) => h <= l.cooler && t <= l.gpu && (wd ?? 0) <= l.gpu_tall)) {
+      const room = Math.max(...cs.layouts.filter((l) => t <= l.gpu && (wd ?? 0) <= l.gpu_tall).map((l) => l.cooler), 0);
+      out.add({
+        code: "COOL-HEIGHT", severity: "error", title: "The cooler and the graphics card don't both fit",
+        message: `This case shares its width between them. With this ${mm(t)} thick card there's ${mm(room)} left for the cooler, which is ${mm(h)} tall.`,
+        why: "You can move the case's middle wall, but one of the two will always be in the way.", howTo: room ? `Pick a cooler of ${mm(room)} or less, or a slimmer card.` : "Pick a slimmer card.",
+        parts: [cooler ? "cooler" : "cpu", "gpu", "case"], fix: ["cooler", "gpu", "case"],
+      }, [[pc, "specs.layouts"], [cooler, "specs.height_mm"], [gpu, "dimensions.thickness_mm"]]);
     }
   }
   if (psu) {
     const ff = psu.specs.form_factor;
     const ok = cs.psu_form_factor ?? [];
     if (ok.length && !ok.includes(ff)) {
-      const small = ff === "SFX" || ff === "SFX-L";
-      if (small && ok.includes("ATX")) {
+      if ((ff === "SFX" || ff === "SFX-L") && ok.includes("ATX")) {
         out.add({
           code: "CASE-PSU-FF", severity: "warning", title: "Needs an SFX-to-ATX bracket",
-          message: `An ${ff} power supply in a case built for ATX units needs an adapter bracket (often in the PSU's box).`,
-          why: "The screw holes are in different places.", howTo: "Check the PSU includes a bracket, or buy one.",
+          message: `An ${ff} power supply is smaller than this case's ATX opening, so it needs an adapter bracket (often in the PSU's box).`,
+          why: "Without the bracket there's nothing to screw it to.", howTo: "Check that the PSU comes with an SFX-to-ATX bracket, buy one, or pick an ATX power supply.",
           parts: ["psu", "case"], fix: ["psu"],
         });
       } else {
         out.add({
           code: "CASE-PSU-FF", severity: "error", title: "Power supply doesn't fit this case",
           message: `The case takes ${ok.join(" or ")} power supplies; this one is ${ff}.`,
-          why: "It's physically too big for the PSU bay.", howTo: `Pick an ${ok.join(" or ")} power supply.`,
+          why: ff === "ATX" ? "It's too big for the space." : "It's the wrong shape for the space.", howTo: `Pick an ${ok.join(" or ")} power supply.`,
           parts: ["psu", "case"], fix: ["psu", "case"],
         }, [[pc, "specs.psu_form_factor"], [psu, "specs.form_factor"]]);
       }
+    } else if (!ok.length && (small || ff !== "ATX")) {
+      out.add({
+        code: "UNKNOWN", severity: "info", title: "Can't check the power supply's shape", message: `The case's page doesn't say which power supplies fit. This one is ${ff}.`,
+        why: "ATX, SFX and SFX-L power supplies have different sizes.", howTo: "Check the power supply type on the case maker's page.", parts: ["psu", "case"], fix: [],
+      });
     }
     const depth = psu.dimensions.depth_mm;
     if (depth != null && cs.max_psu_length_mm != null) {
-      const spare = cs.max_psu_length_mm - depth;
+      const spare = Math.round((cs.max_psu_length_mm - depth) * 10) / 10;
       clear.push({ id: "psu-length", label: "Power supply length", value: depth, limit: cs.max_psu_length_mm, unit: "mm", spare });
       const deps: Dep[] = [[psu, "dimensions.depth_mm"], [pc, "specs.max_psu_length_mm"]];
       if (spare < 0) {
         out.add({
           code: "CASE-PSU-LEN", severity: "error", title: "Power supply is too long for the case",
           message: `PSU ${mm(depth)} / case max ${mm(cs.max_psu_length_mm)}: too long by ${mm(-spare)}.`,
-          why: "It won't fit in the PSU bay.", howTo: `Pick a PSU under ${mm(cs.max_psu_length_mm)}.`,
+          why: "It won't fit in its space.", howTo: `Pick a power supply of ${mm(cs.max_psu_length_mm)} or less, or a bigger case.`,
           parts: ["psu", "case"], fix: ["psu", "case"],
-        }, deps);
-      } else if (spare < PSU_TIGHT_MM) {
+        }, farOver(depth, cs.max_psu_length_mm) ? [] : deps);
+      } else if (spare < PSU_TIGHT_MM && !small) {
         out.add({
-          code: "CASE-PSU-LEN", severity: "warning", title: "Little room for PSU cables",
+          code: "CASE-PSU-LEN", severity: "warning", title: "Little room for the PSU's cables",
           message: `PSU ${mm(depth)} / case max ${mm(cs.max_psu_length_mm)} = ${mm(spare)} spare for cables.`,
-          why: "Cables need room to bend out of the PSU.", howTo: "A shorter (or fully modular) PSU is easier.",
+          why: "Cables need room to bend where they leave the power supply.", howTo: "It fits, but a shorter power supply is easier to build with.",
           parts: ["psu", "case"], fix: ["psu"],
         }, deps);
       }
-    }
-    if ((cs.type === "SFF" || cs.type === "Mini-ITX") && psu.specs.modular === "none") {
+    } else if (depth != null && small) {
       out.add({
-        code: "ITX-CABLES", severity: "info", title: "Non-modular PSU in a small case",
-        message: "Non-modular cables are hard to fit in small cases.", why: "Unused cables have nowhere to go.",
-        howTo: "A fully modular PSU is easier.", parts: ["psu", "case"], fix: ["psu"],
+        code: "UNKNOWN", severity: "info", title: "Can't check the power supply's length", message: `We don't have this case's power supply limit on file. The PSU is ${mm(depth)} long.`,
+        why: "Small cases only take short power supplies.", howTo: "Look up the longest power supply that fits on the case maker's page.", parts: ["psu", "case"], fix: [],
+      });
+    }
+    if (small && psu.specs.modular === "none") {
+      out.add({
+        code: "ITX-CABLES", severity: "info", title: "Fixed cables in a small case",
+        message: "This power supply's cables don't come off, and small cases have no place to hide the spare ones.", why: "Loose cables block the air and can touch a fan.",
+        howTo: "Pick a fully modular power supply: you only plug in the cables you need.", parts: ["psu", "case"], fix: ["psu"],
       });
     }
   }
-  // CASE-FANS: case fans + radiator fans vs fan positions
+  // case fans + radiator fans against the case's fan positions
   if (cs.fan_mounts != null) {
     const caseFans = rb.fan ? rb.fan.part.specs.pack_count * rb.fan.qty : 0;
     const radFans = cooler?.specs.type === "aio" && cooler.specs.radiator_mm ? Math.round(cooler.specs.radiator_mm / (cooler.specs.fan_size_mm ?? 120)) : 0;
-    if (caseFans + radFans > cs.fan_mounts) {
+    if (rb.fan && caseFans + radFans > cs.fan_mounts) {
       out.add({
         code: "CASE-FANS", severity: "warning", title: "More fans than fan positions",
-        message: `${caseFans} case fan${caseFans === 1 ? "" : "s"}${radFans ? ` + ${radFans} on the radiator` : ""}; the case has ${cs.fan_mounts} fan positions.`,
-        why: "The extra fans have nowhere to go.", howTo: "Use fewer fans (the case may already include some).",
+        message: `${caseFans} case fan${caseFans === 1 ? "" : "s"}${radFans ? ` + ${radFans} on the radiator` : ""}; the case has ${cs.fan_mounts} fan position${cs.fan_mounts === 1 ? "" : "s"}.`,
+        why: "The extra fans have nowhere to go.", howTo: "Pick fewer fans. Many cases already come with some.",
         parts: ["fan", "case"], fix: ["fan"],
       }, [[pc, "specs.fan_mounts"]]);
     }
   }
-  // CASE-DRIVES
-  const bays = cs.drive_bays;
-  if (bays) {
-    for (const size of ["3.5", "2.5"] as const) {
-      const n = rb.storage.filter((d) => driveBay(d) === size).length;
-      const have = bays[size];
-      if (n && have != null && n > have) {
-        out.add({
-          code: "CASE-DRIVES", severity: "error", title: `Not enough ${size}" drive bays`,
-          message: `${n} ${size}" drive${n > 1 ? "s" : ""}; the case has ${have} ${size}" bay${have === 1 ? "" : "s"}.`,
-          why: "Each drive needs a bay or mount.", howTo: "Use M.2 drives instead, or a case with more bays.",
-          parts: ["storage", "case"], fix: ["storage", "case"],
-        }, [[pc, "specs.drive_bays"]]);
-      }
-    }
-  }
+  bayRules(rb, out);
   if (mb && cs.front_usb_c === true && mb.specs.usb_c_front_header === false) {
     out.add({
       code: "CASE-USBC", severity: "info", title: "Front USB-C port won't work",
-      message: "The case's front USB-C port needs a USB-C front header, and this board has none.",
-      why: "The port connects to the board through that header.", howTo: "Fine if you don't need it; otherwise pick a board with a USB-C header.",
+      message: "The case's front USB-C port needs a USB-C connector on the board, and this board has none.",
+      why: "That connector is what links the port to the board.", howTo: "Fine if you don't need it. Otherwise pick a board with a front USB-C connector.",
       parts: ["case", "motherboard"], fix: ["motherboard"],
     });
   }
   return radiator;
+}
+
+const WITH_ATX = "With a full-size ATX power supply, ";
+/** A case that gives up radiator and drive room for an ATX power supply, with one in it. */
+const atxInSmallCase = (rb: ResolvedBuild): boolean => rb.psu?.specs.form_factor === "ATX" && !!rb.case?.specs.with_atx_psu;
+
+/** 3.5" and 2.5" drives against the case's bays. Some bays take either size, so both sizes are checked together. */
+function bayRules(rb: ResolvedBuild, out: Collector): void {
+  const pc = rb.case!, bays = pc.specs.drive_bays;
+  const n = (size: "3.5" | "2.5") => rb.storage.filter((d) => driveBay(d) === size).length;
+  const n35 = n("3.5"), n25 = n("2.5");
+  if (!n35 && !n25) return;
+  const have35 = bays?.["3.5"], have25 = bays?.["2.5"];
+  if ((n35 && have35 == null) || (n25 && have25 == null)) {
+    out.add({
+      code: "UNKNOWN", severity: "info", title: "Can't check the drive bays", message: "The case's page doesn't say how many drives fit.",
+      why: "2.5\" and 3.5\" drives each need a place to screw them to.", howTo: "Look for drive bays in the case's manual.", parts: ["storage", "case"], fix: [],
+    });
+    return;
+  }
+  const deps: Dep[] = [[pc, "specs.drive_bays"]];
+  const atx = atxInSmallCase(rb), cats: Category[] = atx ? ["storage", "psu", "case"] : ["storage", "case"];
+  const full = {
+    why: "Each drive needs a bay or mount.", parts: cats, fix: cats,
+    howTo: `Swap one for an M.2 drive (it goes on the motherboard), or pick ${atx ? "a small SFX power supply" : "a case with more bays"}.`,
+  };
+  let ok = true;
+  for (const [size, need, have] of [["3.5", n35, have35], ["2.5", n25, have25]] as const) {
+    if (!need || need <= have!) continue;
+    ok = false;
+    out.add({
+      code: "CASE-DRIVES", severity: "error", title: `Not enough ${size}" drive bays`,
+      message: `${atx ? WITH_ATX + "this" : "This"} case has ${have || "no"} bay${have === 1 ? "" : "s"} for ${size}" drives, and you picked ${need}.`, ...full,
+    }, deps);
+  }
+  const mixes = bays!.mixes;
+  if (ok && mixes && !mixes.some(([a, b]) => n35 <= a && n25 <= b)) {
+    out.add({
+      code: "CASE-DRIVES", severity: "error", title: "Not enough drive bays for this mix",
+      message: `You picked ${n35} of 3.5" and ${n25} of 2.5". Some of this case's bays take one or the other, not both.`, ...full,
+    }, deps);
+  }
 }
 
 function describeRads(pc: Part<"case">): string {
@@ -1072,16 +1282,16 @@ function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
   if (cpu && !gpu) {
     if (!cpu.specs.integrated_graphics) {
       out.add({
-        code: "IGPU-NEEDED", severity: "error", title: "No display output",
+        code: "IGPU-NEEDED", severity: "error", title: "Nothing to plug the monitor into",
         message: `The ${name(cpu)} has no built-in graphics, and there's no graphics card.`,
-        why: "Without either, the screen stays black.", howTo: "Add a graphics card, or pick a CPU with integrated graphics.",
+        why: "Without either, the screen stays black.", howTo: "Add a graphics card, or pick a CPU with built-in graphics.",
         parts: ["cpu", "gpu"], fix: ["gpu", "cpu"],
       }, [[cpu, "specs.integrated_graphics"]]);
     } else if (mb && boardOutputs(mb) === "none") {
       out.add({
-        code: "IGPU-BOARD-OUTPUT", severity: "warning", title: "Board has no display outputs",
-        message: "The CPU has graphics, but this board has no HDMI or DisplayPort on the back.",
-        why: "There's nowhere to plug in the monitor.", howTo: "Add a graphics card, or pick a board with video outputs.",
+        code: "IGPU-BOARD-OUTPUT", severity: "warning", title: "Board has no place for a monitor cable",
+        message: "The CPU has built-in graphics, but this board has no HDMI or DisplayPort on the back.",
+        why: "There's nowhere to plug in the monitor.", howTo: "Add a graphics card, or pick a board with HDMI or DisplayPort.",
         parts: ["motherboard", "gpu"], fix: ["gpu", "motherboard"],
       });
     } else if (mb && boardOutputs(mb) === "unknown") {
@@ -1089,9 +1299,9 @@ function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
       // warning, never an error (a missing fact isn't a fault)
       out.add({
         code: "IGPU-BOARD-OUTPUT", severity: "warning", title: "Display outputs unconfirmed",
-        message: `The CPU has graphics and there's no graphics card, but we haven't confirmed that the ${name(mb)} has HDMI or DisplayPort on the back.`,
+        message: `There's no graphics card, so the monitor plugs into the board, and we haven't confirmed that the ${name(mb)} has HDMI or DisplayPort on the back.`,
         why: "Without a video output on the board, the CPU's graphics can't reach a monitor.",
-        howTo: "Check the board's back panel on the maker's page, or add a graphics card.",
+        howTo: "Look at the photo of the board's back panel on the maker's page, or add a graphics card.",
         parts: ["motherboard", "gpu"], fix: ["gpu", "motherboard"], unconfirmed: true,
       });
     }
@@ -1099,9 +1309,9 @@ function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
   if (mb) {
     if (opts.wantWifi && !mb.specs.wifi) {
       out.add({
-        code: "WIFI", severity: "info", title: "Board has no Wi-Fi",
+        code: "WIFI", severity: "warning", title: "Board has no Wi-Fi",
         message: "You said you need Wi-Fi, and this board has none built in.", why: "Without it you need a network cable.",
-        howTo: "Add a PCIe or USB Wi-Fi adapter, or pick a board with Wi-Fi.", parts: ["motherboard"], fix: ["motherboard"],
+        howTo: "Pick a board with Wi-Fi, or add a USB or PCIe Wi-Fi adapter.", parts: ["motherboard"], fix: ["motherboard"],
       }, [[mb, "specs.wifi"]]);
     }
     out.add({
@@ -1109,22 +1319,32 @@ function miscRules(rb: ResolvedBuild, out: Collector, opts: EvalOptions): void {
       message: "Windows 11 needs TPM 2.0 and Secure Boot. All AM4, AM5, LGA1700 and LGA1851 boards have firmware TPM (AMD fTPM / Intel PTT), which may need turning on in the BIOS.",
       why: "Windows 11 setup checks for it.", howTo: "If setup complains, enable fTPM/PTT in the BIOS.", parts: ["motherboard"], fix: [],
     });
+    if (gpu && /\bArc\b/.test(gpu.model)) {
+      out.add({
+        code: "GPU-REBAR", severity: "info", title: "Turn on Resizable BAR for this card",
+        message: "Intel says Arc cards run best with Resizable BAR on. It's a setting in the BIOS.", why: "Games can run slower on an Arc card without it.",
+        howTo: "In the BIOS, turn on Above 4G Decoding and Resizable BAR (some boards call it Smart Access Memory).", parts: ["gpu", "motherboard"], fix: [],
+      });
+    }
     if (gpu) {
-      const gGen = pcieGen(gpu.specs.pcie_interface);
-      const sGen = mb.specs.pcie_x16_slots?.[0]?.pcie_gen ?? null;
-      if (gGen && sGen && gGen > sGen) {
+      const card = pcieGen(gpu.specs.pcie_interface);
+      const slot = mb.specs.pcie_x16_slots?.[0]?.pcie_gen ?? null, chip = pcieGen(cpu?.specs.pcie_version);
+      // the graphics slot is wired to the CPU, so an older CPU limits it too
+      const runs = slot && chip ? Math.min(slot, chip) : slot;
+      if (card && runs && card > runs) {
+        const byCpu = runs < slot!;
         out.add({
-          code: "GPU-PCIE-GEN", severity: "info", title: `Card runs at PCIe ${sGen}.0`,
-          message: `The card is PCIe ${gGen}.0 and the board's graphics slot is PCIe ${sGen}.0. It works, with a small difference at most.`,
-          why: "PCIe is backward compatible.", howTo: "Nothing to do.", parts: ["gpu", "motherboard"], fix: [],
+          code: "GPU-PCIE-GEN", severity: "info", title: `Card runs at PCIe ${runs}.0`,
+          message: `The card is PCIe ${card}.0 and ${byCpu ? "this CPU" : "the board's graphics slot"} is PCIe ${runs}.0. It works; games are usually only a little slower.`,
+          why: "PCIe versions work together, at the speed of the older one.", howTo: "Nothing to do.", parts: ["gpu", byCpu ? "cpu" : "motherboard"], fix: [],
         });
       }
     }
     if (mb.specs.form_factor === "Mini-ITX" && cpu && cpuPower(cpu).w >= 200) {
       out.add({
-        code: "ITX-THERMALS", severity: "info", title: "Small board, high-power CPU",
-        message: "Small boards have smaller VRMs. Expect higher temperatures at full power.", why: "The power circuitry has less cooling.",
-        howTo: "Good case airflow helps.", parts: ["motherboard", "cpu"], fix: [],
+        code: "ITX-THERMALS", severity: "info", title: "Small board, power-hungry CPU",
+        message: "Small boards have smaller power circuits. Expect them to get hot when the CPU works flat out.", why: "Hot power circuits make the CPU slow down a little.",
+        howTo: "Pick a case with good airflow.", parts: ["motherboard", "cpu"], fix: [],
       });
     }
   }
@@ -1139,19 +1359,21 @@ function pairingHint(rb: ResolvedBuild, out: Collector): void {
     out.add({
       code: "PAIRING", severity: "info", title: "Rough guide: the CPU may hold this card back",
       message: "This graphics card is in a much higher class than the CPU. In CPU-heavy games the CPU may limit it. A rough guide, not a benchmark: check real reviews for your games.",
-      why: "Balanced parts give the best value.", howTo: "A stronger CPU, or save on the card.", parts: ["cpu", "gpu"], fix: [],
+      why: "You get the most for your money when the two are close.", howTo: "Pick a stronger CPU, or save money on the card.", parts: ["cpu", "gpu"], fix: [],
     });
   } else if (c - g >= PAIRING_GAP) {
     out.add({
       code: "PAIRING", severity: "info", title: "Rough guide: the card is the weaker part",
       message: "The CPU is in a much higher class than the graphics card. For gaming, a stronger card usually helps more. A rough guide, not a benchmark.",
-      why: "Balanced parts give the best value.", howTo: "Move budget from the CPU to the card.", parts: ["cpu", "gpu"], fix: [],
+      why: "You get the most for your money when the two are close.", howTo: "Pick a cheaper CPU and put the money into the card.", parts: ["cpu", "gpu"], fix: [],
     });
   }
 }
 
 // ---------------------------------------------------------------------------------------------- public
 export function checkBuild(rb: ResolvedBuild, opts: EvalOptions = {}): { issues: Issue[]; clearances: Clearance[]; drives: DriveSlot[]; radiator: Evaluation["radiator"]; power: PowerEstimate } {
+  // the case as it is with this power supply in it; every check below reads it from here
+  if (atxInSmallCase(rb)) rb = { ...rb, case: { ...rb.case!, specs: { ...rb.case!.specs, ...rb.case!.specs.with_atx_psu } } };
   const out = new Collector();
   const clearances: Clearance[] = [];
   const drives: DriveSlot[] = [];
@@ -1193,7 +1415,7 @@ export function evaluate(build: Build, cat: Catalog, opts: EvalOptions = {}): Ev
   const warningCount = r.issues.filter((i) => i.severity === "warning").length;
   const incomplete = r.issues.some((i) => i.code === "MISSING");
   const status: BuildStatus = errorCount ? "error" : incomplete ? "incomplete" : warningCount ? "warning" : "ok";
-  return { ...r, status, errorCount, warningCount };
+  return { ...r, status, errorCount, warningCount, likelyErrorCount: r.issues.filter((i) => i.likelyError).length };
 }
 
 export function withPart(build: Build, cat: Category, id: string, storageSlot = 0): Build {
@@ -1214,20 +1436,27 @@ export function withPart(build: Build, cat: Category, id: string, storageSlot = 
 export interface FixSuggestion {
   category: Category;
   partId: string;
+  /** Which drive to swap (storage only, else 0): the one that causes the problem, not always the last. */
+  slot: number;
   /** Errors left after the swap (0 = this swap fixes everything). */
   errorsAfter: number;
   priceUsd: number | null;
 }
 
-/**
- * One-click fixes for an issue: parts from the issue's fix categories that make the issue go away
- * without adding new errors. Cheapest first (unpriced last). `avoid` moves a category to the back
- * (e.g. swap the board, not the CPU the user just picked).
- */
 /** True when `to` is a hard drive and `from` isn't: a fix must never trade an SSD for something many times slower. */
 export function slowerDrive(from: Part | null, to: Part): boolean {
   const hdd = (p: Part) => (p as Part<"storage">).specs.type === "HDD";
   return !!from && from.category === "storage" && to.category === "storage" && hdd(to) && !hdd(from);
+}
+/** True when `to` gives you less than `from`: less memory or storage, a lower class of CPU or card, or no Wi-Fi any more. */
+export function stepDown(from: Part | null | undefined, to: Part): boolean {
+  if (!from || from.category !== to.category) return false;
+  switch (to.category) {
+    case "ram": case "storage": return (to as Part<"ram" | "storage">).specs.capacity_gb < 0.9 * (from as Part<"ram" | "storage">).specs.capacity_gb;
+    case "cpu": case "gpu": return (classOf(to) ?? 9) < (classOf(from) ?? 0);
+    case "motherboard": return !!(from as Part<"motherboard">).specs.wifi && !(to as Part<"motherboard">).specs.wifi;
+    default: return false;
+  }
 }
 
 const PSU_ISSUE = /^(PSU|PWR)-/;
@@ -1242,29 +1471,52 @@ export function psuSwap(build: Build, cat: Catalog, opts: EvalOptions = {}): Par
   return good.find((p) => { const l = bad(withPart(build, "psu", p.id)); return l.length <= others && !l.some((i) => PSU_ISSUE.test(i.code)); }) ?? null;
 }
 
-export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { limit?: number; avoid?: Category | null; pricedOnly?: boolean } = {}): FixSuggestion[] {
-  const limit = opts.limit ?? 4;
-  const before = evaluate(build, cat);
+const wifiOf = (b: Build, cat: Catalog) => !!cat.get(b.motherboard ?? "", "motherboard")?.specs.wifi;
+
+/**
+ * One-click fixes for an issue: single swaps that make it go away and leave nothing worse behind. A fix never adds an
+ * error or a warning and never costs you Wi-Fi, so errors and warnings only ever go down and fixes can't go round in
+ * circles. Notes ("nothing to fix") get none. `opts` must be the options the issue was found with ("I need Wi-Fi").
+ * Best first: no errors left, nothing you lose (see stepDown), then the cheapest, unpriced last.
+ * `avoid` moves a category to the back (e.g. swap the board, not the CPU the user just picked).
+ */
+export function suggestFixes(build: Build, issue: Issue, cat: Catalog, opts: { limit?: number; avoid?: Category | null; pricedOnly?: boolean } & EvalOptions = {}): FixSuggestion[] {
+  if (issue.severity === "info") return [];
+  const limit = opts.limit ?? 4, isError = issue.severity === "error";
+  // the same problem in another part of the build (two drives without a slot) may stay; this one must go. An error that
+  // only turned "unconfirmed" isn't gone either.
+  const same = (e: Evaluation) => e.issues.filter((i) => i.code === issue.code && (i.severity === "error" || (i.severity === "warning" && (!isError || i.likelyError))));
+  const before = evaluate(build, cat, opts), had = same(before).length;
+  const warned = new Set(before.issues.filter((i) => i.severity === "warning").map((i) => i.code));
   const cats = issue.fix.slice().sort((a, b) => (a === opts.avoid ? 1 : 0) - (b === opts.avoid ? 1 : 0));
+  const hadWifi = wifiOf(build, cat);
   const out: FixSuggestion[] = [];
   for (const c of cats) {
-    const found: FixSuggestion[] = [];
+    const found: (FixSuggestion & { down: boolean })[] = [];
+    // last added first: when any drive could go, it's the one you just picked
+    const slots = c === "storage" ? build.storage.map((_, i) => build.storage.length - 1 - i) : [0];
     for (const p of cat.list(c)) {
       // the builder only suggests parts with a current price unless "Show unpriced parts" is on
       // out-of-stock and discontinued parts are never offered as a fix (DECISIONS 42, 57), whatever the switch says
       if (p.in_stock === false || p.discontinued) continue;
-      if (opts.pricedOnly && shownPrice(p) === null) continue;
-      const slot = c === "storage" ? Math.max(0, build.storage.length - 1) : 0;
-      if (c === "storage" && slowerDrive(cat.get(build.storage[slot]), p)) continue;
-      const next = withPart(build, c, p.id, slot);
-      const ev = evaluate(next, cat);
-      const stillThere = ev.issues.some((i) => i.code === issue.code && i.severity === issue.severity);
-      if (stillThere) continue;
-      if (ev.errorCount > Math.max(0, before.errorCount - (issue.severity === "error" ? 1 : 0))) continue;
-      found.push({ category: c, partId: p.id, errorsAfter: ev.errorCount, priceUsd: shownPrice(p) });
+      const price = shownPrice(p);
+      if (opts.pricedOnly && price === null) continue;
+      for (const slot of slots) {
+        const from = cat.get((c === "storage" ? build.storage[slot] : c === "ram" || c === "fan" ? build[c]?.id : build[c]) ?? "") ?? null;
+        if (from?.id === p.id || (c === "storage" && slowerDrive(from, p))) continue;
+        const next = withPart(build, c, p.id, slot), ev = evaluate(next, cat, opts);
+        const left = same(ev);
+        if (left.length >= had || left.some((i) => i.message === issue.message)) continue;
+        if (ev.errorCount > before.errorCount - (isError ? 1 : 0) || ev.warningCount > before.warningCount - (isError ? 0 : 1)) continue;
+        if (ev.issues.some((i) => i.severity === "warning" && !warned.has(i.code)) || (hadWifi && !wifiOf(next, cat))) continue;
+        // a swap for a warning must fit everything itself, whatever else is still wrong
+        if (!isError && ev.issues.some((i) => i.severity === "error" && i.parts.includes(c))) continue;
+        found.push({ category: c, partId: p.id, slot, errorsAfter: ev.errorCount, priceUsd: price, down: stepDown(from, p) });
+        break;
+      }
     }
-    found.sort((a, b) => a.errorsAfter - b.errorsAfter || (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity));
-    out.push(...found.slice(0, limit));
+    found.sort((a, b) => a.errorsAfter - b.errorsAfter || Number(a.down) - Number(b.down) || (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity) || a.partId.localeCompare(b.partId));
+    out.push(...found.slice(0, limit).map(({ down: _d, ...f }) => f));
     if (out.length >= limit) break;
   }
   return out.slice(0, limit);
