@@ -153,7 +153,7 @@ export const FIRST_GUIDES: Guide[] = [
   <li><strong>Max CPU cooler height</strong>: for air coolers.</li>
   <li><strong>Radiator support</strong>: for AIO coolers, which size fits at the top, front or side.</li>
 </ol>
-<p>HoloRig checks all three, plus PSU size, GPU thickness and fan positions, every time you change a part.</p>
+<p>HoloRig checks all three, plus the power supply's size, how many slots the card covers and the fan positions, every time you change a part.</p>
 `,
   },
   {
