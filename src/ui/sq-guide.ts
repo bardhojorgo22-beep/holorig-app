@@ -157,7 +157,7 @@ const SENTENCES: Rule[] = [
   [/^It has to give at least (\d+) W\.$/, (_, w) => `Duhet të japë të paktën ${w} W.`],
   [/^The graphics card needs a 16-pin cable, or the adapter in its box\.$/, () => "Karta grafike kërkon kabllo 16-pin, ose adaptorin në kutinë e saj."],
   [/^The graphics card needs (\d+) PCIe 8-pin plugs?\.$/, (_, n) => `Karta grafike kërkon ${n1(n, "fole", "fole")} PCIe 8-pin.`],
-  [/^It has to take an? (\S+) board(?:, a graphics card of ([\d.]+) mm)?(?:,| and)? ?(?:a cooler ([\d.]+) mm tall)?\.$/, (_, f, g, h) => `Duhet të pranojë pllakë ${f}${g ? `, kartë grafike ${g} mm` : ""}${h ? `${g ? " dhe" : ","} ftohës ${h} mm të lartë` : ""}.`],
+  [/^It has to take an? (\S+) board(?:(?:,| and) a graphics card of ([\d.]+) mm)?(?: and a cooler ([\d.]+) mm tall)?\.$/, (_, f, g, h) => `Duhet të pranojë pllakë ${f}${g ? `${h ? "," : " dhe"} kartë grafike ${g} mm` : ""}${h ? ` dhe ftohës ${h} mm të lartë` : ""}.`],
   // Compare
   [/^(\d+) problems? to fix$/, (_, n) => `${n1(n, "problem", "probleme")} për t'u rregulluar`],
   [/^Fits, (\d+) things? to know$/, (_, n) => `Përshtatet, ${n1(n, "gjë", "gjëra")} për t'u ditur`],

@@ -152,4 +152,18 @@ describe("prices we can't count on", () => {
     expect(luckyBuild(900, "gaming-1080", cat), "no such card in reach").toBeNull();
     expect(luckyBuild(900, "office", cat)).toBeNull();
   });
+  it("are only called better when nothing in the PC is slower, or as good for less", () => {
+    let better = 0, same = 0;
+    for (const u of uses) for (const w of WISHES) for (let money = 800; money <= 4000; money += 100) {
+      const safe = buildForMe(money, u, cat, w), tip = luckyBuild(money, u, cat, w), at = `${u} $${money} ${JSON.stringify(w)}`;
+      if (!safe || !tip) continue;
+      const a = safe.quality, b = tip.quality;
+      expect(tip.totalUsd, at).toBeLessThanOrEqual(money);
+      for (const k of [0, 1, 2, 4]) expect(b[k], `${at}: quality ${k}`).toBeGreaterThanOrEqual(a[k]);
+      if (b[0] > a[0] || b[1] > a[1]) better++;
+      else { same++; expect(b[3], at).toBeGreaterThanOrEqual(a[3]); expect(safe.totalUsd - tip.totalUsd, at).toBeGreaterThanOrEqual(100); }
+    }
+    expect(better).toBeGreaterThan(0);
+    expect(same).toBeGreaterThan(0);
+  });
 });
