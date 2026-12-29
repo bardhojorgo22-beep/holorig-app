@@ -58,10 +58,12 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const BLEND = 500;
 
 /** The words: the old ones fade out, then the new ones in, while the box eases to its new height. */
+let turned = -1e9;
 function turnPage(from: HTMLElement, to: HTMLElement, cut: boolean): void {
   const box = from.parentElement!, h0 = box.getBoundingClientRect().height;
   // fast tapping: whatever was still on its way stops here, and the box goes on from the height it has now
-  const strength = Number(getComputedStyle(from).opacity);
+  const strength = Number(getComputedStyle(from).opacity), quick = performance.now() - turned < BLEND * 1.5;
+  turned = performance.now();
   for (const a of box.getAnimations({ subtree: true })) a.cancel();
   for (const p of box.querySelectorAll<HTMLElement>(".out")) p.classList.remove("out");
   from.hidden = true;
@@ -70,7 +72,7 @@ function turnPage(from: HTMLElement, to: HTMLElement, cut: boolean): void {
   if (cut) return;
   const h1 = box.getBoundingClientRect().height;
   if (!calm.matches && Math.abs(h1 - h0) > 1) box.animate([{ height: `${h0}px`, overflow: "hidden" }, { height: `${h1}px`, overflow: "hidden" }], { duration: BLEND, easing: "ease-in-out" });
-  if (strength < 0.95) { // tapped again before the words were back: go on from here, or they'd stay away until the tapping stops
+  if (quick || strength < 0.95) { // tapped again before the words were back, or just after: go on from here, or they'd blink with every tap
     to.animate([{ opacity: Math.max(0.35, strength) }, { opacity: 1 }], { duration: BLEND * 0.64, easing: "ease-out" });
     return;
   }
