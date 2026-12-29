@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { solidMaterial, type PartUniforms } from "./materials";
 import type { PartKind } from "./parts";
+import { shroudTop } from "./plan";
 import type { Vec3 } from "./visualSpec";
 
 export interface CableInputs { caseSize: Vec3; board: Vec3; boardSize: Vec3; gpu: { at: Vec3; size: Vec3 } | null }
@@ -53,8 +54,8 @@ export class Cables {
     this.key = key;
     for (const c of this.list) { this.group.remove(c.mesh); c.mesh.geometry.dispose(); }
     this.list = [];
-    const [W, H, D] = i.caseSize, w = W / 2, h = H / 2, sy = H / 20;
-    const shroud = -h + 4.7 * sy;
+    const [W, H, D] = i.caseSize, w = W / 2, h = H / 2;
+    const shroud = shroudTop(H);
     const right = i.board[0] + i.boardSize[0] / 2, top = i.board[1] + i.boardSize[1] / 2, z = i.board[2] + 0.45;
     const wall = Math.min(right + 1.5, w - 1.5);
     const add = (needs: PartKind[], pts: Vec3[], wires: number, r: number, across: Vec3) => {
@@ -67,7 +68,7 @@ export class Cables {
     const mid = Math.max(shroud + 2, i.board[1] - 0.6);
     add(["PSU", "Motherboard"], [[wall, shroud - 0.4, z + 0.3], [wall + 0.15, (shroud + mid) / 2, z + 0.5], [wall - 0.1, mid - 0.3, z + 0.75], [right - 0.15, mid + 0.3, z + 0.35]], 8, 0.11, [0, 0.72, -0.35]);
     const left = i.board[0] - i.boardSize[0] / 2;
-    add(["PSU", "Motherboard"], [[left - 0.7, h - 2.4, -D / 2 + 0.5], [left - 0.55, h - 0.75, z + 0.1], [left + 0.7, h - 0.6, z + 0.4], [left + 1.15, top - 0.35, z + 0.25]], 4, 0.1, [1, 0, 0]);
+    add(["PSU", "Motherboard"], [[left + 1.5, top + 0.05, -D / 2 + 0.35], [left + 1.4, (top + h) / 2 + 0.05, z - 0.35], [left + 1.25, (top + h) / 2, z + 0.35], [left + 1.15, top - 0.35, z + 0.25]], 4, 0.1, [1, 0, 0]);
     if (i.gpu) {
       const [gx, gy, gz] = i.gpu.at, [gl, gh, gt] = i.gpu.size;
       const ex = Math.min(gx + gl / 2, w - 1.6), front = Math.min(gz + gt / 2, D / 2 - 1);
