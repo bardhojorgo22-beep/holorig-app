@@ -4,7 +4,7 @@ import "../styles/home.css";
 import { catalog, resolve } from "../logic/catalog";
 import { availablePresets, presetNote, starterBuild } from "../logic/presets";
 import { defaultPriceProvider, priceBuild, totalText } from "../logic/prices";
-import { litePack, wantsLite } from "../scene/lite";
+import { start3d } from "../scene/lite";
 import { installMenu, installRipple, esc, softwareGl, webglAvailable, startWhenIdle } from "../ui/dom";
 
 const cat = catalog();
@@ -39,7 +39,7 @@ async function hero(): Promise<void> {
     return;
   }
   try {
-    if (wantsLite()) void litePack(import.meta.env.BASE_URL); // starts with the 3D code, not after it
+    start3d(import.meta.env.BASE_URL); // starts with the 3D code, not after it
     const { View3D } = await import("../scene/view3d");
     const soft = softwareGl && !new URLSearchParams(location.search).has("low"); // no graphics chip: a still picture that costs little
     if (soft) document.body.classList.add("low");

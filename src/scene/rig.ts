@@ -7,8 +7,9 @@ import * as THREE from "three";
 import type { ResolvedBuild } from "../logic/catalog";
 import { DriveNode, PartFactory, PartKind, PartVisual, disposeVisual } from "./parts";
 import type { Category, RadPosition } from "../logic/types";
-import { computeLooks, PartLook, CASE_SIZE, BOARD_SIZE, caseClass, boardClass } from "./visualSpec";
-import { assembledLocal, boardOffset, coolerHeadroom, partLocalAt, staggerProgress } from "./layout";
+import { computeLooks, PartLook } from "./visualSpec";
+import { boxCooler, makePlan, type Plan } from "./plan";
+import { partLocalAt } from "./layout";
 import { M2_SIZE, baySeat, m2Route, m2Seat } from "./drives";
 import type { Vec3 } from "./visualSpec";
 import { BUILD_ORDER, GLOW_SECONDS, IN_SECONDS, M2_IN_SECONDS, OUT_SECONDS, heldAside, routeOffset, routeScale, throughGlass } from "./install";
@@ -38,6 +39,8 @@ export const EXPLODE_SECONDS = 1.1;
 interface Move { out: number; in: number; wait: number; hide: boolean; seated: boolean }
 /** Parts fixed to the motherboard: they travel with it. */
 const ON_BOARD = new Set<PartKind>(["CPU", "CPUCooler", "RAM", "GPU"]);
+/** The big parts everything else sits in or on. */
+const SHELL = new Set<PartKind>(["PCCase", "Motherboard", "CaseSidePanel"]);
 /** Pulled apart, everything is already in the open: parts only make a short trip. */
 const EXPLODED_TRIP = 0.3;
 
@@ -49,8 +52,10 @@ export class PcRig {
   private amount = 0;
   private tween: { from: number; to: number; t: number; dur: number } | null = null;
   private target = 0;
-  private caseScale: [number, number, number] = [1, 1, 1];
-  private board: [number, number, number] = [0, 0, 0];
+  /** Where everything goes for this build, and where it is right now (parts glide when the case or board changes size). */
+  plan!: Plan;
+  private box: Vec3 = [20, 20, 9.5];
+  private seats!: Record<PartKind, Vec3>;
   private moves = new Map<PartKind, Move>();
   private glows = new Map<PartKind, number>();
   private leaving: { kind: PartKind; g: THREE.Group; t: number; p0: THREE.Vector3 }[] = [];
@@ -59,13 +64,13 @@ export class PcRig {
   /** 0 = cooler in place, 1 = held aside while the CPU under it changes. */
   private aside = 0;
   private cables = new Cables(makePartUniforms());
-  private caseGoal: [number, number, number] = [1, 1, 1];
-  private boardGoal: [number, number, number] = [0, 0, 0];
   private rb: ResolvedBuild | null = null;
   /** Step-by-step build: only these parts are in the PC yet (null = all of them). */
   private staged: Set<PartKind> | null = null;
   /** Fans turn only while the PC is on. */
   powered = true;
+  /** Speed of the fans; 1 = normal. */
+  fanSpeed = 1;
   /** Playback speed of the installs. */
   pace = 1;
   /** Called when a part clicks home. */
@@ -119,17 +124,19 @@ export class PcRig {
   /** The full models are in (tests). */
   sharp = false;
 
-  /** Looks from the data, plus where a top radiator fits under this case's lid. */
   private looksFor(rb: ResolvedBuild): ReturnType<typeof computeLooks> {
-    const looks = computeLooks(rb, this.radiatorMount);
-    const c = looks.CPUCooler.opts.cooler;
-    if (c?.type === "aio") {
-      const caseH = CASE_SIZE[caseClass(rb)][1];
-      const room = Math.round(coolerHeadroom(caseH, boardOffset(boardClass(rb), caseH, BOARD_SIZE[boardClass(rb)][1])) * 10) / 10;
-      c.headroom = room;
-      looks.CPUCooler.key += `|${room}`;
-    }
-    return looks;
+    this.plan = makePlan(rb, this.radiatorMount);
+    return computeLooks(rb, this.plan);
+  }
+
+  /** The build in the picture. */
+  get build(): ResolvedBuild | null {
+    return this.rb;
+  }
+
+  /** The size the case is drawn at right now. */
+  get boxNow(): Vec3 {
+    return this.box;
   }
 
   /** False until init() has created the parts. */
@@ -149,7 +156,7 @@ export class PcRig {
       this.stage.pcRoot.add(pv.slot);
     }
     this.rb = rb;
-    this.applyLayoutInputs(rb, false);
+    this.settle();
     this.visible = this.present();
     this.applyVisibility();
     this.layout();
@@ -162,14 +169,8 @@ export class PcRig {
 
   /** Route the cables for this case, board and card. */
   private wire(rb: ResolvedBuild): void {
-    const caseSize = CASE_SIZE[caseClass(rb)], boardSize = BOARD_SIZE[boardClass(rb)];
-    const at = (k: PartKind, f: number): [number, number, number] => {
-      const p = partLocalAt(k, 0, this.caseGoal);
-      if (k === "GPU") p[0] = this.insideFront(p[0] + this.boardGoal[0] * f, this.caseGoal[0]) - this.boardGoal[0] * f;
-      return [p[0] + this.boardGoal[0] * f, p[1] + this.boardGoal[1] * f, p[2]];
-    };
-    const g = this.parts.get("GPU")!;
-    this.cables.update({ caseSize, boardSize, board: at("Motherboard", 1), gpu: rb.gpu ? { at: at("GPU", 0.8), size: [g.size.x, g.size.y, g.size.z] } : null });
+    const { box, board, gpu, seat } = this.plan;
+    this.cables.update({ caseSize: box, boardSize: board, board: seat.Motherboard, gpu: rb.gpu ? { at: seat.GPU, size: gpu } : null });
   }
 
   private stepCables(dt: number, instant = false): boolean {
@@ -181,6 +182,7 @@ export class PcRig {
   /** The case's glass panel stays out of the bloom, AO and outline passes (it's rebuilt with the case). */
   private trackGlass(): void {
     const g = this.factory.caseRig?.glass ?? null;
+    this.stage.floorLight = this.factory.caseRig?.floorGlow ?? null;
     if (g === this.glass) return;
     if (this.glass) this.stage.passHidden.delete(this.glass);
     if (g) this.stage.passHidden.add(g);
@@ -215,7 +217,7 @@ export class PcRig {
       changed.push(k);
     }
     this.visible = now;
-    this.applyLayoutInputs(rb, go);
+    if (!go) this.settle();
     this.wire(rb);
     if (go) {
       let n = 0;
@@ -254,13 +256,10 @@ export class PcRig {
     if (this.rb) this.sync(this.rb, animate);
   }
 
-  private applyLayoutInputs(rb: ResolvedBuild, ease: boolean): void {
-    const cs = CASE_SIZE[caseClass(rb)];
-    this.caseGoal = [cs[0] / 20, cs[1] / 20, cs[2] / 9.5];
-    this.boardGoal = boardOffset(boardClass(rb), cs[1], BOARD_SIZE[boardClass(rb)][1]);
-    if (ease) return;
-    this.caseScale = [...this.caseGoal];
-    this.board = [...this.boardGoal];
+  /** Everything straight to its place. */
+  private settle(): void {
+    this.box = [...this.plan.box];
+    this.seats = Object.fromEntries(Object.entries(this.plan.seat).map(([k, v]) => [k, [...v]])) as Record<PartKind, Vec3>;
   }
 
   /** Parts of this build that belong in the picture. */
@@ -268,7 +267,7 @@ export class PcRig {
     const rb = this.rb!;
     const v = new Set<PartKind>(["PCCase"]);
     if (rb.cpu) v.add("CPU");
-    if (rb.cooler) v.add("CPUCooler");
+    if (rb.cooler || boxCooler(rb)) v.add("CPUCooler");
     if (rb.ram) v.add("RAM");
     if (rb.gpu) v.add("GPU");
     // a stand-in board as soon as something has to sit on one, so nothing floats
@@ -316,44 +315,18 @@ export class PcRig {
     return this.amount;
   }
 
-  /** Long cards sit back against the slots instead of poking through the front of a small case. */
-  private insideFront(x: number, scale: number): number {
-    return Math.min(x, 10 * scale - 1.3 - (this.parts.get("GPU")?.size.x ?? 0) / 2);
-  }
-
   private layout(): void {
     // every case stands on the floor, whatever its height
-    this.stage.pcRoot.position.y = 10 * (this.caseScale[1] - 1);
-    const cs = this.caseScale;
-    for (const [k, pv] of this.parts) {
-      const p = partLocalAt(k, this.amount, cs);
-      // inside the case, board-mounted parts follow a smaller board up (fades out as they explode)
-      const onBoard = k === "Motherboard" || k === "CPU" || k === "CPUCooler" || k === "RAM" || k === "GPU";
-      const inv = 1 - Math.min(1, staggerProgress(k, this.amount));
-      if (onBoard) {
-        const f = k === "GPU" ? 0.8 : 1;
-        p[0] += this.board[0] * f * (k === "Motherboard" ? 1 : inv);
-        p[1] += this.board[1] * f * (k === "Motherboard" ? 1 : inv);
-      }
-      if (k === "GPU") p[0] += (this.insideFront(p[0], this.caseScale[0]) - p[0]) * inv;
-      if (k === "Storage") p.splice(0, 3, ...this.storageSpot());
-      pv.slot.position.set(p[0], p[1], p[2]);
-    }
+    this.stage.pcRoot.position.y = this.box[1] / 2 - 10;
+    for (const [k, pv] of this.parts) pv.slot.position.set(...(k === "Storage" ? this.storageSpot() : partLocalAt(k, this.amount, this.seats[k])));
     this.poseDrives(this.parts.get("Storage")!.visual, this.routeAt("Storage"));
     this.factory.updateCasePanels(this.amount, this.door);
   }
 
-  /** The board's centre in the case, as it is drawn right now. */
-  private boardCentre(): Vec3 {
-    const a = assembledLocal("Motherboard", this.caseScale);
-    return [a[0] + this.board[0], a[1] + this.board[1], a[2]];
-  }
-
   /** Where a drive sits: its M.2 slot on the board, or its place in the bay. */
   private driveSeat(d: DriveNode): { pos: Vec3; scale: [number, number] } {
-    if (d.m2) return m2Seat(d.n, this.boardCentre(), this.parts.get("Motherboard")!.size.toArray() as Vec3);
-    const s = this.caseScale;
-    return { pos: baySeat(d.n, [20 * s[0], 20 * s[1], 9.5 * s[2]]), scale: [1, 1] };
+    if (d.m2) return m2Seat(d.n, this.seats.Motherboard, this.plan.board);
+    return { pos: baySeat(d.n, this.box), scale: [1, 1] };
   }
 
   private drivesOf(visual: THREE.Object3D): DriveNode[] {
@@ -369,7 +342,7 @@ export class PcRig {
   private storageSpot(): Vec3 {
     const d = this.drivesOf(this.parts.get("Storage")!.visual)[0];
     const { pos, scale } = this.driveSeat(d);
-    return partLocalAt("Storage", this.amount, this.caseScale, d.m2 ? [pos[0] - (M2_SIZE.length / 2) * scale[0], pos[1], pos[2]] : pos);
+    return partLocalAt("Storage", this.amount, d.m2 ? [pos[0] - (M2_SIZE.length / 2) * scale[0], pos[1], pos[2]] : pos);
   }
 
   /** Put every drive of a Storage visual in its place, `u` along its way in (1 = seated). */
@@ -382,7 +355,7 @@ export class PcRig {
     for (const d of nodes) {
       const { pos, scale } = this.driveSeat(d);
       const spread: Vec3 = d.m2 ? [(M2_SIZE.length / 2) * scale[0], -d.n * 1.3, 0] : [0, (mixed ? 1.2 : 0) + d.n * 0.6, 0];
-      const p = partLocalAt("Storage", this.amount, this.caseScale, pos, spread);
+      const p = partLocalAt("Storage", this.amount, pos, spread);
       const r = d.m2 ? m2Route(u) : { offset: routeOffset("Storage", u), tilt: 0 };
       const o = d.m2 && ride ? ride : r.offset.map((v) => v * f);
       d.g.position.set(p[0] + o[0] - slot.x, p[1] + o[1] - slot.y, p[2] + o[2] - slot.z);
@@ -402,8 +375,7 @@ export class PcRig {
   /** On small boards a big cooler hangs over the M.2 slot: it's held aside while the stick is changed. */
   private coolerCovers(): boolean {
     if (!this.visible.has("CPUCooler") || this.moves.has("CPUCooler") || !this.hasM2()) return false;
-    const c = this.parts.get("CPUCooler")!, half = c.opts.cooler?.type === "aio" ? 1.25 : c.size.y / 2;
-    const bottom = assembledLocal("CPUCooler", this.caseScale)[1] + this.board[1] - half;
+    const c = this.parts.get("CPUCooler")!, bottom = this.seats.CPUCooler[1] - c.size.y / 2;
     return this.drivesOf(this.parts.get("Storage")!.visual).some((d) => { if (!d.m2) return false; const s = this.driveSeat(d); return bottom < s.pos[1] + (M2_SIZE.width / 2) * s.scale[1]; });
   }
 
@@ -422,7 +394,7 @@ export class PcRig {
       moving = true;
     }
     this.layout();
-    if (!this.reducedMotion && this.powered) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
+    if (!this.reducedMotion && this.powered) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9 * this.fanSpeed;
 
     if (moving) this.stepInstalls(dt);
     if (this.stepCables(dt)) moving = true;
@@ -431,12 +403,14 @@ export class PcRig {
       const off = this.offsetOf(k);
       pv.pop.scale.setScalar(k === "Storage" ? 1 : this.scaleOf(k));
       if (k === "Storage") this.poseDrives(pv.visual, this.routeAt(k)); // each drive has its own way in
-      const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
+      // pointed at or picked: it comes up a little when pulled apart, and a hair toward you when it's in the PC
+      const lift = k === this.hovered || k === this.selected ? 1 : 0;
       const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
-      const next = this.reducedMotion ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
-      if (Math.abs(next - cur) > 1e-4) moving = true;
+      const next = this.reducedMotion || Math.abs(lift - cur) < 0.01 ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
+      if (next !== cur) moving = true;
       pv.pop.userData.lift = next;
-      pv.pop.position.set(off[0], next + off[1], off[2]);
+      const apart = this.amount > 0.5, out = apart || SHELL.has(k) || this.moves.has(k) ? 0 : 0.28 * next;
+      pv.pop.position.set(off[0], (apart ? 0.6 * next : 0) + off[1], off[2] + out);
       const gl = this.glows.get(k);
       const glowA = gl ? 0.5 * (gl / GLOW_SECONDS) : 0;
 
@@ -452,7 +426,18 @@ export class PcRig {
       else if (k === this.hovered) tint.set(SELECT.r, SELECT.g, SELECT.b, 0.25);
       else tint.set(0, 0, 0, 0);
     }
+    this.outlineLit();
     if (moving) this.stage.requestShadow();
+  }
+
+  /** A soft light line around the part you point at or picked. Not the case and the board: those are behind everything. */
+  private litNow = "";
+  private outlineLit(): void {
+    const lit = [this.selected, this.hovered].filter((k): k is PartKind => !!k && !SHELL.has(k) && this.visible.has(k) && !this.moves.has(k) && this.glow.get(k) !== "error");
+    const key = lit.join();
+    if (key === this.litNow) return;
+    this.litNow = key;
+    this.stage.setLit(lit.map((k) => this.parts.get(k)!.pop));
   }
 
   /** Progress of a part along its route: 0 = outside, 1 = seated. */
@@ -462,13 +447,13 @@ export class PcRig {
     return m.out < 1 ? 1 - m.out : m.hide ? 0 : m.in;
   }
 
-  private trip(k: PartKind, u: number): [number, number, number] {
+  private trip(k: PartKind, u: number): Vec3 {
     const o = routeOffset(k, u);
     const f = this.amount > 0.5 ? EXPLODED_TRIP : 1;
     return [o[0] * f, o[1] * f, o[2] * f];
   }
 
-  private offsetOf(k: PartKind): [number, number, number] {
+  private offsetOf(k: PartKind): Vec3 {
     if (k === "Storage") return [0, 0, 0];
     if (this.moves.has(k)) return this.trip(k, this.routeAt(k));
     if (this.amount > 0.5) return [0, 0, 0];
@@ -558,8 +543,8 @@ export class PcRig {
     // a different case or board size: the parts settle into their new places instead of jumping
     const f = busy.length ? 1 - Math.exp(-d * 7) : 1;
     for (let i = 0; i < 3; i++) {
-      this.caseScale[i] += (this.caseGoal[i] - this.caseScale[i]) * f;
-      this.board[i] += (this.boardGoal[i] - this.board[i]) * f;
+      this.box[i] += (this.plan.box[i] - this.box[i]) * f;
+      for (const k of KINDS) this.seats[k][i] += (this.plan.seat[k][i] - this.seats[k][i]) * f;
     }
   }
 
@@ -594,6 +579,12 @@ export class PcRig {
     const pv = this.parts.get(kind);
     if (!pv || !pv.slot.visible) return null;
     pv.slot.getWorldPosition(out);
+    if (kind === "Storage") { // each drive hangs in its own place: the top one
+      let top = -Infinity;
+      for (const d of this.drivesOf(pv.visual)) top = Math.max(top, d.g.position.y + (d.m2 ? M2_SIZE.width / 2 : 0.35));
+      if (top > -Infinity) out.y += top;
+      return out;
+    }
     out.y += Math.min(4, pv.size.y * 0.5);
     return out;
   }

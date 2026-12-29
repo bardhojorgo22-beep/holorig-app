@@ -4,8 +4,8 @@
  * mirrors the PC (drawn from a mirrored camera at half resolution), one thin ring under the PC, and post-processing:
  *   - selective bloom: a half-resolution pass where every surface outputs only its emitted light, thresholded so
  *     only real LEDs glow (no halos on lit surfaces);
- *   - error outlines: a clean thin red line around the problem part (outline.ts, only while there is one);
- *   - GTAO ambient occlusion, SMAA anti-aliasing, a soft contact shadow under the PC.
+ *   - post.ts: corner shading, the red line around a problem part, tone mapping and smooth edges;
+ *   - a soft contact shadow under the PC.
  * The shadow map is only re-rendered while something moves (requestShadow), not every frame.
  * Ported from the AR Lens web port and adapted to live in any container (home hero / builder pane).
  * ?low=1 (opts.low): no post-processing, no shadows, pixel ratio 1. Quality also steps down by itself
@@ -18,11 +18,7 @@ import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
-import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
-import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
-import { SilhouetteOutlinePass } from "./outline";
+import { Post } from "./post";
 import { globalUniforms, type RgbMode } from "./materials";
 import { moodOf, type Mood } from "./moods";
 
@@ -47,7 +43,34 @@ export interface StageOptions {
   low: boolean;
   /** Home hero: slower camera, no zoom. */
   hero?: boolean;
-  hdrUrl?: string;
+  /** Address of the picture of the room the PC is lit by. */
+  hdr?: Promise<string>;
+}
+
+/**
+ * Have the graphics driver make the shaders that turn the picture of the room into reflections before that picture is here:
+ * it does so in the background, while making them at first use holds up the page for a third of a second. three.js keeps
+ * two of the three to itself, hence the look inside; if that ever changes, they are made at first use again.
+ */
+function warmReflections(pmrem: THREE.PMREMGenerator, r: THREE.WebGLRenderer): void {
+  type Inside = { _renderCube(t: unknown, lod: number, m: THREE.Material): void; _setSize(n: number): void; _allocateTarget(): THREE.WebGLRenderTarget; _getSourceTarget(): THREE.WebGLRenderTarget; _applyPMREM(t: unknown): void; _compileMaterial(m: THREE.Material): void };
+  const p = pmrem as unknown as Inside, was = r.getRenderTarget();
+  try {
+    const mats = new Set<THREE.Material>();
+    p._setSize(256);
+    const out = p._allocateTarget();
+    r.setRenderTarget(p._getSourceTarget()); // shaders for a picture off screen, not for the screen
+    pmrem.compileEquirectangularShader();
+    p._renderCube = (_t, _lod, m) => void mats.add(m); // asks which materials it would draw with, draws nothing
+    p._applyPMREM(out);
+    delete (p as Partial<Inside>)._renderCube;
+    for (const m of mats) p._compileMaterial(m);
+    out.dispose();
+  } catch (e) {
+    delete (p as Partial<Inside>)._renderCube;
+    console.warn("reflections:", e);
+  }
+  r.setRenderTarget(was);
 }
 
 export class Stage {
@@ -62,12 +85,12 @@ export class Stage {
   private baseMats: THREE.ShaderMaterial[] = [];
   /** Objects left out of the bloom source, AO and outline passes (the glass side panel). */
   readonly passHidden = new Set<THREE.Object3D>();
-  private outlineErr: SilhouetteOutlinePass | null = null;
+  /** The sheet of light under the case (it's rebuilt with the case). */
+  floorLight: THREE.Object3D | null = null;
   private key!: THREE.DirectionalLight;
-  private composer: EffectComposer | null = null;
+  private post: Post | null = null;
   private bloom: UnrealBloomPass | null = null;
   private bloomComposer: EffectComposer | null = null;
-  private gtao: GTAOPass | null = null;
   private floorMat!: THREE.ShaderMaterial;
   private contact!: THREE.Mesh;
   private floorShadow!: THREE.Mesh;
@@ -83,13 +106,12 @@ export class Stage {
   /** Resolves when the environment lighting is ready. */
   envReady!: Promise<void>;
   /** Where the studio reflections come from (photo mode uses the same file). */
-  readonly hdrUrl: string | undefined;
+  hdrUrl: string | undefined;
   private host: HTMLElement;
   private ro: ResizeObserver;
 
   constructor(host: HTMLElement, opts: StageOptions) {
     this.host = host;
-    this.hdrUrl = opts.hdrUrl;
     this.low = opts.low;
     this.soft = !!opts.soft;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
@@ -98,7 +120,7 @@ export class Stage {
     r.toneMappingExposure = 1.45;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.enabled = !opts.low;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = THREE.PCFShadowMap; // not PCFSoft: three.js turns that into this one at the first picture, after the shaders were made for the other
     // the shadow map only changes when parts move: re-rendered on request (requestShadow), not every frame
     r.shadowMap.autoUpdate = false;
     r.shadowMap.needsUpdate = true;
@@ -108,31 +130,12 @@ export class Stage {
     this.renderer = r;
 
     this.scene.background = this.wall.tex;
-    // Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit),
-    // so there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
-    this.envReady = new Promise<void>((done) => {
-      const fallback = () => {
-        const pmrem = new THREE.PMREMGenerator(r);
-        this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        pmrem.dispose();
-        done();
-      };
-      if (!opts.hdrUrl) return fallback();
-      new HDRLoader().load(
-        opts.hdrUrl,
-        (tex) => {
-          tex.mapping = THREE.EquirectangularReflectionMapping;
-          const pmrem = new THREE.PMREMGenerator(r);
-          this.scene.environment = pmrem.fromEquirectangular(tex).texture;
-          pmrem.dispose();
-          tex.dispose();
-          // reflections and soft ambient only; the studio lights below do the shaping
-          this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
-          done();
-        },
-        undefined,
-        fallback
-      );
+    this.envReady = this.lightRoom(opts.hdr);
+    // The graphics driver can take the 3D away (it crashed, or another program needed everything). three.js starts over
+    // when it comes back; what was drawn into textures, such as the room's reflections, has to be drawn again.
+    r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; });
+    r.domElement.addEventListener("webglcontextrestored", () => {
+      void this.lightRoom(opts.hdr).then(() => { this.lost = false; this.requestShadow(); this.resize(); });
     });
 
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
@@ -200,47 +203,53 @@ export class Stage {
       this.bloomComposer.addPass(this.bloom);
       globalUniforms.uLitBoost.value = 1;
 
-      this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
       this.mirror = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
       this.floorMat.uniforms.uMirror.value = this.mirror.texture;
       this.floorMat.uniforms.uMirrorOn.value = 1;
       this.ring.visible = false;
       this.floorShadow.visible = false; // a polished floor shows the reflection, not a hard-edged shadow
-      this.composer.addPass(new RenderPass(this.scene, this.camera));
-      if (!opts.hero) {
-        this.gtao = new GTAOPass(this.scene, this.camera, 1, 1);
-        this.gtao.blendIntensity = 0.75;
-        this.gtao.updateGtaoMaterial({ radius: 1.8, distanceExponent: 1.6, thickness: 1, scale: 1, samples: 12 });
-        this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 8 });
-        this.hideDuring(this.gtao);
-        this.composer.addPass(this.gtao);
-        // error outlines: a thin steady red line around the problem part, only while there is one. Warnings get a
-        // thin amber rim from the material shader instead (rig.ts).
-        this.outlineErr = new SilhouetteOutlinePass(this.scene, this.camera, ISSUE_RED, 1.5);
-        this.composer.addPass(this.outlineErr);
-      }
-      const mix = new ShaderPass(
-        new THREE.ShaderMaterial({
-          uniforms: { baseTexture: { value: null }, // the blurred glow only: the pass's own output also holds its low-resolution input, which drew every light
-          // a second time in coarse steps
-          bloomTexture: { value: this.bloom.renderTargetsHorizontal[0].texture } },
-          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-          fragmentShader: `uniform sampler2D baseTexture; uniform sampler2D bloomTexture; varying vec2 vUv;
-            void main(){
-              vec3 c = texture2D(baseTexture, vUv).rgb + texture2D(bloomTexture, vUv).rgb;
-              // tone mapping washes colour out; put some back
-              c = max(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.28), 0.0);
-              gl_FragColor = vec4(c, 1.0); }`,
-        }),
-        "baseTexture"
-      );
-      this.composer.addPass(mix);
-      this.composer.addPass(new OutputPass());
-      this.composer.addPass(new SMAAPass());
+      this.post = new Post(r, this.scene, this.camera, { glow: this.bloom.renderTargetsHorizontal[0].texture, shade: !opts.hero, line: ISSUE_RED });
+      if (this.post.gtao) this.hideDuring(this.post.gtao);
     }
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
+  }
+
+  /** The 3D is gone for now; nothing can be drawn. */
+  lost = false;
+
+  /**
+   * Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit), so
+   * there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
+   */
+  private lightRoom(hdr: Promise<string> | undefined): Promise<void> {
+    const r = this.renderer;
+    return new Promise<void>((done) => {
+      const fallback = () => {
+        const pmrem = new THREE.PMREMGenerator(r);
+        this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+        done();
+      };
+      if (!hdr) return fallback();
+      const pmrem = new THREE.PMREMGenerator(r);
+      warmReflections(pmrem, r); // while the picture of the room is still on its way
+      void hdr.then((url) => new HDRLoader().load(
+        (this.hdrUrl = url),
+        (tex) => {
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          this.scene.environment = pmrem.fromEquirectangular(tex).texture;
+          pmrem.dispose();
+          tex.dispose();
+          // reflections and soft ambient only; the studio lights below do the shaping
+          this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
+          done();
+        },
+        undefined,
+        fallback
+      ));
+    });
   }
 
   private makeFloor(): void {
@@ -392,6 +401,14 @@ export class Stage {
   private look: Look | null = null;
   private fade: { from: Look; to: Look; t: number } | null = null;
   private mode: RgbMode = "subtle";
+  private gain = 1;
+
+  /** Strength of the two lamps in the case; 1 = normal (they dip and come back when the PC is switched on). */
+  setLampGain(g: number): void {
+    if (g === this.gain) return;
+    this.gain = g;
+    if (this.look) this.applyLook(this.look);
+  }
 
   /** Change the light. Fades over unless `instant`. */
   setMood(m: Mood, instant = false): void {
@@ -414,6 +431,8 @@ export class Stage {
   private applyLook(k: Look): void {
     for (const n of LAMP_KEYS) { this.lamps[n].color.copy(k.lamps[n].color); this.lamps[n].intensity = k.lamps[n].power; }
     if (this.mode === "off") { this.lamps.lamp.color.set(0xfff1e0); this.lamps.lamp.intensity = 60; this.lamps.glow.intensity = 0; }
+    this.lamps.lamp.intensity *= this.gain;
+    this.lamps.glow.intensity *= this.gain;
     globalUniforms.uRgbColor.value.copy(k.leds[0]);
     globalUniforms.uRgbColor2.value.copy(k.leds[1]);
     this.floorMat.uniforms.uBase.value.copy(k.floor);
@@ -434,8 +453,8 @@ export class Stage {
       const h = globalUniforms.uTime.value * 0.05;
       this.lamps.lamp.color.setHSL((h + 0.55) % 1, 1, 0.5);
       this.lamps.glow.color.setHSL((h + 0.85) % 1, 1, 0.5);
-      this.lamps.lamp.intensity = 120;
-      this.lamps.glow.intensity = 100;
+      this.lamps.lamp.intensity = 120 * this.gain;
+      this.lamps.glow.intensity = 100 * this.gain;
     }
     this.controls.update(dt);
   }
@@ -443,33 +462,44 @@ export class Stage {
   /** Re-render the shadow map on the next frame (call while parts move). */
   requestShadow(): void {
     this.renderer.shadowMap.needsUpdate = true;
+    if (this.post) this.post.stale = true;
   }
 
   /** True when error outlines are drawn (post-processing on); otherwise the rig gives error parts a red rim instead. */
   get hasOutlines(): boolean {
-    return !!this.outlineErr;
+    return !!this.post?.outline;
   }
 
   /** Parts currently outlined (tests). */
   get outlinedCount(): number {
-    return this.outlineErr?.count ?? 0;
+    return this.post?.outline?.count ?? 0;
   }
 
-  /** A thin red outline around the parts with an error. An empty list turns the pass off (no cost). */
+  /** A thin red outline around the parts with an error. An empty list costs nothing. */
   setOutlined(errors: THREE.Object3D[]): void {
-    this.outlineErr?.setSelected(errors);
+    this.post?.outline?.setSelected(errors);
+  }
+
+  /** The part you point at or picked: a soft light line around what you can see of it. */
+  setLit(parts: THREE.Object3D[]): void {
+    this.post?.outline?.setLit(parts);
+  }
+
+  /** Parts with the soft line (tests). */
+  get litCount(): number {
+    return this.post?.outline?.litCount ?? 0;
   }
 
   /** Rebuilt parts have new meshes: put them on the outline layer too. */
   refreshOutline(): void {
-    this.outlineErr?.refresh();
+    this.post?.outline?.refresh();
   }
 
-  /** Leave passHidden objects out of a pass that renders the scene itself (AO normals, outline masks). */
+  /** Leave passHidden objects, and the sheets lying on the floor (their edges showed as thin dark lines), out of the corner shading. */
   private hideDuring(pass: { render: (...a: never[]) => void }): void {
     const orig = pass.render.bind(pass) as (...a: unknown[]) => void;
     (pass as unknown as { render: (...a: unknown[]) => void }).render = (...a: unknown[]) => {
-      const shown = [...this.passHidden].filter((o) => o.visible);
+      const shown = [...this.passHidden, this.contact, this.floorShadow, this.base, ...(this.floorLight ? [this.floorLight] : [])].filter((o) => o.visible);
       for (const o of shown) o.visible = false;
       orig(...a);
       for (const o of shown) o.visible = true;
@@ -518,7 +548,7 @@ export class Stage {
 
   private black = new THREE.Color(0);
   render(): void {
-    if (!this.composer) {
+    if (!this.post) {
       this.renderer.render(this.scene, this.camera);
       return;
     }
@@ -534,7 +564,8 @@ export class Stage {
       for (const o of shown) o.visible = true;
     }
     this.drawMirror();
-    this.composer.render();
+    if (this.moving) this.post.stale = true;
+    this.post.render();
   }
 
   /**
@@ -546,61 +577,65 @@ export class Stage {
     const r = this.renderer;
     // When another tab keeps the graphics chip busy, "ready" may not come for a very long time (seen: over 25 s with
     // everything downloaded). After 3 s in total, draw anyway: a hitch is better than a loading screen that stays.
-    const until = performance.now() + 3000;
-    const compile = (what: THREE.Scene): Promise<unknown> => Promise.race([r.compileAsync(what, this.camera), new Promise((d) => setTimeout(d, Math.max(0, until - performance.now())))]);
-    // upload textures one at a time between tasks instead of all inside the first frame
+    const late = new Promise((d) => setTimeout(d, 3000));
+    // Each material must be compiled for the target it's really drawn to, on a shape with the same attributes:
+    // three.js makes another program for any difference, and then the first picture stops to compile the right ones.
+    const jobs: Promise<unknown>[] = [];
+    const compile = (what: THREE.Scene, to: THREE.WebGLRenderTarget | null) => {
+      r.setRenderTarget(to);
+      jobs.push(r.compileAsync(what, this.camera));
+      r.setRenderTarget(null);
+    };
+    const rt = this.post ? new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }) : null;
+    compile(this.scene, rt); // with post-processing the scene is drawn into half-float targets
+    if (this.post && rt) {
+      const { inner, screen } = this.post.materials();
+      const materials = (list: unknown[]) => {
+        const mats = new Set<THREE.Material>(), seen = new Set<unknown>();
+        const collect = (o: unknown, depth: number): void => {
+          if (!o || typeof o !== "object" || seen.has(o) || depth > 3) return;
+          seen.add(o);
+          if (o instanceof THREE.Material) { mats.add(o); return; }
+          if (o instanceof THREE.Object3D || o instanceof THREE.Texture || o instanceof THREE.WebGLRenderTarget || o instanceof THREE.BufferGeometry || o === this.scene || o === this.camera) return;
+          for (const v of Array.isArray(o) ? o : Object.values(o)) collect(v, depth + 1);
+        };
+        for (const p of list) {
+          collect(p, 0);
+          // FullScreenQuad keeps its material on a private mesh
+          const q = (p as { fsQuad?: { material?: THREE.Material } }).fsQuad;
+          if (q?.material) mats.add(q.material);
+          if (p instanceof THREE.Material) mats.add(p);
+        }
+        return mats;
+      };
+      const geo = new THREE.PlaneGeometry(1, 1).deleteAttribute("normal"); // the passes draw a bare triangle
+      const set = (mats: Iterable<THREE.Material>) => {
+        const tmp = new THREE.Scene();
+        for (const m of mats) tmp.add(new THREE.Mesh(geo, m));
+        return tmp;
+      };
+      const mats = materials([...inner, ...(this.bloomComposer?.passes ?? [])]);
+      if (screen) mats.delete(screen); // the one step drawn to the screen itself
+      compile(set(mats), rt);
+      if (screen) compile(set([screen]), null);
+      geo.dispose();
+    }
+    // meanwhile, upload the textures in short turns instead of all inside the first frame
     const texs = new Set<THREE.Texture>();
     this.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material;
       for (const mat of Array.isArray(m) ? m : m ? [m] : [])
         for (const v of Object.values(mat)) if (v instanceof THREE.Texture) texs.add(v);
     });
+    let turn = performance.now();
     for (const t of texs) {
       r.initTexture(t);
+      if (performance.now() - turn < 8) continue;
       await new Promise((d) => setTimeout(d, 0));
+      turn = performance.now();
     }
-    if (!this.composer) {
-      await compile(this.scene);
-      return;
-    }
-    // with post-processing the scene is drawn into half-float targets (a different program variant than the screen),
-    const sceneRt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
-    r.setRenderTarget(sceneRt);
-    await compile(this.scene);
-    r.setRenderTarget(null);
-    sceneRt.dispose();
-    const mats = new Set<THREE.Material>();
-    const seen = new Set<unknown>();
-    const collect = (o: unknown, depth: number): void => {
-      if (!o || typeof o !== "object" || seen.has(o) || depth > 3) return;
-      seen.add(o);
-      if (o instanceof THREE.Material) { mats.add(o); return; }
-      if (o instanceof THREE.Object3D || o instanceof THREE.Texture || o instanceof THREE.WebGLRenderTarget || o instanceof THREE.BufferGeometry || o === this.scene || o === this.camera) return;
-      for (const v of Array.isArray(o) ? o : Object.values(o)) collect(v, depth + 1);
-    };
-    for (const p of [...this.composer.passes, ...(this.bloomComposer?.passes ?? [])]) collect(p, 0);
-    // FullScreenQuad keeps its material on a private mesh
-    for (const p of [...this.composer.passes, ...(this.bloomComposer?.passes ?? [])]) {
-      const q = (p as unknown as { fsQuad?: { material?: THREE.Material } }).fsQuad;
-      if (q?.material) mats.add(q.material);
-    }
-    const tmp = new THREE.Scene();
-    const geo = new THREE.PlaneGeometry(1, 1);
-    for (const m of mats) {
-      const mesh = new THREE.Mesh(geo, m);
-      mesh.frustumCulled = false;
-      tmp.add(mesh);
-    }
-    // passes render into half-float targets (linear, no tone mapping) and the last ones to the screen: both variants
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
-    const prev = r.getRenderTarget();
-    r.setRenderTarget(rt);
-    await compile(tmp);
-    r.setRenderTarget(null);
-    await compile(tmp);
-    r.setRenderTarget(prev);
-    rt.dispose();
-    geo.dispose();
+    await Promise.race([Promise.all(jobs), late]);
+    rt?.dispose();
   }
 
   /** Pixels drawn while the picture moves; the watchdog lowers it on slow devices. */
@@ -626,10 +661,7 @@ export class Stage {
     const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
     // standing still there's time for 4 samples per pixel: without them thin light strips break into dashes
     const samples = moving || !this.sharpStill || w * h * this.ratioFor(w, h) ** 2 > 2e6 ? 0 : 4; // too heavy for big views
-    const targets = this.composer ? [this.composer.renderTarget1, this.composer.renderTarget2] : [];
-    const switched = targets.some((t) => t.samples !== samples);
-    for (const t of targets) if (t.samples !== samples) { t.samples = samples; t.dispose(); }
-    if (switched || Math.abs(this.ratioFor(w, h) - this.renderer.getPixelRatio()) > 0.01) this.resize();
+    if (this.post?.setSamples(samples) || Math.abs(this.ratioFor(w, h) - this.renderer.getPixelRatio()) > 0.01) this.resize();
   }
 
   /** The still picture is too slow at full sharpness: keep it at the moving one. */
@@ -648,8 +680,8 @@ export class Stage {
       this.resize();
       return true;
     }
-    if (this.quality === "high" && this.gtao) {
-      this.gtao.enabled = false;
+    if (this.quality === "high" && this.post?.gtao) {
+      this.post.shade = false;
       this.quality = "medium";
       return true;
     }
@@ -693,15 +725,7 @@ export class Stage {
     this.renderer.setSize(w, h, false);
     this.renderer.domElement.style.width = "100%";
     this.renderer.domElement.style.height = "100%";
-    if (this.composer) {
-      const pr = this.renderer.getPixelRatio();
-      this.composer.setPixelRatio(pr);
-      this.composer.setSize(w, h);
-      // corner shading is soft anyway: half resolution looks the same and gives back most of its cost (DEVLOG)
-      this.outlineErr?.setWidth(1.1 * pr);
-      const ao = Math.min(pr / 2, 1);
-      this.gtao?.setSize(Math.ceil(w * ao), Math.ceil(h * ao));
-    }
+    this.post?.setSize(this.renderer.domElement.width, this.renderer.domElement.height, this.renderer.getPixelRatio());
     // blurred things keep one resolution, so the reflection and the glow look the same moving and still
     this.mirror?.setSize(Math.ceil(w * SOFT_RATIO), Math.ceil(h * SOFT_RATIO));
     if (this.bloomComposer) {
@@ -712,6 +736,9 @@ export class Stage {
 
   dispose(): void {
     this.ro.disconnect();
+    this.post?.dispose();
+    this.bloomComposer?.dispose();
+    this.mirror?.dispose();
     this.renderer.dispose();
   }
 }

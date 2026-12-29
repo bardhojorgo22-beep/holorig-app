@@ -22,6 +22,8 @@ export const globalUniforms = {
   uRgbColor2: { value: new THREE.Color(0.62, 0.78, 1.0) },
   /** 1 while the selective-bloom pass renders: surfaces output only their emitted light (lights, ARGB, warning tint). */
   uEmissiveOnly: { value: 0 },
+  /** The light strips are on up to this height (world y, cm): they climb the case when the PC is switched on. Large = all on. */
+  uLightTop: { value: 1e4 },
   /** 1 with post-processing: lights are twice as bright as in Low graphics, which has no glow around them. */
   uLitBoost: { value: 0 },
 };
@@ -87,6 +89,7 @@ export function patchMaterial(mat: THREE.MeshStandardMaterial, o: PatchOptions):
     shader.uniforms.uRgbColor2 = globalUniforms.uRgbColor2;
     shader.uniforms.uEmissiveOnly = globalUniforms.uEmissiveOnly;
     shader.uniforms.uLitBoost = globalUniforms.uLitBoost;
+    shader.uniforms.uLightTop = globalUniforms.uLightTop;
     shader.uniforms.uRgbPart = o.part.uRgbPart;
     shader.uniforms.uPhase = { value: o.rainbow ?? 0 };
     shader.uniforms.uRbGain = { value: o.rainbowGain ?? 1 };
@@ -113,6 +116,7 @@ uniform vec3 uRgbColor;
 uniform vec3 uRgbColor2;
 uniform float uEmissiveOnly;
 uniform float uLitBoost;
+uniform float uLightTop;
 uniform float uRgbPart;
 uniform float uPhase;
 uniform float uRbGain;
@@ -143,6 +147,9 @@ ${RAINBOW_GLSL}
     // full (rainbow) mode: deeper hues (pow pulls the secondary channels down), so the strips read saturated after
     // tone mapping instead of pastel; subtle and off never take this branch's colour
     vec3 col = mix(mix(uRgbColor, uRgbColor2, 0.5 + 0.5 * sin(h * 6.2832)), pow(hrHue(h), vec3(1.7)), uRgbRainbow);
+    // switching on: dark above the climbing edge, and brighter right under it
+    float below = uLightTop - vHrWorld.y;
+    col *= smoothstep(0.0, 2.0, below) * (2.2 - 1.2 * smoothstep(0.0, 7.0, below));
     // every light strip follows the viewer's RGB setting (off / the mood's colours / rainbow); non-RGB parts stay dark
     totalEmissiveRadiance = mix(totalEmissiveRadiance, col * lum * uRbGain * uRgbPart * uRgb, step(0.001, lum));
   }\n`;
@@ -185,33 +192,34 @@ export function hqActive(): boolean {
   return !!HQ;
 }
 const repeated = new Map<string, THREE.Texture>();
-function rep(t: THREE.Texture, r: number): THREE.Texture {
-  const k = `${t.uuid}|${r}`;
+function rep(t: THREE.Texture, r: number, channel: number): THREE.Texture {
+  const k = `${t.uuid}|${r}|${channel}`;
   let c = repeated.get(k);
   if (!c) {
     // clones share the image (one upload); only the UV transform differs
     c = t.clone();
     c.repeat.set(r, r);
+    c.channel = channel;
     c.needsUpdate = true;
     repeated.set(k, c);
   }
   return c;
 }
-/** Surface finish detail from the HQ set: satin powder-coat grain, or brushed-metal streaks. No-op without HQ. */
-export function applyFinish(m: THREE.MeshStandardMaterial, finish: "powder" | "brushed", repeat = 4): void {
+/** Surface finish detail from the HQ set: satin powder-coat grain, or brushed-metal streaks. No-op without HQ. `channel`: which texture coordinates. */
+export function applyFinish(m: THREE.MeshStandardMaterial, finish: "powder" | "brushed", repeat = 4, channel = 0): void {
   if (!HQ) return;
   if (finish === "powder") {
     if (!m.normalMap) {
-      m.normalMap = rep(HQ.powder, repeat);
+      m.normalMap = rep(HQ.powder, repeat, channel);
       m.normalScale.set(0.22, 0.22);
     }
   } else {
     if (!m.normalMap) {
-      m.normalMap = rep(HQ.brushed, repeat);
+      m.normalMap = rep(HQ.brushed, repeat, channel);
       m.normalScale.set(0.3, 0.3);
     }
     if (!m.roughnessMap) {
-      m.roughnessMap = rep(HQ.brushedRough, repeat);
+      m.roughnessMap = rep(HQ.brushedRough, repeat, channel);
       m.roughness = Math.min(1, m.roughness / 0.75); // the map averages ~0.75
     }
   }
