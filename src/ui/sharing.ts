@@ -35,13 +35,17 @@ export function shareDialog(): void {
     <label class="field"><span>Name <small>(optional, shown to them)</small></span><input type="text" class="nm" maxlength="${NAME_MAX}" value="${esc(S.name)}" placeholder="Anna's first PC" autocomplete="off"></label>
     <label class="field"><span>Link</span><input type="text" class="url" readonly value="${esc(link())}"></label>
     <div class="row-btns"><button class="btn close" type="button">Close</button>${sheet ? `<button class="btn copy" type="button">${icon("link")} Copy link</button><button class="btn primary send-sheet" type="button">Send it…</button>` : `<button class="btn primary copy" type="button">${icon("link")} Copy link</button>`}</div>
-    ${SHOP ? "" : `<p class="fine">Asking on Reddit or in a forum? <button class="linkish md" type="button">Copy the parts as a table</button></p>`}`);
+    ${SHOP ? "" : `<p class="fine">${S.view ? `For a group chat: <button class="linkish pic" type="button">make a picture of it</button><br>` : ""}Asking on Reddit or in a forum? <button class="linkish md" type="button">Copy the parts as a table</button></p>`}`);
   const name = d.querySelector<HTMLInputElement>(".nm")!, url = d.querySelector<HTMLInputElement>(".url")!;
   name.addEventListener("input", () => { S.name = cleanName(name.value); url.value = link(); showAddress(); });
   url.addEventListener("focus", () => url.select());
   const cp = d.querySelector<HTMLElement>(".copy")!;
   cp.addEventListener("click", () => void copy(link(), "Link copied. Paste it anywhere.", cp));
   name.addEventListener("keydown", (e) => { if (e.key === "Enter") cp.click(); });
+  d.querySelector(".pic")?.addEventListener("click", async () => {
+    const picture = S.view!.snapshot();
+    try { await (await import("./sharecard")).shareCard(picture); } catch { toast("The picture couldn't be saved"); }
+  });
   d.querySelector(".md")?.addEventListener("click", (e) => void copy(asText(), "Parts copied. Paste them into your post.", e.currentTarget as HTMLElement));
   d.querySelector(".send-sheet")?.addEventListener("click", async () => {
     const title = S.name || (SHOP ? `My PC from ${SHOP.name}` : "My PC build on HoloRig");

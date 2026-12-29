@@ -42,7 +42,7 @@ test("memory can be filtered by speed and capacity, and the filters are still th
   const rows = page.locator(".picker .prow");
   const count = await rows.count();
   expect(count).toBeGreaterThan(1);
-  for (const t of await rows.allInnerTexts()) { expect(t).toContain("6000 MT/s"); expect(t).toMatch(/32\s?GB/); }
+  for (const t of await rows.allTextContents()) { expect(t).toContain("6000 MT/s"); expect(t).toMatch(/32\s?GB/); } // textContent: rows out of view aren't drawn
   await expect(page.locator(".f-toggle")).toHaveText("Filters (2)");
   await page.keyboard.press("Escape");
   await openList(page, "ram");

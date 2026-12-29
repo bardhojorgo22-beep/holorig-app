@@ -766,6 +766,8 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
   .stage-foot a { min-height: 24px; }
   .spec-card :is(.pd-links, .src) a, .forget a, .total .sub a { display: inline-block; padding-block: 6px; }
 }
+/* the picture for a chat */
+.card-pic { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 /* Windows' high-contrast mode drops backgrounds: keep what shows a state */
 @media (forced-colors: active) {
   .toggle input { border: 2px solid ButtonText; } .toggle input::after { background: ButtonText; } .toggle input:checked { background: Highlight; forced-color-adjust: none; }

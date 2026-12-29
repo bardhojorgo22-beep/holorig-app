@@ -25,7 +25,7 @@ for (const s of scenarios) {
     await expect(page.locator("#status-pill")).toContainText(/problem/i);
     if (s.code !== "COOL-STOCK") {
       await expect(issue.locator(".why")).toContainText(/\S/);
-      await expect(issue.locator(".how")).toContainText(/\S/);
+      await expect(issue.locator(".how").first()).toContainText(/\S/);
     }
     await expect(page.locator("#part-list .row.error")).not.toHaveCount(0);
     if (s.fixable) {

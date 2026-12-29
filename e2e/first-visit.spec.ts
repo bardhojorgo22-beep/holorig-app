@@ -87,7 +87,8 @@ test("a word explained: the tip has a name for screen readers and closes with Es
   await expect(page.locator(".tip")).toHaveCount(0);
   // in the part's panel the same words are buttons Tab can reach
   await page.locator('.row[data-cat="cpu"] .det').click();
-  const term = page.locator("#spec-card button.term").first();
+  await page.locator("#spec-card .pd-specs > summary").click();
+  const term = page.locator("#spec-card .spec-table button.term").first();
   await term.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".tip")).toBeVisible();

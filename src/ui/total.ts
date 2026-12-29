@@ -45,7 +45,8 @@ export function renderTotal(): void {
   $("#total-sub").innerHTML = SHOP ? shopPriceLine() : `${esc(known)}${basis ? `${esc(basis)}. ` : ""}<a href="/about/#prices">About our prices</a>`;
   // phones have no room for the shops, but the dates always show
   $("#total-when").textContent = SHOP || !sum.oldestChecked ? "" : `Checked ${formatDateRange(sum.oldestChecked, sum.newestChecked!).replace(/, \d{4}$/, "")}`;
-  $<HTMLButtonElement>("#shopping").disabled = !n;
+  const list = document.querySelector<HTMLButtonElement>("#shopping"); // a shop's page has "Send to the shop" instead
+  if (list) list.disabled = !n;
   renderBudget(total);
   renderPower(rb.psu?.specs.wattage_w ?? 0);
   renderClearances();

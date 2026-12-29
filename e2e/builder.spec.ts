@@ -1,10 +1,10 @@
-import { test, expect, openBuilder, openFlat, statusPill } from "./fixtures";
+import { test, expect, openFlat, statusPill } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const V1: { code: string; names: string[] } = JSON.parse(readFileSync(new URL("./share-v1.json", import.meta.url), "utf8"));
 
 test("build a PC from scratch through the pickers", async ({ page }) => {
-  await openBuilder(page, "#empty");
+  await openFlat(page, "#empty");
   await expect(page.locator(".row.empty")).toHaveCount(9);
   for (const c of ["cpu", "motherboard", "ram", "cooler", "gpu", "storage", "psu", "case"]) {
     await page.locator(`.row[data-cat="${c}"]`).first().click();
@@ -160,7 +160,7 @@ test("the picker lists parts that won't fit, says why, lets you pick one, and th
   await expect(page.locator('.row[data-cat="motherboard"].error')).toHaveCount(1);
   const issue = page.locator("#issues .issue.error").first();
   await expect(issue.locator(".why")).toContainText(/\S/);
-  await expect(issue.locator(".how")).toContainText(/\S/);
+  await expect(issue.locator(".how").first()).toContainText(/\S/);
   await expect(page.locator("#status-pill")).toContainText(/problem/i);
   // one-click fixes until the build is clean again
   for (let i = 0; i < 4 && (await page.locator("#issues .issue.error").count()); i++) await page.locator("#issues .issue.error .fix-btn").first().click();

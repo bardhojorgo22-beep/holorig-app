@@ -11,6 +11,7 @@ import { cat } from "./helpers";
 import { hintFor } from "../src/logic/hints";
 import { goodPicks } from "../src/logic/goodpicks";
 import { buildSteps } from "../src/logic/steps";
+import { GLOSSARY } from "../src/logic/glossary";
 import { arrive } from "../src/logic/arrive";
 import { buildHash } from "../src/logic/share";
 import { resolve } from "../src/logic/catalog";
@@ -64,6 +65,9 @@ describe("Albanian", () => {
       for (const why of goodPicks(c, cat.all().filter((x) => x.category === c), without, cat, evaluate(without, cat)).values()) say(why);
     }
     expect([...missing]).toEqual([]);
+  });
+  it("covers every word beginner mode explains", () => {
+    expect(Object.values(GLOSSARY).filter((t) => sq(t) === t)).toEqual([]);
   });
   it("covers every step of building it", () => {
     const missing = new Set<string>();

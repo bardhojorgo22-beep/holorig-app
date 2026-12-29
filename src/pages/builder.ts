@@ -465,8 +465,6 @@ async function boot3d(): Promise<void> {
     view.setIssues(S.ev.issues);
     sk.classList.add("done");
     void canTakePhotos().then((yes) => { $("#photo").hidden = !yes; });
-    // the browser tests' way in
-    (window as unknown as Record<string, unknown>).holorig = { view, get build() { return S.build; }, setBuild: (b: Build) => setBuild(b, CATEGORIES.slice(), { sound: false }) };
   } catch (err) {
     console.error(err);
     S.view = null;
@@ -475,6 +473,8 @@ async function boot3d(): Promise<void> {
   document.body.dataset.ready = "1";
 }
 
+// the browser tests' way in
+(window as unknown as Record<string, unknown>).holorig = { get view() { return S.view; }, get build() { return S.build; }, setBuild: (b: Build) => setBuild(b, CATEGORIES.slice(), { sound: false }) };
 installRipple();
 installTips();
 installMenu();
