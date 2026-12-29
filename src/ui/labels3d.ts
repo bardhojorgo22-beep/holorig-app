@@ -13,18 +13,7 @@ const hits = (a: Rect, b: Rect, pad = 4) => a.x < b.x + b.w + pad && b.x < a.x +
 const labelOffset = new Map<Category, [number, number]>();
 let leaderSvg: SVGSVGElement | null = null;
 let labelsHidden = false;
-type Spot = { cat: Category; x: number; y: number; visible: boolean };
-/** Where the parts were in the last frame, and in a stage of what size. */
-let last: { items: Spot[]; amount: number; W: number; H: number } | null = null;
-addEventListener("resize", () => {
-  for (const e of labelEls.values()) delete e.dataset.w;
-  blockedAt = 0;
-  // on a slow computer the next frame can take a second, and until then labels would sit outside a smaller stage
-  const host = document.querySelector<HTMLElement>("#labels");
-  if (labelsHidden || !last?.W || !last.H || !host) return;
-  const fx = host.clientWidth / last.W, fy = host.clientHeight / last.H;
-  updateLabels(last.items.map((i) => ({ ...i, x: i.x * fx, y: i.y * fy })), last.amount);
-});
+addEventListener("resize", () => { for (const e of labelEls.values()) delete e.dataset.w; blockedAt = 0; });
 let blockedCache: Rect[] = [];
 let blockedAt = 0;
 
@@ -63,14 +52,13 @@ function besideThePc(items: { cat: Category; x: number; y: number; visible: bool
  * sits away from its part gets a leader line to a dot on the part. Narrow stages use short labels (category only).
  * A label that finds no free spot is hidden rather than drawn on top of another.
  */
-export function updateLabels(items: Spot[], amount: number): void {
+export function updateLabels(items: { cat: Category; x: number; y: number; visible: boolean }[], amount: number): void {
   const host = document.querySelector<HTMLElement>("#labels")!;
   const on = amount > 0.6;
   // assembled: hide once, then do nothing per frame (no layout reads while the PC just spins)
   if (!on && labelsHidden) return;
   labelsHidden = !on;
   const W = host.clientWidth, H = host.clientHeight;
-  last = on ? { items, amount, W, H } : null;
   const compact = W < 1100, columns = W >= 640; // names only where there is room beside the PC
   host.classList.toggle("compact", compact);
   if (!leaderSvg) {
