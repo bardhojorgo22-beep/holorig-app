@@ -3,7 +3,7 @@
  * and power come from the card makers' pages, the fit from the builder's checker, the sums from src/logic/power.ts.
  */
 import { partName, resolve } from "../../src/logic/catalog";
-import { estimatePower, type PowerEstimate } from "../../src/logic/power";
+import { estimatePower, type PowerEstimate, FACTOR_OTHER } from "../../src/logic/power";
 import { unconfirmedOn } from "../../src/logic/price-note";
 import { PRESETS } from "../../src/logic/presets";
 import { buyable, formatDate, formatMoney, shownPrice } from "../../src/logic/prices";
@@ -94,7 +94,7 @@ export function psuPage(): string {
       <li><b>Processor:</b> its maximum power, not the smaller "TDP" number on the box.</li>
       <li><b>Graphics card:</b> the power its maker lists.</li>
       <li><b>Everything else:</b> ${ex.restW} W for the board, memory, a drive and fans.</li>
-      <li><b>Reserve:</b> a quarter on top, because graphics cards jump above their number for tiny moments. ATX 3 power supplies are built for that; for older ones we add 40%.</li>
+      <li><b>Reserve:</b> a quarter on top, because graphics cards jump above their number for tiny moments. ATX 3 power supplies are built for that; for older ones we add ${Math.round((FACTOR_OTHER - 1) * 100)}%.</li>
       <li><b>The maker's word:</b> if the card's maker asks for more than our sum, we take the maker's number.</li>
     </ol>
     <h2>Good to know</h2>

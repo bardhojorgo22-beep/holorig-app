@@ -1,3 +1,6 @@
+import { COOLER_TIGHT_MM, GPU_TIGHT_MM, HOT_CPU_W, SLOT_MM } from "../../src/logic/compat";
+import { AMD_PPT_RATIO, FACTOR_OTHER, REST_BASE_W, REST_CAP_W } from "../../src/logic/power";
+import { CHECKLIST } from "./checks";
 import { boardSizes, coolerKinds, notches, shot } from "./guide-art";
 import { caseParts, caseTable, coolerParts, gapSentence, memoryGap, psuExample, psuExampleText, psuParts, radiatorSpots, socketTable } from "./guide-data";
 import { MORE_GUIDES } from "./guides-more";
@@ -74,11 +77,11 @@ export const FIRST_GUIDES: Guide[] = [
 <p>Don't want to do the sum? <a href="/guides/which-power-supply-for-my-graphics-card/">The table has the answer for every card</a>.</p>
 <h2>The rule in three steps</h2>
 <ol>
-  <li><strong>Add up the load.</strong> The CPU's <em>maximum</em> power, the graphics card's board power, and 50 to 100 W for everything else.</li>
-  <li><strong>Add headroom.</strong> A quarter more for a power supply made to the <strong>ATX 3</strong> standard, 40% more for an older one. Round up to the next 50 W.</li>
+  <li><strong>Add up the load.</strong> The CPU's <em>maximum</em> power, the graphics card's board power, and ${REST_BASE_W} to ${REST_CAP_W} W for everything else.</li>
+  <li><strong>Add headroom.</strong> A quarter more for a power supply made to the <strong>ATX 3</strong> standard, ${Math.round((FACTOR_OTHER - 1) * 100)}% more for an older one. Round up to the next 50 W.</li>
   <li><strong>Never go below</strong> what the graphics card's maker recommends.</li>
 </ol>
-<p>The CPU's maximum isn't the "TDP" on the box. Intel calls it Maximum Turbo Power: 253 W for a Core i9-14900K. AMD calls it PPT. When AMD doesn't list it, we take the TDP times 1.35, so a 65 W Ryzen counts as 88 W.</p>
+<p>The CPU's maximum isn't the "TDP" on the box. Intel calls it Maximum Turbo Power: 253 W for a Core i9-14900K. AMD calls it PPT. When AMD doesn't list it, we take the TDP times ${AMD_PPT_RATIO}, so a 65 W Ryzen counts as ${Math.round(65 * AMD_PPT_RATIO)} W.</p>
 <p>The builder does this for your exact parts. Open <strong>"How we estimate power"</strong> under Fit &amp; power.</p>
 <h2>Why the headroom?</h2>
 <p>Graphics cards jump above their rating for tiny moments. That's what ATX 3 is about: strong units made to it have to survive <strong>twice their rated power</strong> for a ten-thousandth of a second. A power supply that isn't near its limit also stays cooler and quieter.</p>
@@ -167,10 +170,11 @@ export const FIRST_GUIDES: Guide[] = [
 <ul>
   <li><strong>Office PC:</strong> the cooler in the CPU's box. <a href="/guides/will-my-cpu-cooler-fit/#in-the-box">Some CPUs don't come with one</a>.</li>
   <li><strong>Gaming PC:</strong> a tower air cooler.</li>
-  <li><strong>The hottest CPUs</strong>, the ones that draw around 250 W at full load: a big tower with two fans, or a 280 to 360 mm AIO.</li>
+  <li><strong>The hottest CPUs</strong>, the ones that can draw more than ${HOT_CPU_W} W: a big air cooler with two towers, or a 280 or 360 mm AIO.</li>
 </ul>
+<p>HoloRig warns you when such a CPU gets a small cooler: a single tower with one fan, or a radiator under 240 mm.</p>
 <h2>Will it fit?</h2>
-<p><strong>Air:</strong> the cooler's height has to be below the case's limit. Big towers can also hang over the memory, so very tall sticks may not go under them.</p>
+<p><strong>Air:</strong> the cooler's height has to be below the case's limit. With ${COOLER_TIGHT_MM} mm or less to spare, the side panel may press on it. Big towers can also hang over the memory, so very tall sticks may not go under them.</p>
 <p><strong>AIO:</strong> the case needs a spot for the radiator, mostly at the top or the front. {{spots}}</p>
 <p><a href="/guides/will-my-cpu-cooler-fit/">Check a cooler against your case</a></p>
 <h2>How to mount an AIO</h2>
@@ -203,7 +207,7 @@ export const FIRST_GUIDES: Guide[] = [
 <p>A case also takes the boards that are smaller than its own size. A bigger board never fits.</p>
 <h2>The four numbers to check</h2>
 <ol>
-  <li><strong>Graphics card length.</strong> A radiator at the front takes some of that space away. <a href="/guides/will-my-graphics-card-fit/">Will my graphics card fit?</a></li>
+  <li><strong>Graphics card length.</strong> Leave ${GPU_TIGHT_MM} mm or more for the power cable. A radiator at the front takes some of that space away, and a thick card needs more slots (one is about ${Math.round(SLOT_MM)} mm). <a href="/guides/will-my-graphics-card-fit/">Will my graphics card fit?</a></li>
   <li><strong>CPU cooler height</strong>, for an air cooler. <a href="/guides/will-my-cpu-cooler-fit/">Will my CPU cooler fit?</a></li>
   <li><strong>Radiator size and place</strong>, for a liquid cooler.</li>
   <li><strong>Power supply size.</strong> Many tiny cases need a small SFX one, which costs more.</li>
@@ -224,21 +228,12 @@ export const FIRST_GUIDES: Guide[] = [
     description: "A checklist for your first PC: what to check before you order, the tools you need, the order to build in and what to do at the first start.",
     updated: "2026-12-29",
     art: () => shot("exploded", "A PC with its parts floating apart: case, motherboard, cooler, processor, memory, drive, graphics card and power supply", "Eight parts make a PC. The builder can take yours apart like this too.", true),
+    live: { checked: () => `<ul class="ticks">${CHECKLIST.map(([t]) => `<li>${t}</li>`).join("")}</ul>` },
     html: `
 <p class="lead">Go through the first list before you order, and the last one before you press the power button. The builder checks everything marked with a tick for you.</p>
 <h2>Before you order</h2>
-<ul class="ticks">
-  <li>The CPU and the motherboard have the <a href="/guides/what-is-a-cpu-socket/">same socket</a>.</li>
-  <li>The board <a href="/guides/do-i-need-a-bios-update/">knows the CPU</a>, or can be updated from a USB stick.</li>
-  <li>The memory is <a href="/guides/ddr4-vs-ddr5/">the type the board takes</a>, as a kit of two sticks.</li>
-  <li>The <a href="/guides/will-my-graphics-card-fit/">graphics card fits the case</a>: length and thickness.</li>
-  <li>The <a href="/guides/will-my-cpu-cooler-fit/">cooler fits the case</a> and the socket.</li>
-  <li>The <a href="/guides/how-much-psu-do-i-need/">power supply</a> is strong enough and has the right plugs.</li>
-  <li>There's an SSD to install Windows on.</li>
-  <li>The CPU has built-in graphics, or there's a graphics card. Without either the screen stays black.</li>
-  <li>The board has Wi-Fi, if you can't run a network cable to the PC.</li>
-</ul>
-<p>And three things only you can check: a monitor with its cable, a keyboard and mouse, and a <a href="/guides/install-windows-on-a-new-pc/">USB stick with Windows</a>.</p>
+{{checked}}
+<p>And four things only you can check: two memory sticks rather than one, a monitor with its cable, a keyboard and mouse, and a <a href="/guides/install-windows-on-a-new-pc/">USB stick with Windows</a>.</p>
 <h2>Tools</h2>
 <ul><li>A Phillips #2 screwdriver. A magnetic one is a joy.</li><li>A clear table and good light.</li><li>A few cable ties.</li></ul>
 <p>Touch the bare metal of the case now and then. It takes static electricity off your hands.</p>

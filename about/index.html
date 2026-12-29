@@ -54,20 +54,21 @@
     <h2>How the checks work</h2>
     <p>Every time you change a part, HoloRig runs %RULE_COUNT% checks against the specs on file, based on AMD, Intel, NVIDIA and board-maker documentation:</p>
     <ul>
-      <li><strong>CPU and motherboard:</strong> same socket; BIOS updates the board may need first (with BIOS Flashback advice when the board has it); AMD's AM4 chipset support table.</li>
-      <li><strong>Memory:</strong> DDR4 vs DDR5; sticks vs slots; capacity; four sticks running slower; EXPO vs XMP profiles.</li>
-      <li><strong>Storage:</strong> which M.2 slot each drive goes in, M.2 SATA support, SATA ports, and slots that share lanes with the graphics card or SATA ports.</li>
-      <li><strong>Case:</strong> board size, graphics card length and how many slots it covers, cooler height, radiator mounts, power supply size and length, fans and drive bays. Lengths and heights come with the spare room in mm. We don't have a thickness limit for most cases yet, so for a very small case check the card's thickness on the case maker's page.</li>
-      <li><strong>Power:</strong> the PSU's 8-pin and 16-pin cables, and an estimate you can open up and check (see below).</li>
-      <li><strong>Pairing:</strong> a <em>rough guide</em> when the CPU and graphics card are far apart in class. It's a hint, not a benchmark. HoloRig never shows made-up FPS or "bottleneck %" numbers.</li>
+      %CHECKS%
     </ul>
     <p>Problems glow on the 3D part. Each one says why it matters and how to fix it, with one-click swaps that never create a new problem. When a check relies on an unconfirmed spec, an error becomes a warning marked "unconfirmed spec". When a spec isn't on file, HoloRig says it couldn't check.</p>
 
+    <h3 id="limits">What we can't check, or not exactly</h3>
+    <p>Some numbers aren't on the makers' pages, and some can't be known from a website. So you know where to look yourself:</p>
+    <ul>
+      %LIMITS%
+    </ul>
+
     <h2 id="power">How we estimate power</h2>
-    <p>Estimated load = the CPU's maximum power (Intel's Maximum Turbo Power, AMD's PPT, or TDP × 1.35 when AMD doesn't list it) + the graphics card's board power + 50–100 W for everything else. We recommend that × 1.25 for an ATX 3.x power supply (built for graphics-card power spikes) or × 1.4 otherwise, rounded up to 50 W, and never less than the graphics card maker's own recommendation.</p>
+    <p>Estimated load = the CPU's maximum power (Intel's Maximum Turbo Power, AMD's PPT, or TDP × %PPT_RATIO% when AMD doesn't list it) + the graphics card's board power + %REST_MIN_W%–%REST_MAX_W% W for everything else. We recommend that × %PSU_FACTOR_NEW% for an ATX 3.x power supply (built for graphics-card power spikes) or × %PSU_FACTOR_OLD% otherwise, rounded up to 50 W, and never less than the graphics card maker's own recommendation.</p>
 
     <h2 id="prices">About the prices</h2>
-    <p>Prices are <strong>reference prices, not live offers</strong>. Each one says when it was checked and at which store ("checked on Dec 17, 2026 at Newegg"). After 14 days we hide the number and show <strong>Check price</strong>, because an old price is worse than none. Parts without a recent price aren't counted in the total. When too many prices are out of date, "Build for me" picks with the last ones we checked, tells you how old they are and shows no total. "Check price" links are plain store searches, with no affiliate tags.</p>
+    <p>Prices are <strong>reference prices, not live offers</strong>. Each one says when it was checked and at which store ("checked on Dec 17, 2026 at Newegg"). After %STALE_DAYS% days the part says <strong>%NO_PRICE%</strong> instead, because an old price is worse than none. Until day %LAST_SEEN_DAYS% we still tell you what it last was, and when. Parts without a recent price aren't counted in the total. When too many prices are out of date, "Build for me" picks with the last ones we checked, tells you how old they are and shows no total. The store links next to a part are plain searches, with no affiliate tags.</p>
     <p>We don't show Amazon or Walmart prices: those stores only allow prices that come from their official APIs, which we don't use yet.</p>
     <h3 id="ebay">eBay listings</h3>
     <p>Next to a part's reference price you may see a separate box, "eBay: $X · as of 14:05". That is the <strong>lowest new, Buy It Now listing on eBay in the US</strong>, shipping included, fetched from eBay's Browse API at that time and refreshed at least every 6 hours. It's a marketplace listing from an individual seller, not one of the stores we check, and it is never used in a build's total. We only show it when the listing title matches the exact part (same model, memory, capacity, wattage), the seller has a solid feedback history, and the price is believable next to the store price; otherwise the box stays empty. The link goes to the listing itself, with no affiliate tag.</p>
