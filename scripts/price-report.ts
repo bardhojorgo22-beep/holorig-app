@@ -6,11 +6,14 @@
  *   npm run price-report -- --today=2026-12-31 as of another day (e.g. to see what goes stale next)
  *   npm run price-report -- --list             also list every unpriced and stale part id
  *   npm run price-report -- --json             machine-readable
+ * It ends with the to-do list: which parts to price again by which day, so that every starter build and Build for me
+ * at the popular budgets keep working, and which prices look odd enough to check by hand (scripts/price-plan.ts).
  */
 import { catalog } from "../src/logic/catalog";
 import { listingUrl, priceHiddenReason, setPriceToday, priceToday, STALE_DAYS, ageDays } from "../src/logic/prices";
 import { PRESETS, availablePresets } from "../src/logic/presets";
 import { CATEGORIES, type Part } from "../src/logic/types";
+import { priceErrors, priceOutliers, pricePlan } from "./price-plan";
 
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split("=")[1];
 if (arg("today")) setPriceToday(arg("today")!);
@@ -48,8 +51,11 @@ const wanted = PRESETS.map((p) => {
   return { preset: p.id, offered: offered.has(p.id), needPrice: ids.filter((id) => priceHiddenReason(cat.get(id)!, today) !== null) };
 });
 
+const plan = pricePlan(cat, today);
+const odd = [...priceErrors(cat.all()), ...priceOutliers(cat, today)];
+
 if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ today, categories: rows, total: sum, presets: wanted, lists }, null, 2));
+  console.log(JSON.stringify({ today, categories: rows, total: sum, presets: wanted, lists, plan, odd }, null, 2));
   process.exit(0);
 }
 
@@ -68,6 +74,15 @@ console.log(widths.map((w) => "-".repeat(w)).join("  "));
 table.forEach((t, i) => { if (i === table.length - 1) console.log(widths.map((w) => "-".repeat(w)).join("  ")); console.log(line(t)); });
 console.log(`\nStarter builds offered: ${[...offered].join(", ") || "none"}${offered.size < PRESETS.length ? ` (hidden: ${PRESETS.filter((p) => !offered.has(p.id)).map((p) => p.id).join(", ")})` : ""}`);
 for (const w of wanted) if (w.needPrice.length) console.log(`  ${w.preset}: price these to keep its own parts: ${w.needPrice.join(", ")}`);
+
+console.log(`\nPrice these again, by the day shown (their last day on the site), to keep the starter builds and Build for me alive:`);
+for (const by of [...new Set(plan.rows.map((r) => r.by))]) {
+  const l = plan.rows.filter((r) => r.by === by);
+  console.log(`  ${by === "no price" ? "now (no price)" : by < today ? `now (gone since ${by})` : by}: ${l.length} part${l.length === 1 ? "" : "s"}`);
+  for (const r of l) console.log(`    ${r.id}  [${r.source ?? "no shop"}]  ${r.builds.slice(0, 3).join(", ")}${r.builds.length > 3 ? ` and ${r.builds.length - 3} more` : ""}${r.url ? `\n      ${r.url}` : ""}`);
+}
+if (plan.empty.length) console.log(`  Build for me finds nothing today for: ${plan.empty.join(", ")}`);
+if (odd.length) console.log(`\nCheck by hand:\n${odd.map((x) => `  ${x}`).join("\n")}`);
 if (process.argv.includes("--list")) {
   for (const c of CATEGORIES) {
     const l = lists[c];
