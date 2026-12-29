@@ -1155,16 +1155,16 @@
     },
     "dimensions": {},
     "price_usd": 199.99,
-    "price_checked": "2026-10-07",
-    "price_source": "Micro Center",
-    "price_url": "https://www.microcenter.com/product/683539/corsair-icue-link-titan-360-rx-rgb-360mm-water-cooling-kit-black",
+    "price_checked": "2026-12-29",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061018-ww/icue-link-titan-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061018-ww",
     "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061018-ww/icue-link-titan-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061018-ww",
     "extra_sources": [
       "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": false,
+    "price_note": "Read on Corsair's own US store, Out Of Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1326,7 +1326,7 @@
       "radiator_length_mm": 312
     },
     "price_usd": 179.99,
-    "price_checked": "2026-12-26",
+    "price_checked": "2026-12-29",
     "price_source": "Corsair",
     "price_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061017-ww/icue-link-titan-280-rx-rgb-aio-liquid-cpu-cooler-cw-9061017-ww",
     "source_url": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061017-ww/icue-link-titan-280-rx-rgb-aio-liquid-cpu-cooler-cw-9061017-ww",

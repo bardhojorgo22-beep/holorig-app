@@ -1,8 +1,5 @@
 {
   "_about": "Parts no allowed shop sells new any more (discontinued) or that only marketplace / third-party sellers offer (marketplace-only), from the reasons in Vision's PRICES.md (pass 3, 2026-12-18). scripts/build-data.mjs sets discontinued: true on them: they stay hidden like other unpriced parts, their part pages get noindex and they leave sitemap.xml. Reviewed by hand: notes that only say 'sold out', 'page would not load' or 'search budget ran out' are not listed. Remove an id here when a shop sells it again.",
-  "intel-core-ultra-7-265k": {
-    "reason": "discontinued"
-  },
   "deepcool-ak400": {
     "reason": "discontinued"
   },
@@ -69,16 +66,10 @@
   "samsung-970-evo-plus-1tb": {
     "reason": "marketplace-only"
   },
-  "corsair-mp700-pro-2tb": {
-    "reason": "discontinued"
-  },
   "kingston-kc3000-2tb": {
     "reason": "marketplace-only"
   },
   "teamgroup-mp44-2tb": {
-    "reason": "marketplace-only"
-  },
-  "corsair-cx650": {
     "reason": "marketplace-only"
   },
   "be-quiet-system-power-11-450w": {

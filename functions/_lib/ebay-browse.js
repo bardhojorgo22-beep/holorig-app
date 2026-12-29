@@ -19,6 +19,14 @@ export const MAX_LOOKUPS_PER_REQUEST = 10;
 /** Soft cap per isolate per UTC day, far below eBay's 5,000 Browse calls/day. */
 export const MAX_CALLS_PER_ISOLATE_DAY = 1500;
 
+/** One slow answer from eBay must not hold up the visitor's request. */
+export const CALL_TIMEOUT_MS = 5000;
+/** No new lookups start after this long; the parts not reached come back as `pending`. */
+export const DEADLINE_MS = 12_000;
+/** How long we leave eBay alone after it refused the keys (or didn't answer), and after "too many requests". */
+export const PAUSE_TOKEN_MS = 60_000;
+export const PAUSE_LIMIT_MS = 10 * 60_000;
+
 const TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token";
 const SEARCH_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search";
 
@@ -38,11 +46,15 @@ let token = null; // { value, exp }
 let tokenInFlight = null;
 const memory = new Map(); // id -> { quote, at }
 const usage = { day: "", calls: 0 };
+let pausedUntil = 0;
+const paused = () => Date.now() < pausedUntil;
+const pause = (ms) => (pausedUntil = Math.max(pausedUntil, Date.now() + ms));
 
 export function _resetForTests() {
   token = null;
   tokenInFlight = null;
   memory.clear();
+  pausedUntil = 0;
   usage.day = "";
   usage.calls = 0;
 }
@@ -57,8 +69,18 @@ function getToken(env, fetcher) {
 }
 
 async function fetchToken(env, fetcher) {
+  try {
+    return await requestToken(env, fetcher);
+  } catch (e) {
+    pause(PAUSE_TOKEN_MS);
+    throw e;
+  }
+}
+
+async function requestToken(env, fetcher) {
   const res = await fetcher(TOKEN_URL, {
     method: "POST",
+    signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
     headers: { "content-type": "application/x-www-form-urlencoded", authorization: "Basic " + b64(`${env.EBAY_CLIENT_ID}:${env.EBAY_CLIENT_SECRET}`) },
     body: "grant_type=client_credentials&scope=" + encodeURIComponent("https://api.ebay.com/oauth/api_scope"),
   });
@@ -80,6 +102,7 @@ export const callsToday = () => usage.calls;
 
 /** One Browse search; returns item summaries. */
 export async function search(env, q, categoryId, fetcher = fetch) {
+  if (paused()) throw new Error("eBay calls are paused");
   const tok = await getToken(env, fetcher);
   spend();
   const u = new URL(SEARCH_URL);
@@ -89,6 +112,7 @@ export async function search(env, q, categoryId, fetcher = fetch) {
   u.searchParams.set("sort", "price");
   u.searchParams.set("limit", "50");
   const res = await fetcher(u.toString(), {
+    signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
     headers: {
       authorization: `Bearer ${tok}`,
       "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
@@ -97,6 +121,7 @@ export async function search(env, q, categoryId, fetcher = fetch) {
     },
   });
   if (res.status === 401) token = null;
+  if (res.status === 429) pause(PAUSE_LIMIT_MS);
   if (!res.ok) throw new Error(`eBay search failed: HTTP ${res.status}`);
   const body = await res.json();
   return body.itemSummaries || [];
@@ -185,7 +210,8 @@ export async function cachePut(env, id, entry, waitUntil) {
 }
 
 /**
- * Quotes for many parts: cached ones straight away, then up to MAX_LOOKUPS_PER_REQUEST uncached ones (2 at a time).
+ * Quotes for many parts: cached ones straight away, then up to MAX_LOOKUPS_PER_REQUEST uncached ones (2 at a time),
+ * for at most about DEADLINE_MS. While eBay calls are paused the uncached ones are null, not pending: asking again won't help.
  * Returns { quotes: {id: quote|null}, pending: [ids not looked up yet], calls, cached }.
  */
 export async function ebayBrowseQuotes(env, parts, { fetcher = fetch, waitUntil, now = () => new Date() } = {}) {
@@ -203,7 +229,12 @@ export async function ebayBrowseQuotes(env, parts, { fetcher = fetch, waitUntil,
   const doNow = todo.slice(0, MAX_LOOKUPS_PER_REQUEST);
   const pending = todo.slice(MAX_LOOKUPS_PER_REQUEST).map((p) => p.id);
   let calls = 0;
+  const started = Date.now();
   for (let i = 0; i < doNow.length; i += 2) {
+    if (Date.now() - started > DEADLINE_MS) {
+      pending.unshift(...doNow.slice(i).map((p) => p.id));
+      break;
+    }
     await Promise.all(
       doNow.slice(i, i + 2).map(async (p) => {
         try {
