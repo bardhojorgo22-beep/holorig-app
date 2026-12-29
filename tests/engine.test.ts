@@ -143,6 +143,11 @@ describe("limits: exactly at the limit fits, one more doesn't", () => {
     expect(ram("teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01")).toBe("warning");
     expect(ram("corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30")).toBeNull();
   });
+  it('says "an 850 W" and "a 750 W"', () => {
+    const msg = (gpu: string) => find(checkBuild({ ...base(), motherboard: null, gpu: mk(gpu), psu: mk("corsair-cx650m-2025") }), "PSU-WATT-GPU-REC")?.message;
+    expect(msg("sapphire-nitro-plus-radeon-rx-9070-xt-16gb")).toBe("The card's maker recommends an 850 W power supply; this one is 650 W.");
+    expect(msg("sapphire-pulse-radeon-rx-9070-xt-16gb")).toBe("The card's maker recommends a 750 W power supply; this one is 650 W.");
+  });
   it("the CPU's power chip means the same for both brands: the most it draws at full load", () => {
     const chip = (id: string) => specChips(mk(id)).find((c) => c.term === "max_power")?.text;
     expect(chip("intel-core-i5-14600k")).toBe("up to 181 W");

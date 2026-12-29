@@ -227,7 +227,7 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
   if (cs.socket !== ms.socket) {
     out.add({
       code: "CPU-SOCKET", severity: "error", title: "CPU doesn't fit this motherboard",
-      message: `The ${name(cpu)} uses the ${cs.socket} socket, but the ${name(mb)} has ${ms.socket}. Different sockets are physically different.`,
+      message: `The ${name(cpu)} uses the ${cs.socket} socket, but the ${name(mb)} has ${ms.socket}. A CPU only goes into its own socket.`,
       why: "A CPU only fits a board with the same socket; it won't go in at all.",
       howTo: `Pick a motherboard with the ${cs.socket} socket, or a CPU for ${ms.socket}.`,
       parts: ["cpu", "motherboard"], fix: ["motherboard", "cpu"],
@@ -534,6 +534,8 @@ function switchedOff(fired: LaneRule[], ports: number): number {
 function slowsGpu(rb: ResolvedBuild, r: LaneRule): boolean {
   return !!rb.gpu && r.affects === rb.motherboard?.specs.pcie_x16_slots?.[0]?.name && !(r.effect === "x8" && /\bx8\b/.test(rb.gpu.specs.pcie_interface ?? ""));
 }
+/** "a 750 W", "an 850 W": said aloud, 8, 80 and 800 start with a vowel. */
+const aWatts = (w: number) => `${/^8/.test(String(w)) ? "an" : "a"} ${w} W`;
 const andList = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
 function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[]): void {
@@ -589,7 +591,7 @@ function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[])
           ? `The ${name(d)} is in ${slot.name}, which has half the usual lanes (x${slot.lanes}). It works, at about half its top speed.`
           : gen < slot.pcie_gen
             ? `The ${name(d)} is a Gen${want} drive, and this CPU runs ${slot.name} at Gen${gen}. It works, at Gen${gen} speed.`
-            : `The ${name(d)} is a Gen${want} drive in a Gen${gen} slot (${slot.name}). It works, at Gen${gen} speed.`,
+            : `The ${name(d)} is a Gen${want} drive, and slot ${slot.name.replace(/ \(.*\)$/, "")} is Gen${gen}. It works, at Gen${gen} speed.`,
         why: "Newer drives work in older slots; the slot sets the speed.",
         howTo: `Nothing to do: you'd only notice when copying very large files.${gen === 4 && want === 5 ? " If you haven't bought it yet, a Gen4 drive usually costs less." : ""}`,
         parts: ["storage"], fix: ["storage"],
@@ -688,7 +690,7 @@ function storageRules(rb: ResolvedBuild, out: Collector, drivesOut: DriveSlot[])
       const sata = affects.startsWith("SATA"), many = affects.includes(",");
       const what = sata ? `SATA port${many ? "s" : ""} ${andList(affects.replace(/SATA_/g, "").split(","))}` : `slot ${affects}`;
       out.add({
-        code: "LANE-OTHER", severity: "info", title: `${from} ${effect === "disabled" ? "switches off" : "slows down"} ${what}`,
+        code: "LANE-OTHER", severity: "info", title: `${from} ${effect === "disabled" ? "switch" : "slow"}${same.length > 1 ? "" : effect === "disabled" ? "es" : "s"} ${effect === "disabled" ? "off" : "down"} ${what}`,
         message: `With a drive in ${from}, ${what} ${effect === "disabled" ? (many ? "are disabled" : "is disabled") : `${many ? "run" : "runs"} at ${effect === "half_bandwidth" ? "half speed" : effect}`}.`,
         why: "The board shares its data lanes between them.",
         howTo: sata && sataNeeded ? "Plug your SATA drives into the other SATA ports." : "Only matters if you plan to use that slot or port.",
@@ -714,7 +716,9 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
         howTo: "Look at it again after you've tidied the cables.", parts: ["gpu"], fix: [],
       });
     }
-    if (g.board_power_w > 225 && plugs >= 2) {
+    // only when the PSU has a cable for each plug; if not, the problem below says so
+    const ownCables = psu ? (psu.specs.pcie_8pin_cables ?? psu.specs.pcie_8pin_count ?? plugs) : plugs;
+    if (g.board_power_w > 225 && plugs >= 2 && ownCables >= plugs) {
       out.add({
         code: "PWR-GPU-PIGTAIL", severity: "info", title: "Use a separate cable for each 8-pin plug",
         message: `This card draws ${g.board_power_w} W. Use a separate PSU cable for each 8-pin plug${usesAdapter ? " on the adapter" : ""}; don't use both ends of one cable.`,
@@ -751,7 +755,7 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
           if (need && p.connector_16pin_watts != null && p.connector_16pin_watts < need) {
             out.add({
               code: "PWR-GPU-16PIN", severity: "error", title: "The PSU's 16-pin cable is too weak for this card",
-              message: `The card needs a ${need} W 16-pin cable; this PSU's is rated ${p.connector_16pin_watts} W.`,
+              message: `The card needs ${aWatts(need)} 16-pin cable; this PSU's is rated ${p.connector_16pin_watts} W.`,
               why: "The card slows down or won't start on a weaker cable.", howTo: `Pick a power supply with a ${need > 450 ? 600 : need} W 16-pin (12V-2x6) cable.`,
               parts: ["psu", "gpu"], fix: ["psu"],
             }, [[psu, "specs.connector_16pin_watts"]]);
@@ -798,22 +802,22 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
       out.add({
         code: "PSU-WATT-ERROR", severity: "error", title: "Power supply is too weak",
         message: `Your parts can draw about ${power.loadW} W (${breakdown}), but the PSU gives ${w} W.`,
-        why: "The PC can switch off while you play, or not start at all.", howTo: `Pick at least a ${power.recommendedW} W power supply.`,
+        why: "The PC can switch off while you play, or not start at all.", howTo: `Pick at least ${aWatts(power.recommendedW)} power supply.`,
         parts: ["psu", "gpu", "cpu"], fix: ["psu"],
       }, deps);
     } else {
       if (gpu && gpuRec && w < gpuRec) {
         out.add({
           code: "PSU-WATT-GPU-REC", severity: "warning", title: "Below the card maker's PSU size",
-          message: `${name(gpu)}'s maker recommends a ${gpuRec} W power supply; this one is ${w} W.`,
-          why: "Card makers leave room for short power spikes and the rest of the PC.", howTo: `Pick a ${Math.max(gpuRec, power.recommendedW)} W power supply.`,
+          message: `The card's maker recommends ${aWatts(gpuRec)} power supply; this one is ${w} W.`,
+          why: "Card makers leave room for short power spikes and the rest of the PC.", howTo: `Pick ${aWatts(Math.max(gpuRec, power.recommendedW))} power supply.`,
           parts: ["psu", "gpu"], fix: ["psu"],
         }, [[gpu, "specs.recommended_psu_w"]]);
       } else if (w < power.recommendedW) {
         out.add({
           code: "PSU-WATT-LOW", severity: "warning", title: "Not much power to spare",
           message: `Your parts can draw about ${power.loadW} W. With room to spare that takes ${power.recommendedW} W; this PSU is ${w} W.`,
-          why: "Graphics cards spike above their rating, and a PSU near its limit gets loud or shuts off.", howTo: `Pick a ${power.recommendedW} W power supply.`,
+          why: "Graphics cards spike above their rating, and a PSU near its limit gets loud or shuts off.", howTo: `Pick ${aWatts(power.recommendedW)} power supply.`,
           parts: ["psu"], fix: ["psu"],
         }, deps);
       }
@@ -822,7 +826,7 @@ function powerRules(rb: ResolvedBuild, power: PowerEstimate, out: Collector): vo
           code: "PSU-WATT-HIGH", severity: "info", title: "Much bigger power supply than needed",
           message: `${w} W for parts that draw about ${power.loadW} W. It works fine, but it costs more than it has to.`,
           // nobody sells good ATX units much smaller than this
-          why: "You pay for watts you won't use.", howTo: `A ${Math.max(450, power.recommendedW)} W unit is enough, unless you plan a bigger graphics card later.`,
+          why: "You pay for watts you won't use.", howTo: `${aWatts(Math.max(450, power.recommendedW)).replace("a", "A")} unit is enough, unless you plan a bigger graphics card later.`,
           parts: ["psu"], fix: ["psu"],
         });
       }
