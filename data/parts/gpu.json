@@ -956,7 +956,7 @@
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown",
+    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed. SabrePC lists 900-1G144-2530-000 as out of stock, no price.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1007,7 +1007,7 @@
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown",
+    "price_note": "From a price list checked by hand, 2026-12-28; stock not shown. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed. SabrePC lists 900-1G144-2545-000 as out of stock, no price.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1058,7 +1058,7 @@
       "specs.part_number"
     ],
     "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock. Tried again on 2026-12-29: Best Buy's page didn't answer, NVIDIA's own page shows only placeholders ($XXX), so the price and stock are NOT confirmed.",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null

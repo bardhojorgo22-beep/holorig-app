@@ -35,6 +35,19 @@ export function hydrateEbay(root: ParentNode = document): void {
       if (!q || el.dataset.ebayShown === q.at) return;
       const at = new Date(q.at);
       if (!/^https:\/\/www\.ebay\.com\/itm\/\d+$/.test(q.url) || !(q.amount > 0) || isNaN(at.getTime()) || Date.now() - at.getTime() > 6 * 36e5) return;
+      // a tab left open: the listing goes when it reaches 6 hours, and the next panel may ask again
+      const before = el.className;
+      setTimeout(() => {
+        if (el.dataset.ebayShown !== q.at) return;
+        const id = el.dataset.ebay!;
+        if (st.memo[id] === q) {
+          delete st.memo[id];
+          delete st.asked[id];
+        }
+        el.className = before;
+        el.innerHTML = "";
+        delete el.dataset.ebayShown;
+      }, at.getTime() + 6 * 36e5 - Date.now());
       const time = at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       el.dataset.ebayShown = q.at;
       // one eBay link, not two: the plain "eBay" store-search link goes once a listing shows

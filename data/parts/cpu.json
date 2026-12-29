@@ -39,7 +39,7 @@
       "specs.max_power_w"
     ],
     "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock. NOT confirmed on 2026-12-29: Newegg refuses automated reading (403).",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -74,17 +74,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 649,
-    "price_checked": "2026-12-27",
-    "price_source": "Best Buy",
-    "price_url": "https://www.bestbuy.com/product/amd-ryzen-9-9950x-16-core-32-thread-4-3-ghz-5-7-ghz-max-boost-socket-am5-pci-express-5-0-unlocked-desktop-processor-silver/JXKQHH5XP5/sku/6589134",
+    "price_usd": 569.99,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/100-100001277WOF-AMD-S122430773",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -299,17 +299,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 329.99,
-    "price_checked": "2026-12-27",
-    "price_source": "Central Computers",
-    "price_url": "https://www.centralcomputer.com/amd-ryzen-7-9700x-desktop-processor-without-cooler-8-cores-16-threads-3-8ghz-base-clock-5-5ghz-max-turbo-65w-tdp-amd-radeon.html",
+    "price_usd": 305.24,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/100-100001404WOF-AMD-S125941795",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -344,17 +344,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 209,
-    "price_checked": "2026-12-27",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-5-9000-series-ryzen-5-9600x-granite-ridge-socket-am5-desktop-cpu-processor/p/N82E16819113844",
+    "price_usd": 192.38,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/100-100001405WOF-AMD-S189751681",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-5-9600x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -437,7 +437,7 @@
     },
     "dimensions": {},
     "price_usd": 375.92,
-    "price_checked": "2026-12-28",
+    "price_checked": "2026-12-29",
     "price_source": "SabrePC",
     "price_url": "https://www.sabrepc.com/100-100000910WOF-AMD-S6972455",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html",
@@ -446,7 +446,7 @@
       "specs.max_power_w"
     ],
     "in_stock": true,
-    "price_note": "Read on SabrePC's own US store, In Stock, ships in 2-3 days",
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -573,17 +573,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 199,
-    "price_checked": "2026-12-27",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/amd-ryzen-5-7600x-ryzen-5-7000-series-raphael-zen-4-socket-am5/p/N82E16819113770",
+    "price_usd": 180.52,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/100-100000593WOF-AMD-S5928189",
     "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html",
     "extra_sources": [],
     "unverified": [
       "specs.max_power_w"
     ],
-    "in_stock": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1087,18 +1087,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 539.99,
-    "price_checked": "2026-12-28",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1781469-REG/intel_bx8071514900k_core_i9_14900k_24_core_lga.html",
+    "price_usd": 512.72,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX8071514900K-Intel-S135230897",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236773/intel-core-i9-processor-14900k-36m-cache-up-to-6-00-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": null,
+    "in_stock": true,
     "price_read_on": null,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-28; the list doesn't give stock",
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1133,18 +1133,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 390.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-i7-14th-gen-core-i7-14700k-raptor-lake-lga-1700-desktop-cpu-processor/p/N82E16819118466",
+    "price_usd": 341.72,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX8071514700K-Intel-S138781097",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236783/intel-core-i7-processor-14700k-33m-cache-up-to-5-60-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
     "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
-    "price_note": "BX8071514700K; B&H also $390.99 in stock",
+    "price_read_on": null,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1408,17 +1408,17 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 309.99,
-    "price_checked": "2026-12-16",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-ultra-7-270k-plus-core-ultra-7-series-2-arrow-lake-refresh-lga-1851-desktop-cpu-processor/p/N82E16819118628",
+    "price_usd": 328.04,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX80768270K-Intel-S184563494",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": null,
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock; SabrePC says it can't be cancelled or returned",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1453,20 +1453,20 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 395.58,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX80768265K-Intel-S8400025",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "in_stock": null,
-    "price_note": "B&H: No Longer Available. Newegg N82E16819118506 marketplace only ($340+). Best Buy SKU 12833230 seller not stated - skipped",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock; SabrePC says it can't be cancelled or returned",
     "price_read_on": null,
-    "discontinued": true,
-    "discontinued_reason": "discontinued"
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "intel-core-ultra-5-250k-plus",
@@ -1543,18 +1543,18 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 239.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/intel-core-ultra-5-245k-arrow-lake-lga-1851-desktop-cpu-processor/p/N82E16819118508",
+    "price_usd": 216.31,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX80768245K-Intel-S8401195",
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/241067/intel-core-ultra-5-processor-245k-24m-cache-up-to-5-20-ghz/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
     "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671+4131+8000+4814",
-    "price_note": "BX80768245K (not the KF)",
+    "price_read_on": null,
+    "price_note": "Read on SabrePC's own US store, In Stock; SabrePC says it can't be cancelled or returned",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1924,7 +1924,7 @@
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock. NOT confirmed on 2026-12-29: Central Computers refuses automated reading (403); SabrePC lists it at $227.72, out of stock.",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -1959,11 +1959,11 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 249.99,
-    "price_checked": "2026-12-27",
-    "price_source": "Central Computers",
-    "price_url": "https://www.centralcomputer.com/intel-core-i5-14600kf-14th-gen-processor-14-cores-20-threads-6-8-3-5ghz-base-clock-5-3ghz-turbo-125w-tdp.html",
-    "in_stock": null,
+    "price_usd": 245.96,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX8071514600KF-Intel-S7348771",
+    "in_stock": true,
     "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/specifications.html",
     "extra_sources": [
@@ -1971,7 +1971,7 @@
       "https://www.intel.com/content/www/us/en/support/articles/000005940/processors.html"
     ],
     "unverified": [],
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "discontinued": false,
     "discontinued_reason": null
   },
@@ -2052,19 +2052,19 @@
       "max_memory_speed_2dpc": null
     },
     "dimensions": {},
-    "price_usd": 247.99,
-    "price_checked": "2026-12-18",
-    "price_source": "Newegg",
-    "price_url": "https://www.newegg.com/p/N82E16819118478",
+    "price_usd": 261.92,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/BX8071514500-Intel-S7637017",
     "in_stock": true,
-    "price_read_on": "https://www.newegg.com/p/pl?N=100007671%204131%208000%204814&page=2",
+    "price_read_on": null,
     "source_url": "https://www.intel.com/content/www/us/en/products/sku/236784/specifications.html",
     "extra_sources": [
       "https://www.intel.com/content/www/us/en/products/sku/236784/intel-core-i5-processor-14500-24m-cache-up-to-5-00-ghz/ordering.html",
       "https://www.intel.com/content/www/us/en/support/articles/000089190/processors/intel-core-processors.html"
     ],
     "unverified": [],
-    "price_note": null,
+    "price_note": "Read on SabrePC's own US store, In Stock; SabrePC says it can't be cancelled or returned",
     "discontinued": false,
     "discontinued_reason": null
   }
