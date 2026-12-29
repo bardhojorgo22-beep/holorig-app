@@ -30,7 +30,7 @@ export const KNOWN: Known[] = [
   { name: "5600X on an older-style B550 board: may need a BIOS update", build: { ...AM4, motherboard: "msi-b550-a-pro" }, errors: [], warnings: ["CPU-AM4-5000-BIOS"] },
   { name: "i5-12400F with DDR4 on B760", build: L1700, errors: [], warnings: [] },
   { name: "i5-12400F with DDR5 on a DDR5 B760 board (12th gen runs both)", build: { ...L1700, motherboard: "msi-mag-b760-tomahawk-wifi", ram: { id: D5, qty: 1 } }, errors: [], warnings: [] },
-  { name: "i7-14700K: fits, with Intel's BIOS advice", build: { ...L1700, cpu: "intel-core-i7-14700k", motherboard: "asrock-b760m-pro-rs-wifi", ram: { id: D5, qty: 1 }, cooler: "arctic-liquid-freezer-iii-360" }, errors: [], warnings: ["CPU-LGA1700-0X12B"] },
+  { name: "i7-14700K: fits, with Intel's BIOS advice", build: { ...L1700, cpu: "intel-core-i7-14700k", motherboard: "asrock-b760m-pro-rs-wifi", ram: { id: D5, qty: 1 }, cooler: "arctic-liquid-freezer-iii-360" }, errors: [], warnings: ["CPU-LGA1700-0X12B", "CPU-LGA1700-BIOS"] },
   { name: "Core Ultra 7 265K on Z890", build: L1851, errors: [], warnings: [] },
   { name: "Core Ultra 5 225F on B860 with its boxed cooler", build: { ...L1851, cpu: "intel-core-ultra-5-225f", motherboard: "asrock-b860-challenger-wifi", cooler: null }, errors: [], warnings: [] },
   { name: "A4-H2O with a 240 mm liquid cooler, SFX power and an RTX 5070 FE", build: ITX, errors: [], warnings: [] },
@@ -65,6 +65,6 @@ export const KNOWN: Known[] = [
   { name: "AM5-only low cooler on an Intel CPU", build: { ...L1851, cpu: "intel-core-ultra-5-225f", cooler: "noctua-nh-l9a-am5" }, errors: ["COOL-SOCKET"] },
   { name: "three M.2 drives on a two-slot board", build: { ...AM4, storage: ["samsung-990-pro-2tb", "kingston-nv3-1tb", "kingston-nv3-2tb"] }, errors: ["STO-M2-COUNT"] },
   { name: "hard drive in the A4-H2O (no 3.5\" bay)", build: { ...ITX, storage: ["samsung-990-pro-2tb", "seagate-barracuda-2tb"] }, errors: ["CASE-DRIVES"] },
-  { name: "14900K on a small one-fan tower: works, but warns", build: { ...L1700, cpu: "intel-core-i9-14900k", motherboard: "asrock-b760m-pro-rs-wifi", ram: { id: D5, qty: 1 }, cooler: "cooler-master-hyper-212-black" }, errors: [], warnings: ["CPU-LGA1700-0X12B", "COOL-TDP"] },
+  { name: "14900K on a small one-fan tower: works, but warns", build: { ...L1700, cpu: "intel-core-i9-14900k", motherboard: "asrock-b760m-pro-rs-wifi", ram: { id: D5, qty: 1 }, cooler: "cooler-master-hyper-212-black" }, errors: [], warnings: ["COOL-TDP", "CPU-LGA1700-0X12B", "CPU-LGA1700-BIOS"] },
   { name: "SFX power supply in an ATX case: needs a bracket", build: { ...AM5, psu: "corsair-sf750-2024" }, errors: [], warnings: ["CASE-PSU-FF"] },
 ];

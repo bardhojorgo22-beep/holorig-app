@@ -246,7 +246,7 @@ function cpuRules(rb: ResolvedBuild, out: Collector): void {
     });
   }
   // the maker lists this CPU from the board's very first BIOS: nothing to update
-  if (ms.first_bios_cpus?.includes(cpu.model)) return;
+  if (ms.first_bios_cpus?.includes(cpu.model) && !mb.unverified.includes("specs.first_bios_cpus")) return;
 
   const biosWarnings: Issue[] = [];
   const min = ms.min_bios?.[cpu.model]; // from the maker's CPU list

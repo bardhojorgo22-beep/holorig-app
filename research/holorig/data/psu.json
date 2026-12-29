@@ -1045,7 +1045,7 @@
       "efficiency": "80 PLUS Bronze",
       "cybenetics": null,
       "modular": "none",
-      "pcie_8pin_count": 4,
+      "pcie_8pin_count": 2,
       "connector_12v2x6_count": 1,
       "connector_16pin_type": "12V-2x6",
       "atx_version": "ATX 3.1",
@@ -1053,7 +1053,7 @@
       "fan_mm": 120,
       "warranty_years": 5,
       "part_number": "PA-7B3BB-US",
-      "pcie_8pin_cables": 2
+      "pcie_8pin_cables": 1
     },
     "dimensions": {
       "depth_mm": 140,
@@ -1066,10 +1066,11 @@
     "price_url": null,
     "source_url": "https://nzxt.com/products/c750-bronze-atx",
     "extra_sources": [
-      "https://nzxt.com/collection/power"
+      "https://nzxt.com/collection/power",
+      "https://cdn-g.nzxt.com/dl/PSU_C750%20Bronze%20(2025)_Digital%20Manual_V1_250310.pdf"
     ],
     "unverified": [
-      "specs.pcie_8pin_count"
+      "specs.pcie_8pin_cables"
     ],
     "in_stock": null,
     "price_note": "PA-7B3BB-US not in Newegg's NZXT PSU listing (only older C750 PA-7B1BB-US at $147.00 and C750 Gold Core PA-7G3BB-US, different models); not on Adorama C1000 page; search budget ran out"
