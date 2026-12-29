@@ -11,7 +11,7 @@ describe("pictures that browsers keep", () => {
   it("retaken build pictures come with a new version in src/logic/pictures.ts (then put both new values here)", () => {
     const h = createHash("sha1");
     for (const f of readdirSync("public/builds-img").sort()) h.update(f).update(readFileSync(`public/builds-img/${f}`));
-    expect([buildPicture("x").split("?v=")[1], h.digest("hex").slice(0, 12)]).toEqual(["p5", "e6426b2e85b5"]);
+    expect([buildPicture("x").split("?v=")[1], h.digest("hex").slice(0, 12)]).toEqual(["p6", "9953a6349688"]);
   });
   it("every page that shows one uses the current version", () => {
     const v = buildPicture("1440p");

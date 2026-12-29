@@ -3,6 +3,7 @@
  * out of stock), and stays that way when prices age: presetBuild() swaps in the closest priced part, or the preset
  * isn't offered at all. Data updates that break a preset fail here instead of shipping a broken starter build.
  */
+import { unconfirmedOn } from "../src/logic/price-note";
 import { describe, expect, it } from "vitest";
 import { resolve, Catalog } from "../src/logic/catalog";
 import { evaluate } from "../src/logic/compat";
@@ -173,6 +174,16 @@ describe("presets as prices age", () => {
     const small = { ...now, id: "sff-value-before" as typeof now.id, build: { ...now.build, cpu: "intel-core-ultra-5-225f", motherboard: "gigabyte-b860m-d3hp", ram: { id: "corsair-vengeance-ddr5-16gb-6000-cl36-cmk16gx5m2e6000z36", qty: 1 } } }; // its parts until 29 December
     expect(presetBuild(small, cat, "2027-01-02")).toEqual(small.build);
     expect(fullyPriced(small.build, cat, "2027-01-02")).toBe(false);
+  });
+  it("no total rests on a price we tried to confirm and couldn't, today or on any day of the next month", () => {
+    for (let d = 0; d < 34; d++) {
+      const day = new Date(Date.parse("2026-12-29") + d * 864e5).toISOString().slice(0, 10);
+      for (const { preset: p, build } of availablePresets(cat, day)) {
+        if (!fullyPriced(build, cat, day)) continue; // no total is shown
+        const rb = resolve(build, cat), shaky = [rb.cpu, rb.cooler, rb.motherboard, rb.ram?.part, rb.gpu, ...rb.storage, rb.psu, rb.case, rb.fan?.part].filter((x) => x && unconfirmedOn(x));
+        expect(shaky.map((x) => x!.id), `${p.id} @ ${day}`).toEqual([]);
+      }
+    }
   });
   it("when a preset part loses its price, the closest priced part takes its place", () => {
     // pretend the 1440p graphics card went out of stock

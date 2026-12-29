@@ -429,3 +429,9 @@ Each entry: what I decided and why. Change any of these freely.
 
 95. **Home page cards (Joani, 29 Dec 2026: "pretty ugly, almost the same badly cropped image"):** each starter build has its own light, case colour and angle, and
     on phones the picture sits on top, whole, instead of a narrow strip at the side. The recipe is CARDS in scripts/home-shots.mjs.
+
+96. **No ready build rests on an unconfirmed price (Joani, 29 Dec 2026):** the four PCs with an NVIDIA Founders Edition card now have the cheapest card with the same
+    chip whose price is on file from a shop: MSI RTX 5070 Ventus 2X ($899.99, Central Computers, 27 Dec), Gigabyte RTX 5080 Gaming OC ($2,119.99, Best Buy, 28 Dec) and
+    Gigabyte RTX 5090 Gaming OC ($6,999.99, Newegg, 17 Dec). Automatic swaps skip unconfirmed prices too. The shops block automatic reading, so these weren't read again on the 29th.
+97. **1080p stays as it is (Joani's rule: switch only if nothing gets worse):** the $1,151.80 PC has the same card and drive and twice the memory, but 6 cores instead of 10,
+    DDR4 on a socket that gets no newer CPUs, two memory slots instead of four and Wi-Fi 6 instead of 7.

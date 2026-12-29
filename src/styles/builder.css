@@ -661,19 +661,21 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
 }
 /* the short total bar: phones and small windows */
 @media (max-width: 599px), (max-width: 860px) and (orientation: portrait), (max-height: 520px) {
-  .total { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); }
+  .total { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 5px 12px; align-items: center; padding: 6px 12px max(5px, env(safe-area-inset-bottom)); }
   .total > .fix-bar, .total > .budget, .total > .power, .total > .send { grid-column: 1 / -1; margin: 0; }
   .total .head { display: block; }
   .total .lbl, .total .sub, .power .txt { display: none; }
   .total .sum-wrap { display: grid; justify-content: start; gap: 0; line-height: 1.25; }
-  .total .sum { font-size: 23px; } .total .sum.none { font-size: 18px; }
+  .total .sum { font-size: 21px; } .total .sum.none { font-size: 18px; }
   .total .when { display: block; font-size: 13px; color: var(--muted); }
   .total .unpriced-count { font-size: 13px; }
   .total .actions { margin: 0; grid-template-columns: 1.4fr 1fr 1fr; }
   .total .actions .btn { padding: 4px 6px; min-height: 44px; font-size: 14.5px; white-space: normal; line-height: 1.15; }
   .shop .total .head { display: flex; } .shop .total .lbl { display: block; }
   .shop .total { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .budget { order: 8; font-size: 14px; } .budget .bar { display: none; } .power { order: 9; } .power .bar { height: 4px; }
+  .budget { order: 8; font-size: 14px; } .budget .bar { display: none; }
+  /* the power supply's load is the bar's top edge, so it takes no height */
+  .total > .power { position: absolute; inset: -1px 0 auto; } .power .bar { height: 3px; border-radius: 0; }
 }
 
 /* ---------- phones, and tablets held upright: one column with the PC on top ---------- */
@@ -746,8 +748,12 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
   .prow .cmp-box { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; } .prow .pick { grid-column: 3; grid-row: 2; }
   .cmp { font-size: 14px; } .cmp :is(thead td, thead th:first-child:empty, tbody th) { width: 31%; } .cmp th { hyphens: auto; }
 }
-@media (max-width: 374px) {
+@media (max-width: 339px) {
   .total { grid-template-columns: minmax(0, 1fr); } .total .sum-wrap { display: flex; align-items: baseline; justify-content: space-between; }
+}
+@media (max-width: 374px) {
+  .total { column-gap: 9px; padding-inline: 10px; } .total .sum { font-size: 20px; } .total .when { font-size: 12px; }
+  .total .actions { gap: 5px; } .total .actions .btn { padding-inline: 3px; font-size: 14px; }
   .stage-tools .btn { padding-inline: 9px; font-size: 14px; }
 }
 

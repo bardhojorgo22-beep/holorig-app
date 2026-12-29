@@ -67,7 +67,7 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
   "1440p": {
     title: "1440p gaming PC build",
     description: "A 1440p gaming PC with a Ryzen 7 7800X3D, RTX 5070 and 32 GB of DDR5: every part, why it's there, the power it needs and what to change first.",
-    lead: "The build we'd point most people to. It has a CPU made for games, a strong graphics card and nothing you'd want to replace soon. It's also the one the builder opens with.",
+    lead: "The build we'd point most people to. It has a CPU made for games, a strong graphics card and nothing you'd want to replace soon.",
     goodFor: ["1440p gaming on a high-refresh monitor", "Gaming and streaming from one PC", "Keeping for years: AM5 is AMD's current socket"],
     notFor: ["4K with everything turned up", "Tight budgets: memory alone is a big part of the price"],
     why: {
@@ -100,7 +100,7 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
       psu: "NVIDIA recommends at least {{gpu.recommended_psu_w}} W for this card. This one has {{psu.wattage_w}} W.",
       case: "Large front fans, and space for cards up to {{case.max_gpu_length_mm}} mm. This card needs a lot of air.",
     },
-    change: ["The RTX 5080 is half the price of this card at the makers' list prices. Try that swap before you cut anything else.", "Add a second drive if you play many large games. The board has more M.2 slots."],
+    change: ["The graphics card is most of the price. An RTX 5080 costs far less, so try that swap before you cut anything else.", "Add a second drive if you play many large games. The board has more M.2 slots."],
     tips: ["Check the 16-pin plug twice: fully in, no gap, no sharp bend near it. At this power it matters most.", "Use the power supply's own 16-pin cable rather than the adapter.", "Give the PC space at the front and the back. All that heat goes into your room."],
     guides: ["graphics-card-power-cables", "how-much-psu-do-i-need", "monitor-refresh-rate"],
   },
@@ -132,7 +132,7 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
     notFor: ["A first build, if you're nervous: there's little room for hands", "Saving money: small parts cost more"],
     why: {
       cpu: "Ten cores at a base power of {{cpu.tdp_w}} W. In a case this small, low heat matters more than a bit of extra speed. Its cooler is in the box.",
-      gpu: "Only {{gpu.length_mm}} mm long and two slots thick. The case takes cards up to {{case.max_gpu_length_mm}} mm.",
+      gpu: "Only {{gpu.length_mm}} mm long and {{gpu.thickness}} mm thick. The case takes cards up to {{case.max_gpu_length_mm}} mm long.",
       motherboard: "Mini-ITX is the only size that fits. Wi-Fi is built in.",
       ram: "32 GB in two sticks. The board has only two slots, so buy what you need now.",
       storage: "One 2 TB drive, so you don't have to open the case again soon.",
@@ -140,7 +140,7 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
       case: "{{case.litres}} litres. The graphics card sits in its own space, behind the board.",
     },
     change: ["On a budget? The small and affordable build is a bit bigger and much cheaper.", "A different graphics card can be up to {{case.max_gpu_length_mm}} mm long. Check its thickness too."],
-    tips: ["Plan the cables before you fit the card. There's no room to hide a mess.", "The card uses one 16-pin plug. Push it in until it clicks, and don't bend the cable right at the plug.", "Do a test start before you close everything up."],
+    tips: ["Set the case's movable middle wall before you fit the card. This card is {{gpu.thickness}} mm thick.", "Plan the cables before you fit the card. There's no room to hide a mess.", "The card uses one 16-pin plug. Push it in until it clicks, and don't bend the cable right at the plug.", "Do a test start before you close everything up."],
     guides: ["pc-case-sizes", "graphics-card-power-cables", "pc-case-fan-setup"],
   },
   "sff-value": {
@@ -175,6 +175,7 @@ const WORKED_OUT: Record<string, (b: ResolvedBuild) => string | null> = {
   },
   "case.litres": (b) => (b.case!.specs.volume_l == null ? null : String(Math.floor(b.case!.specs.volume_l))),
   "case.fans": (b) => FANS[[...(b.case!.specs.included_fans ?? "").matchAll(/(\d+)x /g)].reduce((a, m) => a + +m[1], 0)] ?? null,
+  "gpu.thickness": (b) => (b.gpu!.dimensions.thickness_mm == null ? null : num(b.gpu!.dimensions.thickness_mm)),
   "cpu.watts": (b) => String(cpuPower(b.cpu).w),
 };
 function value(b: ResolvedBuild, part: Category, key: string): string | null {

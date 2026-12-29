@@ -1,15 +1,19 @@
 /**
  * Keeps starter builds on parts we can price. When a part in a build has no current price (none on file, older
- * than 14 days, or out of stock), it is swapped for the most similar part that does, as long as the build stays
+ * than 14 days, out of stock, or one we couldn't confirm), it is swapped for the most similar part that does, as long as the build stays
  * free of errors (and gains no warnings when that's possible). Optional fans with no priced alternative are
  * dropped; a required slot with no priced alternative keeps its part (the total then says "+ N unpriced").
  */
 import type { Catalog } from "./catalog";
 import { classOf } from "./classes";
 import { evaluate } from "./compat";
+import { unconfirmedOn } from "./price-note";
 import { buyable, priceToday, shownPrice } from "./prices";
 import type { Build, Category, Part } from "./types";
 import { copyBuild } from "./types";
+
+/** A price a total may rest on: current, and not one somebody tried to confirm and couldn't. */
+const sure = (p: Part, today: string) => buyable(p, today) && !unconfirmedOn(p);
 
 const ORDER: Category[] = ["cpu", "motherboard", "ram", "gpu", "cooler", "storage", "psu", "case", "fan"];
 
@@ -61,10 +65,10 @@ export function pricedVersion(build: Build, cat: Catalog, today = priceToday()):
   for (const c of ORDER) {
     idsIn(b, c).forEach((id, slot) => {
       const cur = cat.get(id);
-      if (!cur || buyable(cur, today)) return;
+      if (!cur || sure(cur, today)) return;
       const before = evaluate(b, cat);
       const ranked = (cat.list(c) as Part[])
-        .filter((p) => p.id !== id && buyable(p, today))
+        .filter((p) => p.id !== id && sure(p, today))
         .map((p) => ({ p, d: distance(cur, p) }))
         .sort((x, y) => x.d - y.d || (shownPrice(x.p, today) ?? 0) - (shownPrice(y.p, today) ?? 0) || x.p.id.localeCompare(y.p.id));
       let fallback: Build | null = null, fallbackId: string | null = null;

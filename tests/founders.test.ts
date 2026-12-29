@@ -7,7 +7,7 @@ import type { Part } from "../src/logic/types";
 import { cat, TODAY } from "./helpers";
 
 const FE = "nvidia-geforce-rtx-5070-founders-edition";
-const build = getPreset("1440p")!.build;
+const build = { ...getPreset("1440p")!.build, gpu: FE };
 /** The catalog with every RTX 5070 unpriced, except the ones named here. */
 const withPrices = (prices: Record<string, [number, boolean | null, string?]>) => new Catalog(cat.all().map((p) => {
   if (p.category !== "gpu" || (p as Part<"gpu">).specs.chip !== "GeForce RTX 5070") return p.price_usd === null ? p : { ...p, price_checked: TODAY };

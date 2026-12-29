@@ -1,6 +1,6 @@
 /**
  * One-click preset builds (grown from the Lens' HoloRigPresets: Budget / Mid-range / High-end).
- * Starter builds use priced parts only. Each preset is written with parts that had a current price on its
+ * Starter builds use priced parts only, and never a price somebody tried to confirm and couldn't (DECISIONS 96). Each preset is written with parts that had a current price on its
  * `checked` date; when one of them later loses its price (older than 14 days, or out of stock), presetBuild()
  * swaps in the closest priced part that keeps the build compatible (src/logic/priced.ts). When too few prices are
  * current for that, or a swap would break what the name promises (a price, a size), the preset is offered as written and the total says how many parts are unpriced: a good list
@@ -68,14 +68,14 @@ export const PRESETS: Preset[] = [
   {
     id: "1440p",
     label: "1440p gaming",
-    blurb: "A 3D V-Cache gaming CPU, an RTX 5070 Founders Edition and 32 GB of DDR5 for high-refresh 1440p.",
-    checked: "2026-12-18",
+    blurb: "A 3D V-Cache gaming CPU, an RTX 5070 and 32 GB of DDR5 for high-refresh 1440p.",
+    checked: "2026-12-29",
     build: {
       cpu: "amd-ryzen-7-7800x3d",
       cooler: "thermalright-peerless-assassin-120-se",
       motherboard: "asrock-x870-steel-legend-wifi",
       ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
-      gpu: "nvidia-geforce-rtx-5070-founders-edition",
+      gpu: "msi-geforce-rtx-5070-12g-ventus-2x-oc",
       storage: ["sandisk-optimus-5100-2tb"],
       psu: "corsair-rm750e-2025",
       case: "lian-li-lancool-207",
@@ -85,14 +85,14 @@ export const PRESETS: Preset[] = [
   {
     id: "4k",
     label: "4K gaming",
-    blurb: "The fastest gaming CPU and an RTX 5090 Founders Edition with 32 GB of video memory, on a 1000 W power supply.",
+    blurb: "The fastest gaming CPU and an RTX 5090 with 32 GB of video memory, on a 1000 W power supply.",
     checked: "2026-12-29",
     build: {
       cpu: "amd-ryzen-7-9800x3d",
       cooler: "thermalright-peerless-assassin-120-se",
       motherboard: "asrock-x870-steel-legend-wifi",
       ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
-      gpu: "nvidia-geforce-rtx-5090-founders-edition",
+      gpu: "gigabyte-geforce-rtx-5090-gaming-oc-32g",
       storage: ["sandisk-optimus-5100-2tb"],
       psu: "corsair-rm1000e-2025",
       case: "lian-li-lancool-217",
@@ -103,13 +103,13 @@ export const PRESETS: Preset[] = [
     id: "workstation",
     label: "Creator",
     blurb: "16 cores under a 360 mm liquid cooler, 64 GB of DDR5, a 16 GB RTX 5080 and 4 TB of fast storage over two drives.",
-    checked: "2026-12-18",
+    checked: "2026-12-29",
     build: {
       cpu: "amd-ryzen-9-9950x",
       cooler: "arctic-liquid-freezer-iii-360",
       motherboard: "asrock-x870-steel-legend-wifi",
       ram: { id: "corsair-vengeance-rgb-ddr5-64gb-6000-cl40-cmh64gx5m2d6000z40", qty: 1 },
-      gpu: "nvidia-geforce-rtx-5080-founders-edition",
+      gpu: "gigabyte-geforce-rtx-5080-gaming-oc-16g",
       storage: ["samsung-990-pro-2tb", "sandisk-optimus-5100-2tb"],
       psu: "corsair-rm1000e-2025",
       case: "corsair-frame-4000d-rs-black",
@@ -120,14 +120,14 @@ export const PRESETS: Preset[] = [
     id: "sff",
     label: "Small form factor",
     maxLitres: 20,
-    blurb: "An 11-litre Mini-ITX gaming PC: a 65 W 10-core Core Ultra 5 225F with its boxed cooler, SFX power and an RTX 5070 Founders Edition.",
-    checked: "2026-12-18",
+    blurb: "An 11-litre Mini-ITX gaming PC: a 65 W 10-core Core Ultra 5 225F with its boxed cooler, SFX power and an RTX 5070.",
+    checked: "2026-12-29",
     build: {
       cpu: "intel-core-ultra-5-225f",
       cooler: null,
       motherboard: "asus-rog-strix-b860-i-gaming-wifi",
       ram: { id: "corsair-vengeance-ddr5-32gb-6000-cl38-cmk32gx5m2d6000z38", qty: 1 },
-      gpu: "nvidia-geforce-rtx-5070-founders-edition",
+      gpu: "msi-geforce-rtx-5070-12g-ventus-2x-oc",
       storage: ["sandisk-optimus-5100-2tb"],
       psu: "corsair-sf750-2024",
       case: "fractal-design-terra",

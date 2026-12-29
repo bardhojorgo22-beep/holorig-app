@@ -21,6 +21,8 @@ const CARDS = {
 const toCard = (png, id) => sharp(png).modulate({ hue: CARDS[id][5], brightness: 1.12, saturation: 1.1 }).resize(800, 500).webp({ quality: 80 }).toFile(`${OUT}/${id}.webp`);
 // CARDS_FROM=folder: 960 x 600 pictures already taken on a computer with a real graphics chip (much faster)
 if (process.env.CARDS_FROM) for (const id of Object.keys(CARDS)) if (want(id)) await toCard(`${process.env.CARDS_FROM}/${id}.png`, id);
+// BIG_FROM=folder: the same at 1200 x 630, for the build pages and shared links (public/builds-img). The 1440p one has no colour shift and no turn: /builds/ shows it until its 3D is ready.
+if (process.env.BIG_FROM) for (const id of Object.keys(CARDS)) await sharp(`${process.env.BIG_FROM}/${id}.png`).modulate({ hue: id === "1440p" ? 0 : CARDS[id][5], brightness: id === "1440p" ? 1 : 1.12, saturation: id === "1440p" ? 1 : 1.1 }).jpeg({ quality: 84, mozjpeg: true }).toFile(`public/builds-img/${id}.jpg`);
 
 const SHOTS = {
   explode: { hash: "#preset=1440p", pose: (view) => view.explodeTo(1), clip: { x: 205, y: 112, width: 650, height: 450 } },

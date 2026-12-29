@@ -101,7 +101,8 @@ describe("the words on the starter builds are true for their parts", () => {
     expect(work.case!.specs.radiator_support!.top).toContain(work.cooler!.specs.radiator_mm);
     expect(tiny.case!.specs.motherboard_support).toEqual(["Mini-ITX"]);
     expect(tiny.case!.specs.psu_form_factor).not.toContain("ATX");
-    expect(tiny.gpu!.specs.slot_thickness!).toBeLessThanOrEqual(2);
+    expect(tiny.gpu!.dimensions.thickness_mm!).toBeLessThanOrEqual(tiny.case!.specs.max_gpu_thickness_mm!);
+    expect(tiny.case!.specs.layouts!.length).toBeGreaterThan(1); // "movable middle wall"
     expect(small.case!.specs.psu_form_factor).toContain("ATX");
     expect(big.case!.specs.included_fans).toMatch(/1[4-9]0 ?mm front/);
   });
