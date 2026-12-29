@@ -1583,7 +1583,7 @@
       "bios_update_notes": null,
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x DisplayPort 1.4, 1x HDMI 2.1",
       "lane_sharing_rules": null,
       "cudimm_support": null,
       "first_bios_cpus": null,
@@ -1598,12 +1598,13 @@
     "price_source": "Newegg",
     "price_url": "https://www.newegg.com/gigabyte-a620m-gaming-x-ax-micro-atx-motherboard-amd-a620-am5/p/N82E16813145504",
     "source_url": "https://www.gigabyte.com/Motherboard/A620M-GAMING-X-AX-rev-10/sp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://download.gigabyte.com/FileList/Manual/mb_manual_a620m-gx-series_1103_e.pdf"
+    ],
     "unverified": [
       "specs.lane_sharing_notes",
       "specs.bios_update_notes",
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "in_stock": null,
     "price_note": null,
@@ -4889,7 +4890,7 @@
       "bios_update_notes": "Per MSI's CPU support list: Ryzen 7000 from BIOS 7E26v10 (7500F/PRO 7x45 7E26v11; 7600X3D/7400F 7E26v1F); Ryzen 8000G 7E26v19 (8700F/8400F 7E26v1B); Ryzen 9000 9600X-9950X 7E26v1C; Ryzen 7 9800X3D and Ryzen 5 9600 7E26v1H; Ryzen 9 9900X3D/9950X3D 7E26v1J; 9700F/9500F/7400 7E26v1L; Ryzen 7 9850X3D, Ryzen 9 9950X3D2 and Ryzen 5 7500X3D 7E26v1M; Ryzen 7 7700X3D and Ryzen 5 7500 need the latest beta BIOS. Update with the Flash BIOS Button before installing a newer CPU.",
       "usb_c_front_header": true,
       "part_number": null,
-      "video_outputs": null,
+      "video_outputs": "1x DisplayPort 1.4, 1x HDMI 2.1",
       "lane_sharing_rules": null,
       "cudimm_support": null,
       "first_bios_cpus": null,
@@ -4925,11 +4926,11 @@
     "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock",
     "source_url": "https://www.msi.com/Motherboard/B650-GAMING-PLUS-WIFI/Specification",
     "extra_sources": [
-      "https://www.msi.com/api/v1/product/support/panel?product=B650-GAMING-PLUS-WIFI&type=cpu"
+      "https://www.msi.com/api/v1/product/support/panel?product=B650-GAMING-PLUS-WIFI&type=cpu",
+      "https://storage-asset.msi.com/datasheet/mb/global/B650-GAMING-PLUS-WIFI.pdf"
     ],
     "unverified": [
-      "specs.part_number",
-      "specs.video_outputs"
+      "specs.part_number"
     ],
     "notes": "usb_c_front_header from the spec page's '1x 10Gbps Type-C (front)' USB line; bios_flashback = MSI Flash BIOS button.",
     "price_read_on": null,
