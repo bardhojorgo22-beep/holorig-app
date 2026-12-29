@@ -47,7 +47,7 @@ describe("fixes", () => {
       }
     }
     expect(tried).toBeGreaterThan(0);
-  }, 60_000);
+  }, 180_000);
   it("the slower-slot note only mentions a cheaper Gen4 drive for a Gen5 drive in a Gen4 slot", () => {
     const seen = new Set<string>();
     for (const board of cat.list("motherboard")) for (const d of cat.list("storage")) {

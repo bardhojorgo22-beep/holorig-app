@@ -167,7 +167,8 @@
       "pcie_version": "PCIe 5.1",
       "fan_mm": 92,
       "warranty_years": 7,
-      "part_number": "CP-9020284-NA"
+      "part_number": "CP-9020284-NA",
+      "pcie_8pin_cables": 2
     },
     "dimensions": {
       "depth_mm": 100,
@@ -281,7 +282,8 @@
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": 10,
-      "part_number": "BP026EU"
+      "part_number": "BP026EU",
+      "connector_16pin_watts": 600
     },
     "dimensions": {
       "depth_mm": 160,
@@ -294,7 +296,8 @@
     "price_url": "https://www.bhphotovideo.com/c/product/1939771-REG/be_quiet_bp026us_pure_power_13m_750w.html",
     "source_url": "https://www.bequiet.com/de-de/products/pure-power-13-m-750w",
     "extra_sources": [
-      "https://www.bequiet.com/en/powersupply"
+      "https://www.bequiet.com/en/powersupply",
+      "https://www.bequiet.com/en-eu/products/pure-power-13-m-750w"
     ],
     "unverified": [],
     "in_stock": null
@@ -468,7 +471,8 @@
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": null,
-      "part_number": null
+      "part_number": null,
+      "connector_16pin_watts": 450
     },
     "dimensions": {
       "depth_mm": 140,
@@ -508,7 +512,8 @@
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": null,
-      "part_number": null
+      "part_number": null,
+      "connector_16pin_watts": 600
     },
     "dimensions": {
       "depth_mm": 140,
@@ -707,7 +712,9 @@
       "pcie_version": null,
       "fan_mm": 135,
       "warranty_years": 10,
-      "part_number": "PA-8G2BB-US"
+      "part_number": "PA-8G2BB-US",
+      "pcie_8pin_cables": 3,
+      "connector_16pin_watts": 600
     },
     "dimensions": {
       "depth_mm": 160,
@@ -1463,14 +1470,16 @@
       "efficiency": "Cybenetics Bronze",
       "cybenetics": "Bronze",
       "modular": "semi",
-      "pcie_8pin_count": 2,
+      "pcie_8pin_count": 4,
       "connector_12v2x6_count": 1,
       "connector_16pin_type": "12V-2x6",
       "atx_version": "ATX 3.1",
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": 7,
-      "part_number": "CP-9020310-NA"
+      "part_number": "CP-9020310-NA",
+      "pcie_8pin_cables": 2,
+      "connector_16pin_watts": 450
     },
     "dimensions": {
       "depth_mm": 140,
@@ -1501,14 +1510,16 @@
       "efficiency": "Cybenetics Bronze",
       "cybenetics": "Bronze",
       "modular": "semi",
-      "pcie_8pin_count": 2,
+      "pcie_8pin_count": 4,
       "connector_12v2x6_count": 1,
       "connector_16pin_type": "12V-2x6",
       "atx_version": "ATX 3.1",
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": 7,
-      "part_number": "CP-9020311-NA"
+      "part_number": "CP-9020311-NA",
+      "pcie_8pin_cables": 2,
+      "connector_16pin_watts": 600
     },
     "dimensions": {
       "depth_mm": 140,
@@ -1546,7 +1557,9 @@
       "pcie_version": "PCIe 5.1",
       "fan_mm": 120,
       "warranty_years": 5,
-      "part_number": "PS-SPD-0750NNFABU-7"
+      "part_number": "PS-SPD-0750NNFABU-7",
+      "pcie_8pin_cables": 1,
+      "connector_16pin_watts": 600
     },
     "dimensions": {
       "depth_mm": 140,

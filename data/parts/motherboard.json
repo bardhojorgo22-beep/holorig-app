@@ -4948,7 +4948,7 @@
       "memory_type": "DDR5",
       "dimm_slots": 2,
       "max_memory_gb": 128,
-      "max_memory_speed_mts": null,
+      "max_memory_speed_mts": 6400,
       "m2_slots": [
         {
           "name": "M2A_CPU",
@@ -5210,7 +5210,7 @@
       "memory_type": "DDR4",
       "dimm_slots": 4,
       "max_memory_gb": 128,
-      "max_memory_speed_mts": 3200,
+      "max_memory_speed_mts": 4733,
       "m2_slots": [
         {
           "name": "M2A_CPU",
@@ -5280,7 +5280,9 @@
     "price_read_on": "https://www.newegg.com/p/pl?N=100007625+601352805+4131",
     "price_note": "Price read on Newegg's In Stock B550 listing, sold by Newegg; $5.99 shipping.",
     "source_url": "https://www.gigabyte.com/Motherboard/B550-EAGLE-WIFI6/sp",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.gigabyte.com/Motherboard/B550-EAGLE-WIFI6"
+    ],
     "unverified": [
       "specs.bios_update_notes",
       "specs.part_number"
