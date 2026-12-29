@@ -426,3 +426,6 @@ Each entry: what I decided and why. Change any of these freely.
 94. **Small & affordable moves to AMD (Joani, 29 Dec 2026, replaces 86 and 93):** Ryzen 5 5600X, ASUS PRIME B550M-K WIFI, 16 GB of DDR4 and a Kingston NV3 1TB,
     $954.29 instead of $1,182.42. Same case, graphics card, cooler and power supply, and it now has Wi-Fi. The catch: AM4 gets no newer CPUs. The limit
     stays $1,155.
+
+95. **Home page cards (Joani, 29 Dec 2026: "pretty ugly, almost the same badly cropped image"):** each starter build has its own light, case colour and angle, and
+    on phones the picture sits on top, whole, instead of a narrow strip at the side. The recipe is CARDS in scripts/home-shots.mjs.

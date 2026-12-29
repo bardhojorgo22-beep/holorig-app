@@ -29,7 +29,7 @@ function builds(): string {
   return all.map(({ p, build, sum, total }) => {
     const own = foundersNote(build, cat);
     const cost = total ? whileFresh([sum.oldestChecked!], `<b>${total}</b> <small>${esc(priceBasis(sum, 1))}</small>`, "<small>Some prices are out of date, so there's no total today.</small>", "p") : "<p><small>Some prices are out of date, so there's no total today.</small></p>";
-    return `<li class="hb"><img src="/home-img/${p.id}.webp" width="640" height="336" loading="lazy" decoding="async" alt="">
+    return `<li class="hb"><img src="/home-img/${p.id}.webp" width="800" height="500" loading="lazy" decoding="async" alt="">
         <div><h3><a href="/builds/${p.id}/">${esc(p.label)}</a></h3>
         <p class="hb-in">${esc(inside(build))}</p>
         <div class="hb-cost">${cost}${own && total ? whileFresh([own.checked], esc(own.short), "", "p").replace("<p ", '<p class="hb-own" ') : ""}</div>
