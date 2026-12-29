@@ -31,6 +31,15 @@
 .dw-ok { fill: var(--ok); }
 .dw-no { fill: none; stroke: var(--err); stroke-width: 1.6; stroke-linecap: round; }
 
+/* on a phone a drawing is shrunk to two thirds: its words must not shrink with it */
+@media (max-width: 480px) {
+  .draw { padding: 10px 8px 12px; }
+  .draw figcaption { padding: 0 6px; }
+  .dw text { font-size: 15px; }
+  .dw .dw-n, .dw .dw-in { font-size: 15.5px; }
+  .dw .dw-r { font-size: 14px; }
+}
+
 /* ---------- one left edge with the header, home and footer; text stays at a readable width ---------- */
 .prose, .prose.wide { max-width: 1240px; padding-top: 44px; }
 .prose > :where(p, ul, ol, dl, h2, h3, .lead, .cta, .note, .price-row, .card-list, section > p) { max-width: 760px; }

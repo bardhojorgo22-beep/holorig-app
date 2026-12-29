@@ -3,7 +3,7 @@
  * each, say it in words too (aria-label), and never rely on colour alone. Where something is to scale the caption says so.
  */
 import type { Part } from "../../src/logic/types";
-import { num, SOLD } from "./common";
+import { SOLD } from "./common";
 import { circ, fanAt, line, rect, svg, text } from "./draw";
 import { pic } from "./pictures";
 
@@ -50,7 +50,7 @@ const PLUGS = {
   atx: { name: "24-pin", what: "Motherboard. On its right edge.", pins: [12], w: 11 },
   cpu: { name: "8-pin CPU (4+4)", what: "Top left of the motherboard.", pins: [2, 2], w: 11 },
   pcie: { name: "8-pin PCIe (6+2)", what: "Graphics card.", pins: [3, 1], w: 11 },
-  hpwr: { name: "16-pin (12V-2x6)", what: "Graphics card, one plug for all its power.", pins: [6], w: 8 },
+  hpwr: { name: "16-pin (12V-2x6)", what: "Graphics card, all in one plug.", pins: [6], w: 8 },
 };
 /** The plugs as you see them from the front, with the right number of pins. */
 export function plugs(which: (keyof typeof PLUGS)[], caption: string): string {

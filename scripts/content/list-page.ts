@@ -202,7 +202,7 @@ export function listPage(c: Category): string {
     return `<tr role="row"${data} data-s="${sort}"><th scope="row" role="rowheader"><a href="${partPath(p)}">${esc(shortName(p))}</a></th>${t.cols.map((k) => `<td role="cell" data-h="${k.head}">${k.cell(p as never)}</td>`).join("")}<td role="cell" class="pr">${priceCell(p)}</td></tr>`;
   }).join("\n");
   const selects = t.filters.map((f, i) => (values[i].length < 2 ? "" : `<label>${f.label}<select name="${f.key}"><option value="">All</option>${values[i].map((v) => `<option>${esc(v)}</option>`).join("")}</select></label>`)).join("");
-  const sorts = `<label>Sort by<select name="sort"><option value="">Price, cheapest first</option>${t.cols.map((k, i) => (k.n ? `<option value="${i}">${k.head}</option>` : "")).join("")}<option value="name">Name</option></select></label>`;
+  const sorts = `<label>Sort by<select name="sort"><option value="">Lowest price</option>${t.cols.map((k, i) => (k.n ? `<option value="${i}">${k.head}</option>` : "")).join("")}<option value="name">Name</option></select></label>`;
   return page({
     path, title: t.title, nav: "parts", ...shareArt(c), description: t.description(n), jsonld: [
       crumbs([["Parts", "/parts/"], [t.h1, path]]),
