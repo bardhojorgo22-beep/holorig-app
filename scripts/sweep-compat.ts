@@ -26,7 +26,7 @@ const UGLY: [string, RegExp][] = [
   ["double space or space before punctuation", /  | [.,;:!?](?:\s|$)/],
   ["1 with a plural", /(?<![\d.])1 (drives|slots|ports|plugs|cables|fans|sticks|bays|kits|cores|positions)\b/],
   ["plural number with a singular", /(?<!M\.)\b([2-9]|\d{2,}) (drive|slot|port|plug|cable|fan|stick|bay|kit|position)\b(?! ?(speed|bays|positions|slots))/],
-  ["a/an", /\ba (8-pin|80|11|18|ATX|E-ATX|SFX|AM[45]|LGA|M\.2|NVMe|SSD|X[678]\d0|RTX|RX|i[3579])\b|\ban (Micro|Mini|DDR|B\d|Z\d|H\d|PCIe|PSU|Gen)/],
+  ["a/an", /\ba (8\d*|11|18|ATX|E-ATX|SFX|AM[45]|LGA|M\.2|NVMe|SSD|X[678]\d0|RTX|RX|i[3579])\b|\ban (Micro|Mini|DDR|B\d|Z\d|H\d|PCIe|PSU|Gen)/],
   ["empty value", /\(\)|: \.|, \.|\b(is|are|has|takes|to|of) \./],
   ["em dash", /—/],
   ["long decimal", /\d\.\d{3,}(?! ?W)/],
@@ -38,6 +38,8 @@ function check(b: Build, where: string): Evaluation {
     for (const [what, re] of UGLY) if (re.test(t.replace(/BIOS list: .*/, ""))) flag(`wording: ${what}`, `${i.code}: ${t}`);
     if (sq(t) === t) flag("not in Albanian", `${i.code}: ${t}`);
   }
+  const has2 = (a: string, b: string) => e.issues.some((i) => i.code === a) && e.issues.some((i) => i.code === b);
+  if (has2("PWR-GPU-PIGTAIL", "PWR-GPU-8PIN")) flag("asks for cables the power supply doesn't have", where);
   const seen = new Set<string>();
   for (const i of e.issues) {
     const k = `${i.code}|${i.message}`;
