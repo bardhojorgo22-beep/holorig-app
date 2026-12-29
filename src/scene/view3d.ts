@@ -115,6 +115,9 @@ export class View3D {
     void this.sharpen();
   }
 
+  /** Nothing is drawn while this is on: /builds/ fades a still picture out over the 3D, and a slow computer needs its time for that. */
+  hold = false;
+
   private start(): void {
     if (this.running) return;
     this.running = true;
@@ -123,7 +126,7 @@ export class View3D {
       const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
       this.minding(now);
-      if (this.visible && !document.hidden && !this.photo && !this.stage.lost) {
+      if (this.visible && !document.hidden && !this.photo && !this.stage.lost && !this.hold) {
         this.tick(dt);
         this.stage.setMoving(this.isMoving(now));
         // standing still only the fans and lights change: about 30 pictures a second, at full sharpness, saves battery

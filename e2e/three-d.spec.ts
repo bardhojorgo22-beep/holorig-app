@@ -6,9 +6,10 @@ const scenarios: Scenario[] = JSON.parse(readFileSync(new URL("./scenarios.json"
 
 type Hook = { holorig: { view: { settled(): boolean; rgb: string; stage: { quality: string; low: boolean; outlinedCount: number }; rig: { explodeAmount(): number } } } };
 
+// `low=0`: the test computer has no graphics chip, and there the site would choose Low graphics by itself
 test("full-quality 3D starts, explodes with labels, and swaps parts", async ({ page }) => {
   test.slow();
-  await openBuilder(page, "#preset=1440p", "q=high");
+  await openBuilder(page, "#preset=1440p", "q=high&low=0");
   const canvas = page.locator("#canvas-host canvas");
   await expect(canvas).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as Hook).holorig.view.stage.quality)).toBe("high");
@@ -67,7 +68,7 @@ test("?low=1 runs the light renderer", async ({ page }) => {
 test("the floor mirrors the PC, and Low graphics turns that off", async ({ page }) => {
   type Mirror = { holorig: { view: { stage: { mirror: unknown; floorMat: { uniforms: { uMirrorOn: { value: number } } } } } } };
   const on = () => page.evaluate(() => { const s = (window as unknown as Mirror).holorig.view.stage; return [!!s.mirror, s.floorMat.uniforms.uMirrorOn.value]; });
-  await page.goto("/builder/?q=high#preset=1440p");
+  await page.goto("/builder/?q=high&low=0#preset=1440p");
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
   expect(await on()).toEqual([true, 1]);
   await page.goto("/builder/?low=1#preset=1440p");
@@ -79,7 +80,7 @@ test("phones: drawn at the screen's own resolution, and the full models follow t
   type V = { holorig: { view: { settled(): boolean; rig: { sharp: boolean } } } };
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  await page.goto("/builder/#preset=1440p");
+  await page.goto("/builder/?low=0#preset=1440p");
   await page.waitForFunction(() => document.body.dataset.ready === "1" && (window as unknown as V).holorig.view.settled(), null, { timeout: 60_000 });
   await page.waitForFunction(() => (window as unknown as V).holorig.view.rig.sharp, null, { timeout: 30_000 });
   // give a slow test computer's quality watchdog no say: only the still picture counts
@@ -176,12 +177,7 @@ test("when the graphics driver drops the 3D, it comes back by itself", async ({ 
 });
 
 test("the home page: the live PC takes over from the still picture", async ({ page }) => {
-  // full quality on purpose: with ?low=1, or on a computer without a graphics chip, the picture is made another way
-  await page.addInitScript(() => {
-    const was = WebGL2RenderingContext.prototype.getParameter;
-    WebGL2RenderingContext.prototype.getParameter = function (k: number) { return k === 0x9246 ? "Test graphics chip" : was.call(this, k); };
-  });
-  await page.goto("/");
+  await page.goto("/?low=0");
   await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
   expect(await page.evaluate(() => (window as unknown as { holorig?: Hook["holorig"] }).holorig?.view.stage.low)).toBe(false);
   await expect(page.locator("#hero-skeleton")).toHaveClass(/done/);

@@ -52,8 +52,10 @@ test("a swap keeps the angle you turned it to, and steps back from a part", asyn
   await page.mouse.move(box.x + 700, box.y + 300, { steps: 8 });
   await page.mouse.up();
   await page.waitForTimeout(600);
+  // it glides to a stop: compare it with three pictures later, not with a moment later, when a slow computer hasn't drawn anything new
+  const pictures = () => page.evaluate(async () => { for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); });
   let was = await cam();
-  await expect.poll(async () => { const now = await cam(), d = Math.abs(now[0] - was[0]); was = now; return d; }, { intervals: [200] }).toBeLessThan(0.0005); // it glides to a stop
+  await expect.poll(async () => { await pictures(); const now = await cam(), d = Math.abs(now[0] - was[0]); was = now; return d; }, { intervals: [200] }).toBeLessThan(0.0005);
   await page.click("#tab-sff");
   await shows(page, "sff");
   const after = await cam();
@@ -103,6 +105,7 @@ type Vec = { x: number; y: number; z: number };
 type Inside = { holorig: { view: { settled(): boolean; stage: { pcRoot: { position: Vec; children: unknown[] } }; rig: { powered: boolean; parts: Map<string, { pop: { visible: boolean; scale: Vec; position: Vec; rotation: Vec } }> } } } };
 
 test("the show: parts land in the order of a real build, the case changes size smoothly, everything ends in its seat", async ({ page }) => {
+  test.slow(); // six changes of PC
   await page.goto("/builds/?low=1");
   await ready(page);
   const things = () => page.evaluate(() => (window as unknown as Inside).holorig.view.stage.pcRoot.children.length);
@@ -112,15 +115,21 @@ test("the show: parts land in the order of a real build, the case changes size s
   const run = await page.evaluate(async () => {
     const { rig, stage } = (window as unknown as Inside).holorig.view, seen: Record<string, number> = {}, floor: number[] = [];
     let empty = 0, n = 0;
+    // 20 pictures a second by this page's clock, so every part of the show is seen however slowly this computer draws
+    const clock = performance.now.bind(performance);
+    let at = clock();
+    performance.now = () => at;
     document.querySelector<HTMLElement>("#tab-sff-value")!.click();
     const t0 = performance.now();
     while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "sff-value" && performance.now() - t0 < 15000) {
       await new Promise((r) => requestAnimationFrame(r));
+      at += 50;
       n++;
       for (const [k, p] of rig.parts) if (k !== "PCCase" && p.pop.visible && !(k in seen)) seen[k] = n;
       if (!rig.parts.get("PCCase")!.pop.visible) empty++;
       floor.push(stage.pcRoot.position.y);
     }
+    performance.now = clock;
     return { order: Object.entries(seen).sort((a, b) => a[1] - b[1]).map((x) => x[0]), empty, floor, powered: rig.powered };
   });
   expect(run.order).toEqual(["Motherboard", "CPU", "CPUCooler", "RAM", "Storage", "GPU", "PSU"]);
@@ -265,4 +274,20 @@ test("How big? and Airflow: the PC next to a can, and which way the air goes, in
   await expect(page.locator("#show-canvas .tag3d:visible")).toHaveCount(0);
   await page.click("#show-air");
   await expect(say).toBeHidden();
+});
+
+test("a laptop that needs 0.6 s for every picture: a tapped PC is still there within seconds", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const took = await page.evaluate(async () => {
+    const { stage } = (window as unknown as Inside).holorig.view as unknown as { stage: { render(): void } }, draw = stage.render.bind(stage);
+    document.querySelector<HTMLElement>("#tab-budget")!.click(); // the first change also prepares some things
+    while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "budget") await new Promise((r) => setTimeout(r, 50));
+    let pictures = 0;
+    stage.render = () => { pictures++; const end = performance.now() + 600; while (performance.now() < end); draw(); };
+    document.querySelector<HTMLElement>("#tab-4k")!.click();
+    while (document.querySelector<HTMLElement>("#show-stage")!.dataset.shows !== "4k") await new Promise((r) => setTimeout(r, 50));
+    return pictures;
+  });
+  expect(took).toBeLessThanOrEqual(7); // it was 25: one twentieth of a second of the show per picture, 15 seconds in all
 });

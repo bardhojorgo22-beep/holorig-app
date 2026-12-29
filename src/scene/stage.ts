@@ -47,6 +47,9 @@ export interface StageOptions {
   hdr?: Promise<string>;
 }
 
+/** How quickly the view stops after you let go of it: the part of its speed lost in a sixtieth of a second. */
+const GLIDE = 0.08;
+
 /**
  * Have the graphics driver make the shaders that turn the picture of the room into reflections before that picture is here:
  * it does so in the background, while making them at first use holds up the page for a third of a second. three.js keeps
@@ -143,7 +146,7 @@ export class Stage {
     this.controls = new OrbitControls(this.camera, r.domElement);
     this.controls.target.set(0, -0.5, 0);
     this.controls.enableDamping = true;
-    this.controls.dampingFactor = 0.08;
+    this.controls.dampingFactor = GLIDE;
     this.controls.minDistance = MIN_DISTANCE;
     this.controls.maxDistance = 150;
     this.controls.maxPolarAngle = Math.PI * 0.53;
@@ -456,6 +459,8 @@ export class Stage {
       this.lamps.lamp.intensity = 120 * this.gain;
       this.lamps.glow.intensity = 100 * this.gain;
     }
+    // let go, and the view glides on for the same time everywhere: three.js counts in pictures, so a slow laptop kept turning for many seconds
+    this.controls.dampingFactor = 1 - Math.pow(1 - GLIDE, dt * 60);
     this.controls.update(dt);
   }
 
