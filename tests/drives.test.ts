@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { BAY_DRIVE, M2_SIZE, M2_SLOTS, M2_TILT, baySeat, m2Route, m2Seat, shroudTop } from "../src/scene/drives";
-import { assembledLocal, boardOffset } from "../src/scene/layout";
 import { BUILD_ORDER } from "../src/scene/install";
-import { BOARD_SIZE, CASE_SIZE, type BoardClass, type CaseClass, type Vec3 } from "../src/scene/visualSpec";
+import { BOARD_SIZE, CASE_SIZE, boardCentre, type BoardClass, type CaseClass } from "../src/scene/plan";
+import type { Vec3 } from "../src/scene/visualSpec";
 
-const boardAt = (cc: CaseClass, bc: BoardClass): Vec3 => {
-  const c = CASE_SIZE[cc], a = assembledLocal("Motherboard", [c[0] / 20, c[1] / 20, c[2] / 9.5]), o = boardOffset(bc, c[1], BOARD_SIZE[bc][1]);
-  return [a[0] + o[0], a[1] + o[1], a[2]];
-};
+const boardAt = (cc: CaseClass, bc: BoardClass): Vec3 => boardCentre(CASE_SIZE[cc], BOARD_SIZE[bc]);
 const FITS: [CaseClass, BoardClass][] = [["Full", "ATX"], ["ATX", "ATX"], ["ATX", "mATX"], ["ATX", "ITX"], ["mATX", "mATX"], ["mATX", "ITX"], ["ITX", "ITX"]];
 
 describe("M.2 drives sit on the motherboard", () => {

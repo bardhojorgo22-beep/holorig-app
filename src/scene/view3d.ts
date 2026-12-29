@@ -9,7 +9,7 @@ import type { PartKind } from "./parts";
 import type { ResolvedBuild } from "../logic/catalog";
 import type { Category, RadPosition } from "../logic/types";
 import type { Issue } from "../logic/compat";
-import { slowNet, wantsLite } from "./lite";
+import { roomLight, slowNet, wantsLite } from "./lite";
 import { globalUniforms, setHq, setRgbMode, type RgbMode } from "./materials";
 import { FLOOR_Y } from "./stage";
 import type { Photo, PhotoStage } from "./photo";
@@ -57,7 +57,7 @@ export class View3D {
   constructor(opts: View3DOptions) {
     this.opts = opts;
     this.reducedMotion = !!opts.soft || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    this.stage = new Stage(opts.host, { low: opts.low, soft: opts.soft, hero: opts.hero, hdrUrl: `${opts.base}env/studio_small_09_${wantsLite() ? 128 : 512}.hdr` });
+    this.stage = new Stage(opts.host, { low: opts.low, soft: opts.soft, hero: opts.hero, hdr: roomLight(opts.base) });
     this.rig = new PcRig(this.stage);
     this.rig.reducedMotion = this.reducedMotion;
     if (this.reducedMotion) this.stage.controls.autoRotate = false;

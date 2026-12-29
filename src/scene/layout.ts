@@ -1,24 +1,12 @@
 /**
- * Explode layout, ported from the AR Lens' HoloRigLayout.ts: the same assembled / exploded positions
- * (cm, local to the PC root) and stagger windows. Each part leaves along the way it's installed (out of its
+ * Explode layout, ported from the AR Lens' HoloRigLayout.ts: exploded positions (cm, local to the PC root) and stagger
+ * windows; where the parts sit when the PC is together comes from plan.ts. Each part leaves along the way it's installed (out of its
  * socket or slot) and then glides to its exploded spot, with an ease-out curve and no overshoot. Pure math.
- * Added for the web: positions inside the case scale with the case size class, and the exploded
- * layout is re-spread for a browser camera (wider, a little lower) instead of the Specs view band.
+ * Added for the web: the exploded layout is re-spread for a browser camera (wider, a little lower) instead of the
+ * Specs view band.
  */
 import type { PartKind } from "./parts";
 import type { Vec3 } from "./visualSpec";
-
-const ASSEMBLED: Record<PartKind, Vec3> = {
-  PCCase: [0, 0, 0],
-  CaseSidePanel: [0, 0, 4.9],
-  Motherboard: [1.5, 2.5, -4],
-  CPU: [2, 5.5, -3.6],
-  CPUCooler: [2, 5.5, -1.7],
-  RAM: [6, 5.5, -3],
-  GPU: [1.5, -1, -1.75],
-  PSU: [-5.5, -7.6, -0.5],
-  Storage: [3.95, -5.3, 0], // the 2.5" bay; M.2 sticks sit on the board (drives.ts)
-};
 
 // Browser exploded view: case and board recede, parts fan out to both sides with room for labels.
 const EXPLODED: Record<PartKind, Vec3> = {
@@ -79,19 +67,8 @@ export function staggerT(kind: PartKind, amount: number): number {
   return easeOut(staggerProgress(kind, amount));
 }
 
-/** Case size relative to the Lens' 20 x 20 x 9.5 case. */
-export type CaseScale = Vec3;
-
-export function assembledLocal(kind: PartKind, cs: CaseScale = [1, 1, 1]): Vec3 {
-  const a = ASSEMBLED[kind];
-  // parts on the board keep their place relative to the board's top-rear corner; the PSU and drives
-  // follow the case floor; everything scales with the case so small cases stay closed
-  return [a[0] * cs[0], a[1] * cs[1], a[2] * cs[2]];
-}
-
-/** `seat`: where the part sits when it isn't the default place; `spread`: shift of its exploded spot (several drives). */
-export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 1, 1], seat?: Vec3, spread: Vec3 = [0, 0, 0]): Vec3 {
-  const a = seat ?? assembledLocal(kind, cs);
+/** `seat`: where the part sits in the case (plan.ts); `spread`: shift of its exploded spot (several drives). */
+export function partLocalAt(kind: PartKind, amount: number, seat: Vec3, spread: Vec3 = [0, 0, 0]): Vec3 {
   const e = EXPLODED[kind].map((v, i) => v + spread[i]);
   const p = staggerProgress(kind, amount);
   // two overlapping moves: out along the install direction first, then over to the exploded spot
@@ -100,22 +77,5 @@ export function partLocalAt(kind: PartKind, amount: number, cs: CaseScale = [1, 
   const glide = easeOut((p - 0.2) / 0.8);
   // the pull-out is folded back in as the glide finishes, so the part ends exactly on its exploded spot
   const k = out * (1 - glide);
-  return [0, 1, 2].map((i) => a[i] + (e[i] - a[i]) * glide + dir[i] * k) as Vec3;
-}
-
-/**
- * Board offset from its default spot so its top edge sits 0.75 cm under the case lid, in any case size
- * (smaller boards sit higher, so the CPU socket stays near the top like in a real case). Reproduces the
- * old fixed offsets in an ATX case: ATX 0, mATX 1.15, ITX ~2.4.
- */
-export function boardOffset(form: "ATX" | "mATX" | "ITX", caseH = 20, boardH = form === "ATX" ? 13.5 : form === "mATX" ? 11.2 : 8.5): Vec3 {
-  const csy = caseH / 20;
-  const y = caseH / 2 - 0.75 - boardH / 2 - ASSEMBLED.Motherboard[1] * csy;
-  return [form === "ITX" ? 1.0 : 0, Math.max(0, y), 0];
-}
-
-/** Height (cm) from the cooler's slot to just under the case lid: where a top radiator can go. */
-export function coolerHeadroom(caseH: number, board: Vec3): number {
-  const csy = caseH / 20;
-  return caseH / 2 - 0.45 - (ASSEMBLED.CPUCooler[1] * csy + board[1]);
+  return [0, 1, 2].map((i) => seat[i] + (e[i] - seat[i]) * glide + dir[i] * k) as Vec3;
 }

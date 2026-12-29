@@ -185,33 +185,34 @@ export function hqActive(): boolean {
   return !!HQ;
 }
 const repeated = new Map<string, THREE.Texture>();
-function rep(t: THREE.Texture, r: number): THREE.Texture {
-  const k = `${t.uuid}|${r}`;
+function rep(t: THREE.Texture, r: number, channel: number): THREE.Texture {
+  const k = `${t.uuid}|${r}|${channel}`;
   let c = repeated.get(k);
   if (!c) {
     // clones share the image (one upload); only the UV transform differs
     c = t.clone();
     c.repeat.set(r, r);
+    c.channel = channel;
     c.needsUpdate = true;
     repeated.set(k, c);
   }
   return c;
 }
-/** Surface finish detail from the HQ set: satin powder-coat grain, or brushed-metal streaks. No-op without HQ. */
-export function applyFinish(m: THREE.MeshStandardMaterial, finish: "powder" | "brushed", repeat = 4): void {
+/** Surface finish detail from the HQ set: satin powder-coat grain, or brushed-metal streaks. No-op without HQ. `channel`: which texture coordinates. */
+export function applyFinish(m: THREE.MeshStandardMaterial, finish: "powder" | "brushed", repeat = 4, channel = 0): void {
   if (!HQ) return;
   if (finish === "powder") {
     if (!m.normalMap) {
-      m.normalMap = rep(HQ.powder, repeat);
+      m.normalMap = rep(HQ.powder, repeat, channel);
       m.normalScale.set(0.22, 0.22);
     }
   } else {
     if (!m.normalMap) {
-      m.normalMap = rep(HQ.brushed, repeat);
+      m.normalMap = rep(HQ.brushed, repeat, channel);
       m.normalScale.set(0.3, 0.3);
     }
     if (!m.roughnessMap) {
-      m.roughnessMap = rep(HQ.brushedRough, repeat);
+      m.roughnessMap = rep(HQ.brushedRough, repeat, channel);
       m.roughness = Math.min(1, m.roughness / 0.75); // the map averages ~0.75
     }
   }
