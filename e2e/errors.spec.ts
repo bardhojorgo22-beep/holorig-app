@@ -31,6 +31,7 @@ for (const s of scenarios) {
     if (s.fixable) {
       // each fix says what it is beyond the name (specs line), so similar parts don't look identical
       await expect(issue.locator(".fix-btn .s").first()).toContainText(/\S/);
+      if ((await issue.getAttribute("open")) === null) await issue.locator("summary").first().click(); // only the first problem starts unfolded
       await issue.locator(".fix-btn").first().click();
       await expect(page.locator(`#issues .issue.error[data-rule="${s.code}"]`)).toHaveCount(0);
     } else {

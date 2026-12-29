@@ -187,6 +187,9 @@ export function trapFocus(d: HTMLElement): void {
     const own = reachable(d), said = [...document.querySelectorAll("#toasts")].flatMap(reachable), all = [...own, ...said], at = document.activeElement as HTMLElement;
     if (!all.length || !(d.contains(at) || said.includes(at))) return;
     const i = all.indexOf(at), to = all[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + all.length) % all.length];
+    // from a heading that only has the focus to be read out, the browser goes on to what comes after (or before) it
+    const way = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+    if (i < 0 && own.some((x) => at.compareDocumentPosition(x) & way)) return;
     // inside the dialog the browser's own order is right; only the ends are ours
     if (i >= 0 && d.contains(at) && d.contains(to) && Math.abs(all.indexOf(to) - i) === 1) return;
     e.preventDefault();

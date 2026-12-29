@@ -255,7 +255,7 @@ test("old prices disappear from the row and the details", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-03-01T12:00:00Z"));
   await page.goto("/builds/?low=1");
   await expect(page.locator("#tab-1440p")).toContainText("No current price");
-  await expect(page.locator("main")).not.toContainText("$");
+  for (const row of await page.locator(".show-panel, [role=tab]").all()) await expect(row).not.toContainText("$"); // "under $1,000" further down is a page's name
 });
 
 test("How big? and Airflow: the PC next to a can, and which way the air goes, in words too", async ({ page }) => {

@@ -38,7 +38,7 @@ test("a budget: how much is left or over, and what a fix does to the total", asy
   await page.locator('.picker input[type="search"]').fill("7800X3D");
   await page.locator(".prow .n").first().click();
   await expect(page.locator("#fix-bar .primary small")).toContainText(/\$|same price/i);
-  await page.locator("#fix-bar .primary").click();
+  await page.locator("#fix-bar [data-fix]").click();
   await expect(page.locator("#fix-bar")).toContainText(/Fixed.*Total \$[\d,.]+ → \$[\d,.]+/s);
   await expect(page.locator(".verdict")).not.toContainText("problem");
 });
