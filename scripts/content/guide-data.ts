@@ -4,7 +4,7 @@ import { unconfirmedOn } from "../../src/logic/price-note";
 import { buyable, formatMoney, shownPrice } from "../../src/logic/prices";
 import { memoryPair } from "./budget-pages";
 import { chipFacts, PSU_PATH, sumOf } from "./card-pages";
-import { byPrice, chipOf, count, listPath, num, partLink, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
+import { byPrice, chipOf, count, num, partLink, PRICE_NOTE, priceTag, shortName, SOLD } from "./common";
 import { esc, whileFresh } from "./kit";
 
 /** Real parts with a reason and a dated price. Without a current price the parts stay and the price goes. */

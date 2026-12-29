@@ -159,5 +159,3 @@ export function coolerKinds(): string {
   return fig(svg(230, "Left, an air cooler: a metal tower with a fan on the CPU. Right, a liquid cooler: a small pump on the CPU, two tubes and a radiator with fans at the top of the case.", g), "Both move the same heat out of the case. One does it with a tower, the other with a pump and a radiator.");
 }
 
-/** What's in our list, for "how big are they" sentences. */
-export const range = (l: (number | null)[], unit: string): string => { const v = l.filter((n): n is number => n !== null); return `${num(Math.min(...v))} to ${num(Math.max(...v))} ${unit}`; };

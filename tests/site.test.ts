@@ -66,6 +66,15 @@ describe("every page", { timeout: 60_000 }, () => {
     }
     none(bad);
   });
+  it("shows only pictures we have, on the page and when it is shared", () => {
+    const bad: string[] = [];
+    for (const p of now) {
+      const files = [...p.html.matchAll(/<(?:img|source)[^>]* src(?:set)?="(\/[^" ?]+)/g)].map((m) => m[1]), og = /property="og:image" content="(?:%SITE_URL%|https?:\/\/[^/"]+)(\/[^"?]+)/.exec(p.html)?.[1];
+      if (!og) bad.push(`${p.path}: no share picture`);
+      for (const f of [...files, ...(og ? [og] : [])]) if (!existsSync(`public${f}`)) bad.push(`${p.path}: ${f}`);
+    }
+    none(bad);
+  });
   it("links only to pages that exist, and never from a page in search results to one that isn't", () => {
     const by = new Map(now.map((p) => [p.path, p])), bad: string[] = [];
     for (const p of now) for (const [, href] of p.html.matchAll(/ href="(\/[^"]*)"/g)) {
