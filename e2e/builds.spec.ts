@@ -18,7 +18,7 @@ test("choosing a build swaps the PC, its name, price, parts and builder link", a
   await expect(page.locator(".show-panel:visible")).toHaveCount(1); // the old words are gone once they have faded
   const p = page.locator("#build-sff");
   await expect(p.locator("h2")).toHaveText("Small form factor");
-  await expect(p.locator(".cost")).toContainText(/\$[\d,]+\.\d\d|being rechecked/);
+  await expect(p.locator(".cost")).toContainText(/\$[\d,]+\.\d\d|No current price/);
   await expect(p.locator(".pt")).toHaveCount(7);
   await expect.poll(() => inView(page)).toEqual(["intel-core-ultra-5-225f", "fractal-design-terra"]);
   await expect(page).toHaveURL(/#sff$/);
@@ -245,6 +245,24 @@ test("phone: the PC takes under half the screen, a thumb on it can still scroll,
 test("old prices disappear from the row and the details", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-03-01T12:00:00Z"));
   await page.goto("/builds/?low=1");
-  await expect(page.locator("#tab-1440p")).toContainText("Price being rechecked");
+  await expect(page.locator("#tab-1440p")).toContainText("No current price");
   await expect(page.locator("main")).not.toContainText("$");
+});
+
+test("How big? and Airflow: the PC next to a can, and which way the air goes, in words too", async ({ page }) => {
+  await page.goto("/builds/?low=1");
+  await ready(page);
+  const say = page.locator("#show-say");
+  await expect(say).toBeHidden();
+  await page.click("#show-size");
+  await expect(page.locator("#show-size")).toHaveAttribute("aria-pressed", "true");
+  await expect(say).toHaveText("46 cm tall, 22 cm wide, 46 cm deep, next to a 33 cl drinks can.");
+  await expect(page.locator("#show-canvas .tag3d:visible")).toHaveText("46 cm");
+  await page.click("#show-air");
+  await expect(say).toContainText("isn't a simulation");
+  await page.click("#show-size");
+  await expect(say).not.toContainText("can");
+  await expect(page.locator("#show-canvas .tag3d:visible")).toHaveCount(0);
+  await page.click("#show-air");
+  await expect(say).toBeHidden();
 });

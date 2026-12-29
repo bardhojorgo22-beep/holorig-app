@@ -39,6 +39,8 @@ export const EXPLODE_SECONDS = 1.1;
 interface Move { out: number; in: number; wait: number; hide: boolean; seated: boolean }
 /** Parts fixed to the motherboard: they travel with it. */
 const ON_BOARD = new Set<PartKind>(["CPU", "CPUCooler", "RAM", "GPU"]);
+/** The big parts everything else sits in or on. */
+const SHELL = new Set<PartKind>(["PCCase", "Motherboard", "CaseSidePanel"]);
 /** Pulled apart, everything is already in the open: parts only make a short trip. */
 const EXPLODED_TRIP = 0.3;
 
@@ -67,6 +69,8 @@ export class PcRig {
   private staged: Set<PartKind> | null = null;
   /** Fans turn only while the PC is on. */
   powered = true;
+  /** Speed of the fans; 1 = normal. */
+  fanSpeed = 1;
   /** Playback speed of the installs. */
   pace = 1;
   /** Called when a part clicks home. */
@@ -125,6 +129,16 @@ export class PcRig {
     return computeLooks(rb, this.plan);
   }
 
+  /** The build in the picture. */
+  get build(): ResolvedBuild | null {
+    return this.rb;
+  }
+
+  /** The size the case is drawn at right now. */
+  get boxNow(): Vec3 {
+    return this.box;
+  }
+
   /** False until init() has created the parts. */
   get ready(): boolean {
     return this.parts.size > 0;
@@ -168,6 +182,7 @@ export class PcRig {
   /** The case's glass panel stays out of the bloom, AO and outline passes (it's rebuilt with the case). */
   private trackGlass(): void {
     const g = this.factory.caseRig?.glass ?? null;
+    this.stage.floorLight = this.factory.caseRig?.floorGlow ?? null;
     if (g === this.glass) return;
     if (this.glass) this.stage.passHidden.delete(this.glass);
     if (g) this.stage.passHidden.add(g);
@@ -379,7 +394,7 @@ export class PcRig {
       moving = true;
     }
     this.layout();
-    if (!this.reducedMotion && this.powered) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9;
+    if (!this.reducedMotion && this.powered) for (const pv of this.parts.values()) for (const r of pv.rotors) r.rotation.z += dt * 9 * this.fanSpeed;
 
     if (moving) this.stepInstalls(dt);
     if (this.stepCables(dt)) moving = true;
@@ -388,12 +403,14 @@ export class PcRig {
       const off = this.offsetOf(k);
       pv.pop.scale.setScalar(k === "Storage" ? 1 : this.scaleOf(k));
       if (k === "Storage") this.poseDrives(pv.visual, this.routeAt(k)); // each drive has its own way in
-      const lift = (k === this.hovered || k === this.selected) && this.amount > 0.5 ? 0.6 : 0;
+      // pointed at or picked: it comes up a little when pulled apart, and a hair toward you when it's in the PC
+      const lift = k === this.hovered || k === this.selected ? 1 : 0;
       const cur = (pv.pop.userData.lift as number | undefined) ?? 0;
-      const next = this.reducedMotion ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
-      if (Math.abs(next - cur) > 1e-4) moving = true;
+      const next = this.reducedMotion || Math.abs(lift - cur) < 0.01 ? lift : cur + (lift - cur) * Math.min(1, dt * 12);
+      if (next !== cur) moving = true;
       pv.pop.userData.lift = next;
-      pv.pop.position.set(off[0], next + off[1], off[2]);
+      const apart = this.amount > 0.5, out = apart || SHELL.has(k) || this.moves.has(k) ? 0 : 0.28 * next;
+      pv.pop.position.set(off[0], (apart ? 0.6 * next : 0) + off[1], off[2] + out);
       const gl = this.glows.get(k);
       const glowA = gl ? 0.5 * (gl / GLOW_SECONDS) : 0;
 
@@ -409,7 +426,18 @@ export class PcRig {
       else if (k === this.hovered) tint.set(SELECT.r, SELECT.g, SELECT.b, 0.25);
       else tint.set(0, 0, 0, 0);
     }
+    this.outlineLit();
     if (moving) this.stage.requestShadow();
+  }
+
+  /** A soft light line around the part you point at or picked. Not the case and the board: those are behind everything. */
+  private litNow = "";
+  private outlineLit(): void {
+    const lit = [this.selected, this.hovered].filter((k): k is PartKind => !!k && !SHELL.has(k) && this.visible.has(k) && !this.moves.has(k) && this.glow.get(k) !== "error");
+    const key = lit.join();
+    if (key === this.litNow) return;
+    this.litNow = key;
+    this.stage.setLit(lit.map((k) => this.parts.get(k)!.pop));
   }
 
   /** Progress of a part along its route: 0 = outside, 1 = seated. */
@@ -551,6 +579,12 @@ export class PcRig {
     const pv = this.parts.get(kind);
     if (!pv || !pv.slot.visible) return null;
     pv.slot.getWorldPosition(out);
+    if (kind === "Storage") { // each drive hangs in its own place: the top one
+      let top = -Infinity;
+      for (const d of this.drivesOf(pv.visual)) top = Math.max(top, d.g.position.y + (d.m2 ? M2_SIZE.width / 2 : 0.35));
+      if (top > -Infinity) out.y += top;
+      return out;
+    }
     out.y += Math.min(4, pv.size.y * 0.5);
     return out;
   }

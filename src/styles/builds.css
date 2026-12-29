@@ -19,7 +19,16 @@
 @keyframes show-load { to { left: 65%; } }
 .show-tools { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 12px; pointer-events: none; }
 .show-tools .btn { margin: 0; pointer-events: auto; background: rgba(11, 9, 19, 0.78); min-height: 44px; }
+.show-tools { flex-wrap: wrap; }
+.show-tools .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.show-tools #show-say { flex: 1 0 100%; }
+.show-stage + #show-say { margin: 0; padding: 12px 14px; font-size: 15px; color: var(--text); }
+.show-stage + #show-say span { max-width: none; padding: 0; background: none; }
+#show-say span { display: block; width: fit-content; max-width: min(100%, 420px); padding: 7px 12px; border-radius: 10px; background: rgba(11, 9, 19, 0.82); text-shadow: none; }
+#show-say span + span { margin-top: 6px; }
+#show-say.aside { display: none; }
 .show-tools p { margin: 0; font-size: 14px; color: var(--text); text-shadow: 0 1px 6px #000; }
+@media (max-width: 899px) { #show-hint { position: absolute; left: 0; bottom: calc(100% + 6px); } }
 .show-spot { position: absolute; z-index: 2; left: 14px; top: 14px; max-width: calc(100% - 28px); margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(11, 9, 19, 0.82); color: var(--text) !important; font-size: 15px; font-weight: 650; pointer-events: none; }
 
 .show-pick { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; border-block: 1px solid var(--line); background: #0b0913; }

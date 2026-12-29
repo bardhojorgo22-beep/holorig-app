@@ -85,6 +85,8 @@ export class Stage {
   private baseMats: THREE.ShaderMaterial[] = [];
   /** Objects left out of the bloom source, AO and outline passes (the glass side panel). */
   readonly passHidden = new Set<THREE.Object3D>();
+  /** The sheet of light under the case (it's rebuilt with the case). */
+  floorLight: THREE.Object3D | null = null;
   private key!: THREE.DirectionalLight;
   private post: Post | null = null;
   private bloom: UnrealBloomPass | null = null;
@@ -128,32 +130,12 @@ export class Stage {
     this.renderer = r;
 
     this.scene.background = this.wall.tex;
-    // Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit),
-    // so there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
-    this.envReady = new Promise<void>((done) => {
-      const fallback = () => {
-        const pmrem = new THREE.PMREMGenerator(r);
-        this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        pmrem.dispose();
-        done();
-      };
-      if (!opts.hdr) return fallback();
-      const pmrem = new THREE.PMREMGenerator(r);
-      warmReflections(pmrem, r); // while the picture of the room is still on its way
-      void opts.hdr.then((url) => new HDRLoader().load(
-        (this.hdrUrl = url),
-        (tex) => {
-          tex.mapping = THREE.EquirectangularReflectionMapping;
-          this.scene.environment = pmrem.fromEquirectangular(tex).texture;
-          pmrem.dispose();
-          tex.dispose();
-          // reflections and soft ambient only; the studio lights below do the shaping
-          this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
-          done();
-        },
-        undefined,
-        fallback
-      ));
+    this.envReady = this.lightRoom(opts.hdr);
+    // The graphics driver can take the 3D away (it crashed, or another program needed everything). three.js starts over
+    // when it comes back; what was drawn into textures, such as the room's reflections, has to be drawn again.
+    r.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.lost = true; });
+    r.domElement.addEventListener("webglcontextrestored", () => {
+      void this.lightRoom(opts.hdr).then(() => { this.lost = false; this.requestShadow(); this.resize(); });
     });
 
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
@@ -232,6 +214,42 @@ export class Stage {
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
+  }
+
+  /** The 3D is gone for now; nothing can be drawn. */
+  lost = false;
+
+  /**
+   * Studio lighting from the CC0 HDRI. View3D.load awaits it before the first frame (the PC is revealed lit), so
+   * there's no placeholder environment to build and throw away (one less blocking PMREM pass at startup).
+   */
+  private lightRoom(hdr: Promise<string> | undefined): Promise<void> {
+    const r = this.renderer;
+    return new Promise<void>((done) => {
+      const fallback = () => {
+        const pmrem = new THREE.PMREMGenerator(r);
+        this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        pmrem.dispose();
+        done();
+      };
+      if (!hdr) return fallback();
+      const pmrem = new THREE.PMREMGenerator(r);
+      warmReflections(pmrem, r); // while the picture of the room is still on its way
+      void hdr.then((url) => new HDRLoader().load(
+        (this.hdrUrl = url),
+        (tex) => {
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          this.scene.environment = pmrem.fromEquirectangular(tex).texture;
+          pmrem.dispose();
+          tex.dispose();
+          // reflections and soft ambient only; the studio lights below do the shaping
+          this.scene.environmentRotation.set(0, Math.PI * 0.35, 0);
+          done();
+        },
+        undefined,
+        fallback
+      ));
+    });
   }
 
   private makeFloor(): void {
@@ -383,6 +401,14 @@ export class Stage {
   private look: Look | null = null;
   private fade: { from: Look; to: Look; t: number } | null = null;
   private mode: RgbMode = "subtle";
+  private gain = 1;
+
+  /** Strength of the two lamps in the case; 1 = normal (they dip and come back when the PC is switched on). */
+  setLampGain(g: number): void {
+    if (g === this.gain) return;
+    this.gain = g;
+    if (this.look) this.applyLook(this.look);
+  }
 
   /** Change the light. Fades over unless `instant`. */
   setMood(m: Mood, instant = false): void {
@@ -405,6 +431,8 @@ export class Stage {
   private applyLook(k: Look): void {
     for (const n of LAMP_KEYS) { this.lamps[n].color.copy(k.lamps[n].color); this.lamps[n].intensity = k.lamps[n].power; }
     if (this.mode === "off") { this.lamps.lamp.color.set(0xfff1e0); this.lamps.lamp.intensity = 60; this.lamps.glow.intensity = 0; }
+    this.lamps.lamp.intensity *= this.gain;
+    this.lamps.glow.intensity *= this.gain;
     globalUniforms.uRgbColor.value.copy(k.leds[0]);
     globalUniforms.uRgbColor2.value.copy(k.leds[1]);
     this.floorMat.uniforms.uBase.value.copy(k.floor);
@@ -425,8 +453,8 @@ export class Stage {
       const h = globalUniforms.uTime.value * 0.05;
       this.lamps.lamp.color.setHSL((h + 0.55) % 1, 1, 0.5);
       this.lamps.glow.color.setHSL((h + 0.85) % 1, 1, 0.5);
-      this.lamps.lamp.intensity = 120;
-      this.lamps.glow.intensity = 100;
+      this.lamps.lamp.intensity = 120 * this.gain;
+      this.lamps.glow.intensity = 100 * this.gain;
     }
     this.controls.update(dt);
   }
@@ -452,16 +480,26 @@ export class Stage {
     this.post?.outline?.setSelected(errors);
   }
 
+  /** The part you point at or picked: a soft light line around what you can see of it. */
+  setLit(parts: THREE.Object3D[]): void {
+    this.post?.outline?.setLit(parts);
+  }
+
+  /** Parts with the soft line (tests). */
+  get litCount(): number {
+    return this.post?.outline?.litCount ?? 0;
+  }
+
   /** Rebuilt parts have new meshes: put them on the outline layer too. */
   refreshOutline(): void {
     this.post?.outline?.refresh();
   }
 
-  /** Leave passHidden objects out of a pass that renders the scene itself (AO normals, outline masks). */
+  /** Leave passHidden objects, and the sheets lying on the floor (their edges showed as thin dark lines), out of the corner shading. */
   private hideDuring(pass: { render: (...a: never[]) => void }): void {
     const orig = pass.render.bind(pass) as (...a: unknown[]) => void;
     (pass as unknown as { render: (...a: unknown[]) => void }).render = (...a: unknown[]) => {
-      const shown = [...this.passHidden].filter((o) => o.visible);
+      const shown = [...this.passHidden, this.contact, this.floorShadow, this.base, ...(this.floorLight ? [this.floorLight] : [])].filter((o) => o.visible);
       for (const o of shown) o.visible = false;
       orig(...a);
       for (const o of shown) o.visible = true;
