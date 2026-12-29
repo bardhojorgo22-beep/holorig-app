@@ -22,7 +22,7 @@ test("from the first question to a PC in 3D: every answer is one click, and the 
   await expect(guide(page).locator(".g-live")).toContainText("What $1,000 gets you today");
   await expect(guide(page).locator(".g-live")).toContainText("New games at 1080p");
   await guide(page).getByRole("button", { name: "Next" }).click();
-  await guide(page).getByText("Wi-Fi", { exact: true }).click();
+  await guide(page).getByRole("checkbox", { name: /^Wi-Fi/ }).check();
   await page.getByRole("button", { name: "Show my PC" }).click();
   await expect(title(page)).toHaveText("Here's your PC");
   await expect(title(page)).toBeFocused();
@@ -135,4 +135,11 @@ test("the shop pages: the same guide in the shop's currency, and all of it in Al
   expect(text).not.toContain("$");
   const english = text.split("\n").filter((l) => /(?<!\p{L})(the|your|you|with|and|for|this|what|it|of|to|in|is|at)(?!\p{L})/iu.test(l));
   expect(english).toEqual([]);
+});
+
+test("a plain visit to the builder opens no guide, and a newcomer gets the introduction", async ({ page }) => {
+  await page.goto("/builder/?low=1");
+  await expect(page.locator("#tour")).toBeVisible();
+  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  await expect(guide(page)).toHaveCount(0);
 });

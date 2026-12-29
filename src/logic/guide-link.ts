@@ -22,10 +22,10 @@ export interface GuideParams { use?: UseCase; budget?: number; wishes?: Wishes }
 
 const MAX_BUDGET = 10_000_000;
 
-/** The parameters in "#guide=…" (a whole hash, or only the part after "="), or null when the hash isn't a guide link. */
+/** The parameters in "#guide=…" (a whole hash, or only the part after "="), or null when the hash isn't a guide link. An empty address isn't one. */
 export function parseGuide(hash: string): GuideParams | null {
   const m = /^#?(?:.*[&#])?(?:guide|wizard)(?:=([^&]*))?(?:&|$)/.exec(hash);
-  const raw = m ? m[1] ?? "" : /[#&=]/.test(hash) ? null : hash;
+  const raw = m ? m[1] ?? "" : !hash || /[#&=]/.test(hash) ? null : hash;
   if (raw === null) return null;
   let text = raw;
   try { text = decodeURIComponent(raw); } catch { /* a cut-off escape: read it as it is */ }

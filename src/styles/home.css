@@ -125,6 +125,7 @@
   .ask { padding: 18px 16px; gap: 16px; }
   .got { min-height: 5.8em; }
   .section { padding-block: 52px; }
+  .section .btn { min-height: 44px; }
 }
 @media (max-width: 600px) {
   .hbs, .path { grid-template-columns: 1fr; gap: 12px; }

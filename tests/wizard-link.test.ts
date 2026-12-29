@@ -17,7 +17,7 @@ describe("#guide links", () => {
   });
   it("take the value alone, the old #wizard, and other things around it", () => {
     expect(parseGuide("office,900")).toEqual({ use: "office", budget: 900 });
-    expect(parseGuide("")).toEqual({});
+    expect(parseGuide(""), "a plain visit to the builder is no guide link").toBeNull();
     expect(parseGuide("#wizard")).toEqual({});
     expect(parseGuide("#s=abc&guide=office")).toEqual({ use: "office" });
   });
