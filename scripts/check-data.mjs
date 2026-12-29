@@ -84,6 +84,7 @@ const SPEC_RULES = {
     ["max_gpu_length_with_front_rad_mm", inRange(100, 600)],
     ["drive_bays", driveBays],
     ["with_atx_psu", (v) => v == null || (radSupport(v.radiator_support) && driveBays(v.drive_bays))],
+    ["max_cooler_height_no_bracket_mm", (v) => v == null || inRange(20, 220)(v)],
     ["layouts", (v) => v == null || (arr(v) && v.length > 1 && v.every((l) => num(l.cooler) && num(l.gpu) && num(l.gpu_tall)))]],
   fan: [["size_mm", oneOf(120, 140, 92, 80, 200), true], ["pack_count", num, true], ["rgb", boolOrNull], ["airflow_cfm", numOrNull], ["noise_dba", numOrNull]],
 };

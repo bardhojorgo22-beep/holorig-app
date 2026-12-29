@@ -205,7 +205,10 @@ export interface CaseSpecs {
   type: "Mini-ITX" | "Micro-ATX" | "Mid Tower" | "Full Tower" | "SFF";
   motherboard_support: string[];
   max_gpu_length_mm: number | null;
+  /** With everything the case comes with in place. */
   max_cooler_height_mm: number | null;
+  /** Taller limit once the side fan bracket is left out (Fractal North). */
+  max_cooler_height_no_bracket_mm?: number | null;
   radiator_support: Partial<Record<RadPosition, number[]>>;
   psu_form_factor: PsuFormFactor[];
   max_psu_length_mm: number | null;
@@ -351,7 +354,7 @@ export const COMPAT_FIELDS = new Set([
   "specs.length_mm", "specs.slot_thickness", "specs.board_power_w", "specs.recommended_psu_w", "specs.power_connectors", "specs.connector_16pin_watts", "specs.pcie_interface",
   "specs.pcie_gen", "specs.heatsink",
   "specs.wattage_w", "specs.connector_12v2x6_count", "specs.pcie_8pin_count", "specs.atx_version", "specs.modular",
-  "specs.motherboard_support", "specs.max_gpu_length_mm", "specs.max_cooler_height_mm", "specs.radiator_support", "specs.psu_form_factor",
+  "specs.motherboard_support", "specs.max_gpu_length_mm", "specs.max_cooler_height_mm", "specs.max_cooler_height_no_bracket_mm", "specs.radiator_support", "specs.psu_form_factor",
   "specs.max_psu_length_mm", "specs.expansion_slots", "specs.fan_mounts", "specs.drive_bays", "specs.front_usb_c", "specs.pack_count", "specs.size_mm",
 ]);
 

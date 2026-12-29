@@ -1352,7 +1352,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 355,
-      "max_cooler_height_mm": 170,
+      "max_cooler_height_mm": 145,
       "radiator_support": {
         "front": [
           120,
@@ -1406,7 +1406,8 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": 300,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": null,
+      "max_cooler_height_no_bracket_mm": 170
     },
     "dimensions": {
       "length_mm": 447,
@@ -1418,7 +1419,9 @@
     "price_source": "Adorama",
     "price_url": "https://www.adorama.com/fractal-design-north-atx-mid-tower-mesh-computer-case/p/fdcnor1c03",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://support.fractal-design.com/support/solutions/articles/4000189455-north"
+    ],
     "unverified": [],
     "in_stock": false,
     "price_read_on": null,
@@ -2597,7 +2600,7 @@
         "Mini-ITX"
       ],
       "max_gpu_length_mm": 413,
-      "max_cooler_height_mm": 185,
+      "max_cooler_height_mm": 155,
       "radiator_support": {
         "front": [
           120,
@@ -2652,7 +2655,8 @@
       "max_gpu_thickness_mm": null,
       "max_gpu_width_mm": null,
       "max_gpu_length_with_front_rad_mm": 380,
-      "radiator_max_thickness_mm": null
+      "radiator_max_thickness_mm": null,
+      "max_cooler_height_no_bracket_mm": 185
     },
     "dimensions": {
       "length_mm": 503,
@@ -2664,7 +2668,9 @@
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/fractal-design-fd-c-nor1x-03-north-xl-mid-towercase-with-mesh-side-panel-1x-usb-c-2x-usb-a-1x-3-5mm-in-1x-3-5mm-out.html",
     "source_url": "https://www.fractal-design.com/products/cases/north-series/north-xl/north-xl-chalk-white-mesh/",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://support.fractal-design.com/support/solutions/articles/4000203875-north-xl"
+    ],
     "unverified": [],
     "in_stock": null,
     "price_read_on": null,

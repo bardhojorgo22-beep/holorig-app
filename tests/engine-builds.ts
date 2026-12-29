@@ -37,6 +37,7 @@ export const KNOWN: Known[] = [
   { name: "four M.2 drives on a four-slot board", build: { ...AM5, storage: ["samsung-990-pro-2tb", "samsung-990-pro-1tb", "kingston-nv3-1tb", "kingston-nv3-2tb"] }, errors: [] },
   { name: "Lian Li Q58 with a 240 mm liquid cooler and an SFX power supply", build: { ...ITX, case: "lian-li-q58" }, errors: [] },
   { name: "360 mm liquid cooler in the NZXT H7 (three 120 mm fan mounts at the top)", build: { ...AM5, cooler: "deepcool-ls720-se", case: "nzxt-h7" }, errors: [] },
+  { name: "Peerless Assassin (155 mm) in the Fractal North: 145 mm with the side fan bracket, 170 mm without", build: { ...AM5, case: "fractal-design-north" }, errors: [], warnings: ["COOL-HEIGHT"] },
   { name: "RTX 5070 Prime in the Fractal North with a 360 mm radiator at the front (Fractal: up to 300 mm)", build: { ...AM5, cooler: "deepcool-ls720-se", case: "fractal-design-north" }, errors: ["AIO-GPU-LENGTH"] },
   { name: "Lian Li Q58 with a 240 mm liquid cooler and a full-size power supply", build: { ...ITX, case: "lian-li-q58", psu: "corsair-rm750e-2025" }, errors: ["AIO-FIT"] },
   { name: "Mini-ITX board in a big tower", build: { ...AM5, cpu: "amd-ryzen-7-7800x3d", motherboard: "msi-mpg-b650i-edge-wifi" }, errors: [] },
