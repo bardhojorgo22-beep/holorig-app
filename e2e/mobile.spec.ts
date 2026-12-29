@@ -1,7 +1,7 @@
-import { test, expect, openBuilder } from "./fixtures";
+import { test, expect, openFlat } from "./fixtures";
 
 test("mobile: builder is usable without horizontal scroll", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   await page.locator('.row[data-cat="gpu"]').scrollIntoViewIfNeeded();

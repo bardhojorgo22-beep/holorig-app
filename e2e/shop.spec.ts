@@ -83,7 +83,7 @@ test("the Albanian page makes a builder from a list with a stock column", async 
 
 test("a customer's PC prints as a one-page offer, without the rest of the page", async ({ page }) => {
   await page.addInitScript(() => { window.print = () => { document.body.dataset.printed = "1"; }; });
-  await page.goto("/shop/demo-sq/?low=1");
+  await page.goto("/shop/demo-sq/?low=1#preset=1440p");
   await ready(page);
   const total = (await page.locator("#total-sum").textContent())!;
   await page.locator(".send").click();
@@ -109,7 +109,7 @@ for (const [what, rows, first] of [["uses the prices in the shop's sheet", 999, 
       const parts = JSON.parse(/id="shop-data">([\s\S]*?)<\/script>/.exec(saved)![1]).parts as Record<string, { price: number }>;
       await r.fulfill({ contentType: "text/csv", body: ["Produkti,Cmimi", ...Object.entries(parts).slice(0, rows).map(([id, p]) => `${id},${id === "amd-ryzen-7-7800x3d" ? 41000 : p.price}`)].join("\n") });
     });
-    await page.goto("/shop/demo-sq/?low=1");
+    await page.goto("/shop/demo-sq/?low=1#preset=1440p");
     await ready(page);
     expect(asked).toContain("shop=demo-sq");
     await page.locator(".send").click();

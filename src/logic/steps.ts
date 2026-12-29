@@ -7,13 +7,15 @@ import type { ResolvedBuild } from "./catalog";
 import { partName } from "./catalog";
 
 export interface Step {
-  /** The part that goes in (null = the finished PC). */
+  /** The part that goes in (null = the cables, and the finished PC at the end). */
   category: Category | null;
   title: string;
   /** What you do. */
   text: string;
   /** The one thing people get wrong. */
   watch: string;
+  /** Guides that say more, as [page, what the link says]. */
+  more?: [string, string][];
 }
 
 export function buildSteps(rb: ResolvedBuild): Step[] {
@@ -34,14 +36,19 @@ export function buildSteps(rb: ResolvedBuild): Step[] {
   if (m2) drives();
   if (rb.cooler) {
     const aio = rb.cooler.specs.type === "aio";
-    s.push({ category: "cooler", title: "Fit the cooler", text: `The ${name(rb.cooler)} keeps the CPU from overheating. ${aio ? "Screw the radiator to the case, then press the pump onto the CPU" : "Lower it straight onto the CPU"} and tighten the screws a little at a time, corner to corner.`, watch: "Peel off the plastic film, and use a pea-sized dot of thermal paste if none is pre-applied." });
+    s.push({ category: "cooler", title: "Fit the cooler", text: `The ${name(rb.cooler)} keeps the CPU from overheating. ${aio ? "Screw the radiator to the case, then press the pump onto the CPU" : "Lower it straight onto the CPU"} and tighten the screws a little at a time, corner to corner.`, watch: "Peel off the plastic film, and use a pea-sized dot of thermal paste if none is pre-applied.", more: [["how-to-apply-thermal-paste", "How to apply thermal paste"]] });
   } else if (rb.cpu?.specs.cooler_included) s.push({ category: "cooler", title: "Fit the cooler from the CPU's box", text: "This CPU comes with its own cooler. Lower it straight on and fasten it evenly.", watch: "Its paste is usually already on, so don't add more." });
   if (rb.ram) {
     const n = rb.ram.part.specs.sticks * rb.ram.qty;
-    s.push({ category: "ram", title: `Click in the memory`, text: `Open the clips, line up the notch and press ${n === 1 ? "the stick" : n === 2 ? "both sticks" : `all ${n} sticks`} down until the clips snap shut.`, watch: n === 2 ? "With four slots, use the second and fourth from the CPU. The board's manual shows which." : "It takes a firm push. Half-seated memory is the most common reason a new PC won't start." });
+    s.push({ category: "ram", title: `Click in the memory`, text: `Open the clips, line up the notch and press ${n === 1 ? "the stick" : n === 2 ? "both sticks" : `all ${n} sticks`} down until the clips snap shut.`, watch: n === 2 ? "With four slots, use the second and fourth from the CPU. The board's manual shows which." : "It takes a firm push. Half-seated memory is the most common reason a new PC won't start.", more: [["which-ram-slots", "Which slots to use"]] });
   }
   if (!m2) drives();
   if (rb.gpu) s.push({ category: "gpu", title: "Seat the graphics card", text: `The ${name(rb.gpu)} draws your games. Push it into the top long slot until the latch clicks, then screw it to the case.`, watch: rb.gpu.specs.power_connectors.length ? "Plug in its power cable all the way, with no gap showing." : "This card needs no power cable of its own." });
-  s.push({ category: null, title: "Plug in and press the button", text: "Connect the power cables, close the side panel, plug the screen into the graphics card and switch it on.", watch: rb.gpu ? "Screen stays black? Check that the cable is in the graphics card, not the motherboard." : "The screen plugs into the motherboard, since this build has no graphics card." });
+  if (rb.psu && rb.motherboard) {
+    const card = !!rb.gpu?.specs.power_connectors.length;
+    s.push({ category: null, title: "Connect the cables", text: `From the power supply: the wide 24-pin plug to the side of the board, the CPU plug to its top corner${card ? ", and the graphics card's own cable" : ""}. From the case: the front USB, the fans and the thin power-button wires.`, watch: "Only use the cables that came with this power supply. Others can be wired differently.", more: card ? [["graphics-card-power-cables", "Which cable the graphics card takes"]] : undefined });
+  }
+  if (!s.length) return [{ category: null, title: "Nothing to build yet", text: "Choose a few parts first, then watch them go together.", watch: "" }];
+  s.push({ category: null, title: "Plug in and press the button", text: `Close the side panel, plug the screen into the ${rb.gpu ? "graphics card" : "motherboard"}, switch on the power supply at the back and press the button.`, watch: rb.gpu ? "Screen stays black? Check that the cable is in the graphics card, not the motherboard." : "The screen plugs into the motherboard, since this build has no graphics card.", more: [["install-windows-on-a-new-pc", "Next: install Windows"], ["pc-wont-turn-on-or-no-display", "It won't start or stays black"]] });
   return s;
 }

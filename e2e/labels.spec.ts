@@ -6,11 +6,21 @@ import { test, expect, openBuilder, setBuild } from "./fixtures";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-type Hook = { holorig: { view: { settled(): boolean; stage: { camera: { position: { setFromSphericalCoords(r: number, phi: number, theta: number): void; add(v: unknown): void } }; controls: { target: unknown; update(): void } } } } };
+type Hook = { holorig: { view: { settled(): boolean; stage: { renderer: { info: { render: { frame: number } } }; camera: { position: { setFromSphericalCoords(r: number, phi: number, theta: number): void; add(v: unknown): void } }; controls: { target: unknown; update(): void } } } } };
 
 async function explode(page: Page) {
   await page.locator("#explode").click();
   await page.waitForFunction(() => (window as unknown as Hook).holorig.view.settled(), null, { timeout: 60_000 });
+}
+
+/**
+ * Labels are placed when a frame is drawn. Drawn by the processor on a busy machine that can take longer than any fixed
+ * wait, so wait for the frames themselves: the second one surely started after the change.
+ */
+async function drawn(page: Page) {
+  const frame = () => (window as unknown as Hook).holorig.view.stage.renderer.info.render.frame;
+  const from = await page.evaluate(frame);
+  await page.waitForFunction((n) => (window as unknown as Hook).holorig.view.stage.renderer.info.render.frame >= n, from + 2, { timeout: 30_000 });
 }
 
 /** Put the camera at an angle around the build (radius in cm, angles in degrees) and let the labels catch up. */
@@ -22,7 +32,8 @@ async function orbit(page: Page, r: number, polar: number, azimuth: number) {
     cam.position.add(v.stage.controls.target);
     v.stage.controls.update();
   }, [r, polar, azimuth]);
-  await page.waitForTimeout(250);
+  await drawn(page);
+  await page.waitForTimeout(50);
 }
 
 async function expectNoOverlap(page: Page, where: string) {
@@ -77,6 +88,7 @@ test("explode labels never overlap at other window sizes", async ({ page }, info
   for (const size of [{ width: 1024, height: 700 }, { width: 1920, height: 1080 }, { width: 800, height: 900 }, { width: 1280, height: 600 }]) {
     await page.setViewportSize(size);
     await page.waitForTimeout(400);
+    await drawn(page);
     for (const [r, p, a] of ANGLES.slice(0, 5)) {
       await orbit(page, r, p, a);
       await expectNoOverlap(page, `${size.width}x${size.height} r=${r} polar=${p} az=${a}`);

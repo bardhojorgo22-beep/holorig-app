@@ -4,10 +4,11 @@
  * stays English, so nothing breaks when a sentence changes (tests/sq.test.ts checks the ones customers meet first).
  * Still English on purpose: product names, and what a maker says in its own words (quoted).
  */
+import { BUILDER_EXACT, builderText } from "./sq-builder";
 import { GUIDE_EXACT, guideText } from "./sq-guide";
 
 const EXACT: { [en: string]: string } = {
-  ...GUIDE_EXACT,
+  ...GUIDE_EXACT, ...BUILDER_EXACT,
   // frame
   "Skip to the part list": "Kalo te lista e pjesëve", ", not a real shop": ", jo dyqan i vërtetë", "Beginner": "Fillestar", "mode": "",
   "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen", "White case": "Kasë e bardhë", "Black case": "Kasë e zezë",
@@ -526,7 +527,7 @@ const PATTERNS: [RegExp, (...m: string[]) => string][] = [
   [/^There's no graphics card, so the monitor plugs into the board, and we haven't confirmed that the (.+) has HDMI or DisplayPort on the back\.$/, (m) => `S'ka kartë grafike, ndaj monitori lidhet te pllaka, dhe nuk kemi konfirmuar nëse ${m} ka HDMI ose DisplayPort mbrapa.`],
   [/^The card is PCIe ([\d.]+) and (this CPU|the board's graphics slot) is PCIe ([\d.]+)\. It works; games are usually only a little slower\.$/, (a, w, b) => `Karta është PCIe ${a}, kurse ${w === "this CPU" ? "kjo CPU" : "sloti i pllakës"} PCIe ${b}. Punon; në lojëra ndryshimi zakonisht është i vogël.`],
   [/^([\s\S]+?) The maker's page didn't confirm one of the specs this check uses, so treat it as a strong warning and check before you buy\.$/, (x) => `${sq(x)} Faqja e prodhuesit nuk konfirmon një nga vlerat e këtij kontrolli, ndaj verifikoje para se të blesh.`],
-  [/^The (.+) comes with (.+)\. Fine for normal use; a bigger cooler runs quieter\.$/, (c, k) => `${c} vjen me ${k}. Mjafton për përdorim normal; një ftohës më i madh është më i qetë.`],
+  [/^The (.+) comes with (.+)\. Fine for normal use; a bigger cooler runs quieter\.$/, (c, k) => `${c} vjen me ${k.replace(/^the (.+) cooler$/, "ftohësin $1").replace(/^its own.*$/, "ftohësin e vet")}. Mjafton për përdorim normal; një ftohës më i madh është më i qetë.`],
   [/^The (.+) uses the (\S+) socket, but the (.+) has (\S+)\. A CPU only goes into its own socket\.$/, (c, a, m, b) => `${c} përdor soketin ${a}, por ${m} ka ${b}. Soketet e ndryshme nuk hyjnë te njëri-tjetri.`],
   [/^Radiator goes at the (top|front|side|bottom|rear)$/, (p) => `Radiatori vendoset ${PLACE[p]}`],
   [/^Fits at: ([a-z, ]+)\.( Top mount is usually best\.)?$/, (p, top) => `Hyn: ${p.split(", ").map((x) => PLACE[x] ?? x).join(", ")}.${top ? " Zakonisht sipër është më mirë." : ""}`],
@@ -568,6 +569,8 @@ export function sq(text: string): string {
   if (Object.hasOwn(EXACT, t)) return text.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a: string, z: string) => a + EXACT[t] + z);
   const guide = guideText(t, sq);
   if (guide) return guide;
+  const own = builderText(t, { sq, cats, date });
+  if (own) return own;
   for (const [re, to] of PATTERNS) {
     const m = re.exec(t);
     if (m) return to(...m.slice(1));
@@ -596,6 +599,10 @@ export function translatePage(): void {
   document.documentElement.lang = "sq";
   tree(document.body);
   new MutationObserver((list) => {
-    for (const m of list) m.type === "characterData" ? text(m.target as Text) : m.addedNodes.forEach(tree);
-  }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    for (const m of list) {
+      if (m.type === "characterData") text(m.target as Text);
+      else if (m.type === "attributes") { const e = m.target as Element, v = e.getAttribute(m.attributeName!); if (v && sq(v) !== v) e.setAttribute(m.attributeName!, sq(v)); }
+      else m.addedNodes.forEach(tree);
+    }
+  }).observe(document.body, { childList: true, characterData: true, subtree: true, attributeFilter: ATTRS });
 }

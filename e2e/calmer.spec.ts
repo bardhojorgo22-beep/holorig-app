@@ -1,8 +1,8 @@
 /** The calmer builder: beginner mode on first visit, one verdict line, speed words, don't-forget row, no-3D picture. */
-import { expect, test } from "@playwright/test";
+import { expect, openFlat, test } from "./fixtures";
 
 test("a first visit starts in beginner mode, and turning it off sticks", async ({ page }) => {
-  await page.goto("/builder/?low=1");
+  await openFlat(page, "", false);
   await expect(page.locator("#beginner")).toBeChecked();
   await page.locator("#beginner").evaluate((e: HTMLInputElement) => e.click());
   await page.reload();
@@ -10,10 +10,9 @@ test("a first visit starts in beginner mode, and turning it off sticks", async (
 });
 
 test("the verdict reads the same on the 3D view and above the list, and the row chips add up to it", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
-  await page.goto("/builder/?low=1");
-  for (const name of ["Budget", "1080p gaming", "4K gaming", "Creator"]) {
-    await page.getByRole("button", { name, exact: true }).click();
+  await openFlat(page);
+  for (const name of ["budget", "1080p", "4k", "workstation"]) {
+    await page.locator(`#presets [data-preset="${name}"]`).click();
     const verdict = (await page.locator(".verdict").innerText()).trim();
     expect((await page.locator("#status-pill").innerText()).trim()).toBe(verdict);
     const said = Number(/(\d+) heads-up/.exec(verdict)?.[1] ?? 0);
@@ -22,28 +21,20 @@ test("the verdict reads the same on the 3D view and above the list, and the row 
     await expect(page.locator("#issues .issue.info")).toHaveCount(0);
   }
   await expect(page.locator(".chip.speed").first()).toBeVisible();
-  await page.locator(".forget summary").click();
   await expect(page.locator(".forget")).toContainText("licence");
 });
 
 test("without 3D there is a labelled picture and the builder still works", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem("holorig.tour", "done");
-    const g = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, t: string, ...a: unknown[]) { return /webgl/.test(t) ? null : (g as any).call(this, t, ...a); } as any;
-  });
-  await page.goto("/builder/");
+  await openFlat(page);
   await expect(page.locator(".skeleton.picture img")).toBeVisible();
   expect(await page.locator(".skeleton.picture img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".skeleton .txt")).toContainText("picture");
-  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await page.locator("[data-preset=budget]").click();
   await expect(page.locator("#part-list")).toContainText("5600X");
 });
 
 test("a card the power supply is too small for: one tap swaps the power supply, and Undo puts it back", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("holorig.tour", "done"));
-  await page.goto("/builder/?low=1");
-  await page.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 40_000 });
+  await openFlat(page, "#preset=1440p");
   await page.locator('.row[data-cat="gpu"]').click();
   await page.locator(".prow").filter({ hasText: "RTX 5080 Founders" }).first().click();
   await expect(page.locator("#fix-bar.warn")).toBeVisible();

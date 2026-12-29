@@ -1,7 +1,7 @@
 /** Photo mode's button and panel (the picture itself is scene/photo.ts). */
 import type { View3D } from "../scene/view3d";
 import { icon } from "./icons";
-import { el, toast } from "./dom";
+import { el, smooth, stacked, toast } from "./dom";
 
 let panel: HTMLElement | null = null;
 let shooting = false;
@@ -21,7 +21,7 @@ export async function takePhoto(view: View3D, from: HTMLElement): Promise<void> 
   shooting = true;
   const stage = document.querySelector<HTMLElement>(".stage")!;
   stage.classList.add("shooting");
-  if (matchMedia("(max-width: 860px)").matches) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (stacked()) window.scrollTo({ top: 0, behavior: smooth() });
   const box = (panel = el("div", "photo-panel"));
   box.setAttribute("role", "group");
   box.setAttribute("aria-label", "Photo of your build");

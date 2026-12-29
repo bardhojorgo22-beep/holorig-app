@@ -24,6 +24,7 @@
   --muted: #9aa6bd;
   --faint: #7d88a2; /* 4.5:1+ on every panel background (was #6b7690, 4.2:1) */
   --accent: #5eead4;
+  --grad: linear-gradient(90deg, #5eead4, #a78bfa); /* behind big numbers and headlines (background-clip: text) */
   --link: #5eead4;
   --link-hover: #99f6e4;
   --accent-text: #d7fff7;
@@ -61,6 +62,7 @@
   --muted: #4e5b70;
   --faint: #5b687c;
   --accent: #14b8a6;
+  --grad: linear-gradient(90deg, #0f766e, #6d28d9); /* dark enough to read on white */
   --link: #0f766e;
   --link-hover: #115e59;
   --accent-text: #0f5f55;
@@ -95,6 +97,7 @@ a:hover { color: var(--link-hover); }
 img, svg { display: block; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+h2[tabindex="-1"]:focus-visible { outline: 0; } /* a heading takes focus only so a screen reader starts there */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: #04201b; padding: 8px 14px; border-radius: 10px; font-weight: 700; }
 .skip:focus { top: 12px; }
@@ -216,12 +219,10 @@ body.low .glass { backdrop-filter: none; -webkit-backdrop-filter: none; backgrou
 .site-nav.open a { padding: 11px 12px; } /* a finger's height */
 .menu-btn { display: none; }
 /* very narrow phones: the menu has the builder link, and the theme follows the phone */
-@media (max-width: 360px) { .site-header > .btn.primary, .site-header > .theme-btn { display: none; } }
-@media (max-width: 400px) { .builder .site-header > .theme-btn { display: none; } }
-@media (max-width: 360px) { .builder .site-header > #sound { display: none; } }
+@media (max-width: 360px) { body:not(.builder) .site-header > :is(.btn.primary, .theme-btn) { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
 /* generated pages: parts + guides */

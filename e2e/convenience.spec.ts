@@ -1,5 +1,5 @@
 /** The things a tester found inconvenient (27 Dec 2026): the exploded view, memory speed, undo, starting from nothing. */
-import { test, expect, openBuilder } from "./fixtures";
+import { test, expect, openBuilder, openFlat } from "./fixtures";
 import type { Page } from "@playwright/test";
 
 type Hook = { holorig: { build: unknown; view: { settled(): boolean; stage: { camera: { position: { toArray(): number[] } } } } } };
@@ -23,7 +23,7 @@ test("pulled apart: opening a part keeps every part in view, and the arrows open
   await page.keyboard.press("Escape");
   if (info.project.name !== "mobile") {
     await shown.filter({ hasText: /power supply/i }).locator(".sw").click();
-    await expect(page.locator(".picker h2")).toHaveText(/Choose power supply/);
+    await expect(page.locator(".picker h2")).toHaveText("Choose a power supply");
     await page.keyboard.press("Escape");
   }
   await expect(page.locator("#explode")).toHaveAttribute("aria-pressed", "true");
@@ -32,7 +32,7 @@ test("pulled apart: opening a part keeps every part in view, and the arrows open
 });
 
 test("memory can be filtered by speed and capacity, and the filters are still there next time", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await openList(page, "ram");
   await showFilters(page);
   await page.locator(".picker .unpriced").check({ force: true });
@@ -42,7 +42,7 @@ test("memory can be filtered by speed and capacity, and the filters are still th
   const rows = page.locator(".picker .prow");
   const count = await rows.count();
   expect(count).toBeGreaterThan(1);
-  for (const t of await rows.allInnerTexts()) { expect(t).toContain("6000 MT/s"); expect(t).toMatch(/32\s?GB/); }
+  for (const t of await rows.allTextContents()) { expect(t).toContain("6000 MT/s"); expect(t).toMatch(/32\s?GB/); } // textContent: rows out of view aren't drawn
   await expect(page.locator(".f-toggle")).toHaveText("Filters (2)");
   await page.keyboard.press("Escape");
   await openList(page, "ram");
@@ -54,7 +54,7 @@ test("memory can be filtered by speed and capacity, and the filters are still th
 });
 
 test("start empty, follow Next, then undo and redo the whole way", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   const first = await buildNow(page);
   await expect(page.locator("#undo")).toBeDisabled();
   await expect(page.locator("#next-part")).toBeHidden();
@@ -76,7 +76,7 @@ test("start empty, follow Next, then undo and redo the whole way", async ({ page
 });
 
 test("Next leads all the way to a PC that works, and the count goes down with every pick", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   await page.locator("#start-empty").click();
   const next = page.locator("#next-part"), pill = page.locator("#status-pill");
   let left = Number((await pill.innerText()).match(/\d+/)![0]);
@@ -110,14 +110,14 @@ test("Start empty puts the PC back together, with no labels, and forgets the fil
 });
 
 test("memory that doesn't fit: putting the old memory back comes first", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const first = await buildNow(page);
   await openList(page, "ram");
   await showFilters(page);
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.locator(".picker .prow").first().click();
   const bar = page.locator("#fix-bar");
-  await expect(bar.locator(".btn").first()).toHaveText("Put back my old memory");
+  await expect(bar.locator(".btn").first()).toContainText("Put back my old memory");
   await expect(bar).toContainText("Change the CPU and motherboard instead");
   await bar.locator(".btn").first().click();
   expect(await buildNow(page)).toBe(first);
@@ -136,7 +136,7 @@ test("a shop in Albanian: every label stays inside the 3D view", async ({ page }
 });
 
 test("a CPU without graphics (Ryzen 5 5500F): the count drops, and Next asks for a graphics card before the end", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   await page.locator("#start-empty").click();
   const next = page.locator("#next-part"), pill = page.locator("#status-pill"), asked: string[] = [];
   await expect(pill).toHaveText(/8 parts to go/);
@@ -155,7 +155,7 @@ test("a CPU without graphics (Ryzen 5 5500F): the count drops, and Next asks for
 });
 
 test("memory that doesn't fit, with no old memory to go back to: memory that fits comes first", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const row = page.locator('#part-list .row[data-cat="ram"]').first();
   await row.hover();
   await row.locator(".x").click();
@@ -164,19 +164,19 @@ test("memory that doesn't fit, with no old memory to go back to: memory that fit
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.locator(".picker .prow").first().click();
   const fix = page.locator("#fix-bar .btn").first();
-  await expect(fix).toHaveText("Use memory that fits");
+  await expect(fix).toContainText("Use memory that fits");
   await fix.click();
   await expect(row).toContainText("DDR5");
   await expect(page.locator("#status-pill")).toContainText("Compatible");
 });
 
 test("a starter build also forgets the filters", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await openList(page, "ram");
   await showFilters(page);
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Budget", exact: true }).click();
+  await page.locator("[data-preset=budget]").click();
   await openList(page, "ram");
   await expect(page.locator(".fchip[aria-pressed='true']")).toHaveCount(0);
 });

@@ -37,17 +37,18 @@
       <a href="/credits/">Credits</a>
     </nav>
     <span class="header-spacer"></span>
-    <label class="toggle" title="Hover a dotted spec to see what it means"><input type="checkbox" id="beginner"> <span>Beginner<span class="hide-sm"> mode</span></span></label>
+    <label class="toggle" id="beginner-toggle" title="Explains the dotted words: hover, tap or Tab to one"><input type="checkbox" id="beginner"> <span>Beginner mode</span></label>
     <button class="btn small ghost" id="sound" type="button"></button>
     <button class="btn small ghost menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
 
-  <main class="app">
+  <main class="app" id="app">
+    <h1 class="sr-only">PC builder: pick parts, check that they fit and see the PC in 3D</h1>
     <section class="stage" aria-label="3D view of your PC">
       <div class="canvas-host" id="canvas-host"></div>
       <div class="vignette"></div>
       <div class="labels" id="labels"></div>
-      <div class="skeleton" id="skeleton" aria-live="polite">
+      <div class="skeleton" id="skeleton">
         <div class="box"></div>
         <div class="txt">Loading the 3D parts…<div class="bar"><i></i></div></div>
       </div>
@@ -57,47 +58,77 @@
       <button class="btn primary small next-part" id="next-part" type="button" hidden></button>
       <div class="stage-hint" id="stage-hint">Drag to spin · scroll to zoom · click a part for its specs</div>
       <div class="stage-tools">
-        <button class="btn primary" id="watch-build" type="button">Watch it get built</button>
+        <button class="btn" id="watch-build" type="button">Watch it get built</button>
         <button class="btn" id="explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M5.6 18.4l3-3M15.4 8.6l3-3"/></svg> Explode</button>
         <button class="btn" id="photo" type="button" hidden></button>
         <button class="btn" id="reset-view" type="button">Reset view</button>
         <div class="seg" id="rgb-mode" role="radiogroup" aria-label="RGB lighting"><span class="seg-label" aria-hidden="true">RGB</span><button type="button" role="radio" aria-checked="false" data-rgb="off">Off</button><button type="button" role="radio" aria-checked="true" data-rgb="subtle">Subtle</button><button type="button" role="radio" aria-checked="false" data-rgb="full">Full</button></div>
+        <div class="show-extras" id="show-extras"><button class="btn" id="show-size" type="button" aria-pressed="false">How big?</button><button class="btn" id="show-air" type="button" aria-pressed="false">Airflow</button></div>
+        <button class="btn" id="look" type="button" aria-expanded="false" aria-controls="look-sheet" hidden>Look</button>
       </div>
-      <div class="stage-foot"><a href="/credits/">3D model credits</a><a href="#" id="low-toggle">Low graphics</a></div>
+      <p class="show-say glass" id="show-say" aria-live="polite" hidden></p>
+      <div class="stage-foot" id="stage-foot"><a href="/credits/">3D model credits</a><a href="#" id="low-toggle">Low graphics</a></div>
+    </section>
+    <section class="look-sheet" id="look-sheet" aria-labelledby="look-h" hidden>
+      <div class="lk-head"><h2 id="look-h">Look</h2><button class="btn small ghost close" type="button">Done</button></div>
+      <div class="lk-body"></div>
     </section>
 
     <aside class="side" aria-label="Your build">
-      <div class="side-scroll">
-        <h2>Start from a build</h2>
-        <div class="presets" id="presets"></div>
-        <h2>Compatibility</h2>
-        <div class="issues" id="issues" aria-live="polite"></div>
-        <div class="parts-head"><h2>Parts</h2><button class="btn small ghost" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button><button class="btn small ghost" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button></div>
-        <span id="row-change" hidden>, change</span>
-        <div class="part-list" id="part-list"></div>
-        <h2>Fit &amp; power</h2>
-        <div class="clearances" id="clearances" hidden></div>
-        <details class="power-details"><summary>How we estimate power</summary><div id="power-breakdown"></div></details>
-        <div class="opts">
-          <label class="opt"><input type="checkbox" id="want-wifi"> I need Wi-Fi</label>
-          <label class="opt"><input type="checkbox" id="sff-mode"> Small build (SFF) mode</label>
-        </div>
-        <div class="side-tools"><button class="btn small ghost" id="my-builds" type="button">My saved builds</button><button class="btn small ghost" id="compare" type="button">Compare builds</button><button class="btn small ghost" id="show-tour" type="button">Show me around</button></div>
+      <div class="shell" aria-hidden="true">
+        <p>Your parts</p>
+        <ul>
+          <li><b>CPU</b><span>The brain. Start here.</span></li>
+          <li><b>CPU cooler</b><span>Keeps the CPU from overheating.</span></li>
+          <li><b>Motherboard</b><span>Connects every other part.</span></li>
+          <li><b>Memory</b><span>Short-term memory. More of it keeps more open at once.</span></li>
+          <li><b>Graphics card</b><span>Draws your games. Matters most for them.</span></li>
+          <li><b>Storage</b><span>Holds Windows, games and files.</span></li>
+          <li><b>Power supply</b><span>Turns wall power into what the parts need.</span></li>
+          <li><b>Case</b><span>Holds it all.</span></li>
+        </ul>
       </div>
-      <section class="spec-card part-drawer hidden" id="spec-card" aria-label="Part details" aria-hidden="true"></section>
+      <div class="side-scroll">
+        <section class="ready" id="ready" aria-label="Start a new build">
+          <div class="start"><button class="btn small primary wiz-open" type="button">Build for me</button><button class="btn small" id="start-empty" type="button" title="Take every part out and choose them yourself">Start empty</button><button class="btn small" id="ready-toggle" type="button" aria-expanded="true" aria-controls="ready-list">Ready builds</button></div>
+          <div id="ready-list"><div class="presets" id="presets"></div></div>
+        </section>
+        <h2 id="issues-h">Does it fit together?</h2>
+        <div class="issues" id="issues"></div>
+        <section class="parts" aria-labelledby="parts-h">
+        <div class="parts-head"><h2 id="parts-h">Parts</h2><div class="progress" id="progress"></div><button class="btn small ghost" id="undo" type="button" title="Undo (Ctrl+Z)" disabled>Undo</button><button class="btn small ghost" id="redo" type="button" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button></div>
+        <span id="row-change" hidden>, change</span>
+        <div class="part-list" id="part-list" role="list" aria-labelledby="parts-h"></div>
+        </section>
+        <div class="forget" id="forget"></div>
+        <h2>Room and power</h2>
+        <details class="power-details" id="room" hidden><summary><span>Room inside the case</span><small id="room-line"></small></summary><div class="clearances" id="clearances"></div></details>
+        <details class="power-details"><summary><span>How we estimate power</span></summary><div id="power-breakdown"></div></details>
+        <h2>Options</h2>
+        <div class="opts" id="opts">
+          <label class="opt"><input type="checkbox" id="want-wifi"> <span>I need Wi-Fi</span></label>
+          <label class="opt"><input type="checkbox" id="sff-mode"> <span>I want a small PC</span></label>
+        </div>
+        <div class="side-tools"><button class="btn small ghost" id="my-builds" type="button">My saved builds</button><button class="btn small ghost" id="compare" type="button">Compare builds</button><button class="btn small ghost" id="set-budget" type="button">Set a budget</button><button class="btn small ghost" id="export" type="button">Text for Reddit</button><button class="btn small ghost" id="show-tour" type="button">Show me around</button></div>
+      </div>
+      <section class="spec-card part-drawer hidden" id="spec-card" aria-label="Part details" inert></section>
       <div class="total">
-        <div class="head"><span class="lbl">Build total</span><span class="sum-wrap"><span class="sum" id="total-sum">$0</span><span class="unpriced-count" id="total-unpriced" hidden></span></span></div>
+        <div class="head"><span class="lbl">Build total</span><span class="sum-wrap"><span class="sum" id="total-sum">&nbsp;</span><span class="unpriced-count" id="total-unpriced" hidden></span><span class="when" id="total-when"></span></span></div>
+        <div class="budget" id="budget" hidden></div>
         <div class="sub" id="total-sub"></div>
         <div class="power"><div class="bar"><i id="power-bar"></i></div><div class="txt" id="power-txt"></div></div>
         <div class="actions">
-          <button class="btn primary" id="copy-link" type="button">Copy link</button>
-          <button class="btn" id="export" type="button">Export</button>
+          <button class="btn primary" id="shopping" type="button">Shopping list</button>
+          <button class="btn" id="copy-link" type="button">Share</button>
           <button class="btn" id="save" type="button">Save</button>
         </div>
       </div>
     </aside>
   </main>
-  <noscript><style>.side > * { visibility: visible !important; }</style></noscript>
+  <noscript>
+    <style>.stage, .side { display: none !important; } body.builder { display: block; height: auto; overflow: auto; }</style>
+    <div class="no-js"><h2>The builder needs JavaScript</h2><p>It draws the PC and checks the parts on your own device. These pages work without it:</p><p><a href="/builds/">Ready-made builds with prices</a> · <a href="/guides/">Guides for a first PC</a> · <a href="/parts/">All parts</a></p></div>
+  </noscript>
   <script type="module" src="/src/pages/builder.ts"></script>
 </body>
 </html>

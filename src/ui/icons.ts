@@ -27,6 +27,7 @@ export const ICONS = {
   error: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>'),
   warning: svg('<path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5v.01"/>'),
   info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
+  chevron: svg('<path d="M6 9l6 6 6-6"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   sound: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
   mute: svg('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'),

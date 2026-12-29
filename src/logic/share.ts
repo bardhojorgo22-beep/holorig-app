@@ -1,16 +1,17 @@
 /**
- * Sharing: the build lives in the URL hash (#b=...), so links work with no server and the build never
- * reaches any server log. Format (v1): fields joined by "~", base64url-encoded:
+ * Sharing: the build lives in the URL hash (#s=..., older links #b=...), so links work with no server and the build
+ * never reaches any server log. Links are kept working for ever (e2e/share-v1.json, tests/links.test.ts).
+ * Format (v1): fields joined by "~", base64url-encoded:
  *   1 ~ cpu ~ cooler ~ motherboard ~ ram*qty ~ gpu ~ storage1,storage2 ~ psu ~ case ~ fan*qty
  * Unknown ids are dropped on decode, so old links degrade gracefully when the catalog changes.
  */
-import type { Build } from "./types";
+import type { Build, Category } from "./types";
 import { emptyBuild, MAX_FAN_PACKS, MAX_RAM_KITS, MAX_STORAGE } from "./types";
 import type { Catalog } from "./catalog";
 import { resolve, partName } from "./catalog";
 import type { Evaluation } from "./compat";
 import type { PriceProvider } from "./prices";
-import { formatDate, formatMoney, priceBuild, totalText } from "./prices";
+import { formatDate, formatMoney, lastSeenText, NO_PRICE, priceBasis, priceBuild, wholeTotal } from "./prices";
 
 const VERSION = "1";
 
@@ -120,21 +121,76 @@ export function decodeShort(code: string, cat: Catalog): Build | null {
   return b;
 }
 
-/** The hash fragment for a build: "#s=2.xxxxx…". */
-export function buildHash(b: Build): string {
-  return `#s=${encodeShort(b)}`;
+/** Longest name a link carries. */
+export const NAME_MAX = 40;
+/** A name someone typed, made safe to show and to put in a link: one line, no control or text-direction characters. */
+export function cleanName(s: string): string {
+  const one = s.normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}\u2028\u2029]/gu, " ").replace(/\s+/g, " ").trim();
+  return [...one].slice(0, NAME_MAX).join("").trim();
+}
+/** Three characters that show whether a link arrived whole: chat apps cut long links, people retype them. */
+const checksum = (code: string): string => shortCode(code.toLowerCase()).slice(-3);
+const encodeName = (s: string): string => encodeURIComponent(cleanName(s)).replace(/%20/g, "+").replace(/[!'()*~]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+
+/** The hash fragment for a build: "#s=2.xxxxx…&k=abc", plus "&n=<name>" when it has one. */
+export function buildHash(b: Build, name = ""): string {
+  const code = encodeShort(b), n = encodeName(name);
+  return `#s=${code}&k=${checksum(code)}${n ? `&n=${n}` : ""}`;
 }
 
-export function shareUrl(b: Build, origin: string, path = "/builder/"): string {
-  return `${origin}${path}${buildHash(b)}`;
+export function shareUrl(b: Build, origin: string, path = "/builder/", name = ""): string {
+  return `${origin}${path}${buildHash(b, name)}`;
 }
 
-/** Reads #s=… (short, v2) or the older #b=… (v1) from a location hash, or null. */
-export function buildFromHash(hash: string, cat?: Catalog): Build | null {
-  const s = /[#&]s=([0-9a-z._-]+)/.exec(hash);
-  if (s && cat) return decodeShort(s[1], cat);
-  const m = /[#&]b=([A-Za-z0-9_-]+)/.exec(hash);
-  return m ? decodeBuild(m[1], cat) : null;
+export interface LinkRead {
+  /** What could be read, or null when nothing could. */
+  build: Build | null;
+  /** The name the sender gave it, cleaned ("" when none). Still text from a stranger: escape it. */
+  name: string;
+  /** Parts the link names that aren't in our list (any more). */
+  gone: Category[];
+  /** Part of the link is missing or changed, so the build may not be the one that was sent. */
+  damaged: boolean;
+  /** An older link without a check: if parts are missing, we can't tell whether they were ever there. */
+  unchecked: boolean;
+}
+
+const ORDER: Category[] = ["cpu", "cooler", "motherboard", "ram", "gpu", "storage", "psu", "case", "fan"];
+const count = (b: Build): number => [b.cpu, b.cooler, b.motherboard, b.ram, b.gpu, b.psu, b.case, b.fan, ...b.storage].filter(Boolean).length;
+
+/** Reads the build in a location hash and says how well that went. Null when the hash holds no build at all. */
+export function readLink(hash: string, cat: Catalog): LinkRead | null {
+  const s = /[#&]s(?:=|%3d)([^&]*)/i.exec(hash);
+  if (s) {
+    const rest = hash.slice(s.index + s[0].length);
+    // a link in a sentence often drags its full stop or bracket along
+    const code = s[1].toLowerCase().replace(/[^0-9a-z_-]+$/, ""), n = /&n=([^&]*)/i.exec(rest), k = /&k=([0-9a-z]{3})(?![0-9a-z])/i.exec(rest);
+    let name = "";
+    try { name = n ? cleanName(decodeURIComponent(n[1].replace(/\+/g, " "))) : ""; } catch { /* a cut-off name: do without */ }
+    const f = code.split("."), m = codeMap(cat), gone: Category[] = [];
+    let bad = f[0] !== "2" || /^2\.[^0-9a-z]*$/i.test(s[1]) || f.length > ORDER.length + 1 || (!!k && checksum(code) !== k[1].toLowerCase());
+    f.slice(1, ORDER.length + 1).forEach((seg, i) => {
+      for (const one of seg ? (ORDER[i] === "storage" ? seg.split("-") : [seg]) : []) {
+        const c = /^([0-9a-z]{5})(?:_\d+)?$/.exec(one), id = c && m.get(c[1]);
+        if (!c || (id && !cat.get(id, ORDER[i]))) bad = true;
+        else if (!id) gone.push(ORDER[i]);
+      }
+    });
+    const b = decodeShort(code, cat), whole = b && (count(b) || !bad) ? b : null;
+    // a part changed on the way looks like a part we don't know: the check tells the two apart
+    return { build: whole, name, gone: bad ? [] : gone, damaged: bad, unchecked: !k };
+  }
+  const v1 = /[#&]b(?:=|%3d)([^&]*)/i.exec(hash);
+  if (!v1) return null;
+  const code = v1[1].replace(/[^A-Za-z0-9_-]+$/, ""), all = decodeBuild(code), b = decodeBuild(code, cat);
+  if (!all || !b) return { build: null, name: "", gone: [], damaged: true, unchecked: true };
+  const has = (x: Build, c: Category) => (c === "storage" ? x.storage.length : x[c] ? 1 : 0);
+  return { build: b, name: "", gone: ORDER.flatMap((c) => Array<Category>(has(all, c) - has(b, c)).fill(c)), damaged: false, unchecked: true };
+}
+
+/** Just the build in a hash, or null. Use readLink where someone needs to know what went wrong. */
+export function buildFromHash(hash: string, cat: Catalog): Build | null {
+  return readLink(hash, cat)?.build ?? null;
 }
 
 const LABEL: Record<string, string> = {
@@ -142,14 +198,18 @@ const LABEL: Record<string, string> = {
   storage: "Storage", psu: "Power Supply", case: "Case", fan: "Case Fans",
 };
 
-/** Markdown for Reddit (r/buildapc etc.): a parts table, total, and the compatibility notes. */
+/** Markdown for Reddit (r/buildapc etc.): a parts table with links to our part pages and the shops, total, and the compatibility notes. */
 export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider: PriceProvider, url: string): string {
   const rb = resolve(b, cat);
   const sum = priceBuild(rb, provider);
+  const text = (s: string) => s.replace(/\|/g, "/").replace(/[[\]]/g, "");
+  const origin = new URL(url).origin;
   const rows = sum.lines.map((l) => {
-    const name = `${partName(l.part)}${l.qty > 1 ? ` (x${l.qty})` : ""}`;
-    const price = l.total !== null ? `${formatMoney(l.total)} (checked ${formatDate(l.quote!.checked)})` : "price coming soon";
-    return `| ${LABEL[l.part.category]} | ${name.replace(/\|/g, "/")} | ${price} |`;
+    const name = `[${text(partName(l.part))}](${origin}/parts/${l.part.id}/)${l.qty > 1 ? ` (x${l.qty})` : ""}`;
+    const shop = provider.links(l.part).find((x) => x.exact);
+    const at = l.quote ? (shop ? `[${text(l.quote.source)}](${shop.url.replace(/[()]/g, (c) => (c === "(" ? "%28" : "%29"))})` : text(l.quote.source)) : "";
+    const price = l.total !== null ? `${formatMoney(l.total)} at ${at} (checked ${formatDate(l.quote!.checked)})` : `${NO_PRICE}${lastSeenText(l.part) ? `. ${lastSeenText(l.part)}` : ""}`;
+    return `| ${LABEL[l.part.category]} | ${name} | ${price} |`;
   });
   const issues = ev.issues.filter((i) => i.severity !== "info" || i.code === "PAIRING");
   const notes = issues.length
@@ -159,13 +219,13 @@ export function exportMarkdown(b: Build, cat: Catalog, ev: Evaluation, provider:
     "| Type | Item | Price |",
     "|:--|:--|--:|",
     ...rows,
-    `| | **Total** | **${totalText(sum.total, sum.unpricedCount)}** |`,
+    `| | **Total** | **${wholeTotal(sum) ?? (sum.pricedCount ? `Not complete: ${sum.unpricedCount} of ${sum.lines.length} parts have no current price, the others come to ${formatMoney(sum.total)}` : NO_PRICE)}** |`,
     "",
     `Estimated load: ~${ev.power.loadW} W (recommended PSU: ${ev.power.recommendedW} W+)`,
     "",
     "**Compatibility (HoloRig):**",
     notes,
     "",
-    `Reference prices with the date checked; not live. [3D build on HoloRig](${url})`,
+    `${priceBasis(sum) ? `Prices from ${priceBasis(sum)}; not live. ` : ""}[See this build in 3D](${url}) on HoloRig`,
   ].join("\n");
 }

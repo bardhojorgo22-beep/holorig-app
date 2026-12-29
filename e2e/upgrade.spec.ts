@@ -41,7 +41,7 @@ test("watch it get built: parts go in one at a time and the PC ends up whole", a
   await open(page, "#preset=1440p");
   await page.click("#watch-build");
   const card = page.locator(".assembly");
-  await expect(card).toContainText("Step 1 of 9");
+  await expect(card).toContainText("Step 1 of 10");
   const parts = () => page.evaluate(() => (window as unknown as Hook).holorig.view.rig.order());
   expect(await parts()).toEqual(["PCCase"]);
   await card.locator("[data-a=next]").click();
@@ -51,7 +51,7 @@ test("watch it get built: parts go in one at a time and the PC ends up whole", a
   // scrolled down the page, the buttons are still on top and tappable
   await page.evaluate(() => window.scrollTo(0, 600));
   expect(await card.locator("[data-a=next]").evaluate((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
-  for (let i = 0; i < 7; i++) await card.locator("[data-a=next]").click();
+  for (let i = 0; i < 8; i++) await card.locator("[data-a=next]").click();
   await expect(card).toContainText("press the button");
   await card.locator("[data-a=close]").click();
   await expect(card).toHaveCount(0);

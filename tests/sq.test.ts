@@ -8,6 +8,14 @@ import { readFileSync } from "node:fs";
 import { evaluate } from "../src/logic/compat";
 import { orderText, parseShop, shopParts } from "../src/logic/shop";
 import { cat } from "./helpers";
+import { hintFor } from "../src/logic/hints";
+import { goodPicks } from "../src/logic/goodpicks";
+import { buildSteps } from "../src/logic/steps";
+import { GLOSSARY } from "../src/logic/glossary";
+import { arrive } from "../src/logic/arrive";
+import { buildHash } from "../src/logic/share";
+import { resolve } from "../src/logic/catalog";
+import { CATEGORIES, copyBuild, emptyBuild, type Build, type Category } from "../src/logic/types";
 
 describe("Albanian", () => {
   it("covers the part names, starter builds and uses", () => {
@@ -47,5 +55,41 @@ describe("Albanian", () => {
     expect(sq("Adds 4,500 L. Keeps your CPU.")).toBe("Shton 4,500 L. Nuk preket: CPU.");
     expect(sq("Your case: up to 360 mm long · 3 slots thick at most")).toBe("Kasa jote: deri 360 mm e gjatë · deri 3 slote e trashë");
     expect(sq("AM4 board, your CPU is AM5")).toBe("Pllakë AM4, CPU-ja jote është AM5");
+  });
+  it("covers what to look for in every empty row, and why a part is a good pick", () => {
+    const missing = new Set<string>(), say = (t: string) => { if (t && sq(t) === t) missing.add(t); };
+    for (const p of PRESETS) for (const c of CATEGORIES) {
+      const without = copyBuild(p.build);
+      if (c === "storage") without.storage = []; else without[c] = null as never;
+      for (const b of [p.build, without, emptyBuild()]) say(hintFor(c, b, cat, evaluate(b, cat)));
+      for (const why of goodPicks(c, cat.all().filter((x) => x.category === c), without, cat, evaluate(without, cat)).values()) say(why);
+    }
+    expect([...missing]).toEqual([]);
+  });
+  it("covers every word beginner mode explains", () => {
+    expect(Object.values(GLOSSARY).filter((t) => sq(t) === t)).toEqual([]);
+  });
+  it("covers a warning's title and its text said together, as a tooltip does", () => {
+    const t = sq("CPU doesn't fit this motherboard. The AMD Ryzen 5 5600X uses the AM4 socket, but the Gigabyte X870E AORUS ELITE WIFI7 (rev. 1.3) has AM5. A CPU only goes into its own socket.");
+    expect(t).not.toMatch(/\b(fit|socket|but|only)\b/);
+    expect(t).toContain("(rev. 1.3)");
+  });
+  it("covers every step of building it", () => {
+    const missing = new Set<string>();
+    for (const p of [...PRESETS.map((x) => x.build), emptyBuild()]) for (const s of buildSteps(resolve(p, cat))) for (const t of [s.title, s.text, s.watch]) if (t && sq(t) === t) missing.add(t);
+    expect([...missing]).toEqual([]);
+  });
+  it("covers what's said about a link that isn't whole", () => {
+    const b = PRESETS[0].build, h = buildHash(b), k = { last: null, mine: null, inside: false, starter: () => null, first: () => copyBuild(b), label: (c: Category) => c };
+    const codes = h.slice(0, h.indexOf("&k=")).split(".");
+    const said = ["#s=2.garbage!", "#preset=none", "#add=none", h.slice(0, 14), codes.slice(0, 4).join("."), h.replace(/2\.\w{5}/, "2.zzzzz").replace(/&k=.*/, "")].flatMap((x) => [arrive(x, cat, k).problem, arrive(x, cat, { ...k, last: b as Build }).problem]);
+    expect(said.every(Boolean)).toBe(true);
+    expect(said.filter((t) => sq(t!) === t)).toEqual([]);
+  });
+  it("covers every count in the verdict, in any combination", () => {
+    for (const t of ["1 problem to fix", "3 problems to fix · 1 likely problem · 2 heads-ups", "1 likely problem to check", "2 heads-ups to check", "6 parts to go · 1 heads-up"]) expect(sq(t), t).not.toMatch(/problems|likely|heads|parts|check/);
+    expect(sq("2 problems to fix · 1 heads-up")).toBe("2 probleme për të rregulluar · 1 vërejtje");
+    expect(sq("Use memory that fits")).toBe("Zgjidh RAM që përputhet");
+    expect(sq("Choose a graphics card")).toBe("Zgjidh një kartë grafike");
   });
 });
