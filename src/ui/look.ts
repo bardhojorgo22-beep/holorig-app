@@ -3,8 +3,9 @@
  * the 3D view. On phones and low windows they'd cover the PC, so they move into one "Look" sheet, and the PC stays in
  * sight above it while you try things.
  */
+import { AIRFLOW_NOTE } from "../scene/measure";
 import { MOODS, moodOf, type MoodId } from "../scene/moods";
-import { isMuted, setMuted, sfx } from "./dom";
+import { esc, isMuted, setMuted, sfx, toast } from "./dom";
 import { icon } from "./icons";
 import { closeLayer, openLayer } from "./layers";
 import { S, store, stored } from "./state";
@@ -50,14 +51,35 @@ export function installLook(): void {
   const paint = () => { snd.innerHTML = `${icon(isMuted() ? "mute" : "sound")}<span>${isMuted() ? "Sound off" : "Sound on"}</span>`; snd.setAttribute("aria-label", isMuted() ? "Turn sound on" : "Turn sound off"); };
   paint();
   snd.addEventListener("click", () => { setMuted(!isMuted()); paint(); sfx("UITap"); });
+  $("#show-size").addEventListener("click", () => {
+    const v = S.view, on = !v?.sizeShown;
+    if (!v) { toast("The 3D view is still loading"); return; }
+    if (!v.showSize(on) && on) toast("The maker of this case doesn't give its size");
+    explainExtras();
+  });
+  $("#show-air").addEventListener("click", () => {
+    if (!S.view) { toast("The 3D view is still loading"); return; }
+    S.view.showAirflow(!S.view.airflowShown);
+    explainExtras();
+  });
   installSheet();
+}
+
+/** What the drinks can and the streaks of air show, in words. Said again when another case changes the size. */
+export function explainExtras(): void {
+  const v = S.view, size = v?.sizeShown ? v.size : null, say = $("#show-say");
+  const html = [size && `${size.text}, next to a 33 cl drinks can.`, v?.airflowShown && AIRFLOW_NOTE].filter((x): x is string => !!x).map((t) => `<span>${esc(t)}</span>`).join(" ");
+  if (say.innerHTML !== html) say.innerHTML = html;
+  say.hidden = !html;
+  $("#show-size").setAttribute("aria-pressed", String(!!size));
+  $("#show-air").setAttribute("aria-pressed", String(!!v?.airflowShown));
 }
 
 /** Small stages: the same controls, moved into a sheet. The nodes move, so they keep their state and handlers. */
 const SMALL = "(max-width: 860px), (max-height: 520px)";
 function installSheet(): void {
   const open = $<HTMLButtonElement>("#look"), sheet = $("#look-sheet"), body = sheet.querySelector<HTMLElement>(".lk-body")!;
-  const ids = ["#moods", "#case-color", "#rgb-mode", "#sound", "#photo", "#reset-view", "#stage-foot"];
+  const ids = ["#moods", "#case-color", "#rgb-mode", "#show-extras", "#show-say", "#sound", "#photo", "#reset-view", "#stage-foot"];
   const homes = ids.map((id) => { const e = $(id), mark = document.createComment(id); e.before(mark); return { e, mark }; });
   const close = () => {
     if (sheet.hidden) return;

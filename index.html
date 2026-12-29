@@ -46,58 +46,71 @@
   <main id="main">
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow promise">Free. No account. Everything, including 3D.</span>
-        <h1>Build your PC <span class="grad" style="white-space:nowrap">in 3D.</span></h1>
-        <p class="lead">Pick parts and watch them snap into place. HoloRig checks that everything fits and tells you why in plain English, with a one-click fix when something's off.</p>
-        <div class="ctas">
-          <a class="btn primary big" href="/builder/">Build your PC</a>
-          <a class="btn big" href="/builder/#preset=budget">Start from a budget build</a>
-        </div>
-        <div class="trust">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>66 compatibility checks</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Specs from manufacturer pages</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Every price shows its date</span>
-        </div>
+        <h1>Build your PC <span class="grad">in 3D.</span></h1>
+        <p class="lead">Say what it's for and what you can spend. You get a PC where every part fits, what it costs, and why each part is in it. Free, no account.</p>
+        <form class="ask" id="ask">
+          <fieldset><legend>What will you use it for?</legend>
+            <div class="picks two"><label><input type="radio" name="use" value="games" checked><span>Games</span></label><label><input type="radio" name="use" value="streaming"><span>Games and streaming</span></label><label><input type="radio" name="use" value="editing"><span>Video and photos</span></label><label><input type="radio" name="use" value="office"><span>School and office</span></label></div>
+          </fieldset>
+          <fieldset id="ask-screen"><legend>What screen do you have?</legend>
+            <div class="picks four"><label><input type="radio" name="screen" value="gaming-1080" checked><span>Not sure</span></label><label><input type="radio" name="screen" value="gaming-1080"><span>1080p</span></label><label><input type="radio" name="screen" value="gaming-1440"><span>1440p</span></label><label><input type="radio" name="screen" value="gaming-4k"><span>4K</span></label></div>
+          </fieldset>
+          <div class="spend"><label for="ask-usd">How much can you spend?</label><output id="ask-amt" for="ask-usd">$1,000</output>
+            <input id="ask-usd" type="range" min="800" max="4000" step="50" value="1000" aria-valuetext="$1,000"></div>
+          <p class="got" id="ask-got" aria-live="polite" hidden></p>
+          <a class="btn primary big" id="ask-go" href="/builder/#guide">Show me my PC</a>
+        </form>
+        <p class="or">Already know your parts? <a href="/builder/#empty">Start with an empty PC</a>, or <a href="#builds">open a finished one</a>.</p>
       </div>
-      <div class="hero-3d" aria-label="A 3D PC slowly turning">
-        <div class="canvas-host" id="hero-canvas"></div>
+      <div class="hero-3d">
+        <div class="canvas-host" id="hero-canvas" role="img" aria-label="A gaming PC in 3D, slowly turning"></div>
         <div class="skeleton" id="hero-skeleton"><img src="/hero.webp" alt="" width="900" height="900" fetchpriority="high"></div>
-        <span class="tag glass">The 1440p build · drag to spin</span>
+        <button type="button" class="btn small spin" id="hero-spin" hidden>See it in 3D</button>
+      </div>
+    </section>
+
+    <section class="section" id="builds">
+      <h2>Or start from a finished one</h2>
+      <p class="sub">Seven PCs where everything fits, cheapest first. Open one and change anything.</p>
+      <ul class="hbs">
+      %HOME_BUILDS%
+      <li class="hb ask-tile"><div><h3><a href="/builder/#guide">None of these?</a></h3><p class="hb-in">Answer a few short questions and get a PC picked for you.</p></div></li>
+      </ul>
+      <p class="fine">Totals are for the parts only, without Windows, a monitor or a keyboard. Prices are from the day shown, not live.</p>
+    </section>
+
+    <section class="section shows">
+      <div class="show">
+        <div><h2>See every part, at its real size</h2>
+          <p>Swap the graphics card and a longer one slides in. Add memory and new sticks click into the slots. Press Explode to pull it all apart, or watch it get built step by step before you do it yourself.</p>
+          <p><a class="btn" href="/builder/#preset=1440p">Take one apart</a></p></div>
+        <img src="/home-img/explode.webp" width="1040" height="720" loading="lazy" decoding="async" alt="A gaming PC pulled apart in 3D: case, graphics card, cooler, memory and power supply float next to each other">
+      </div>
+      <div class="show flip">
+        <div><h2>Know it fits before you pay</h2>
+          %HOME_CLASH%
+          <p>That's one of %RULE_COUNT% checks: sockets, sizes, power, plugs and more. Most problems have a button that fixes them. <a href="/about/">What we can and can't check</a></p></div>
+        <img src="/home-img/clash.webp" width="1040" height="720" loading="lazy" decoding="async" alt="The same small PC in 3D with a graphics card that is too long, marked in red">
+      </div>
+      <div class="show">
+        <div><h2>Prices that say where and when</h2>
+          <p>Every price has its shop and the day we read it there. After %STALE_DAYS% days we stop showing it, because an old price is worse than none. There are no paid links and no ads, so nothing here is picked because someone pays for it.</p></div>
+        <ul class="tags">
+            %HOME_PRICES%
+        </ul>
       </div>
     </section>
 
     <section class="section">
-      <h2>A part picker you can actually see</h2>
-      <p class="sub">Most builders give you a spreadsheet. HoloRig gives you the PC: change the graphics card and a longer one slides in; add RAM and new sticks click into the slots.</p>
-      <div class="features">
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>Every part in 3D</h3><p>GPU length, RAM stick count, air or liquid cooler and case size all change the model. Hit Explode to pull it apart with labels.</p></div>
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Checks in plain English</h3><p>Socket, DDR4 vs DDR5, GPU and cooler clearance, power supply size and plugs: explained the way a friend would.</p>
-          <div class="example"><b>This graphics card is too long for the case</b>The card is 358 mm but the case fits up to 341 mm. It won't close.<span class="fix">Fix it: swap to a bigger case</span></div></div>
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Honest prices</h3><p>Every price shows the day it was checked, plus links to check the current price at big stores. We never pretend a price is live.</p></div>
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></div><h3>Share in one click</h3><p>Your whole build lives in the link. Copy it, or export a tidy table for Reddit. Save builds in your browser.</p></div>
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></div><h3>Beginner mode</h3><p>Turn it on and hover any spec (VRAM, TDP, CL, M.2) for a one-line explanation.</p></div>
-        <div class="feature glass"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by default</h3><p>No account, no ads, no cookies. Your builds stay in your browser. We only count visits with cookie-free Cloudflare Web Analytics.</p></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Start from a build that works</h2>
-      <p class="sub">Starting points for different budgets, each checked by the same engine. Open one and change anything.</p>
-      <div class="presets-grid" id="presets-grid"></div>
-      <p style="margin-top:16px"><a href="/builds/">See what's in each build, and why</a></p>
-      <p style="color:var(--faint);font-size:14px;margin-top:14px">Totals use reference prices with their check dates. * Some parts have no price on file yet and aren't counted.</p>
-    </section>
-
-    <section class="section">
-      <div class="honest">
-        <div class="glass"><h3>Where the data comes from</h3><p>Part specs come from manufacturer pages, starting from the open <a href="/credits/#data">TechFuelHQ dataset</a> (CC BY 4.0) and extended by hand. When we don't know a spec, the builder says so instead of guessing.</p></div>
-        <div class="glass"><h3>What the checks can't know</h3><p>We check the specs makers publish. Some fits depend on the exact case layout or BIOS version, so the builder flags those as heads-ups. <a href="/about/">How the checks work</a>.</p></div>
-      </div>
-    </section>
-
-    <section class="cta-band">
-      <h2>Ready to build?</h2>
-      <a class="btn primary big" href="/builder/">Build your PC</a>
+      <h2>Never built one? You can.</h2>
+      <p class="sub">It takes an afternoon and a screwdriver. These are the pages people need, in order.</p>
+      <ol class="path">
+        <li><a href="/guides/first-pc-build-checklist/"><img src="/guide-img/step-inside.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><b>Check before you buy</b><span>What to look at so nothing has to go back</span></a></li>
+        <li><a href="/guides/how-to-build-a-pc/"><img src="/guide-img/step-cpu.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><b>Put it together</b><span>Nine steps, each with a picture</span></a></li>
+        <li><a href="/guides/install-windows-on-a-new-pc/"><img src="/guide-img/step-done.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><b>Install Windows</b><span>From a USB stick, and what to do after</span></a></li>
+        <li><a href="/guides/pc-wont-turn-on-or-no-display/"><img src="/guide-img/step-gpu.webp" width="640" height="400" loading="lazy" decoding="async" alt=""><b>No picture? Don't panic</b><span>The usual causes, most likely first</span></a></li>
+      </ol>
+      <p class="fine">Part sizes and specs come from the makers' own pages, starting from the open <a href="/credits/#data">TechFuelHQ dataset</a> (CC BY 4.0). When we don't know something, we say so instead of guessing.</p>
     </section>
   </main>
 
@@ -108,6 +121,8 @@
       <p class="note">Product names belong to their owners. HoloRig isn't affiliated with any brand or store. Prices are reference prices with check dates, not live offers.</p>
     </div>
   </footer>
+  <script type="application/json" id="budgets">%HOME_BUDGETS%</script>
   <script type="module" src="/src/pages/home.ts"></script>
+%STALE_SCRIPT%
 </body>
 </html>

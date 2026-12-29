@@ -624,6 +624,10 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
 .label3d .sw svg { width: 16px; height: 16px; }
 .stage-tools .btn:disabled { opacity: 0.45; cursor: default; }
 #sound span { display: none; }
+.show-extras { display: flex; gap: 8px; }
+.show-say { position: absolute; left: 16px; top: 66px; z-index: 5; max-width: min(340px, calc(100% - 90px)); margin: 0; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+.show-say span { display: block; } .show-say span + span { margin-top: 6px; }
+.show-say[hidden] { display: none; } .next-part:not([hidden]) ~ .show-say { top: 112px; }
 .sw-only { display: none; }
 
 /* ---------- "Look": light, colours, sound and graphics, in one sheet on small screens (src/ui/look.ts) ---------- */
@@ -632,7 +636,8 @@ body.beginner .term { border-bottom-color: currentColor; cursor: help; }
 .lk-head { display: flex; align-items: center; justify-content: space-between; } .lk-head h2 { margin: 0; font-size: 17px; }
 .lk-body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
 .lk-body > * { position: static !important; }
-.lk-body :is(.moods, .seg, .stage-foot) { grid-column: 1 / -1; }
+.lk-body :is(.moods, .seg, .stage-foot, .show-extras, .show-say) { grid-column: 1 / -1; } .lk-body .show-extras { gap: 10px; } .lk-body .show-extras .btn { flex: 1; }
+.lk-body .show-say { max-width: none; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; color: var(--text-2); }
 .lk-body .moods { justify-content: space-between; visibility: visible !important; } .lk-body .moods button { width: 48px; height: 48px; } .lk-body .moods i { width: 28px; height: 28px; border-color: rgb(var(--ink) / 0.35); }
 .lk-body .moods button[aria-checked="true"] i { border-color: var(--bg); box-shadow: 0 0 0 3px var(--accent-text); }
 .lk-body .seg { background: rgb(var(--ink) / 0.05); } .lk-body .seg button { flex: 1; min-height: 44px; color: var(--text-2); } .lk-body .seg .seg-label { color: var(--muted); font-size: 14px; }

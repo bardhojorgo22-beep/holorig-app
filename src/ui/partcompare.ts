@@ -12,7 +12,9 @@ import { MANY } from "./state";
 /** Rows of the table: every spec any of them has, in the order of the first. `same` = nothing to choose between here. */
 export function compareRows(parts: Part[]): { label: string; term?: string; values: string[]; same: boolean }[] {
   const lines = parts.map(specLines), labels: { label: string; term?: string }[] = [];
-  for (const l of lines) for (const r of l) if (!labels.some((x) => x.label === r.label)) labels.push({ label: r.label, term: r.term });
+  // whole paragraphs from the makers' pages: they are on the part's own page, a table is no place for them
+  const long = ["BIOS note", "Lane sharing"];
+  for (const l of lines) for (const r of l) if (!long.includes(r.label) && !labels.some((x) => x.label === r.label)) labels.push({ label: r.label, term: r.term });
   return labels.map((r) => { const values = lines.map((l) => l.find((x) => x.label === r.label)?.value ?? "Not stated"); return { ...r, values, same: new Set(values).size === 1 }; });
 }
 

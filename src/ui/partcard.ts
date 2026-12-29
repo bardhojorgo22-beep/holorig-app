@@ -96,7 +96,6 @@ export function renderCard(c: Category): void {
         ${unv ? `<div class="note">${icon("info")} Values marked “unverified” weren't confirmed on the maker's page${unconfirmedCompatFields(p).length ? ", including some the compatibility check uses" : ""}. Double-check them before buying.</div>` : ""}
         <p class="what">${esc(info.whatItDoes)} ${esc(info.connectsTo)}</p>
         <table class="spec-table"><tbody>${specLines(p).map((s) => `<tr${s.unverified ? ' class="unv"' : ""}><th scope="row">${term(s.label, s.term, true)}</th><td>${esc(s.value)}${s.unverified ? ` <span class="chip unconf" title="${esc(UNVERIFIED_TIP)}">unverified</span>` : ""}</td></tr>`).join("")}</tbody></table>
-        ${p.notes ? `<div class="note">${esc(p.notes)}</div>` : ""}
         <div class="src">Specs from the maker: ${sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(host(u))}</a>`).join(" · ")}. ${SHOP ? "" : `<a href="/parts/${esc(p.id)}/">Part page</a> · <a class="report" href="${esc(reportSpecUrl(p))}" target="_blank" rel="noopener">Report wrong spec</a>`}</div>
       </details>
     </div>

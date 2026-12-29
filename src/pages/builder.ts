@@ -24,7 +24,7 @@ import { icon } from "../ui/icons";
 import { renderIssues } from "../ui/issues";
 import { updateLabels } from "../ui/labels3d";
 import { closeLayer, closeTop, isOpen, openLayer, setAddress } from "../ui/layers";
-import { installLook, look } from "../ui/look";
+import { explainExtras, installLook, look } from "../ui/look";
 import { myBuildsDialog, saveDialog } from "../ui/mybuilds";
 import { closeCard, renderCard, showCard } from "../ui/partcard";
 import { forgetHtml, renderList } from "../ui/partlist";
@@ -118,7 +118,7 @@ const partIds = (b: Build, c: Category) => (c === "ram" || c === "fan" ? b[c]?.i
 const same = (a: Build, b: Build, c: Category): boolean => JSON.stringify(partIds(a, c)) === JSON.stringify(partIds(b, c));
 const fixCtx: FixBarCtx = { cat: S.cat, get: () => ({ build: S.build, ev: S.ev }), apply: (b, changed) => setBuild(b, changed), before: () => past.at(-1) ?? null, opts: () => S.opts };
 
-function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean; history?: boolean } = {}): void {
+function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean; history?: boolean; still?: boolean } = {}): void {
   stopAssembly();
   $(".side").classList.add("live");
   const before = S.ev, swapped = CATEGORIES.some((c) => !same(S.build, next, c)), moved = swapped || JSON.stringify(S.build) !== JSON.stringify(next);
@@ -138,8 +138,9 @@ function setBuild(next: Build, changed: Category[] = [], opts: { sound?: boolean
   renderAll(changed);
   if (noView) showPicture(noView);
   S.view?.setRadiatorMount(S.ev.radiator?.mount ?? null);
-  S.view?.sync(resolve(next, S.cat), changed);
+  S.view?.sync(resolve(next, S.cat), opts.still ? [] : changed);
   S.view?.setIssues(S.ev.issues);
+  explainExtras();
   if (moved) { const t = totalOf(next); announce(verdict(), ...(t === null ? [] : [`Build total ${formatMoney(t)}`])); }
   // phones: the 3D view is at the top of the page, so go there to see the part go in
   if (swapped && opts.sound !== false && stacked()) window.scrollTo({ top: 0, behavior: smooth() });
@@ -164,7 +165,7 @@ function stepHistory(from: Build[], to: Build[]): void {
 const undo = () => stepHistory(past, future), redo = () => stepHistory(future, past);
 
 /** A whole other build of their own choosing: a starter, a saved one, the guide's. */
-function load(next: Build, said?: string): void {
+function load(next: Build, said?: string, still = false): void {
   const kept = S.guest && keepMine(next);
   S.guest = false;
   S.name = "";
@@ -172,7 +173,7 @@ function load(next: Build, said?: string): void {
   S.filters.clear();
   endTour();
   closeCard();
-  setBuild(copyBuild(next), CATEGORIES.slice());
+  setBuild(copyBuild(next), CATEGORIES.slice(), { still });
   if (said) toast(kept ? `${said}. Your own is in My saved builds` : said, past.length ? { label: "Undo", run: undo } : undefined);
 }
 
@@ -213,6 +214,8 @@ act.refresh = () => { S.ev = check(S.build); renderAll(); S.view?.setIssues(S.ev
 act.compare = () => tools.openCompare(toolCtx);
 
 // ------------------------------------------------------------------ build for me
+/** The PC the guide has in the 3D view now, when it isn't the page's own. */
+let shown: Build | null = null;
 /** Things around the PC the page shows while the guide is open: the answer so far in 3D, and Back one question at a time. */
 const toolCtx: tools.ToolCtx & { layer: { open(id: string, close: () => void): void; close(id: string): void }; show(b: Build | null, parts?: Category[]): void } = {
   cat: S.cat,
@@ -222,13 +225,17 @@ const toolCtx: tools.ToolCtx & { layer: { open(id: string, close: () => void): v
     const now = readBudget();
     if (now?.wishes && JSON.stringify(now.wishes) !== JSON.stringify(S.budget?.wishes)) { S.have = haveOf(now.wishes); writeHave(S.have); }
     S.budget = now;
-    load(b, label);
+    // the guide already shows this PC, put together: it stays as it is and switches on, instead of being taken apart again
+    const there = !!shown && sameBuild(shown, b);
+    shown = null;
+    load(b, label, there);
+    S.view?.setStaged(null, !there);
+    if (there) S.view?.powerOn();
   },
   layer: { open: openLayer, close: closeLayer },
-  show: (b, parts) => { S.view?.sync(resolve(b ?? S.build, S.cat)); S.view?.setStaged(b && parts ? parts : null); },
+  show: (b, parts) => { shown = b; S.view?.sync(resolve(b ?? S.build, S.cat)); S.view?.setStaged(b && parts ? parts : null); },
 };
-type Guide = (ctx: tools.ToolCtx, p?: GuideParams) => void;
-act.guide = (p) => { const g = (tools as { startGuide?: Guide }).startGuide; if (g) g(toolCtx, typeof p === "string" ? parseGuide(p) ?? undefined : p); else tools.openWizard(toolCtx); };
+act.guide = (p) => tools.startGuide(toolCtx, p);
 
 // ------------------------------------------------------------------ what's on screen
 function renderAll(flash: Category[] = []): void {
@@ -277,7 +284,7 @@ function renderPresets(): void {
     const total = totalOf(build), note = presetNote(build, S.cat), b = el("button", "btn small", `<span>${esc(p.label)}</span>${total === null ? "" : `<small>${formatMoney(Math.round(total)).replace(/\.\d\d$/, "")}</small>`}`);
     b.type = "button";
     b.dataset.preset = p.id;
-    b.title = `${p.blurb}${note ? ` ${note}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
+    if (!SHOP) b.title = `${p.blurb}${note ? ` ${note}.` : ""} Parts and prices last checked ${formatDate(p.checked)}.`;
     b.addEventListener("click", () => load(build, `${p.label} build loaded${note ? ` · ${note}` : ""}`));
     box.append(b);
   }

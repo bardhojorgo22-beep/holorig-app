@@ -40,6 +40,9 @@ export const BUILDER_EXACT: { [en: string]: string } = {
   // side by side
   "Not tested": "Pa test", "The same on all of them": "Njësoj te të gjitha", "Back to the list": "Kthehu te lista", "In games": "Në lojëra", "Back to build": "Kthehu te PC-ja",
   // specs
+  "Clamps onto the CPU; its fan plugs into the board.": "Vihet mbi CPU; ventilatori i tij lidhet te pllaka.", "Holds CPU, RAM, GPU and SSD; powered by the PSU.": "Mban CPU-në, RAM-in, kartën grafike dhe SSD-në; merr rrymë nga ushqyesi.", "M.2 drives screw onto the board; SATA drives use a cable.": "Disqet M.2 vidhosen te pllaka; disqet SATA lidhen me kabllo.", "Board screws in; front USB and power wire to it.": "Pllaka vidhoset brenda; USB-ja dhe butoni i përparmë lidhen te ajo.",
+  "One of the fastest CPUs for games.": "Ndër CPU-të më të shpejta për lojëra.", "Very fast in games, a step behind the best gaming CPUs.": "Shumë e shpejtë në lojëra, një hap pas më të mirave.", "Fast in games.": "E shpejtë në lojëra.", "The best gaming CPUs are clearly quicker, mostly with a top graphics card.": "Më të mirat janë qartë më të shpejta, sidomos me një kartë të fortë.", "Good for everyday gaming, but well behind the best gaming CPUs.": "E mirë për lojëra të përditshme, por larg më të mirave.", "Not stated": "Nuk jepet", "unverified": "e pakonfirmuar", "Hide out of stock": "Fshih ato pa gjendje", "Wi-Fi built in": "Me Wi-Fi", "Lights": "Dritat", "Watts": "Fuqia", "Card length": "Gjatësia e kartës", "Takes a card of": "Pranon karta", "Any length": "Çdo gjatësi",
+  "Add a CPU and graphics card to see the estimate.": "Shto një CPU dhe një kartë grafike për të parë vlerësimin.", "Your own graphics card isn't in this estimate.": "Karta jote grafike nuk është në këtë vlerësim.", "Check the power supply its maker recommends.": "Kontrollo ushqyesin që rekomandon prodhuesi i saj.",
   "Socket": "Soketi", "Cores / threads": "Bërthama / threads", "Clock (base / boost)": "Frekuenca (bazë / maksimale)", "Base power": "Konsumi bazë", "TDP": "TDP", "Max turbo power": "Konsumi maksimal", "Max power (PPT)": "Konsumi maksimal (PPT)", "Official RAM speed": "Shpejtësia zyrtare e RAM-it",
   "Built-in graphics": "Grafikë e integruar", "Cooler in the box": "Ftohës në kuti", "PCIe": "PCIe", "Series": "Seria", "Air, low profile": "Me ajër, i ulët", "Radiator": "Radiatori", "Fans": "Ventilatorët", "Chipset": "Chipset", "Max RAM": "RAM maksimumi", "M.2 slots": "Slotet M.2", "None": "Asnjë",
   "SATA ports": "Portat SATA", "Graphics slot": "Sloti i kartës grafike", "BIOS Flashback": "BIOS Flashback", "Wi-Fi / LAN": "Wi-Fi / LAN", "Front USB-C header": "Lidhës USB-C përpara", "CPU support": "CPU-të që mbështet", "BIOS note": "Shënim për BIOS-in", "Lane sharing": "Linja të përbashkëta",
@@ -74,6 +77,8 @@ export const BUILDER_EXACT: { [en: string]: string } = {
   "Real light, worked out on your own graphics chip. Nothing is uploaded.": "Dritë e vërtetë, e llogaritur në pajisjen tënde. Nuk ngarkohet asgjë.",
   "This needs the 3D view, which doesn't work in this browser": "Kërkon pamjen 3D, që nuk punon në këtë shfletues", "The 3D view is still loading": "Pamja 3D po ngarkohet ende", "This browser has 3D (WebGL) turned off.": "Ky shfletues e ka 3D-në (WebGL) të fikur.", "The 3D view couldn't load.": "Pamja 3D nuk u ngarkua.", "This is a picture of the starter build.": "Kjo është një foto e PC-së fillestare.",
   "This is an example picture, not your exact build.": "Kjo është një foto shembull, jo pikërisht PC-ja jote.", "Everything else works.": "Çdo gjë tjetër punon.", "Beginner mode off": "Mënyra për fillestarë u fik", "Beginner mode on: tap a dotted word and we explain it": "Mënyra për fillestarë: prek një fjalë me pika dhe ta shpjegojmë", "Beginner mode on: hover a dotted word and we explain it": "Mënyra për fillestarë: kalo mausin mbi një fjalë me pika dhe ta shpjegojmë",
+  "How big?": "Sa e madhe?", "The maker of this case doesn't give its size": "Prodhuesi i kësaj kase nuk e jep madhësinë",
+  "Blue air goes in, orange air comes out.": "Ajri blu hyn, ajri portokalli del.", "This shows which way fans usually push air in a case; it isn't a simulation.": "Tregon si lëviz zakonisht ajri në një kasë; nuk është simulim.",
   "All cases again": "Përsëri të gjitha kasat", "ask for the price": "pyet për çmimin", "Undo": "Zhbëj", "Redo": "Ribëj",
   // words explained (logic/glossary.ts)
   "The CPU's plug shape. A CPU only fits a motherboard with the same socket (for example AM5 or LGA1851).": "Forma e lidhjes së CPU-së. Një CPU hyn vetëm në një pllakë me të njëjtin soket (p.sh. AM5 ose LGA1851).",
@@ -151,7 +156,7 @@ const board = (s: string) => s.replace(/^an? (\S+) motherboard$/, "një motherbo
 
 const PATTERNS: [RegExp, (w: Words, ...m: string[]) => string | null][] = [
   [/^\d+ (?:problem|part|likely|heads-up).*$/, (_, ...m) => verdict(m[0])],
-  [/^Choose (.+)$/, (_, x) => (ONE[x] ? `Zgjidh ${ONE[x]}` : null)], [/^Search (.+)…$/, (_, x) => (MANY[x] ? `Kërko ${MANY[x]}…` : null)], [/^Compare (.+)$/, (_, x) => `Krahaso ${MANY[x] ?? x}`],
+  [/^Choose (.+)$/, (_, x) => (ONE[x] ? `Zgjidh ${ONE[x]}` : null)], [/^Search (.+?)(…?)$/, (_, x, d) => (MANY[x] ? `Kërko ${MANY[x]}${d}` : null)], [/^Compare (.+)$/, (_, x) => `Krahaso ${MANY[x] ?? x}`],
   [/^(\d+) of (\d+) picked$/, (_, a, b) => `${a} nga ${b} të zgjedhura`], [/^(\d+) of (\d+) without a price$/, (_, a, b) => `${a} nga ${b} pa çmim`], [/^(\d+) parts to compare$/, (_, n) => `${n} pjesë për krahasim`],
   [/^(\d+) (?:Problems?|problems?)$/, (_, n) => n1(n, "problem", "probleme")], [/^(\d+) (?:Heads-ups?|heads-ups?)$/, (_, n) => `${n} vërejtje`], [/^(\d+) (?:Likely|likely) problems?$/, (_, n) => n1(n, "problem i mundshëm", "probleme të mundshme")],
   [/^(\d+) cores$/, (_, n) => `${n} bërthama`], [/^(\d+) fans?$/, (_, n) => n1(n, "ventilator", "ventilatorë")], [/^([\d.]+ (?:mm|slots?)) spare$/, (_, x) => `${x.replace("slots", "slote").replace("slot", "slot")} të lira`], [/^too big by (.+)$/, (_, x) => `${x.replace("slots", "slote")} më shumë`],
@@ -161,12 +166,23 @@ const PATTERNS: [RegExp, (w: Words, ...m: string[]) => string | null][] = [
   [/^adds (.+)$/, (_, x) => `shton ${x}`], [/^saves (.+)$/, (_, x) => `kursen ${x}`], [/^(\S+(?: L| €)?) more$/, (_, x) => `${x} më shumë`], [/^(\S+(?: L| €)?) less$/, (_, x) => `${x} më pak`],
   [/^Your old (.+)$/, (w, x) => `Pjesa e mëparshme: ${w.cats(x)}`], [/^((?!Use |Lowest ).+) that fits$/, (w, x) => `${w.sq(x)} që përputhet`], [/^Needs other changes too \((\d+)\)$/, (_, n) => `Kërkojnë edhe ndryshime të tjera (${n})`], [/^Show (\d+) that needs? other changes$/, (_, n) => `Shfaq ${n} që kërkojnë ndryshime të tjera`], [/^Hide (\d+) that needs? other changes$/, (_, n) => `Fshih ${n} që kërkojnë ndryshime të tjera`],
   [/^(\d+) parts?(?: · (\d+) that don't fit hidden| · (\d+) needs? other changes)?$/, (_, n, h, m) => `${n} pjesë${h ? ` · ${h} që nuk përputhen janë fshehur` : m ? ` · ${m} kërkojnë ndryshime të tjera` : ""}`],
+  [/^(\d+) fits?(?: · (\d+) that don't fit hidden| · (\d+) needs? other changes)?(?: · up to (.+))?$/, (_, n, h, m, p) => `${n} përputhen${h ? ` · ${h} që nuk përputhen janë fshehur` : m ? ` · ${m} kërkojnë ndryshime të tjera` : ""}${p ? ` · deri ${p}` : ""}`],
+  [/^up to (\d+) (mm|RPM)$/, (_, n, u) => `deri ${n} ${u}`], [/^(\d+) mm or more$/, (_, n) => `${n} mm ose më shumë`], [/^([\d.]+)-slot$/, (_, n) => `${n} slote`], [/^(?:up to|about) (?:about )?(\d+) W$/, (_, n) => `deri ${n} W`],
+  // the panel's one-line summary
+  [/^(\d+)-core, (\d+)-thread (\S+) processor, (no )?cooler in the box(, with graphics)?$/, (_, c, t, s, no, g) => `Procesor ${s} me ${c} bërthama dhe ${t} threads, ${no ? "pa" : "me"} ftohës në kuti${g ? ", me grafikë" : ""}`],
+  [/^(\S+) mm liquid cooler \(AIO\)$/, (_, n) => `Ftohës me ujë ${n} mm (AIO)`], [/^(Low-profile|Tower) air cooler, (\S+) mm tall$/, (_, k, n) => `Ftohës me ajër${k === "Tower" ? "" : " i ulët"}, ${n} mm i lartë`],
+  [/^(\S+) (\S+) board for (\S+), (DDR\d)(, Wi-Fi)?$/, (_, f, c, s, m, wf) => `Pllakë ${c} ${f} për ${s}, ${m}${wf ?? ""}`], [/^(\d+) GB (DDR\d) kit \((.+)\), (.+)$/, (_, n, t, k, s) => `${n} GB RAM ${t} (${k}), ${s}`],
+  [/^(.+) with (\d+) GB, (?:([\d.]+) mm long|length not stated), (\d+) W$/, (_, c, n, l, p) => `${c} me ${n} GB, ${l ? `${l} mm e gjatë` : "gjatësia nuk jepet"}, ${p} W`], [/^([\d.]+ [GT]B) (NVMe SSD.*|hard drive|SATA SSD)$/, (_, n, k) => `${k === "hard drive" ? "Hard disk" : k} ${n}`],
+  [/^(\d+) W (\S+) power supply(, .+)?$/, (_, n, f, e) => `Ushqyes ${f} ${n} W${e ?? ""}`], [/^(.+) case(?:, ([\d.]+) L)?$/, (_, t, l) => `Kasë ${t}${l ? `, ${l} L` : ""}`],
+  [/^Smooth at (\S+): this chip averaged over 60 frames a second there at the highest settings, without ray tracing\.$/, (_, r) => `E rrjedhshme në ${r}: ky çip kaloi mesatarisht 60 pamje në sekondë me cilësinë më të lartë, pa ray tracing.`],
+  [/^Tested as the (.+), the same chip with built-in graphics\.$/, (_, x) => `E testuar si ${x}, i njëjti çip me grafikë të integruar.`],
   [/^Nothing matches “(.*)”\. Check the spelling, or try the brand or a number\.$/, (_, q) => `Asgjë nuk përputhet me “${q}”. Kontrollo shkrimin, ose provo markën a një numër.`], [/^We don't have “(.+)” for (.+), so it isn't used here\.$/, (_, q, x) => `“${q}” nuk ekziston te ${MANY[x] ?? x}, ndaj nuk përdoret këtu.`],
-  [/^Remove (.+)$/, (w, x) => `Hiq: ${w.sq(x)}`], [/^Pick ([A-Z].+)$/, (_, x) => `Zgjidh ${x}`], [/^Open ([A-Z“].+)$/, (_, x) => `Hap ${x}`], [/^Rename (.+)$/, (_, x) => `Riemërto ${x}`], [/^Delete (.+)$/, (_, x) => `Fshi ${x}`], [/^New name for (.+)$/, (_, x) => `Emri i ri për ${x}`], [/^Deleted “(.+)”$/, (_, x) => `U fshi “${x}”`], [/^Removed (.+)$/, (w, x) => `U hoq: ${w.sq(x)}`],
+  [/^Remove (.+)$/, (w, x) => `Hiq: ${w.sq(x)}`], [/^Pick ([A-Z].+|be quiet! .+)$/, (_, x) => `Zgjidh ${x}`], [/^Open ([A-Z“].+)$/, (_, x) => `Hap ${x}`], [/^Rename (.+)$/, (_, x) => `Riemërto ${x}`], [/^Delete (.+)$/, (_, x) => `Fshi ${x}`], [/^New name for (.+)$/, (_, x) => `Emri i ri për ${x}`], [/^Deleted “(.+)”$/, (_, x) => `U fshi “${x}”`], [/^Removed (.+)$/, (w, x) => `U hoq: ${w.sq(x)}`],
   [/^You have (\d+) saved builds, the most we keep in one browser\. Delete one you don't need, then save this one\. Nothing was deleted\.$/, (_, n) => `Ke ${n} PC të ruajtura, aq sa mban një shfletues. Fshi një që nuk të duhet, pastaj ruaje këtë. Nuk u fshi asgjë.`],
   [/^My build, (\w{3} \d+)$/, (w, d) => `PC-ja ime, ${w.date(`${d}, 2000`).replace(/ 2000$/, "")}`], [/^My PC from (.+)$/, (_, s) => `PC-ja ime nga ${s}`], [/^Added (.+) to your build$/, (_, x) => `${x} u shtua në PC-në tënde`], [/^(.+)\. Your own is in My saved builds$/, (w, x) => `${w.sq(x)}. PC-ja jote është te PC-të e mia të ruajtura`],
   [/^(One part|\d+ parts) in this link (?:isn't|aren't) in our list any more: (.+)\.$/, (w, n, x) => `${n === "One part" ? "Një pjesë e këtij linku nuk është" : `${n.replace("parts", "pjesë")} të këtij linku nuk janë`} më në listën tonë: ${w.cats(x)}.`],
   [/^The case list now starts with cases of (\d+) litres or less$/, (_, n) => `Lista fillon tani me kasat deri ${n} litra`], [/^([A-Z]\S+) light$/, (w, x) => `Ndriçimi: ${w.sq(x)}`],
+  [/^(\d+) cm tall, (\d+) cm wide, (\d+) cm deep, next to a 33 cl drinks can\.$/, (_, h, w2, d) => `${h} cm e lartë, ${w2} cm e gjerë, ${d} cm e thellë, pranë një kanaçeje 33 cl.`],
   [/^Lowest price that's smooth at (\S+)$/, (_, x) => `Çmimi më i ulët, e rrjedhshme në ${x}`], [/^Lowest price for (.+)$/, (_, x) => `Çmimi më i ulët për ${x}`], [/^Lowest price rated for your CPU's (\d+) W$/, (_, n) => `Çmimi më i ulët për ${n} W të CPU-së`],
   // hints, a sentence at a time
   [/^Pick one that says (\S+)\.$/, (_, x) => `Zgjidh një me ${x}.`], [/^That's the socket on your motherboard\.$/, () => "Ky është soketi i pllakës sate."], [/^Pick one that says (\S+), like your CPU\.$/, (_, x) => `Zgjidh një me ${x}, si CPU-ja jote.`], [/^(.+) fits your case\.$/, (_, x) => `Në kasën tënde hyn ${or(x)}.`],
@@ -188,10 +204,17 @@ export function builderText(text: string, w: Words): string | null {
     for (const [re, to] of PATTERNS) { const m = re.exec(t); if (m) { const r = to(w, ...(m.length > 1 ? m.slice(1) : m)); if (r !== null) return r; } }
     return null;
   };
-  const whole = one(text);
-  if (whole !== null) return whole;
-  const parts = text.split(/(?<=[.?!]) (?=[A-Z0-9])/);
-  if (parts.length < 2) return null;
-  const out = parts.map((p) => { const r = one(p); if (r !== null) return r; const s = w.sq(p); return s === p ? null : s; });
-  return out.every((x) => x !== null) ? out.join(" ") : null;
+  if (Object.hasOwn(BUILDER_EXACT, text)) return BUILDER_EXACT[text];
+  // sentence by sentence before a pattern for the whole: "(.+)" would swallow the second sentence and leave it in English
+  const parts = text.split(/(?<=(?<!\brev)[.?!]) (?=[A-Z0-9])/);
+  if (parts.length > 1) {
+    const out = parts.map((p) => {
+      const r = one(p) ?? w.sq(p);
+      if (r !== p) return r;
+      const bare = p.replace(/\.$/, ""), s = w.sq(bare); // a title with a full stop after it
+      return s === bare ? null : `${s}.`;
+    });
+    if (out.every((x) => x !== null)) return out.join(" ");
+  }
+  return one(text);
 }

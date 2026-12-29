@@ -184,9 +184,14 @@ describe("compare + rename", () => {
     const { compareBuilds } = await import("../src/logic/compare");
     const rows = compareBuilds(PRESETS[0].build, PRESETS[3].build, cat);
     const labels = rows.map((r) => r.label);
-    for (const l of ["Total", "Compatibility", "Estimated load", "Recommended PSU", "Graphics card length", "CPU", "Graphics", "Memory", "Storage", "Power supply", "Case", "Cooling"]) expect(labels).toContain(l);
+    for (const l of ["Total", "Compatibility", "Estimated load", "Recommended PSU", "Graphics card length", "CPU", "Graphics", "Memory", "Storage", "Motherboard", "Power supply", "Case", "Cooling"]) expect(labels).toContain(l);
     expect(rows.find((r) => r.label === "Graphics")!.better).toBe("b");
-    expect(rows.find((r) => r.label === "Estimated load")!.better).toBe("a");
+    expect(rows.find((r) => r.label === "Total")!.better).toBe("a");
+    // green means better: a cheaper total, fewer problems or a faster chip. More space or fewer watts is only different
+    expect(rows.filter((r) => r.better).every((r) => ["Total", "Compatibility", "CPU", "Graphics"].includes(r.label))).toBe(true);
+    // every part says what it costs, and those prices make the total
+    const usd = (t: string) => +t.replace(/[^\d.]/g, "");
+    for (const side of ["a", "b"] as const) expect(rows.reduce((t, r) => t + (r[`${side}Price`] ? usd(r[`${side}Price`]) : 0), 0)).toBeCloseTo(usd(rows.find((r) => r.label === "Total")![side]), 2);
     expect(rows.find((r) => r.label === "Graphics card length")!.a).toMatch(/mm spare/);
   });
   it("calls identical builds a tie", async () => {

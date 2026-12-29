@@ -63,8 +63,10 @@
         <button class="btn" id="photo" type="button" hidden></button>
         <button class="btn" id="reset-view" type="button">Reset view</button>
         <div class="seg" id="rgb-mode" role="radiogroup" aria-label="RGB lighting"><span class="seg-label" aria-hidden="true">RGB</span><button type="button" role="radio" aria-checked="false" data-rgb="off">Off</button><button type="button" role="radio" aria-checked="true" data-rgb="subtle">Subtle</button><button type="button" role="radio" aria-checked="false" data-rgb="full">Full</button></div>
+        <div class="show-extras" id="show-extras"><button class="btn" id="show-size" type="button" aria-pressed="false">How big?</button><button class="btn" id="show-air" type="button" aria-pressed="false">Airflow</button></div>
         <button class="btn" id="look" type="button" aria-expanded="false" aria-controls="look-sheet" hidden>Look</button>
       </div>
+      <p class="show-say glass" id="show-say" aria-live="polite" hidden></p>
       <div class="stage-foot" id="stage-foot"><a href="/credits/">3D model credits</a><a href="#" id="low-toggle">Low graphics</a></div>
     </section>
     <section class="look-sheet" id="look-sheet" aria-labelledby="look-h" hidden>

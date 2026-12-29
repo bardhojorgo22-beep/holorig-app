@@ -2,6 +2,7 @@
 import type { Catalog } from "../../src/logic/catalog";
 import { RULE_IDS } from "../../src/logic/compat";
 import { STALE_DAYS } from "../../src/logic/prices";
+import { homeFacts } from "./home";
 import { esc } from "./kit";
 
 /** "download.semiconductor.samsung.com" and "samsung.com" are one maker. */
@@ -19,6 +20,7 @@ export function facts(cat: Catalog): Record<string, string> {
   }
   const byCount = (m: Map<string, number>) => [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   return {
+    ...homeFacts(), // the home page's own sections (home.ts)
     PART_COUNT: String(cat.all().length),
     RULE_COUNT: String(RULE_IDS.length),
     STALE_DAYS: String(STALE_DAYS),
