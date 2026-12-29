@@ -167,10 +167,10 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 642,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/SFYR2S-2T0-Kingston-S8873058",
     "source_url": "https://www.kingston.com/datasheets/sfyr2s_en.pdf",
     "extra_sources": [
       "https://www.kingston.com/ssd/gaming/kingston-fury-renegade-g5-nvme-m2-ssd"
@@ -178,8 +178,8 @@
     "unverified": [
       "specs.heatsink"
     ],
-    "in_stock": null,
-    "price_note": "B&H product page (https://www.bhphotovideo.com/c/product/1893939-REG/kingston_sfyr2s_2t0_2tb_fury_renegade_g5.html) exists but could not be read (site error twice); Best Buy says no longer available new; Newegg brand listing only shows a lowest (likely marketplace) price of $377.50 with no product l",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -690,10 +690,10 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": null,
-    "price_checked": null,
-    "price_source": null,
-    "price_url": null,
+    "price_usd": 339.99,
+    "price_checked": "2026-12-29",
+    "price_source": "Corsair",
+    "price_url": "https://www.corsair.com/us/en/p/data-storage/cssd-f2000gbmp700pnh/mp700-pro-2tb-pcie-gen5-x4-nvme-2-0-m-2-ssd-cssd-f2000gbmp700pnh",
     "source_url": "https://www.corsair.com/us/en/p/data-storage/cssd-f2000gbmp700pnh/mp700-pro-2tb-pcie-gen5-x4-nvme-2-0-m-2-ssd-cssd-f2000gbmp700pnh",
     "extra_sources": [
       "https://www.corsair.com/us/en/explorer/diy-builder/storage/everything-you-need-to-know-about-the-corsair-mp700-pro/"
@@ -703,11 +703,11 @@
       "specs.tbw"
     ],
     "notes": "Bare version (\"no included heatsink, separate cooling required\"); the air-cooler version is CSSD-F2000GBMP700PRO. Corsair pages read do not list TBW or DRAM. Corsair.com showed $339.99 (was $474.99), in stock, 2026-12-17 (maker store, not recorded as price).",
-    "in_stock": null,
-    "price_note": "B&H lists CSSD-F2000GBMP700PNH as No Longer Available (stored copy Sep 24). Newegg page shows Sold and shipped by Newegg at $238.99 but only as a stored copy of unknown date, likely stale (B&H's 1TB air-cooler MP700 PRO is $329.99 today), so not recorded as the price",
+    "in_stock": true,
+    "price_note": "Read on Corsair's own US store, In Stock; sale price (was $474.99)",
     "price_read_on": null,
-    "discontinued": true,
-    "discontinued_reason": "discontinued"
+    "discontinued": false,
+    "discontinued_reason": null
   },
   {
     "id": "corsair-mp700-elite-2tb",
@@ -1312,13 +1312,13 @@
     "dimensions": {
       "height_mm": null
     },
-    "price_usd": 399,
-    "price_checked": "2026-12-18",
-    "price_source": "B&H",
-    "price_url": "https://www.bhphotovideo.com/c/product/1850029-REG/kingston_snv3s_2000g_2tb_nv3_m_2_2280.html",
+    "price_usd": 350.99,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/SNV3S-2000G-Kingston-S8203836",
     "in_stock": true,
-    "price_read_on": "https://www.bhphotovideo.com/c/accessories/M.2-Solid-State-Drives-for-the-Intel-i7-13700K-Kit/1789937-REG-104800",
-    "price_note": "B&H listing: Kingston 2TB NV3 (labeled OEM), SNV3S/2000G, In Stock.",
+    "price_read_on": null,
+    "price_note": "Read on SabrePC's own US store, In Stock; SabrePC says it can't be cancelled or returned",
     "source_url": "https://www.kingston.com/datasheets/snv3s_en.pdf",
     "extra_sources": [],
     "unverified": [

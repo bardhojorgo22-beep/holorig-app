@@ -1413,15 +1413,15 @@
       "width_mm": 242,
       "height_mm": 530
     },
-    "price_usd": 249.99,
-    "price_checked": "2026-12-27",
-    "price_source": "Adorama",
-    "price_url": "https://www.adorama.com/fdctor1a04.html",
+    "price_usd": 254,
+    "price_checked": "2026-12-29",
+    "price_source": "SabrePC",
+    "price_url": "https://www.sabrepc.com/FD-C-TOR1A-04-Fractal-Design-S4944625",
     "source_url": "https://www.fractal-design.com/products/cases/torrent-series/torrent/torrent-rgb-black-tg-light-tint/",
     "extra_sources": [],
     "unverified": [],
-    "in_stock": false,
-    "price_note": "From the price list of 28 Dec 2026, checked 2026-12-27; the list doesn't give stock; out of stock at Adorama on 2026-12-18",
+    "in_stock": true,
+    "price_note": "Read on SabrePC's own US store, In Stock",
     "price_read_on": null,
     "discontinued": false,
     "discontinued_reason": null
@@ -1846,7 +1846,7 @@
       "height_mm": 470
     },
     "price_usd": 219.99,
-    "price_checked": "2026-12-26",
+    "price_checked": "2026-12-29",
     "price_source": "HYTE",
     "price_url": "https://hyte.com/store/y70/cs-hyte-y70-ww",
     "source_url": "https://hyte.com/store/y70/cs-hyte-y70-ww",
@@ -3003,7 +3003,7 @@
       "height_mm": 495
     },
     "price_usd": 69.99,
-    "price_checked": "2026-12-26",
+    "price_checked": "2026-12-29",
     "price_source": "Corsair",
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011334-ww/3200d-rs-mid-tower-pc-case-cc-9011334-ww",
     "in_stock": true,
@@ -3076,7 +3076,7 @@
       "height_mm": 506
     },
     "price_usd": 119.99,
-    "price_checked": "2026-12-26",
+    "price_checked": "2026-12-29",
     "price_source": "Corsair",
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011322-ww/3500x-rs-r-argb-mid-tower-pc-case-cc-9011322-ww",
     "in_stock": true,
@@ -3154,7 +3154,7 @@
       "height_mm": 486
     },
     "price_usd": 114.99,
-    "price_checked": "2026-12-26",
+    "price_checked": "2026-12-29",
     "price_source": "Corsair",
     "price_url": "https://www.corsair.com/us/en/p/pc-cases/cc-9011312-ww/frame-4000d-rs-modular-mid-tower-pc-case-cc-9011312-ww",
     "in_stock": true,
