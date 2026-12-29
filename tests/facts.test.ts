@@ -1,10 +1,13 @@
 /** What the site says about its own checker has to be what the checker does. The numbers in the texts come from the engine; the words are held against it here. */
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { BIOS_RULES, biosOf } from "../scripts/content/bios-page";
 import { CHECKLIST, checksHtml, limitsHtml, topics } from "../scripts/content/checks";
 import { facts } from "../scripts/content/facts";
 import { GUIDES, guideHtml } from "../scripts/content/guides";
+import { SOLD } from "../scripts/content/common";
 import { cat } from "../scripts/content/kit";
+import { pair } from "../scripts/content/pairs";
 import { COOLER_TIGHT_MM, GPU_TIGHT_MM, HOT_CPU_W, RULE_IDS } from "../src/logic/compat";
 import { explain } from "../src/logic/glossary";
 import { cpuPower, FACTOR_ATX3, roundUpTo50 } from "../src/logic/power";
@@ -24,6 +27,10 @@ describe("the site's words about the checker", () => {
   it("the counts of what isn't known are those of the data", () => {
     const cases = (cat.list("case") as Part<"case">[]).filter((c) => !c.discontinued), html = limitsHtml(cat);
     expect(html).toContain(`limit in mm for ${cases.filter((c) => c.specs.max_gpu_thickness_mm != null).length} of our ${cases.length} cases`);
+    // a case with no place for a radiator at the front has an empty list there, not a missing one
+    const front = cases.filter((c) => (c.specs.radiator_support?.front ?? []).length > 0);
+    expect(front.length).toBeLessThan(cases.length);
+    expect(html).toContain(`of the ${front.length} cases that take a radiator there`);
     expect(checksHtml(cat) + html).not.toMatch(/undefined|NaN|null| 0 of /);
   });
   it("the guides use the checker's own limits", () => {
@@ -37,6 +44,17 @@ describe("the site's words about the checker", () => {
     expect(roundUpTo50(501), 'the guide says "round up to the next 50 W"').toBe(550);
     const i9 = (cat.list("cpu") as Part<"cpu">[]).find((c) => c.model === "Core i9-14900K")!;
     expect(guide("how-much-psu-do-i-need")).toContain(`${cpuPower(i9).w} W for a Core i9-14900K`);
+  });
+  it("the BIOS page never says \"no update needed\" about two parts the checker has something against", () => {
+    let pairs = 0;
+    for (const c of SOLD("cpu")) for (const b of SOLD("motherboard")) {
+      if (c.specs.socket !== b.specs.socket) continue;
+      pairs++;
+      const against = pair(c, b).issues.filter((i) => i.code.startsWith("CPU-") && i.severity !== "info");
+      expect(against.filter((i) => !(BIOS_RULES as Set<string>).has(i.code)).map((i) => i.code), `${c.id} + ${b.id}`).toEqual([]);
+      if (against.length) expect(["m", "b"], `${c.id} + ${b.id}`).toContain(biosOf(c, b).code);
+    }
+    expect(pairs).toBeGreaterThan(300);
   });
   it("every %NAME% in the hand-written pages has a value", () => {
     const f = { ...facts(cat), SITE_URL: "x" } as Record<string, string>;

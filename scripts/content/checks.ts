@@ -78,7 +78,7 @@ export const CHECKLIST: [string, RuleId][] = [
 export function limits(cat: Catalog): string[] {
   const cases = sold(cat, "case"), boards = sold(cat, "motherboard"), air = sold(cat, "cooler").filter((c) => c.specs.type === "air");
   const thick = n(cases, (c) => c.specs.max_gpu_thickness_mm != null), tall = n(cases, (c) => c.specs.max_gpu_width_mm != null), under = n(air, (c) => c.specs.ram_clearance_mm != null);
-  const front = cases.filter((c) => c.specs.radiator_support?.front), known = n(front, (c) => c.specs.max_gpu_length_with_front_rad_mm != null), rad = n(cases, (c) => c.specs.radiator_max_thickness_mm != null);
+  const front = cases.filter((c) => c.specs.radiator_support?.front?.length), known = n(front, (c) => c.specs.max_gpu_length_with_front_rad_mm != null), rad = n(cases, (c) => c.specs.radiator_max_thickness_mm != null);
   const exact = n(boards, (b) => !!b.specs.min_bios);
   // "for 1 of our 15", "for none of our 15": reads right whatever the data says
   const of = (k: number, l: unknown[], what: string) => `${k || "none"} of our ${l.length} ${what}`;

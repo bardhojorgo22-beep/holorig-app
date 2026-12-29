@@ -2,6 +2,7 @@
  * "Will my graphics card fit my case?" and the same for CPU coolers: two selects for any pair, and below them the whole
  * answer as text, so the pages say everything without a script. Every verdict comes from the builder's own checker.
  */
+import { RAD_FAN_MM } from "../../src/logic/compat";
 import { partName } from "../../src/logic/catalog";
 import { fitDrawing, fitHeight, fitWords, type FitData, type FitKind, type FitPair } from "../../src/logic/fit-words";
 import { getPreset } from "../../src/logic/presets";
@@ -56,7 +57,7 @@ function tool(kind: FitKind, parts: (Part<"gpu"> | Part<"cooler">)[], groups: [s
 }
 const drawing = (p: FitPair) => `<figure class="draw" data-draw><svg viewBox="0 0 380 ${fitHeight(p.kind)}" class="dw" role="img" aria-label="Drawing of the pair, to scale">${fitDrawing(p)}</svg><figcaption>Drawn to scale. ${p.kind === "card" ? "The dark line on the left is the back of the case." : "Seen from above: the motherboard is on the left, the side panel on the right."}</figcaption></figure>`;
 const names = (l: Part[], why: (p: Part) => string = () => "") => l.map((p) => `${partLink(p, shortName(p))}${why(p) ? ` (${esc(why(p))})` : ""}`).join(", ");
-const why = (p: FitPair) => (p.code === "l" ? `${num(p.mm! - p.max!)} mm over` : p.code === "n" ? (/too thick/.test(p.note ?? "") ? "too thick" : /too tall/.test(p.note ?? "") ? "too wide a card" : "no place") : "");
+const why = (p: FitPair) => (p.code === "l" ? `${num(p.mm! - p.max!)} mm over` : p.code === "n" ? (/too thick/.test(p.note ?? "") ? "too thick" : /too tall/.test(p.note ?? "") ? "too tall" : "no place") : "");
 
 /** The numbers the page states, so a test can hold the text against them. */
 export function cardFacts() {
@@ -87,7 +88,7 @@ export function cardFitPage(): string {
     <details class="more"><summary>${stuck.length} cards, the longest first</summary><ul class="cols">${stuck.map((g) => `<li>${partLink(g, shortName(g))}: ${num(g.specs.length_mm!)} mm</li>`).join("")}</ul></details>
     <h2>Three things the number doesn't tell you</h2>
     <ul>
-      <li><b>A radiator at the front takes room away.</b> A liquid cooler's radiator and its fans are at least ${rad + 25} mm thick together, and the card loses that much.</li>
+      <li><b>A radiator at the front takes room away.</b> A liquid cooler's radiator and its fans are at least ${rad + RAD_FAN_MM} mm thick together, and the card loses that much.</li>
       <li><b>Thickness counts too.</b> Big cards are three slots thick or more. Very small cases have a limit there as well; our checker knows it for the ones that publish it.</li>
       <li><b>Leave room for the power cable.</b> It plugs into the long edge of most cards and mustn't be bent hard against the side panel.</li>
     </ul>`,

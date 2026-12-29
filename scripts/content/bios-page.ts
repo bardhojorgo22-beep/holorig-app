@@ -1,6 +1,7 @@
 /** "Do I need a BIOS update?" for any processor and board, and the boards for one processor. The verdicts are the checker's. */
 import { partName } from "../../src/logic/catalog";
 import { biosWords, type BiosCode, type BiosData } from "../../src/logic/bios-words";
+import type { RuleId } from "../../src/logic/compat";
 import { cpuPower } from "../../src/logic/power";
 import { unconfirmedOn } from "../../src/logic/price-note";
 import { buyable, formatDateRange, formatMoney, shownPrice } from "../../src/logic/prices";
@@ -15,13 +16,14 @@ import { pic } from "./pictures";
 
 type Cpu = Part<"cpu">; type Board = Part<"motherboard">;
 export const BIOS_PATH = "/guides/do-i-need-a-bios-update/", BOARDS_9800_PATH = "/guides/motherboard-for-ryzen-7-9800x3d/";
-const BIOS_RULES = new Set(["CPU-AM5-BIOS", "CPU-AM4-5000-BIOS", "CPU-LGA1700-BIOS", "CPU-LGA1851-PLUS-BIOS", "CPU-AM4-CHIPSET"]);
+/** The checker's rules this page puts into words. Any other rule against a pair in the same socket has to be added here first (tests/facts.test.ts). */
+export const BIOS_RULES = new Set<RuleId>(["CPU-AM5-BIOS", "CPU-AM4-5000-BIOS", "CPU-LGA1700-BIOS", "CPU-LGA1851-PLUS-BIOS"]);
 const VER = / ?This CPU needs BIOS (.+?) or newer on this board\.| ?The board maker's CPU list names a minimum BIOS for this CPU(?:: ([^.]+))?\./;
 
 /** What the checker says about one pair: our letter, its sentence without the version, and the version. */
 export function biosOf(c: Cpu, b: Board): { code: BiosCode; text: string; ver: string | null } {
   if (c.specs.socket !== b.specs.socket) return { code: "x", text: "", ver: null };
-  const i = pair(c, b).issues.find((x) => BIOS_RULES.has(x.code));
+  const i = pair(c, b).issues.find((x) => BIOS_RULES.has(x.code as RuleId));
   if (!i) return { code: "o", text: "", ver: null };
   const m = VER.exec(i.message), ver = m ? m[1] ?? m[2] ?? null : null, text = i.message.replace(VER, "").trim();
   const code: BiosCode = i.severity === "info" ? "c" : /^(Needs a BIOS update before|Update the BIOS first)/.test(i.title) ? "b" : "m";
