@@ -30,20 +30,20 @@ export function checkGl(): Promise<Gl> {
   if (typeof OffscreenCanvas === "undefined" || typeof Worker === "undefined") return Promise.resolve(askHere());
   return new Promise((done) => {
     let worker: Worker | null = null, url = "";
-    const end = (name: string | null) => {
+    const end = () => {
       clearTimeout(timer);
       worker?.terminate();
       URL.revokeObjectURL(url);
-      done(name === null ? askHere() : { ok: true, soft: isSoft(name) });
+      done(askHere()); // the driver is awake now: this takes milliseconds, and it's the page's own canvas that has to work
     };
-    const timer = setTimeout(() => end(null), 5000);
+    const timer = setTimeout(() => end(), 5000);
     try {
       url = URL.createObjectURL(new Blob([`${ask.toString().replace(/^function \w+/, "const ask = function")};let n=null;try{n=ask(new OffscreenCanvas(1,1))}catch{}postMessage(n)`], { type: "text/javascript" }));
       worker = new Worker(url);
-      worker.onmessage = (e) => end(e.data as string | null);
-      worker.onerror = () => end(null);
+      worker.onmessage = end;
+      worker.onerror = () => end();
     } catch {
-      end(null);
+      end();
     }
   });
 }

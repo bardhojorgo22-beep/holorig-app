@@ -31,6 +31,11 @@ let chosen = tabs.find((t) => t.getAttribute("aria-selected") === "true")!.datas
 let show3d: (() => void) | null = null;
 let view: View3D | null = null;
 let part: Category | null = null;
+/** What the 3D is explaining right now, in words (the size, the airflow). */
+const say = document.createElement("p");
+say.id = "show-say";
+say.hidden = true;
+say.setAttribute("role", "status");
 
 function choose(id: string, o: { focus?: boolean; quiet?: boolean } = {}): void {
   const t = tabs[ids.indexOf(id)];
@@ -103,6 +108,7 @@ function light(c: Category | null): void {
   if (c && !name) c = part = null; // a part this build doesn't list, such as the case's own fans
   spot.textContent = name;
   spot.hidden = !name;
+  say.classList.toggle("aside", !!name); // one thing at a time under the PC
   stage.parentElement!.classList.toggle("near", !!name); // the PC comes closer, so the words over it step aside
   view?.select(c);
   view?.focus(c);
@@ -148,7 +154,7 @@ async function boot3d(): Promise<void> {
   if (!gl.ok) return picture("This browser has 3D turned off, so this is a picture.");
   stage.classList.add("loading");
   start3d(import.meta.env.BASE_URL); // starts with the 3D code, not after it
-  const [{ View3D }, { Assembly }, { moodOf }, { catalog, resolve }, { getPreset }, { evaluate }] = await Promise.all([import("../scene/view3d"), import("./assemble"), import("../scene/moods"), import("../logic/catalog"), import("../logic/presets"), import("../logic/compat")]);
+  const [{ View3D }, { AIRFLOW_NOTE }, { Assembly }, { moodOf }, { catalog, resolve }, { getPreset }, { evaluate }] = await Promise.all([import("../scene/view3d"), import("../scene/measure"), import("./assemble"), import("../scene/moods"), import("../logic/catalog"), import("../logic/presets"), import("../logic/compat")]);
   const cat = catalog(), build = (id: string) => getPreset(id)!.build;
   const soft = gl.soft && !params.has("low"); // no graphics chip: a still picture that costs little
   const v = new View3D({ host, low: params.get("low") === "1" || soft, soft, base: import.meta.env.BASE_URL, pinQuality: params.get("q") === "high", onPick: (c) => light(c === part ? null : c) });
@@ -187,6 +193,12 @@ async function boot3d(): Promise<void> {
     ghost.hidden = true;
     fade.cancel();
   };
+  const explain = () => {
+    const size = v.sizeShown ? v.size : null;
+    const lines = [size && `${size.text}, next to a 33 cl drinks can.`, v.airflowShown && AIRFLOW_NOTE].filter((x): x is string => !!x);
+    say.replaceChildren(...lines.map((t) => { const s = document.createElement("span"); s.textContent = t; return s; }));
+    say.hidden = !lines.length;
+  };
   let busy = false;
   const swap = async () => {
     if (busy) return show.hurry(); // the one that is running ends quickly; then comes the last one tapped, the ones in between are skipped
@@ -198,6 +210,7 @@ async function boot3d(): Promise<void> {
         holdShaders();
         await over;
         stage.dataset.shows = id;
+        explain();
       }
     } finally { busy = false; }
   };
@@ -213,6 +226,22 @@ async function boot3d(): Promise<void> {
     explode.innerHTML = `${icon(on ? "assemble" : "explode")} ${on ? "Put together" : "Explode"}`;
     explode.setAttribute("aria-pressed", String(on));
   });
+  const toggle = (id: string, text: string, press: (on: boolean) => void) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn";
+    b.id = id;
+    b.textContent = text;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); light(null); press(on); explain(); });
+    explode.parentElement!.insertBefore(b, $("#show-hint"));
+  };
+  toggle("show-size", "How big?", (on) => void v.showSize(on));
+  toggle("show-air", "Airflow", (on) => v.showAirflow(on));
+  // beside the PC there is room for the words; on phones they go under the picture, not over it
+  const wide = matchMedia("(min-width: 900px)"), place = () => (wide.matches ? explode.parentElement!.prepend(say) : stage.after(say));
+  place();
+  wide.addEventListener("change", place);
   for (const b of document.querySelectorAll<HTMLButtonElement>(".pt")) b.disabled = false;
   stage.classList.replace("loading", "live");
   pic.setAttribute("aria-hidden", "true");
