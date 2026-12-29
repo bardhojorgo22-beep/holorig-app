@@ -53,3 +53,14 @@ test("part page: eBay box after the dated price", async ({ page }) => {
   await expect(page.locator(".ebay-box")).toContainText(/Also on eBay: \$559\.99/);
   await expect(page.locator('a[href*="ebay.com"]')).toHaveCount(1);
 });
+
+test("a tab left open: the listing goes when it is 6 hours old", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/parts/nvidia-geforce-rtx-5070-founders-edition/");
+  await expect(page.locator(".ebay-box")).toContainText(/Also on eBay: \$559\.99/);
+  await page.clock.fastForward("05:30:00"); // it was 20 minutes old when the page opened
+  await expect(page.locator(".ebay-box")).toContainText(/\$559\.99/);
+  await page.clock.fastForward("00:15:00");
+  await expect(page.locator(".ebay-box")).toHaveCount(0);
+  await expect(page.locator(".price-row")).toContainText(/checked on/);
+});
