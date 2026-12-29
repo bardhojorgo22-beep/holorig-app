@@ -32,9 +32,11 @@ describe("build for me with expired prices", () => {
   it("suggests a budget when the one given is too low, and gives up once prices are ancient", () => {
     setPriceToday(LATER);
     expect(oldPriceBuild(600, "gaming-4k", cat)).toBeNull();
-    const s = suggestOldBudget(1500, "gaming-4k", cat)!;
-    expect(s).toBeGreaterThan(1500);
+    const s = suggestOldBudget(600, "gaming-4k", cat)!;
+    expect(s).toBeGreaterThan(600);
     expect(oldPriceBuild(s, "gaming-4k", cat)).not.toBeNull();
+    expect(oldPriceBuild(s - 10, "gaming-4k", cat)).toBeNull();
+    expect(suggestOldBudget(1500, "gaming-4k", cat), "a budget that already works is kept").toBe(1500);
     setPriceToday("2027-06-01");
     expect(ageDays("2026-12-26")).toBeGreaterThan(MAX_OLD_DAYS);
     expect(oldPriceBuild(4000, "gaming-1440", cat)).toBeNull();

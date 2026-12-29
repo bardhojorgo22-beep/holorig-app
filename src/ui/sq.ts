@@ -4,7 +4,10 @@
  * stays English, so nothing breaks when a sentence changes (tests/sq.test.ts checks the ones customers meet first).
  * Still English on purpose: product names, and what a maker says in its own words (quoted).
  */
+import { GUIDE_EXACT, guideText } from "./sq-guide";
+
 const EXACT: { [en: string]: string } = {
+  ...GUIDE_EXACT,
   // frame
   "Skip to the part list": "Kalo te lista e pjesëve", ", not a real shop": ", jo dyqan i vërtetë", "Beginner": "Fillestar", "mode": "",
   "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen", "White case": "Kasë e bardhë", "Black case": "Kasë e zezë",
@@ -48,8 +51,6 @@ const EXACT: { [en: string]: string } = {
   "Gaming at 4K": "Lojëra në 4K", "Big screens and the highest settings.": "Ekrane të mëdha dhe cilësia më e lartë.", "Gaming + streaming": "Lojëra + streaming", "Play and stream at the same time: more CPU cores.": "Luaj dhe transmeto njëkohësisht: më shumë bërthama.",
   "Video & photo editing": "Montazh video dhe foto", "Lots of cores, RAM and fast storage.": "Shumë bërthama, RAM dhe disk i shpejtë.", "Office & study": "Zyrë dhe shkollë", "Quiet, cheap, no graphics card needed.": "E qetë, e lirë, pa kartë grafike.",
   "Find my build": "Gjej PC-në time", "Use this build": "Përdor këtë PC", "Checking combinations…": "Po kontrollojmë kombinimet…", "In the box": "Në kuti",
-  "This budget is tight for that use, so the graphics card is a class lower than we'd like. Raise the budget for a stronger card.": "Buxheti është i ngushtë për këtë përdorim, prandaj karta grafike është një klasë më poshtë. Rrite buxhetin për një kartë më të fortë.",
-  "No extra cooler: the one in the CPU's box is enough for office work.": "Pa ftohës shtesë: ai në kutinë e CPU-së mjafton për zyrë.", "No extra cooler: the one in the CPU's box works, and saves money. A bigger one would be quieter.": "Pa ftohës shtesë: ai në kutinë e CPU-së punon dhe kursen para. Një më i madh do të ishte më i qetë.",
   // send, save
   "They get this list and can confirm the price and stock. You can change the text before you send it.": "Dyqani merr këtë listë dhe konfirmon çmimin dhe gjendjen. Mund ta ndryshosh tekstin para se ta dërgosh.",
   "This is a demo, so nothing is sent. In a real shop, this opens WhatsApp or e-mail with the list below.": "Kjo është demo, ndaj nuk dërgohet asgjë. Në një dyqan të vërtetë hapet WhatsApp ose e-mail me listën më poshtë.",
@@ -221,7 +222,6 @@ const EXACT: { [en: string]: string } = {
   "The board maker lists a minimum BIOS for this CPU.": "Prodhuesi i pllakës kërkon një version minimal BIOS-i për këtë CPU.",
 };
 
-const CLASS: { [en: string]: string } = { entry: "bazë", "mid-range": "mesatare", "high-end": "e lartë", flagship: "më e larta", solid: "e mirë", budget: "ekonomike" };
 const PLACE: { [en: string]: string } = { top: "sipër", front: "përpara", side: "anash", bottom: "poshtë", rear: "mbrapa" };
 const PART: { [en: string]: string } = { PSU: "Ushqyesi", Cooler: "Ftohësi", GPU: "Karta grafike", Card: "Karta grafike" };
 /** "motherboard, case and power supply" with each category's Albanian name. */
@@ -326,19 +326,7 @@ const PATTERNS: [RegExp, (...m: string[]) => string][] = [
   [/^(\S+) switches off (.+)$/, (a, b) => `${a} çaktivizon ${b}`], [/^With a drive in (\S+), (.+) (?:is|are) disabled\.$/, (a, b) => `Me një disk në ${a}, çaktivizohet: ${b}.`],
   [/^Swapped in (.+)$/, (x) => `U zgjodh ${x}`], [/^(.+) build loaded.*$/, (x) => `U hap: ${sq(x)}`], [/^Opened “(.+)”$/, (x) => `U hap “${x}”`],
   [/^Adds (.+)\.$/, (x) => `Shton ${x}.`], [/^Saves (.+)\.$/, (x) => `Kursen ${x}.`],
-  // reasons in "Build for me"
-  [/^An? (entry|mid-range|high-end|flagship|solid|budget) CPU that keeps up with the graphics card in games(; the extra 3D V-Cache helps a lot in games)?\.$/, (c, x) => `CPU e klasës ${CLASS[c]} që i përgjigjet kartës grafike në lojëra${x ? "; 3D V-Cache ndihmon shumë në lojëra" : ""}.`],
-  [/^The strongest card in our list that fits your budget for (.+): (.+) class with (\d+) GB of video memory\.$/, (u, c, g) => `Karta më e fortë që hyn në buxhetin tënd${u === "gaming" ? "" : ` për ${u}`}: klasë ${CLASS[c] ?? c}, me ${g} GB memorie video.`],
-  [/^(\d+) GB of video memory speeds up previews, effects and GPU encoding\.$/, (g) => `${g} GB memorie video i përshpejton efektet dhe eksportimin.`],
-  [/^The best-priced (\S+) board that fits this CPU \((\S+)\), with (\d+) M\.2 slots? for fast drives( and Wi-Fi)?\.$/, (s, c, n, w) => `Pllaka ${s} më e lirë që përputhet me këtë CPU (${c}), me ${n} slot${n === "1" ? "" : "e"} M.2 për disqe të shpejta${w ? " dhe Wi-Fi" : ""}.`],
-  [/^(\d+) GB \((\d+) sticks, so both memory channels are used\): (.+)\.$/, (g, n, x) => `${g} GB (${n} module): ${/games/.test(x) ? "sasia e duhur për lojërat sot" : /editing/.test(x) ? "skedarët e mëdhenj duan shumë RAM" : "mjafton për shumë skeda të hapura"}.`],
-  [/^([\d.]+ [GT]B) NVMe SSD: fast loading(, with room for a good game library)?\.$/, (s, x) => `SSD NVMe ${s}: hapet shpejt${x ? ", me vend për shumë lojëra" : ""}.`],
-  [/^A (\d+) mm liquid cooler: this CPU can draw ~(\d+) W at full boost\.$/, (r, w) => `Ftohje me ujë ${r} mm: kjo CPU harxhon deri ~${w} W.`],
-  [/^Quieter and cooler than a stock fan(?:, rated for (\d+) W)?, and it fits the case\.$/, (w) => `Më i qetë dhe më i mirë se ftohësi i kutisë${w ? `, deri ${w} W` : ""}, dhe hyn në kasë.`],
-  [/^(\d+) W covers the ~(\d+) W this build can draw with healthy headroom(, with a native 16-pin cable for the card)?\.$/, (a, b, c) => `${a} W mjaftojnë për ~${b} W që harxhon kjo PC, me rezervë${c ? ", dhe ka kabllo 16-pin për kartën" : ""}.`],
-  [/^Fits everything: .* for the lowest price that does\.$/, () => "Nxë të gjitha pjesët, me çmimin më të ulët."],
-  [/^Plenty for office work, with built-in graphics so you don't need a graphics card(, and a cooler in the box)?\.$/, (x) => `Mjafton për zyrë, me grafikë të integruar, pa pasur nevojë për kartë grafike${x ? ", dhe me ftohës në kuti" : ""}.`],
-  [/^(\d+) cores(?: \/ (\d+) threads)?: (.+)\.$/, (c, t, x) => `${c} bërthama${t ? ` / ${t} threads` : ""}: ${/exports/.test(x) ? "eksportimi shpejtohet me më shumë bërthama" : "mjaft për lojë dhe transmetim njëkohësisht"}.`],
+  // "Build for me": its reasons are in sq-guide.ts
   [/^Picked from what (.+) sells, at its own prices\. A rough guide, not a benchmark\.$/, (s) => `Zgjedhur nga pjesët që shet ${s}, me çmimet e tij. Orientim, jo matje.`],
   [/^Nothing compatible fits (.+) with the parts we have prices for\.$/, (x) => `Asnjë PC e plotë nuk hyn në ${x}.`], [/^The cheapest working build for this is about ([^.]+?)\.( .*)?$/, (x) => `PC-ja më e lirë për këtë kushton rreth ${x}.`], [/^Try (.+)$/, (x) => `Provo ${x}`],
   // steps
@@ -356,6 +344,8 @@ export function sq(text: string): string {
   const t = text.replace(/\s+/g, " ").trim();
   if (!t) return text;
   if (Object.hasOwn(EXACT, t)) return text.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a: string, z: string) => a + EXACT[t] + z);
+  const guide = guideText(t, sq);
+  if (guide) return guide;
   for (const [re, to] of PATTERNS) {
     const m = re.exec(t);
     if (m) return to(...m.slice(1));

@@ -17,7 +17,11 @@ describe("build for me: budget sweep", () => {
   // lower one means re-pin it (and say so in REPORT.md).
   // office went from 600 to 800 and streaming from 1100 to 1200 on 2026-12-26: boards that may need a BIOS update without Flashback are left out
   // 1440p, 4K, streaming and editing each went up by 100 on 2026-12-28: shop prices rose (DECISIONS 83)
-  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 1200, "gaming-4k": 1200, streaming: 1300, editing: 1300, office: 800 };
+  // new search on 2026-12-29: 1440p, 4K, streaming and editing start 200 to 300 lower, because a small budget now gets
+  // the best PC it can buy, with a note that it isn't a 1440p or 4K PC yet, and the real minimum is found.
+  // office went from 800 to 900: 16 GB of DDR5 rose to $280, so the total is $800.46, and its board now has to have a
+  // confirmed HDMI or DisplayPort (it was $789.94 with a board where we couldn't say).
+  const MINIMUM: Record<UseCase, number> = { "gaming-1080": 900, "gaming-1440": 900, "gaming-4k": 900, streaming: 1000, editing: 1100, office: 900 };
   for (const u of USE_CASES) {
     it(`${u.id}, $600-$6,000: complete, compatible, fully priced, on budget; always a build above the first that works`, () => {
       let first: number | null = null;
@@ -42,12 +46,10 @@ describe("build for me: budget sweep", () => {
       }
       expect(first, `${u.id}: some budget up to $6,000 works`).not.toBeNull();
       expect(first!, `${u.id}: first working budget`).toBe(MINIMUM[u.id]);
-      // below the first working budget, the wizard points to one that works
-      if (first! > SWEEP[0]) {
-        const s = suggestBudget(first! - 100, u.id, cat);
-        expect(s).not.toBeNull();
-        expect(buildForMe(s!, u.id, cat)).not.toBeNull();
-      }
+      // below that, the wizard names the smallest budget that works: not a rounded-up guess
+      const s = suggestBudget(600, u.id, cat)!;
+      expect(buildForMe(s, u.id, cat), `${u.id}: $${s} works`).not.toBeNull();
+      expect(buildForMe(s - 10, u.id, cat), `${u.id}: and $10 less doesn't`).toBeNull();
     });
   }
 });
