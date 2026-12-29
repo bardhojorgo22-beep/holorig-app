@@ -43,7 +43,34 @@ export interface StageOptions {
   low: boolean;
   /** Home hero: slower camera, no zoom. */
   hero?: boolean;
-  hdrUrl?: string;
+  /** Address of the picture of the room the PC is lit by. */
+  hdr?: Promise<string>;
+}
+
+/**
+ * Have the graphics driver make the shaders that turn the picture of the room into reflections before that picture is here:
+ * it does so in the background, while making them at first use holds up the page for a third of a second. three.js keeps
+ * two of the three to itself, hence the look inside; if that ever changes, they are made at first use again.
+ */
+function warmReflections(pmrem: THREE.PMREMGenerator, r: THREE.WebGLRenderer): void {
+  type Inside = { _renderCube(t: unknown, lod: number, m: THREE.Material): void; _setSize(n: number): void; _allocateTarget(): THREE.WebGLRenderTarget; _getSourceTarget(): THREE.WebGLRenderTarget; _applyPMREM(t: unknown): void; _compileMaterial(m: THREE.Material): void };
+  const p = pmrem as unknown as Inside, was = r.getRenderTarget();
+  try {
+    const mats = new Set<THREE.Material>();
+    p._setSize(256);
+    const out = p._allocateTarget();
+    r.setRenderTarget(p._getSourceTarget()); // shaders for a picture off screen, not for the screen
+    pmrem.compileEquirectangularShader();
+    p._renderCube = (_t, _lod, m) => void mats.add(m); // asks which materials it would draw with, draws nothing
+    p._applyPMREM(out);
+    delete (p as Partial<Inside>)._renderCube;
+    for (const m of mats) p._compileMaterial(m);
+    out.dispose();
+  } catch (e) {
+    delete (p as Partial<Inside>)._renderCube;
+    console.warn("reflections:", e);
+  }
+  r.setRenderTarget(was);
 }
 
 export class Stage {
@@ -77,13 +104,12 @@ export class Stage {
   /** Resolves when the environment lighting is ready. */
   envReady!: Promise<void>;
   /** Where the studio reflections come from (photo mode uses the same file). */
-  readonly hdrUrl: string | undefined;
+  hdrUrl: string | undefined;
   private host: HTMLElement;
   private ro: ResizeObserver;
 
   constructor(host: HTMLElement, opts: StageOptions) {
     this.host = host;
-    this.hdrUrl = opts.hdrUrl;
     this.low = opts.low;
     this.soft = !!opts.soft;
     const r = new THREE.WebGLRenderer({ antialias: opts.low, powerPreference: "high-performance", alpha: false });
@@ -111,12 +137,13 @@ export class Stage {
         pmrem.dispose();
         done();
       };
-      if (!opts.hdrUrl) return fallback();
-      new HDRLoader().load(
-        opts.hdrUrl,
+      if (!opts.hdr) return fallback();
+      const pmrem = new THREE.PMREMGenerator(r);
+      warmReflections(pmrem, r); // while the picture of the room is still on its way
+      void opts.hdr.then((url) => new HDRLoader().load(
+        (this.hdrUrl = url),
         (tex) => {
           tex.mapping = THREE.EquirectangularReflectionMapping;
-          const pmrem = new THREE.PMREMGenerator(r);
           this.scene.environment = pmrem.fromEquirectangular(tex).texture;
           pmrem.dispose();
           tex.dispose();
@@ -126,7 +153,7 @@ export class Stage {
         },
         undefined,
         fallback
-      );
+      ));
     });
 
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
