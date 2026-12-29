@@ -54,7 +54,8 @@ describe("sizes are the real ones", () => {
     expect(card("Some card", null)).toBe(3);
   });
   it("the length alone gets every card right whose maker states two or three fans", () => {
-    for (const g of cat.list("gpu")) if (g.specs.fan_count && g.specs.length_mm) {
+    // Founders Edition cards are long with two fans: the name says so, not the length (tested above)
+    for (const g of cat.list("gpu")) if (g.specs.fan_count && g.specs.length_mm && !/founders/i.test(g.model)) {
       const rb = base();
       rb.gpu = mk(g.id, { model: "x", specs: { fan_count: null } });
       expect(gpuFanCount(rb), g.id).toBe(Math.min(3, g.specs.fan_count));
