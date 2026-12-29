@@ -46,6 +46,9 @@ export function addPart(b: Build, p: Part): Build {
   return { ...copyBuild(b), storage: b.storage.length < MAX_STORAGE ? [...b.storage, p.id] : [p.id, ...b.storage.slice(1)] };
 }
 
+/** Parts every PC needs are missing: a link cut exactly between two parts looks like an older, shorter one. */
+const short = (b: Build): boolean => !b.cpu || !b.motherboard || !b.ram || !b.storage.length || !b.psu || !b.case;
+
 export function arrive(hash: string, cat: Catalog, k: Known): Arrival {
   const home = (problem: string | null = null): Arrival => (k.last ? { kind: "own", build: k.last, name: "", problem, added: null } : { kind: "first", build: k.first(), name: "", problem, added: null });
   const instead = k.last ? "This is your own last build instead." : "This is one of our ready builds instead.";
@@ -59,7 +62,7 @@ export function arrive(hash: string, cat: Catalog, k: Known): Arrival {
     if (!link.build) return home(`This link is damaged, so we can't open the build in it. Ask for it again, or copy the whole link. ${instead}`);
     const code = encodeShort(link.build), own = code === k.mine || (!!k.last && code === encodeShort(k.last));
     const gone = link.gone.length ? `${link.gone.length === 1 ? "One part" : `${link.gone.length} parts`} in this link ${link.gone.length === 1 ? "isn't" : "aren't"} in our list any more: ${list([...new Set(link.gone)].map(k.label))}.` : null;
-    const problem = link.damaged ? "Part of this link got lost on the way, so this may not be the whole build. Ask for the link again." : gone;
+    const problem = link.damaged ? "Part of this link got lost on the way, so this may not be the whole build. Ask for the link again." : gone ?? (link.unchecked && !own && short(link.build) ? "This link has only some of the parts of a PC. If you expected more, it was cut short on the way: ask for it again." : null);
     return { kind: own ? "own" : k.inside ? "starter" : "shared", build: link.build, name: link.name, problem, added: null };
   }
   const preset = /[#&]preset=([\w-]+)/.exec(hash);

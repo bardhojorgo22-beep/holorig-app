@@ -8,7 +8,7 @@ import { buildSteps, type Step } from "../logic/steps";
 import type { View3D } from "../scene/view3d";
 import { currentShop } from "../logic/shop";
 import { icon } from "./icons";
-import { el, esc, sfx, stacked } from "./dom";
+import { announce, el, esc, sfx, stacked } from "./dom";
 import { closeLayer, openLayer } from "./layers";
 
 let stop: (() => void) | null = null;
@@ -43,12 +43,13 @@ export function startAssembly(view: View3D, rb: ResolvedBuild, onStop: () => voi
     const words = `${s.title} ${s.text} ${s.watch}`.split(/\s+/).length;
     if (playing) timer = window.setTimeout(() => go(at + 1), Math.max(3500, words * 270));
     paint();
+    announce(`Step ${at + 1} of ${steps.length}.`, s.title, s.text, s.watch ?? "");
   };
   const paint = (): void => {
     const s = steps[at], last = at === steps.length - 1;
     const focused = (document.activeElement as HTMLElement | null)?.dataset?.a;
     box.innerHTML = `<div class="as-bar" aria-hidden="true">${steps.map((_, i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div>
-      <div class="as-text" aria-live="polite"><h3><span>Step ${at + 1} of ${steps.length}.</span> ${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.watch ? `<p class="as-watch">${esc(s.watch)}</p>` : ""}${s.more && !currentShop() ? `<p class="as-more">${s.more.map(([page, says]) => `<a href="/guides/${page}/" target="_blank" rel="noopener">${esc(says)}</a>`).join("")}</p>` : ""}</div>
+      <div class="as-text"><h3><span>Step ${at + 1} of ${steps.length}.</span> ${esc(s.title)}</h3><p>${esc(s.text)}</p>${s.watch ? `<p class="as-watch">${esc(s.watch)}</p>` : ""}${s.more && !currentShop() ? `<p class="as-more">${s.more.map(([page, says]) => `<a href="/guides/${page}/" target="_blank" rel="noopener">${esc(says)}</a>`).join("")}</p>` : ""}</div>
       <div class="as-btns"><button class="btn" type="button" data-a="back" ${at === 0 ? "disabled" : ""}>Back</button>
         ${last ? `<button class="btn" type="button" data-a="again">Watch again</button><button class="btn primary" type="button" data-a="close">Done</button>`
           : `<button class="btn" type="button" data-a="play">${playing ? "Pause" : "Play"}</button><button class="btn primary" type="button" data-a="next">Next</button><button class="btn ghost as-x" type="button" data-a="close" aria-label="Leave the step-by-step build">${icon("close")}</button>`}</div>`;

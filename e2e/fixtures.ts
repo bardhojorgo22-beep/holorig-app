@@ -31,7 +31,7 @@ export async function openBuilder(page: Page, hash = "", query = "low=1") {
  */
 export async function openFlat(page: Page, hash = "", seen = true, path = "/builder/") {
   await page.addInitScript((seen) => {
-    if (seen && !localStorage.getItem("holorig.tour")) localStorage.setItem("holorig.tour", "done");
+    try { if (seen && !localStorage.getItem("holorig.tour")) localStorage.setItem("holorig.tour", "done"); } catch { /* about:blank has none */ }
     const g = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, t: string, ...a: unknown[]) { return /webgl/.test(t) ? null : (g as any).call(this, t, ...a); } as any;
   }, seen);

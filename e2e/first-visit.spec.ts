@@ -81,20 +81,27 @@ test("the whole way by keyboard: focus stays inside what's open and comes back t
 
 test("a word explained: the tip has a name for screen readers and closes with Escape", async ({ page }) => {
   await openFlat(page, "#preset=1440p");
-  const term = page.locator('.row[data-cat="cpu"] .term').first();
+  await page.locator('.row[data-cat="cpu"] .term').first().hover();
+  await expect(page.locator(".tip")).toBeVisible();
+  await page.mouse.move(2, 2);
+  await expect(page.locator(".tip")).toHaveCount(0);
+  // in the part's panel the same words are buttons Tab can reach
+  await page.locator('.row[data-cat="cpu"] .det').click();
+  const term = page.locator("#spec-card button.term").first();
   await term.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".tip")).toBeVisible();
-  await expect(page.locator(".picker")).toHaveCount(0); // the word, not the row under it
+  await expect(term).toHaveAttribute("aria-describedby", "tip");
   await page.keyboard.press("Escape");
   await expect(page.locator(".tip")).toHaveCount(0);
+  await expect(page.locator("#spec-card")).toBeVisible(); // Escape closed the tip, not the panel
 });
 
 test("without JavaScript there is a heading, the list of parts and somewhere to go", async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false }), page = await ctx.newPage();
   await page.goto(`${baseURL}/builder/`);
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("noscript, .no-js").first()).toContainText(/needs JavaScript/);
+  await expect(page.locator(".no-js")).toContainText(/needs JavaScript/);
   await expect(page.getByRole("link", { name: /Guides for a first PC/ })).toBeVisible();
   await ctx.close();
 });

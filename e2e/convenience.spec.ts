@@ -1,5 +1,5 @@
 /** The things a tester found inconvenient (27 Dec 2026): the exploded view, memory speed, undo, starting from nothing. */
-import { test, expect, openBuilder } from "./fixtures";
+import { test, expect, openBuilder, openFlat } from "./fixtures";
 import type { Page } from "@playwright/test";
 
 type Hook = { holorig: { build: unknown; view: { settled(): boolean; stage: { camera: { position: { toArray(): number[] } } } } } };
@@ -32,7 +32,7 @@ test("pulled apart: opening a part keeps every part in view, and the arrows open
 });
 
 test("memory can be filtered by speed and capacity, and the filters are still there next time", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await openList(page, "ram");
   await showFilters(page);
   await page.locator(".picker .unpriced").check({ force: true });
@@ -54,7 +54,7 @@ test("memory can be filtered by speed and capacity, and the filters are still th
 });
 
 test("start empty, follow Next, then undo and redo the whole way", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   const first = await buildNow(page);
   await expect(page.locator("#undo")).toBeDisabled();
   await expect(page.locator("#next-part")).toBeHidden();
@@ -76,7 +76,7 @@ test("start empty, follow Next, then undo and redo the whole way", async ({ page
 });
 
 test("Next leads all the way to a PC that works, and the count goes down with every pick", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   await page.locator("#start-empty").click();
   const next = page.locator("#next-part"), pill = page.locator("#status-pill");
   let left = Number((await pill.innerText()).match(/\d+/)![0]);
@@ -110,7 +110,7 @@ test("Start empty puts the PC back together, with no labels, and forgets the fil
 });
 
 test("memory that doesn't fit: putting the old memory back comes first", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const first = await buildNow(page);
   await openList(page, "ram");
   await showFilters(page);
@@ -136,7 +136,7 @@ test("a shop in Albanian: every label stays inside the 3D view", async ({ page }
 });
 
 test("a CPU without graphics (Ryzen 5 5500F): the count drops, and Next asks for a graphics card before the end", async ({ page }) => {
-  await openBuilder(page, "#preset=budget");
+  await openFlat(page, "#preset=budget");
   await page.locator("#start-empty").click();
   const next = page.locator("#next-part"), pill = page.locator("#status-pill"), asked: string[] = [];
   await expect(pill).toHaveText(/8 parts to go/);
@@ -155,7 +155,7 @@ test("a CPU without graphics (Ryzen 5 5500F): the count drops, and Next asks for
 });
 
 test("memory that doesn't fit, with no old memory to go back to: memory that fits comes first", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const row = page.locator('#part-list .row[data-cat="ram"]').first();
   await row.hover();
   await row.locator(".x").click();
@@ -171,7 +171,7 @@ test("memory that doesn't fit, with no old memory to go back to: memory that fit
 });
 
 test("a starter build also forgets the filters", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await openList(page, "ram");
   await showFilters(page);
   await page.locator('.grp[data-key="memory"] .fchip', { hasText: "DDR4" }).click();

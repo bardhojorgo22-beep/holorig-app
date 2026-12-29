@@ -33,6 +33,8 @@ test("copying a link: with a name, and it says so when it's copied", async ({ pa
 test("a friend's link never takes the place of your own build", async ({ page }) => {
   const hash = await linkTo(page, "4k", "Big one");
   await openFlat(page, "#preset=budget");
+  await page.locator('#part-list .row[data-cat="ram"] [data-q="1"]').click(); // their own now, not just a ready build
+  await page.locator('#part-list .row[data-cat="gpu"] .x').click();
   const mine = await names(page);
   await open(page, hash);
   const theirs = await names(page);
@@ -67,7 +69,7 @@ test("a name in a link is only text, and only so long", async ({ page }) => {
 
 for (const [what, hash] of [["nonsense", "#s=2.garbage"], ["cut in half", null]] as const) {
   test(`a damaged link says so (${what})`, async ({ page }) => {
-    const h = hash ?? (await linkTo(page, "1440p")).replace(/^(#s=2\.[^&]{12}).*$/, "$1");
+    const h = hash ?? (await linkTo(page, "1440p")).replace(/^(#s=2\.[^&]{9}).*$/, "$1");
     await open(page, h);
     await expect(page.locator("#shared .bad")).toContainText(/link/);
     await expect(page.locator("#shared .bad")).toContainText(/damaged|lost/);
@@ -75,6 +77,11 @@ for (const [what, hash] of [["nonsense", "#s=2.garbage"], ["cut in half", null]]
     await expect(page.locator("#part-list .row:not(.empty)")).not.toHaveCount(0);
   });
 }
+
+test("a link cut exactly between two parts says parts may be missing", async ({ page }) => {
+  await open(page, (await linkTo(page, "1440p")).replace(/^(#s=2\.\w{5}\.\w{5}).*$/, "$1"));
+  await expect(page.locator("#shared .bad")).toContainText(/only some of the parts/);
+});
 
 test("Back closes what's open instead of leaving the page", async ({ page }) => {
   await openFlat(page, "#preset=1080p");

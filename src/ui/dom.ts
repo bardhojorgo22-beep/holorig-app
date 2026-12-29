@@ -85,9 +85,14 @@ export function toast(msg: string, action?: { label: string; run: () => void }):
 
 /** Say something to screen readers only. Several sentences stay apart, so a shop's page can translate each. */
 export function announce(...msg: string[]): void {
-  let r = document.querySelector<HTMLElement>("#say");
-  if (!r) { r = el("div", "sr-only"); r.id = "say"; r.setAttribute("aria-live", "polite"); document.body.appendChild(r); }
-  r.innerHTML = msg.map((m) => `<span>${esc(m)}</span>`).join(" ");
+  const r = document.querySelector<HTMLElement>("#say");
+  const box = r ?? el("div", "sr-only"), html = msg.map((m) => `<span>${esc(m)}</span>`).join(" ");
+  if (r) { r.innerHTML = html; return; }
+  // the first time: a region that appears with its text already in it isn't read out
+  box.id = "say";
+  box.setAttribute("aria-live", "polite");
+  document.body.appendChild(box);
+  setTimeout(() => { if (!box.innerHTML) box.innerHTML = html; }, 80);
 }
 
 // ------------------------------------------------------------------ click pulse on every .btn / .row / .prow

@@ -76,7 +76,7 @@ export function budgetDialog(): void {
   };
   d.querySelector(".ok")!.addEventListener("click", () => done(+inp.value > 0 ? Math.round(+inp.value) : null));
   d.querySelector(".none")?.addEventListener("click", () => done(null));
-  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") done(+inp.value > 0 ? Math.round(+inp.value) : null); });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); done(+inp.value > 0 ? Math.round(+inp.value) : null); } }); // or the same Enter presses the button behind it
 }
 
 function renderPower(psuW: number): void {

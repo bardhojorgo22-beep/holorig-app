@@ -1,4 +1,4 @@
-import { test, expect, openBuilder, statusPill } from "./fixtures";
+import { test, expect, openBuilder, openFlat, statusPill } from "./fixtures";
 import { readFileSync } from "node:fs";
 
 const V1: { code: string; names: string[] } = JSON.parse(readFileSync(new URL("./share-v1.json", import.meta.url), "utf8"));
@@ -25,7 +25,7 @@ test("build a PC from scratch through the pickers", async ({ page }) => {
 });
 
 test("remove and re-add a part; quantity buttons", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await page.locator('.row[data-cat="gpu"] .x').click();
   await expect(page.locator('.row[data-cat="gpu"].empty')).toHaveCount(1);
   await page.locator('.row[data-cat="gpu"]').click();
@@ -35,24 +35,23 @@ test("remove and re-add a part; quantity buttons", async ({ page }) => {
 
 test("share link round-trip restores the exact build", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await openBuilder(page, "#preset=4k");
+  await openFlat(page, "#preset=4k");
   const names = await page.locator("#part-list .row .name").allInnerTexts();
   await page.locator("#copy-link").click();
   await page.locator(".dialog").getByRole("button", { name: "Copy link" }).click();
   const link = await page.evaluate(() => navigator.clipboard.readText());
   expect(link).toMatch(/#s=2\./);
   expect(link).not.toMatch(/pcpartpicker|tag=|affid/i);
-  await page.close(); // one 3D page at a time: software GL under 4 parallel workers is slow
+  await page.close();
   const p2 = await context.newPage();
   const u = new URL(link);
-  await p2.goto(`${u.pathname}?low=1${u.hash}`);
-  await p2.waitForFunction(() => document.body.dataset.ready === "1", null, { timeout: 60_000 });
+  await openFlat(p2, u.hash, true, u.pathname);
   expect(await p2.locator("#part-list .row .name").allInnerTexts()).toEqual(names);
   await p2.close();
 });
 
 test("old #b= share links still open the same build, unpriced parts counted next to the total", async ({ page }) => {
-  await openBuilder(page, `#b=${V1.code}`);
+  await openFlat(page, `#b=${V1.code}`);
   expect(await page.locator("#part-list .row:not(.empty) .name").allInnerTexts()).toEqual(V1.names);
   // some of its parts have no current price: then there is no total, only how many parts miss one, and exactly those rows
   // say "No current price" (or "No longer sold" / "Marketplace only" for discontinued parts)
@@ -65,7 +64,7 @@ test("old #b= share links still open the same build, unpriced parts counted next
 });
 
 test("build-for-me wizard produces a build without errors", async ({ page }) => {
-  await openBuilder(page, "#empty");
+  await openFlat(page, "#empty");
   await page.getByRole("button", { name: /Build for me/ }).click();
   const dlg = page.locator(".wiz").locator("..");
   await page.locator(".go").click();
@@ -85,7 +84,7 @@ test("build-for-me wizard produces a build without errors", async ({ page }) => 
 });
 
 test("compare two builds", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await page.locator("#compare").click();
   const table = page.locator("table.cmp");
   await expect(table).toBeVisible();
@@ -100,7 +99,7 @@ test("compare two builds", async ({ page }) => {
 });
 
 test("SFF mode limits the case picker to small cases", async ({ page }) => {
-  await openBuilder(page, "#preset=sff");
+  await openFlat(page, "#preset=sff");
   // turning SFF mode on opens the case picker straight away
   await page.locator("#sff-mode").check();
   const picker = page.locator(".picker");
@@ -116,7 +115,7 @@ test("SFF mode limits the case picker to small cases", async ({ page }) => {
 });
 
 test("starter builds are fully priced: no $0, no 'No current price', no unpriced count", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   const presets = await page.locator("#presets [data-preset]").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.preset!));
   expect(presets.length).toBeGreaterThanOrEqual(5);
   for (const id of presets) {
@@ -132,7 +131,7 @@ test("starter builds are fully priced: no $0, no 'No current price', no unpriced
 });
 
 test("the picker lists parts that won't fit, says why, lets you pick one, and the fix clears it", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await page.locator('.row[data-cat="motherboard"]').click();
   const picker = page.locator(".picker");
   // nothing is hidden for not fitting: "Show compatible only" is off, and misfits are listed after the parts that fit
@@ -169,7 +168,7 @@ test("the picker lists parts that won't fit, says why, lets you pick one, and th
 });
 
 test("the picker hides unpriced parts until 'Show unpriced parts' is on", async ({ page }) => {
-  await openBuilder(page, "#preset=1440p");
+  await openFlat(page, "#preset=1440p");
   await page.locator('.row[data-cat="gpu"]').click();
   const picker = page.locator(".picker");
   const priced = await picker.locator(".prow").count();
@@ -199,8 +198,7 @@ test("an unpriced part's page says No current price, and never sends you off to 
 });
 
 test("a part can be changed and removed with the keyboard alone", async ({ page }) => {
-  await page.goto("/builder/?low=1");
-  await page.waitForFunction(() => document.body.dataset.ready === "1");
+  await openFlat(page);
   const row = page.locator('.row[data-cat="gpu"]');
   await row.locator("button.name").focus();
   await page.keyboard.press("Enter");

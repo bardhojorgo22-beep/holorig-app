@@ -8,7 +8,8 @@ const small = (page: Page, root = "body") => page.evaluate((root) => {
   const out: string[] = [];
   for (const e of document.querySelectorAll<HTMLElement>(`${root} :is(button, a[href], input, select, summary)`)) {
     if (e.closest("[inert], [hidden], .site-footer, noscript") || e.matches("p a, li a, span a, .sub a, .skip")) continue;
-    const box = (e.matches("input") ? e.closest("label") ?? e : e).getBoundingClientRect(), s = getComputedStyle(e);
+    // a part's name opens the list, and so does the whole row around it
+    const box = (e.matches("input") ? e.closest("label") ?? e : e.matches(".row .name") ? e.closest(".row")! : e).getBoundingClientRect(), s = getComputedStyle(e);
     if (!box.width || !box.height || s.visibility === "hidden" || box.width < 2) continue;
     if (box.height < 43.5) out.push(`${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ""}.${e.className} "${(e.textContent ?? "").trim().slice(0, 24)}" ${Math.round(box.width)}x${Math.round(box.height)}`);
   }
@@ -34,7 +35,7 @@ test("a phone on its side: the parts are next to the PC, not under it", async ({
   await openFlat(page, "#preset=1440p");
   const [stage, side] = await Promise.all([page.locator(".stage").boundingBox(), page.locator(".side").boundingBox()]);
   expect(side!.x).toBeGreaterThanOrEqual(stage!.x + stage!.width - 1);
-  await expect(page.locator(".verdict")).toBeInViewport();
+  for (const s of ["#status-pill", "#total-sum"]) await expect(page.locator(s)).toBeInViewport({ ratio: 1 });
 });
 
 test("everything you tap has room for a finger", async ({ page }) => {

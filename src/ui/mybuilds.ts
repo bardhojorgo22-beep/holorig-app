@@ -36,7 +36,7 @@ export function saveDialog(): void {
     toast(ok ? "Saved. Find it under My saved builds" : "Couldn't save: this browser blocks storage");
   };
   d.querySelector(".save")!.addEventListener("click", go);
-  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } }); // or the same Enter presses the button behind it
 }
 
 export function myBuildsDialog(focus?: string): void {
@@ -60,7 +60,7 @@ export function myBuildsDialog(focus?: string): void {
       inp.select();
       let over = false;
       const done = (save: boolean) => { if (over) return; over = true; if (save) renameSaved(s.id, inp.value); myBuildsDialog(s.id); };
-      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") { e.stopPropagation(); done(false); } });
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); done(true); } if (e.key === "Escape") { e.stopPropagation(); done(false); } });
       inp.addEventListener("blur", () => done(true));
     });
     li.querySelector(".del")!.addEventListener("click", () => {

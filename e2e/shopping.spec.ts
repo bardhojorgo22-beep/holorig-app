@@ -44,7 +44,7 @@ test("a budget: how much is left or over, and what a fix does to the total", asy
 });
 
 test("prices that are too old: no total made of half the parts, and the old price only as a sentence", async ({ page }) => {
-  await openFlat(page, "?today=2027-03-01#preset=1080p");
+  await openFlat(page, "?today=2027-01-20#preset=1080p");
   await expect(page.locator("#total-sum")).toHaveText("No total");
   await expect(page.locator("#total-unpriced")).toContainText(/\d+ of \d+ without a price/);
   await expect(page.locator("#part-list")).toContainText(/No current price/);

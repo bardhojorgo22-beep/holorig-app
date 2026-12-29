@@ -4,10 +4,11 @@
  * stays English, so nothing breaks when a sentence changes (tests/sq.test.ts checks the ones customers meet first).
  * Still English on purpose: product names, and what a maker says in its own words (quoted).
  */
+import { BUILDER_EXACT, builderText } from "./sq-builder";
 import { GUIDE_EXACT, guideText } from "./sq-guide";
 
 const EXACT: { [en: string]: string } = {
-  ...GUIDE_EXACT,
+  ...GUIDE_EXACT, ...BUILDER_EXACT,
   // frame
   "Skip to the part list": "Kalo te lista e pjesëve", ", not a real shop": ", jo dyqan i vërtetë", "Beginner": "Fillestar", "mode": "",
   "Loading the 3D parts…": "Po ngarkohen pjesët 3D…", "Compatible": "Përputhen", "White case": "Kasë e bardhë", "Black case": "Kasë e zezë",
@@ -567,6 +568,8 @@ export function sq(text: string): string {
   if (Object.hasOwn(EXACT, t)) return text.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a: string, z: string) => a + EXACT[t] + z);
   const guide = guideText(t, sq);
   if (guide) return guide;
+  const own = builderText(t, { sq, cats, date });
+  if (own) return own;
   for (const [re, to] of PATTERNS) {
     const m = re.exec(t);
     if (m) return to(...m.slice(1));
@@ -595,6 +598,10 @@ export function translatePage(): void {
   document.documentElement.lang = "sq";
   tree(document.body);
   new MutationObserver((list) => {
-    for (const m of list) m.type === "characterData" ? text(m.target as Text) : m.addedNodes.forEach(tree);
-  }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    for (const m of list) {
+      if (m.type === "characterData") text(m.target as Text);
+      else if (m.type === "attributes") { const e = m.target as Element, v = e.getAttribute(m.attributeName!); if (v && sq(v) !== v) e.setAttribute(m.attributeName!, sq(v)); }
+      else m.addedNodes.forEach(tree);
+    }
+  }).observe(document.body, { childList: true, characterData: true, subtree: true, attributeFilter: ATTRS });
 }

@@ -4,7 +4,7 @@
  * list, and the first one-click fix makes that error go away.
  */
 import { readFileSync } from "node:fs";
-import { test, expect, openBuilder, setBuild } from "./fixtures";
+import { test, expect, openFlat, setBuild } from "./fixtures";
 import type { Build, Category } from "../src/logic/types";
 
 type Scenario = { code: string; preset: string; category: Category; partId: string; build: Build; fixable: boolean };
@@ -17,7 +17,7 @@ test("scenario list covers the core error types", () => {
 
 for (const s of scenarios) {
   test(`${s.code}: shows, explains, and ${s.fixable ? "one-click fix clears it" : "points to the part to change"}`, async ({ page }) => {
-    await openBuilder(page, `#preset=${s.preset}`);
+    await openFlat(page, `#preset=${s.preset}`);
     await expect(page.locator("#issues .issue.error")).toHaveCount(0);
     await setBuild(page, s.build);
     const issue = page.locator(`#issues .issue.error[data-rule="${s.code}"]`).first();
