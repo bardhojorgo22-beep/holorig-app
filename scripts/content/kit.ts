@@ -3,7 +3,8 @@
  * scripts/gen-pages.ts writes the pages; the files next to this one make them.
  */
 import { catalog } from "../../src/logic/catalog";
-import { formatDate, formatMoney, inStock, listingUrl, shownPrice, STALE_DAYS } from "../../src/logic/prices";
+import { buyerNotes } from "../../src/logic/price-note";
+import { formatDate, formatMoney, inStock, LAST_SEEN_DAYS, lastSeenLater, lastSeenText, listingUrl, NO_PRICE, shownPrice, STALE_DAYS } from "../../src/logic/prices";
 import type { Part } from "../../src/logic/types";
 
 export const cat = catalog();
@@ -83,29 +84,31 @@ export const crumbs = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })),
 });
 
-/** No promise: nobody can say when a price comes back. */
-export const SOON = `<b>No current price</b>. We only show a price for ${STALE_DAYS} days after we read it at a shop. The store links below show what it costs today.`;
+/** After a price has run out: no promise that it comes back. */
+export const GONE = `<b>${NO_PRICE}</b>. The store links on this page show what it costs today.`;
 /**
- * Reference price, "checked on <date> at <store>". Pages are static, so the price also carries its date and a tiny
- * script (STALE_SCRIPT) swaps it for "No current price" once it is more than 14 days old, even if the page isn't
- * rebuilt. Parts without a current price keep their page (search engines, links) and say "No current price".
+ * Reference price: amount, day, shop and what a buyer should know about it. Pages are static, prices are not, so the row
+ * carries what it has to say later: "No current price", with the old amount named as old until it is 30 days old, then
+ * without it (STALE_SCRIPT). The same words are used when the page is built after that day.
  */
 export function priceBlock(p: Part): string {
   if (p.discontinued) {
     return `<p class="price-row"><b>${p.discontinued_reason === "marketplace-only" ? "Only sold by marketplace sellers" : "No longer sold new"}</b>. ${p.discontinued_reason === "marketplace-only" ? "None of the shops we use sells it itself right now, so we show no price" : "The shops we use no longer sell it new, so we show no price"}. It stays here for old builds and links.</p>`;
   }
-  const v = shownPrice(p);
-  if (v == null) return `<p class="price-row">${SOON}</p>` + (p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : "");
-  const url = listingUrl(p);
-  const src = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
+  const v = shownPrice(p), ebay = p.price_usd !== null ? `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>` : "";
+  const later = v === null ? lastSeenText(p) : lastSeenLater(p), old = later ? `<b>${NO_PRICE}</b>. ${esc(later)}` : GONE;
+  const life = later ? ` data-checked="${p.price_checked}" data-stale="${esc(old)}" data-gone="${esc(GONE)}"` : "";
+  if (v === null) return `<p class="price-row"${life}>${old}</p>${ebay}`;
+  const url = listingUrl(p), shop = p.price_source ? ` at ${url ? `<a href="${esc(url)}" rel="nofollow noopener">${esc(p.price_source)}</a>` : esc(p.price_source)}` : "";
   const oos = inStock(p) ? "" : ` <span class="badge-oos">Out of stock</span>`;
-  return `<p class="price-row" data-checked="${esc(p.price_checked!)}"><b>${formatMoney(v)}</b>${oos} checked on ${formatDate(p.price_checked!)}${src}. Not a live price: it may have changed.</p>` + `<div data-ebay="${esc(p.id)}" data-ebay-style="line"></div>`;
+  return `<p class="price-row"${life}><b>${formatMoney(v)}</b>${oos}${shop}, checked on ${formatDate(p.price_checked!)}. ${esc(buyerNotes(p).join(" "))} Not a live price.</p>${ebay}`;
 }
 /**
- * Pages are static, prices are not: anything that rests on a price carries the date that price was checked. Once that is
- * over 14 days ago it becomes its data-stale text, also when the page was never rebuilt; an empty data-stale removes it
- * (sentences that only make sense with a price, and the price data for search engines).
+ * Anything that rests on a price carries the date that price was checked (data-checked). Once it is over 14 days old it
+ * becomes its data-stale text, and its data-gone text after 30 days, also when the page was never rebuilt. An empty
+ * data-stale removes it: sentences that only make sense with a price, and the price data for search engines.
+ * ?today=2027-01-20 shows the page as it will be then, like in the builder.
  */
-export const STALE_SCRIPT = `<script>(function(){var d=${STALE_DAYS}*864e5;document.querySelectorAll("[data-checked]").forEach(function(e){if(Date.now()-Date.parse(e.getAttribute("data-checked")+"T00:00:00Z")>d+864e5){var s=e.getAttribute("data-stale");if(s===""){e.remove()}else{e.innerHTML=s||${JSON.stringify(SOON)};e.removeAttribute("data-checked")}}})})()</script>`;
+export const STALE_SCRIPT = `<script>(function(){var q=/[?&]today=(\\d{4}-\\d\\d-\\d\\d)/.exec(location.search),n=Math.max(Date.now(),q?Date.parse(q[1]):0);document.querySelectorAll("[data-checked]").forEach(function(e){var a=Math.floor((n-Date.parse(e.getAttribute("data-checked")))/864e5),s=e.getAttribute("data-stale"),g=e.getAttribute("data-gone");if(!(a>${STALE_DAYS}))return;if(!s){e.remove();return}e.innerHTML=a>${LAST_SEEN_DAYS}&&g!==null?g:s;e.removeAttribute("data-checked")})})()</script>`;
 /** HTML that is only true while its prices are current. `dates`: when each price in it was checked. */
 export const whileFresh = (dates: string[], html: string, stale = "", tag = "span"): string => `<${tag} data-checked="${dates.slice().sort()[0]}" data-stale="${esc(stale)}">${html}</${tag}>`;

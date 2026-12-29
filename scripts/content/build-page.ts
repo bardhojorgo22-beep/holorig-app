@@ -3,30 +3,37 @@ import { buildPicture } from "../../src/logic/pictures";
 import { partName, resolve } from "../../src/logic/catalog";
 import { evaluate } from "../../src/logic/compat";
 import { foundersNote } from "../../src/logic/founders";
-import { formatDate, formatMoney, shownPrice } from "../../src/logic/prices";
+import { unconfirmedOn } from "../../src/logic/price-note";
+import { defaultPriceProvider, formatDate, formatMoney, NO_PRICE, priceBasis, priceBuild, shownPrice, wholeTotal } from "../../src/logic/prices";
 import { PRESETS, type Preset } from "../../src/logic/presets";
 import { buildHash } from "../../src/logic/share";
 import type { Category, Part } from "../../src/logic/types";
 import { CATEGORY_INFO } from "../../src/ui/describe";
 import { BUILD_PAGES } from "./builds";
+import { priceTag } from "./common";
 import { GUIDES } from "./guides";
 import { cat, crumbs, esc, page, SITE, whileFresh } from "./kit";
 
 const IDS = (p: Preset) => [p.build.cpu, p.build.gpu, p.build.motherboard, p.build.ram?.id, ...p.build.storage, p.build.cooler, p.build.psu, p.build.case, p.build.fan?.id].filter((x): x is string => !!x);
 export const buildParts = (p: Preset): Part[] => IDS(p).map((id) => cat.get(id)!);
-const RECHECK = "being rechecked";
 
-/** The sum, only while every part has a current price. It carries the oldest check date, so it hides itself in time. */
+const NO_TOTAL = "Some parts have no current price, so there's no total today. The parts are still right.";
+const sum = (p: Preset) => priceBuild(resolve(p.build, cat), defaultPriceProvider);
+/** The sum with its shops and dates, only while every part has a current price: it hides itself in time. */
 function buildTotal(p: Preset): string {
-  const list = buildParts(p), prices = list.map((x) => shownPrice(x));
-  if (prices.some((v) => v === null)) return `<p class="price-row">Some prices are being rechecked, so there's no total today. The parts are still right.</p>`;
-  const oldest = list.map((x) => x.price_checked!).sort()[0];
-  return `<p class="price-row" data-checked="${oldest}" data-stale="Some prices are being rechecked, so there's no total today. The parts are still right."><b>${formatMoney(prices.reduce<number>((a, b) => a + b!, 0))}</b> for the parts, at prices checked since ${formatDate(oldest)}. Not live prices, and without Windows, a monitor or a keyboard.</p>` + foundersLine(p);
+  const s = sum(p), total = wholeTotal(s);
+  if (total === null) return `<p class="price-row">${NO_TOTAL}</p>`;
+  return `<p class="price-row" data-checked="${s.oldestChecked}" data-stale="${NO_TOTAL}"><b>${total}</b> for the parts. Prices from ${esc(priceBasis(s))}. Not live, and without Windows, a monitor or a keyboard.</p>${restsOn(p)}`;
 }
-/** What the total rests on, when it uses NVIDIA's own card at list price (src/logic/founders.ts). */
-function foundersLine(p: Preset): string {
+/**
+ * What the total rests on: NVIDIA's own card at list price (src/logic/founders.ts), or a price somebody tried to confirm
+ * again and couldn't.
+ */
+function restsOn(p: Preset): string {
   const n = foundersNote(p.build, cat);
-  return n ? whileFresh([n.checked], esc(n.long), "", "p").replace("<p ", '<p class="note rests" ') : "";
+  const other = buildParts(p).filter((x) => x.id !== n?.gpu.id && shownPrice(x) !== null && unconfirmedOn(x));
+  const say = [...(n ? [n.long] : []), ...other.map((x) => `We tried to confirm the ${formatMoney(shownPrice(x)!)} for the ${partName(x)} on ${formatDate(unconfirmedOn(x)!)} and couldn't.`)];
+  return say.length ? whileFresh([n?.checked, ...other.map((x) => x.price_checked)].filter((d): d is string => !!d), esc(say.join(" ")), "", "p").replace("<p ", '<p class="note rests" ') : "";
 }
 
 export function buildPage(p: Preset): string {
@@ -36,7 +43,7 @@ export function buildPage(p: Preset): string {
   const rows = parts.map((x) => {
     const v = shownPrice(x), first = !seen.has(x.category);
     seen.add(x.category);
-    return `<li><div class="bp-h"><span class="bp-c">${esc(CATEGORY_INFO[x.category].label)}</span><a href="/parts/${x.id}/">${esc(partName(x))}</a><b class="bp-p"${v === null ? "" : ` data-checked="${x.price_checked}" data-stale="${RECHECK}"`}>${v === null ? RECHECK : formatMoney(v)}</b></div>${first && c.why[x.category] ? `<p>${esc(c.why[x.category])}</p>` : ""}</li>`;
+    return `<li><div class="bp-h"><span class="bp-c">${esc(CATEGORY_INFO[x.category].label)}</span><a href="/parts/${x.id}/">${esc(partName(x))}</a>${v === null ? `<span class="p-tag"><small>${NO_PRICE}</small></span>` : priceTag(x)}</div>${first && c.why[x.category] ? `<p>${esc(c.why[x.category])}</p>` : ""}</li>`;
   }).join("");
   const li = (l: string[]) => `<ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const notes = ev.issues.filter((i) => i.severity === "warning").map((i) => i.message);
@@ -79,18 +86,16 @@ const FIRST: Preset["id"] = "1440p";
  * their descriptions are plain text under it: the page works without a script, src/pages/builds.ts adds the live 3D.
  */
 export function buildsIndex(): string {
-  const sum = (p: Preset) => buildParts(p).reduce((a, x) => a + (x.price_usd ?? 0), 0);
   const row = PRESETS.map((p) => {
-    const parts = buildParts(p), c = parts.find((x) => x.category === "case")!;
-    const priced = parts.every((x) => shownPrice(x) !== null), oldest = parts.map((x) => x.price_checked ?? "").sort()[0];
-    return { p, parts, case: c, priced, oldest, total: sum(p), alt: `The ${p.label} build drawn in 3D: ${partName(c)} with a ${partName(parts.find((x) => x.category === "gpu")!)}` };
-  }).sort((a, b) => a.total - b.total);
-  const first = row.find((b) => b.p.id === FIRST)!, old = "Price being rechecked";
-  const tab = (b: (typeof row)[number]) => `<button type="button" role="tab" id="tab-${b.p.id}" data-build="${b.p.id}" aria-controls="build-${b.p.id}" aria-selected="${b === first}"${b === first ? "" : ' tabindex="-1"'}>${esc(b.p.label)}${b.priced ? `<small data-checked="${b.oldest}" data-stale="${old}">${formatMoney(Math.round(b.total))}</small>` : `<small>${old}</small>`}</button>`;
+    const parts = buildParts(p), c = parts.find((x) => x.category === "case")!, price = sum(p);
+    return { p, parts, case: c, total: wholeTotal(price), price, order: parts.reduce((a, x) => a + (x.price_usd ?? 0), 0), alt: `The ${p.label} build drawn in 3D: ${partName(c)} with a ${partName(parts.find((x) => x.category === "gpu")!)}` };
+  }).sort((a, b) => a.order - b.order);
+  const first = row.find((b) => b.p.id === FIRST)!, old = NO_PRICE;
+  const tab = (b: (typeof row)[number]) => `<button type="button" role="tab" id="tab-${b.p.id}" data-build="${b.p.id}" aria-controls="build-${b.p.id}" aria-selected="${b === first}"${b === first ? "" : ' tabindex="-1"'}>${esc(b.p.label)}${b.total ? `<small data-checked="${b.price.oldestChecked}" data-stale="${old}">${formatMoney(Math.round(b.price.total))}</small>` : `<small>${old}</small>`}</button>`;
   const details = (b: (typeof row)[number]) => `<div class="show-panel" role="tabpanel" id="build-${b.p.id}" aria-labelledby="tab-${b.p.id}" data-case="${/black/i.test(b.case.model) ? "black" : "white"}" data-alt="${esc(b.alt)}"${b === first ? "" : " hidden"}>
           <h2>${esc(b.p.label)}</h2>
           <p class="for">${esc(BUILD_PAGES[b.p.id].goodFor[0])}</p>
-          ${b.priced ? `<p class="cost" data-checked="${b.oldest}" data-stale="Some prices are being rechecked, so there's no total today."><b>${formatMoney(b.total)}</b> for the parts, checked since ${formatDate(b.oldest)}. Without Windows or a monitor.</p>` : `<p class="cost">Some prices are being rechecked, so there's no total today.</p>`}
+          ${b.total ? `<p class="cost" data-checked="${b.price.oldestChecked}" data-stale="${NO_TOTAL}"><b>${b.total}</b> for the parts. Prices from ${esc(priceBasis(b.price))}. Without Windows or a monitor.</p>${restsOn(b.p)}` : `<p class="cost">${NO_TOTAL}</p>`}
           <p class="acts"><a class="btn primary" href="/builder/${buildHash(b.p.build)}">Open in builder</a><a href="/builds/${b.p.id}/">Why these parts</a></p>
           <ul>${b.parts.map((x) => `<li><button type="button" class="pt" data-cat="${x.category}" aria-pressed="false" disabled><span>${esc(CATEGORY_INFO[x.category].label)} </span>${esc(partName(x))}</button></li>`).join("")}</ul>
         </div>`;

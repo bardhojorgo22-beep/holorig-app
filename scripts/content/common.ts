@@ -1,7 +1,8 @@
 /** Addresses, names and dated prices that the part, list, chip and tool pages share. */
 import { partName } from "../../src/logic/catalog";
 import { chipName } from "../../src/logic/founders";
-import { buyable, formatDate, formatMoney, inStock, shownPrice } from "../../src/logic/prices";
+import { unconfirmedOn } from "../../src/logic/price-note";
+import { buyable, formatDate, formatMoney, inStock, shownPrice, storeName } from "../../src/logic/prices";
 import type { Category, Part } from "../../src/logic/types";
 import { cat, esc } from "./kit";
 
@@ -49,20 +50,20 @@ const TWO_SIZES = new Set((() => {
 
 export const partLink = (p: Part, text = partName(p)): string => `<a href="${partPath(p)}">${esc(text)}</a>`;
 
-/** "$89.99, Dec 28", gone once the price is too old. Nothing without a price. */
+/** "$89.99, Newegg, Dec 28", gone once the price is too old. Nothing without a price. */
 export function priceTag(p: Part): string {
   const v = shownPrice(p);
   if (v === null) return "";
   const day = formatDate(p.price_checked!).replace(/, \d{4}$/, "");
-  return `<span class="p-tag" data-checked="${p.price_checked}" data-stale=""><b>${formatMoney(v)}</b> <small>${inStock(p) ? day : `out of stock, ${day}`}</small></span>`;
+  return `<span class="p-tag" data-checked="${p.price_checked}" data-stale=""><b>${formatMoney(v)}</b> <small>${esc(storeName(p))}, ${day}${inStock(p) ? "" : "<br>out of stock"}${unconfirmedOn(p) ? "<br>not confirmed" : ""}</small></span>`;
 }
-/** Buy-now order: in stock and cheapest first, then out of stock, then the ones without a price. */
+/** Buy-now order: in stock and cheapest first, then a price we couldn't confirm, then out of stock, then no price. */
 export const byPrice = (a: Part, b: Part): number => {
-  const rank = (p: Part) => (buyable(p) ? 0 : shownPrice(p) !== null ? 1 : 2);
+  const rank = (p: Part) => (buyable(p) ? (unconfirmedOn(p) ? 1 : 0) : shownPrice(p) !== null ? 2 : 3);
   return rank(a) - rank(b) || (shownPrice(a) ?? 0) - (shownPrice(b) ?? 0) || partName(a).localeCompare(partName(b));
 };
 /** Under a list with priceTag prices. It goes when the newest price anywhere is too old, because then there are none left. */
 export const PRICE_NOTE = (() => {
   const d = cat.all().map((p) => p.price_checked ?? "").sort().at(-1);
-  return d ? `<p class="note" data-checked="${d}" data-stale="">The small date next to a price is the day we read it at the shop. Not live prices.</p>` : "";
+  return d ? `<p class="note" data-checked="${d}" data-stale="">Under each price: the shop, and the day we read it there. Not live prices.</p>` : "";
 })();

@@ -5,6 +5,7 @@
 import { partName } from "../../src/logic/catalog";
 import { evaluate, withPart } from "../../src/logic/compat";
 import { cpuPower } from "../../src/logic/power";
+import { unconfirmedOn } from "../../src/logic/price-note";
 import { formatDate, listingUrl, partLinks, shownPrice, STALE_DAYS } from "../../src/logic/prices";
 import { PRESETS } from "../../src/logic/presets";
 import { speedOf } from "../../src/logic/speed";
@@ -280,11 +281,11 @@ function usedIn(p: Part): string {
 /**
  * Product data for search engines, only while the page shows a current price: a price without its date is worse than none.
  * The offer is the shop's, not ours, and says how long we stand by it. STALE_SCRIPT removes it with the visible price.
- * No ratings: we have none.
+ * No ratings: we have none. No offer either for a price we tried to confirm and couldn't.
  */
 export function productData(p: Part): string {
   const v = shownPrice(p);
-  if (v === null || p.discontinued) return "";
+  if (v === null || p.discontinued || unconfirmedOn(p)) return "";
   const until = new Date(Date.parse(`${p.price_checked}T00:00:00Z`) + STALE_DAYS * 864e5).toISOString().slice(0, 10);
   const d = {
     "@context": "https://schema.org", "@type": "Product", name: partName(p), brand: { "@type": "Brand", name: p.brand }, category: LISTS[p.category].title, description: answer(p)[0], url: `${SITE}${partPath(p)}`,

@@ -7,7 +7,8 @@
 import type { Catalog } from "./catalog";
 import { resolve } from "./catalog";
 import { evaluate, withPart } from "./compat";
-import { buyable, formatMoney, inStock, priceToday, shownPrice } from "./prices";
+import { unconfirmedOn } from "./price-note";
+import { buyable, formatDate, formatMoney, inStock, priceToday, shownPrice } from "./prices";
 import type { Build, Part } from "./types";
 
 /** "GeForce RTX 5060 Ti 16GB" -> "RTX 5060 Ti". */
@@ -46,8 +47,9 @@ export function foundersNote(build: Build, cat: Catalog, today = priceToday()): 
   for (const x of [rb.ram, rb.fan]) if (x) prices.push(shownPrice(x.part, today) === null ? null : shownPrice(x.part, today)! * x.qty);
   const total = prices.every((v) => v !== null) ? prices.reduce<number>((a, b) => a + b!, 0) : null;
   const own$ = formatMoney(own), other$ = other === null ? null : formatMoney(other);
-  const long = `This total uses NVIDIA's own ${chip} at ${own$}${stock === "unknown" ? ", and we couldn't see whether it was in stock" : stock ? `, which was ${stock}` : ""}. ` +
+  const tried = unconfirmedOn(gpu);
+  const long = `This total uses NVIDIA's own ${chip} at ${own$}${tried ? `. We tried to confirm that price on ${formatDate(tried)} and couldn't, and we don't know whether it's in stock` : stock === "unknown" ? ", and we couldn't see whether it was in stock" : stock ? `, which was ${stock}` : ""}. ` +
     (other$ ? `The next cheapest ${chip} in our list is ${other$}${total === null ? "." : `. With that one the parts come to ${formatMoney(Math.round((total - own + other!) * 100) / 100)}.`}` : `No other ${chip} in our list has a current price.`);
-  const short = `With NVIDIA's own ${chip} at ${own$}, ${stock === "unknown" ? "stock unknown" : stock ?? "in stock when we checked"}. ${other$ ? `Next cheapest: ${other$}.` : ""}`.trim();
+  const short = `With NVIDIA's own ${chip} at ${own$}, ${tried ? "which we couldn't confirm" : stock === "unknown" ? "stock unknown" : stock ?? "in stock when we checked"}. ${other$ ? `Next cheapest: ${other$}.` : ""}`.trim();
   return { gpu, next, checked: [gpu.price_checked!, next?.price_checked ?? gpu.price_checked!].sort()[0], short, long };
 }

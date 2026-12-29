@@ -9,10 +9,10 @@ import { cat, TODAY } from "./helpers";
 const FE = "nvidia-geforce-rtx-5070-founders-edition";
 const build = getPreset("1440p")!.build;
 /** The catalog with every RTX 5070 unpriced, except the ones named here. */
-const withPrices = (prices: Record<string, [number, boolean | null]>) => new Catalog(cat.all().map((p) => {
+const withPrices = (prices: Record<string, [number, boolean | null, string?]>) => new Catalog(cat.all().map((p) => {
   if (p.category !== "gpu" || (p as Part<"gpu">).specs.chip !== "GeForce RTX 5070") return p.price_usd === null ? p : { ...p, price_checked: TODAY };
   const v = prices[p.id];
-  return { ...p, price_usd: v?.[0] ?? null, price_checked: v ? TODAY : null, in_stock: v?.[1] ?? null, discontinued: false } as Part;
+  return { ...p, price_usd: v?.[0] ?? null, price_checked: v ? TODAY : null, in_stock: v?.[1] ?? null, price_note: v?.[2] ?? null, discontinued: false } as Part;
 }));
 
 describe("Founders Edition totals", () => {
@@ -22,6 +22,11 @@ describe("Founders Edition totals", () => {
     expect(n.long).toContain("NVIDIA's own RTX 5070 at $549.99, and we couldn't see whether it was in stock");
     expect(n.long).toMatch(/next cheapest RTX 5070 in our list is \$899\.99\. With that one the parts come to \$\d,\d{3}/);
     expect(n.checked).toBe(TODAY);
+  });
+  it("says so when the price couldn't be confirmed again", () => {
+    const n = foundersNote(build, withPrices({ [FE]: [549.99, null, "stock not shown. NOT confirmed on 2026-12-29: no answer."], "msi-geforce-rtx-5070-12g-ventus-2x-oc": [899.99, null] }), TODAY)!;
+    expect(n.long).toContain("We tried to confirm that price on Dec 29, 2026 and couldn't, and we don't know whether it's in stock.");
+    expect(n.short).toContain("which we couldn't confirm");
   });
   it("skips a card that is sold out, and says when no other card has a price", () => {
     const n = foundersNote(build, withPrices({ [FE]: [549.99, null], "msi-geforce-rtx-5070-12g-ventus-2x-oc": [899.99, false] }), TODAY)!;
