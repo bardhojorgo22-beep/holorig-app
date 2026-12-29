@@ -42,7 +42,7 @@ export const FIRST_GUIDES: Guide[] = [
     slug: "how-much-psu-do-i-need",
     title: "How much power supply (PSU) do I need?",
     short: "A simple rule for PSU wattage, plus the plugs your graphics card needs.",
-    description: "How to size a PC power supply: estimate the load (CPU max power + graphics card + 50-100 W), add 25-40% headroom depending on the PSU, never go below the card maker's figure, and check the power plugs.",
+    description: "How to size a PC power supply: add up what the parts draw, add 25 to 40% headroom, never go below the card maker's figure, and check the plugs.",
     html: `
 <p class="lead">Add up what the PC can draw, then add some headroom. That's the whole trick.</p>
 <h2>The rule HoloRig uses</h2>

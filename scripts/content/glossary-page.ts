@@ -24,7 +24,7 @@ export const TERM_GROUPS: { title: string; terms: Record<string, Term> }[] = [
     boost: { name: "Boost clock", ex: range("cpu", (p) => p.specs.boost_clock_ghz, (p, v) => `${v} GHz (${link(p)})`) },
     tdp: { name: "TDP", guide: ["how-much-psu-do-i-need", "How much power supply do I need?"] },
     max_power: { name: "Max power (PPT, turbo power)", ex: range("cpu", (p) => p.specs.max_power_w, (p, v) => `${v} W (${link(p)})`) },
-    igpu: { name: "Built-in graphics (iGPU)", guide: ["monitor-to-graphics-card", "Which port does the monitor go in?"], ex: () => { const n = SOLD("cpu").filter((p) => !p.specs.integrated_graphics); return `${n.length} of the ${SOLD("cpu").length} CPUs in our list have none, for example the ${link(n[0])}. They need a graphics card to show a picture.`; } },
+    igpu: { name: "Built-in graphics (iGPU)", guide: ["monitor-refresh-rate", "Which port does the monitor go in?"], ex: () => { const n = SOLD("cpu").filter((p) => !p.specs.integrated_graphics); return `${n.length} of the ${SOLD("cpu").length} CPUs in our list have none, for example the ${link(n[0])}. They need a graphics card to show a picture.`; } },
   } },
   { title: "Motherboard", terms: {
     chipset: { name: "Chipset", ex: () => `The names tell you a lot: ${link(SOLD("motherboard").find((b) => b.specs.chipset === "B650")!)} has the B650 chipset.` },
@@ -41,7 +41,7 @@ export const TERM_GROUPS: { title: string; terms: Record<string, Term> }[] = [
     speed: { name: "Memory speed (MT/s)", ex: range("ram", (p) => p.specs.speed_mts, (p, v) => `${v} MT/s (${link(p)})`) },
     cas: { name: "Latency (CL)" },
     sticks: { name: "Sticks", guide: ["which-ram-slots", "Which slots do two sticks go in?"] },
-    profile: { name: "XMP and EXPO", guide: ["turn-on-xmp-expo", "Turn on XMP or EXPO"] },
+    profile: { name: "XMP and EXPO", guide: ["turn-on-xmp-or-expo", "Turn on XMP or EXPO"] },
   } },
   { title: "Graphics card (GPU)", terms: {
     vram: { name: "Video memory (VRAM)", ex: range("gpu", (p) => p.specs.vram_gb, (p, v) => `${v} GB (${chipOf(p)})`) },
@@ -75,7 +75,7 @@ export const TERM_GROUPS: { title: string; terms: Record<string, Term> }[] = [
     cooler_tdp: { name: "Cooler rating (W)" },
     airflow: { name: "Airflow (CFM)", ex: range("fan", (p) => p.specs.airflow_cfm, (p, v) => `${v} CFM (${link(p)})`) },
     noise: { name: "Noise (dBA)" },
-    fan_mounts: { name: "Fan positions", guide: ["case-fan-direction", "Which way should case fans blow?"] },
+    fan_mounts: { name: "Fan positions", guide: ["pc-case-fan-setup", "Which way should case fans blow?"] },
     rgb: { name: "RGB lighting" },
   } },
   { title: "Words the builder uses", terms: {

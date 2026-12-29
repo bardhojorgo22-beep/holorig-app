@@ -41,11 +41,11 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
   "1080p": {
     title: "1080p gaming PC build",
     description: "A 1080p gaming PC with a Core Ultra 5 225F, a 12 GB Arc B580 and DDR5: every part, why it's there, the power it needs and what to upgrade first.",
-    lead: "A step up from the budget build: a current platform, more video memory and twice the storage, for games at 1080p with the settings turned up.",
-    goodFor: ["1080p gaming at high settings", "A current socket and DDR5 memory", "Streaming video and everyday work"],
+    lead: "A step up from the budget build: DDR5 memory, more video memory and twice the storage, for games at 1080p with the settings turned up.",
+    goodFor: ["1080p gaming at high settings", "Adding a second memory kit later: the board has four slots", "Streaming video and everyday work"],
     notFor: ["4K gaming", "Heavy video editing: 16 GB of memory is tight"],
     why: {
-      cpu: "Ten cores at a low price on Intel's current LGA1851 socket.",
+      cpu: "Ten cores at a low price.",
       gpu: "12 GB of video memory, 2 GB more than the budget build's card. It still needs only one 8-pin plug.",
       motherboard: "Four memory slots, so you can add a second kit later, and Wi-Fi 7 is built in.",
       ram: "DDR5 is all this board takes. 16 GB keeps the price down while memory is expensive.",
@@ -144,7 +144,7 @@ export const BUILD_PAGES: Record<Preset["id"], BuildPage> = {
     goodFor: ["1080p gaming on a small desk", "A first build that's easy to work in", "Upgrading later with standard parts"],
     notFor: ["Carrying it around: 34 litres is compact, not tiny", "Large game libraries on one drive"],
     why: {
-      cpu: "Ten cores at a low price on Intel's current socket.",
+      cpu: "Ten cores at a low price, and it stays cool enough for a small case.",
       gpu: "10 GB of video memory and only 249 mm long, so it fits a small case.",
       motherboard: "Micro-ATX: smaller than a full board, but it still has four memory slots.",
       ram: "16 GB of DDR5 keeps the total down while memory is expensive.",

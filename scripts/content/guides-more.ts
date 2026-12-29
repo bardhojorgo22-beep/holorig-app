@@ -49,7 +49,7 @@ export const MORE_GUIDES: Guide[] = [
     slug: "pc-wont-turn-on-or-no-display",
     title: "New PC won't turn on, or the screen stays black",
     short: "What to check, in order, starting with the easy fixes.",
-    description: "New PC build won't start or shows a black screen? Work through these checks in order: power, monitor cable, memory, the warning lights on the motherboard, then a minimal start.",
+    description: "New PC won't start or shows a black screen? Check these in order: power, monitor cable, memory, the lights on the motherboard, then a minimal start.",
     updated: "2026-12-26",
     html: `
 <p class="lead">This happens to a lot of first builds, and it's usually a loose plug, not a dead part. Work down the list. Switch the power supply off before you touch anything inside.</p>
@@ -226,7 +226,7 @@ export const MORE_GUIDES: Guide[] = [
     slug: "graphics-card-power-cables",
     title: "Graphics card power cables: 8-pin and 16-pin",
     short: "Which cable goes where, and how to be sure the 16-pin plug is all the way in.",
-    description: "How to connect power to a graphics card: 8-pin PCIe and 16-pin 12V-2x6 (12VHPWR) plugs, how to seat them fully, how to bend the cable, and which cables never to use.",
+    description: "How to connect power to a graphics card: 8-pin and 16-pin (12V-2x6, 12VHPWR) plugs, how to seat them fully, and which cables never to use.",
     updated: "2026-12-26",
     html: `
 <p class="lead">Most graphics cards need their own power cable from the power supply. Forget it and the card won't work. Push it in halfway and the plug can overheat.</p>
