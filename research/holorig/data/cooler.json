@@ -283,7 +283,8 @@
       "supported_sockets": [
         "AM5",
         "AM4",
-        "LGA1700"
+        "LGA1700",
+        "LGA1851"
       ],
       "height_mm": 160,
       "radiator_mm": null,
@@ -305,7 +306,9 @@
     "price_source": null,
     "price_url": null,
     "source_url": "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1851-1700-AM5/2024/13067.shtml"
+    ],
     "unverified": [],
     "in_stock": null,
     "price_note": "B&H lists R-AK620-BKNNMT-G as No Longer Available; no other allowed-shop listing found"
@@ -555,17 +558,17 @@
         "LGA1700",
         "LGA1851"
       ],
-      "height_mm": 86,
+      "height_mm": 70,
       "radiator_mm": null,
       "radiator_thickness_mm": null,
       "tdp_rating_w": null,
       "fan_count": 1,
       "fan_size_mm": 120,
       "rgb": false,
-      "ram_clearance_mm": null
+      "ram_clearance_mm": 35
     },
     "dimensions": {
-      "height_mm": 86,
+      "height_mm": 70,
       "width_mm": 128,
       "depth_mm": 146
     },
@@ -574,7 +577,9 @@
     "price_source": "Central Computers",
     "price_url": "https://www.centralcomputer.com/noctua-nh-l12s-70mm-low-profile-cpu-cooler-with-quiet-120mm-pwm-fan.html",
     "source_url": "https://www.noctua.at/en/products/nh-l12s/specifications",
-    "extra_sources": [],
+    "extra_sources": [
+      "https://www.noctua.at/en/products/nh-l12s"
+    ],
     "unverified": [],
     "in_stock": true
   },
@@ -592,7 +597,7 @@
         "LGA1700",
         "LGA1851"
       ],
-      "height_mm": null,
+      "height_mm": 47,
       "radiator_mm": null,
       "radiator_thickness_mm": null,
       "tdp_rating_w": null,
@@ -603,7 +608,8 @@
     },
     "dimensions": {
       "width_mm": 95,
-      "depth_mm": 94.5
+      "depth_mm": 94.5,
+      "height_mm": 47
     },
     "price_usd": null,
     "price_checked": null,
@@ -613,7 +619,8 @@
     "extra_sources": [],
     "unverified": [
       "specs.height_mm",
-      "specs.fan_count"
+      "specs.fan_count",
+      "dimensions.height_mm"
     ],
     "in_stock": null,
     "price_note": "B&H's full 113-item cooler listing (Air & Liquid Coolers for the MSI MAG X670E Tomahawk, Dec 18) does not include it; not searched further (budget)"

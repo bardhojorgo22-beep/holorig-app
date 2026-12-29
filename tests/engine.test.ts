@@ -2,6 +2,7 @@
  * The engine as a whole: exact limits of every size and number rule, properties that must hold for any build, one-click
  * fixes followed to the end, and real PCs whose verdict is known from the makers' own compatibility lists.
  */
+import { specChips } from "../src/ui/describe";
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { evaluate, firstCodes, KNOWN } from "./engine-builds";
@@ -132,6 +133,21 @@ describe("limits: exactly at the limit fits, one more doesn't", () => {
     expect(find(r, "AIO-FIT")!.message).toMatch(/^With a full-size ATX power supply, the case has no mount for a 240 mm radiator \(it takes top 120 mm, bottom 120 mm\)\.$/);
     expect(sev(r, "CASE-DRIVES")).toBe("error");
     for (const c of ["AIO-FIT", "CASE-DRIVES"] as const) for (const t of [find(r, c)!.message, find(r, c)!.howTo]) expect(sq(t), t).not.toBe(t);
+  });
+  it("a low-profile cooler that needs 70 mm fits a case with exactly 70 mm (Noctua NH-L12S, Fractal Ridge)", () => {
+    const at = (h?: number) => checkBuild({ ...base(), motherboard: null, gpu: null, case: mk("fractal-design-ridge"), cooler: mk("noctua-nh-l12s", h ? { specs: { height_mm: h } } : {}) });
+    expect(find(at(), "COOL-HEIGHT")).toMatchObject({ severity: "warning", title: "Cooler fits, but only just" });
+    expect(sev(at(71), "COOL-HEIGHT")).toBe("error");
+    // its fan sits under the fins: tall memory gets a heads-up, normal memory doesn't
+    const ram = (id: string) => sev(run({ cooler: mk("noctua-nh-l12s"), ram: { part: mk<"ram">(id), qty: 1 } }), "COOL-RAM");
+    expect(ram("teamgroup-t-force-delta-rgb-ddr5-32gb-6000-cl30-ff3d532g6000hc30dc01")).toBe("warning");
+    expect(ram("corsair-vengeance-ddr5-32gb-6000-cl30-cmk32gx5m2b6000c30")).toBeNull();
+  });
+  it("the CPU's power chip means the same for both brands: the most it draws at full load", () => {
+    const chip = (id: string) => specChips(mk(id)).find((c) => c.term === "max_power")?.text;
+    expect(chip("intel-core-i5-14600k")).toBe("up to 181 W");
+    expect(chip("amd-ryzen-7-7800x3d")).toBe("up to about 162 W");
+    for (const t of ["up to 181 W", "up to about 162 W"]) expect(sq(t)).not.toBe(t);
   });
   it("COOL-HEIGHT in a case with a movable wall: each fits alone, but not both", () => {
     const terra = pc({ max_cooler_height_mm: 77, max_gpu_thickness_mm: 72, expansion_slots: 3, layouts: [{ cooler: 77, gpu: 43, gpu_tall: 131 }, { cooler: 48, gpu: 72, gpu_tall: 131 }] });

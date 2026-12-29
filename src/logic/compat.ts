@@ -968,7 +968,7 @@ function coolerRules(rb: ResolvedBuild, out: Collector, clear: Clearance[]): voi
     if (spare < 0) {
       out.add({
         code: "COOL-RAM", severity: "warning", title: "Memory is taller than the space under the cooler",
-        message: `Memory ${mm(ram.specs.height_mm)} / room under the cooler ${mm(k.ram_clearance_mm)}: ${mm(-spare)} too tall. You can slide the front fan up, but then the cooler gets taller too.`,
+        message: `Memory ${mm(ram.specs.height_mm)} / room under the cooler ${mm(k.ram_clearance_mm)}: ${mm(-spare)} too tall. You can move the cooler's fan up, but then the cooler gets taller too.`,
         why: "The cooler's fan hangs over the memory slots.", howTo: "Pick memory without tall fins, or a cooler with more room.",
         parts: ["ram", "cooler"], fix: ["ram", "cooler"],
       }, [[ram, "specs.height_mm"], [cooler, "specs.ram_clearance_mm"]]);
