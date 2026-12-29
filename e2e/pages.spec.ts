@@ -40,3 +40,55 @@ test("a build page opens exactly that build", async ({ page }) => {
   await expect(page.locator('.row[data-cat="case"]')).toContainText("Terra");
   await expect(page.locator('.row[data-cat="gpu"]')).toContainText("5070");
 });
+
+test("the lists sort and filter, remember it in the address, and go back to the start", async ({ page }) => {
+  await page.goto("/parts/motherboards/");
+  const rows = page.locator(".plist tbody tr:visible"), all = await rows.count();
+  expect(all).toBeGreaterThan(30);
+  await page.locator('.pl-tools select[name="socket"]').selectOption("AM5");
+  await expect(page.locator(".pl-count")).toContainText(` of ${all} motherboards`);
+  for (const t of await rows.locator('td[data-h="Socket"]').allTextContents()) expect(t).toContain("AM5");
+  await page.locator('.pl-tools select[name="wifi"]').selectOption("Yes");
+  expect(new URL(page.url()).search).toBe("?socket=AM5&wifi=Yes");
+  await page.reload();
+  for (const t of await rows.locator('td[data-h="Wi-Fi"]').allTextContents()) expect(t).toContain("Wi-Fi ");
+  await page.locator(".plist thead button", { hasText: "Wi-Fi" }).click();
+  await expect(page.locator('.plist th[aria-sort="descending"]')).toHaveText("Wi-Fi");
+  await expect(rows.first()).toContainText("Wi-Fi 7");
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(rows).toHaveCount(all);
+  expect(new URL(page.url()).search).toBe("");
+});
+
+test("the lists are complete without a script, cheapest first, and offer no dead controls", async ({ browser }) => {
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await page.goto("/parts/graphics-cards/");
+  expect(await page.locator(".plist tbody tr").count()).toBeGreaterThan(40);
+  await expect(page.locator(".pl-tools")).toBeHidden();
+  const prices = (await page.locator(".plist .p-tag b").allTextContents()).map((t) => +t.replace(/[$,]/g, ""));
+  expect(prices.length).toBeGreaterThan(20);
+  expect(prices[0]).toBe(Math.min(...prices));
+  await page.goto("/parts/");
+  await expect(page.locator(".find")).toBeHidden();
+  await expect(page.locator(".tile")).toHaveCount(9);
+  await page.context().close();
+});
+
+test("the parts search finds a card by a few letters, and says when there's nothing", async ({ page }) => {
+  await page.goto("/parts/?q=5070+ti");
+  const hits = page.locator(".all-parts li:visible");
+  await expect(hits.first()).toContainText("5070 Ti");
+  for (const t of await hits.allTextContents()) expect(t).toMatch(/5070 Ti/i);
+  await page.locator(".find input").fill("zzz");
+  await expect(page.locator(".find-said")).toContainText("We don't have that part");
+  await page.locator(".find input").fill("");
+  await expect(page.locator(".tiles")).toBeVisible();
+});
+
+test("a list's prices give way to words once they are too old, and the order still works", async ({ page }) => {
+  await page.goto("/parts/graphics-cards/?today=2027-03-01");
+  await expect(page.locator(".plist")).not.toContainText("$");
+  await expect(page.locator(".plist tbody tr").first()).toContainText("No current price");
+  await page.locator('.pl-tools input[name="priced"]').check();
+  await expect(page.locator(".pl-none")).toBeVisible();
+});
